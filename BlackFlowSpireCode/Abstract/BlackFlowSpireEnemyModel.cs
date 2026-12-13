@@ -1,5 +1,6 @@
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Integration;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
@@ -12,6 +13,11 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
 {
     /// <summary>The enemy ID in the source blackflow data. Formations use the model's own <c>Id</c>.</summary>
     public abstract string SourceEnemyId { get; }
+
+    internal virtual string PrefabKey => SourceEnemyId;
+    protected override string VisualsPath => EnemyBody.AtlasPath(PrefabKey);
+    protected override NCreatureVisuals TryCreateCreatureVisuals() => EnemyVisuals.Create(PrefabKey);
+    public override float DeathAnimLengthOverride => PrefabKey == "enemy_1256_lyacpa" ? 35f / 30f : 1f;
 
     /// <summary>Creates an attack that announces and keeps one target for all its hits.</summary>
     protected internal MoveState SingleTargetAttack(string moveId, Func<decimal> damage,

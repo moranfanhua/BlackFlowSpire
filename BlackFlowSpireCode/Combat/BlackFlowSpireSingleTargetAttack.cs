@@ -1,8 +1,10 @@
 using BlackFlowSpire.Enemies;
+using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Ui;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -23,8 +25,9 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
     private readonly TargetedIntent _intent;
 
     internal BlackFlowSpireSingleTargetAttack(BlackFlowSpireEnemyModel monster, string id, Func<decimal> damage,
-        BlackFlowSpireEnemyTargetRule rule, int hits, Action<AttackCommand>? presentation, Func<decimal>? splashDamage = null)
-        : this(id, new TargetedIntent(monster, id, damage, rule, hits, presentation, splashDamage))
+        BlackFlowSpireEnemyTargetRule rule, int hits, Action<AttackCommand>? presentation, Func<decimal>? splashDamage = null,
+        Func<uint?>? fixedTarget = null)
+        : this(id, new TargetedIntent(monster, id, damage, rule, hits, presentation, splashDamage, fixedTarget))
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(hits);
         if (!Enum.IsDefined(rule)) throw new ArgumentOutOfRangeException(nameof(rule));
@@ -50,19 +53,22 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
         private readonly BlackFlowSpireEnemyTargetRule _rule;
         private readonly Action<AttackCommand>? _presentation;
         private readonly Func<decimal>? _splashDamage;
+        private readonly Func<uint?>? _fixedTarget;
         private uint? _lockedId;
         private (uint? Left, uint? Right) _lockedNeighbors;
         private bool _hasPrepared;
         private int _lockNumber;
 
         internal TargetedIntent(BlackFlowSpireEnemyModel monster, string moveId, Func<decimal> damage,
-            BlackFlowSpireEnemyTargetRule rule, int hits, Action<AttackCommand>? presentation, Func<decimal>? splashDamage)
+            BlackFlowSpireEnemyTargetRule rule, int hits, Action<AttackCommand>? presentation, Func<decimal>? splashDamage,
+            Func<uint?>? fixedTarget)
         {
             _monster = monster;
             _moveId = moveId;
             _rule = rule;
             _presentation = presentation;
             _splashDamage = splashDamage;
+            _fixedTarget = fixedTarget;
             DamageCalc = damage;
             Repeats = hits;
         }
@@ -80,13 +86,20 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
         {
             if (_hasPrepared || _monster.Creature is not { CombatId: uint attackerId, CombatState: { } combat }) return;
             _hasPrepared = true;
+            if (_fixedTarget != null)
+            {
+                // A missing follow-up target cancels this attack, even if other players remain.
+                _lockedId = _fixedTarget();
+                return;
+            }
             var seed = BlackFlowSpireEncounterFactory.TryGetFixedSetup(combat.Encounter, out var setup)
                 ? setup.Seed : combat.RunState.Rng.Seed;
             // Combat IDs are assigned by the replicated combat state, independent of local visual order.
             var stream = FormattableString.Invariant($"enemy-target/{attackerId}/{_moveId}/{_lockNumber++}");
             var random = new StableRandom(FormattableString.Invariant($"{seed}"), combat.RunState.CurrentActIndex, stream);
             var candidates = BlackFlowSpireEnemyTargeting.IncludesSummons(_rule) ? combat.Allies : combat.PlayerCreatures;
-            _lockedId = BlackFlowSpireEnemyTargeting.Select(candidates.Where(candidate => candidate.CombatId.HasValue && candidate.IsHittable)
+            _lockedId = BlackFlowSpireEnemyTargeting.Select(candidates.Where(candidate => candidate.IsHittable)
+                .Concat(combat.Enemies.Where(HollowPlant.IsCivilian)).Where(candidate => candidate.CombatId.HasValue)
                 .Select(candidate => (candidate.CombatId!.Value, candidate.CurrentHp)), _rule, random);
 
             if (_splashDamage == null || _lockedId is not uint targetId) return;
@@ -101,7 +114,8 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
         private Creature? Resolve(Creature owner) => Resolve(owner, _lockedId);
 
         private static Creature? Resolve(Creature owner, uint? id) =>
-            owner.CombatState?.GetCreature(id) is { IsHittable: true } target ? target : null;
+            owner.CombatState?.GetCreature(id) is { } target &&
+            (target.Side != owner.Side ? target.IsHittable : HollowPlant.IsCivilian(target)) ? target : null;
 
         private IEnumerable<Creature> ResolveNeighbors(Creature owner)
         {
@@ -177,6 +191,19 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
             if (splash.Length > 0) description.Add("Splash", string.Join(", ", splash));
             return description;
         }
+    }
+}
+
+[HarmonyPatch(typeof(AttackCommand), "GetPossibleTargets")]
+internal static class BlackFlowSpireCivilianTargetsPatch
+{
+    private static void Postfix(AttackCommand __instance, ref IReadOnlyList<Creature> __result)
+    {
+        if (!__instance.IsMultiTargeted || __instance.Attacker?.CombatState is not { } combat ||
+            !combat.Enemies.Any(HollowPlant.IsCivilian)) return;
+        __result = __instance.Attacker.Side == CombatSide.Enemy
+            ? __result.Concat(combat.Enemies.Where(HollowPlant.IsCivilian)).ToArray()
+            : __result.Where(c => !HollowPlant.IsCivilian(c)).ToArray();
     }
 }
 

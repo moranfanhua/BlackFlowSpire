@@ -11,9 +11,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../BlackFlowSpireCode/Abstract/**/*.cs"
-             Exclude="../BlackFlowSpireCode/Abstract/BlackFlowSpireConsoleCmd.cs;../BlackFlowSpireCode/Abstract/BlackFlowSpireEnemyModel.cs;../BlackFlowSpireCode/Abstract/BlackFlowSpireDisguiseTarget.cs"
+             Exclude="../BlackFlowSpireCode/Abstract/BlackFlowSpireConsoleCmd.cs;../BlackFlowSpireCode/Abstract/BlackFlowSpireEnemyModel.cs;../BlackFlowSpireCode/Abstract/BlackFlowSpireDisguiseTarget.cs;../BlackFlowSpireCode/Abstract/BlackFlowSpireElementalInjuryPower.cs"
              Link="Abstract/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/Collectibles/**/*.cs" Link="Collectibles/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../BlackFlowSpireCode/Combat/BlackFlowSpireCombatHealth.cs" Link="Combat/BlackFlowSpireCombatHealth.cs" />
+    <Compile Include="../BlackFlowSpireCode/Combat/ElementalInjuryRules.cs" Link="Combat/ElementalInjuryRules.cs" />
     <Compile Include="../BlackFlowSpireCode/Combat/BlackFlowSpireEnemyTargeting.cs" Link="Combat/BlackFlowSpireEnemyTargeting.cs" />
     <Compile Include="../BlackFlowSpireCode/Incidents/**/*.cs" Link="Incidents/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/Map/**/*.cs" Link="Map/%(RecursiveDir)%(Filename)%(Extension)" />

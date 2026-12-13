@@ -7,6 +7,5 @@ internal sealed class Practopia01 : BlackFlowSpirePractopiaBehavior
 
     public override decimal GetEnemyAttackMultiplier(int level) => level switch { 1 => 1.10m, 2 => 1.20m, _ => 1.30m };
     public override decimal GetEnemyLifeMultiplier(int level) => level switch { 1 => 1.10m, 2 => 1.20m, _ => 1.30m };
-    // Placeholder for extra Hound Proto enemy; not spawned yet.
-    public override int GetExtraHoundProtoPlaceholderCount(int level) => level switch { 1 => 1, 2 => 1, _ => 2 };
+    public override int GetExtraHoundProtoCount(int level) => level switch { 1 => 1, 2 => 1, _ => 2 };
 }

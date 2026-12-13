@@ -1,4 +1,13 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.HOUND_BLIND.title": "Reduced Accuracy",
+  "BLACK_FLOW_SPIRE.POWERS.HOUND_BLIND.description": "Hounds attached: {Amount}. Each attack hit has a 20% chance to land. The penalty does not stack and ends when all hounds detach.",
+  "BLACK_FLOW_SPIRE.POWERS.HOUND_ATTACHMENT.title": "Latched",
+  "BLACK_FLOW_SPIRE.POWERS.HOUND_ATTACHMENT.description": "Deal {Amount} more HP damage to break free. This replaces the flurry with one hit for 4 and prevents Rampage Injury. Otherwise, if any hit in the flurry deals HP damage, gain 350 Rampage Injury once.",
   "BLACK_FLOW_SPIRE.POWERS.OTHER_BOND.title": "Other Bond",
-  "BLACK_FLOW_SPIRE.POWERS.OTHER_BOND.description": "Take double damage. Lose 1 stack at the end of your turn. Removed at 0 stacks."
+  "BLACK_FLOW_SPIRE.POWERS.OTHER_BOND.description": "Take double damage. Lose 1 stack at the end of your turn. Removed at 0 stacks.",
+  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_INJURY.title": "Rampage Buildup",
+  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_INJURY.description": "{Amount}/{Threshold}. At the threshold, clear all elemental buildup and enter Rampage for 3 of your turns.",
+  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.title": "Rampage",
+  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.description": "{Amount} turns left. Gain 1 maximum Energy. Take {Tick} damage through Block at the end of your turn. Each Attack card played increases this damage by 1 for this burst, up to 12. No elemental buildup during the burst.",
+  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.monster": "{Amount} turns left. Each attack hit deals 2 extra damage. Take 7, 16, then 25 damage through Block at the end of your turns. Next tick deals {Tick}. No elemental buildup during the burst."
 }

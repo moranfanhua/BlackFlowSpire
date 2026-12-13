@@ -1,5 +1,31 @@
 # 素材来源与编辑入口
 
+## 敌人战斗外观
+
+按本机 `artifacts/unpacked/arknights-enemies/enemy-spine-links.json` 的 `spine_folder` 查找骨骼。迫击炮两种变体分别取 `enemy_1024_mortar/spine/1` 与 `spine/2`。关卡中的 `enemy_2133_shdopl_b` 引用 `enemy_2133_shdopl` 本体。
+
+按预制体 `Graphic._animations` 和 `SpineAnimator.PlayAnimationInternal`、`PlayAnimation` 选择动作。朝向参照 `SingleSpineAnimator._UpdateDirection`，受击参照 `SpineAnimator.OnTakeDamage` 的 0.3 秒红色闪烁。[纹理与动画](../BlackFlowSpire/Animations/Enemies)来自 Spine 3.8 骨骼、图集和贴图。合并独立透明通道，按每秒 30 帧记录骨骼求解后的顶点、UV、颜色及三角形绘制顺序，压缩为内嵌在 DLL 中的 `.mesh.gz`。
+
+[EnemyBody](../BlackFlowSpireCode/Enemies/EnemyBody.cs) 播放网格动画。[EnemyVisuals](../BlackFlowSpireCode/Enemies/EnemyVisuals.cs) 经 RitsuLib 的 `TryCreateCreatureVisuals` 创建战斗节点，由 `NCreature.SetAnimationTrigger` 和 `StartDeathAnim` 驱动。每 Unity 单位映射为 180 像素，以脚底为原点，水平翻转至面向玩家。选择框取待机范围，特效中心取 HitPoint，意图放在 HeadPoint 与模型上沿中较高者的上方。[敌人定义](../BlackFlowSpireCode/Enemies/Definitions) 绑定以下动作。
+
+| 预制体 | 待机 | 攻击及 OnAttack 帧（从 0 起） | 死亡 |
+| --- | --- | --- | --- |
+| `enemy_1024_mortar`、`enemy_1024_mortar_2` | Idle_1 | Attack 16 | Die |
+| `enemy_1034_laxe` | Idle | Attack 28 | Die |
+| `enemy_1085_sotiwz_3` | Idle | 复用 `enemy_1085_sotiwz/spine/3`，无 Attack，未启用 Rage | Die |
+| `enemy_3001_upeopl` | Idle | 乌萨斯平民仅作伪装，破伪装后切换为空植体 | Die |
+| `enemy_1256_lyacpa` | Idle | Attack 25、Attack_2 25 | Die_2 |
+| `enemy_1325_cbgpro` | Idle | Attack 14 | Die |
+| `enemy_2133_shdopl` | Idle | 显形时 Born 对应 Start，随后等待 | Die |
+| `enemy_2137_shsdgo` | Idle | Attack 20，扑附 Skill_Begin → Skill_Loop → Skill_End | Die |
+| `enemy_2138_shdbjg`、`enemy_2139_shdbj2` | Idle | Attack 10、16，Combat 16 | Die |
+
+猎犬 proto 使用 `enemies/enemy_2137_shsdgo/prefab.json` 和同目录 `spine/1`。原骨骼 Attack 在第 20 帧触发 OnAttack。原版 Skill_Loop 的 300 帧本体均为空。[HoundProto.Pounce](../BlackFlowSpireCode/Enemies/Definitions/HoundProto.cs) 在扑附和连咬期间隐藏犬身，保留原地红眼、选中框、意图与血条。脱落或连咬结束播放 Skill_End。
+
+扑附使用 `enemy_shsdgo_skill_01_trap_loop` 和 `enemy_shsdgo_skill_01_trap_loop_hit`。后者由 `Skills/Jump/Channeling._castTargetEffects` 引用。反编译的 `Torappu.Battle.Abilities.ChannelingEffectEmitter.OnCastOnTarget` 调用 `BattleController.CreateEffect`，`OnAttackFinished`、`OnTick` 经停止和清理逻辑调用 `Effect.FinishMe`。回合制中由 [HoundAttachmentPower.AttachVisual 和 AfterRemoved](../BlackFlowSpireCode/Combat/HoundAttachmentPower.cs) 管理每次扑附的独立实例。TrapLoop 保留在猎犬站位，TrapLoopHit 跟随目标的 VfxSpawnPosition。移除扑附状态时同时清理两处特效。
+
+[HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
+
 ## 动画与音效
 
 | 界面 | 原资源与运行入口 | Mod 实现 |

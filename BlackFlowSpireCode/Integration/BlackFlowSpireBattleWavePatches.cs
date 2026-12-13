@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Stages;
 using HarmonyLib;
@@ -20,10 +21,13 @@ internal static class BlackFlowSpireBattleWaves
         public IReadOnlyList<BlackFlowSpireBattleWave> Waves { get; } = waves;
         public HashSet<string> Signals { get; } = new(StringComparer.Ordinal);
         public Queue<BlackFlowSpireEnemySlot> Spawns { get; } = new();
+        public int? FirstDeathRound { get; set; }
         public int NextWave { get; set; }
         public bool IsSpawning { get; set; }
         public bool NativeBlocksClear { get; set; }
-        public bool HasPending => NextWave < Waves.Count || Spawns.Count > 0 || IsSpawning;
+        public int HoundsRemaining { get; set; }
+        public bool InFinale { get; set; }
+        public bool HasPending => HoundsRemaining > 0 || NextWave < Waves.Count || Spawns.Count > 0 || IsSpawning;
     }
 
     private static readonly ConditionalWeakTable<ICombatState, Progress> Battles = new();
@@ -35,8 +39,24 @@ internal static class BlackFlowSpireBattleWaves
             ? Battles.GetValue(combat, _ => new Progress(setup.Stage.Waves)) : null;
     }
 
-    internal static bool IsSpawning(ICombatState combat) =>
-        Battles.TryGetValue(combat, out var progress) && progress.IsSpawning;
+    internal static void ScheduleHoundFinale(ICombatState combat, int count)
+    {
+        // Keep the weather event local to this battle, including encounters without scripted waves.
+        var progress = For(combat) ?? Battles.GetValue(combat, _ => new Progress([]));
+        if (!progress.InFinale) progress.HoundsRemaining = count;
+    }
+
+    internal static void RecordEnemyDeath(ICombatState combat)
+    {
+        if (For(combat) is { HasPending: true } progress) progress.FirstDeathRound ??= combat.RoundNumber;
+    }
+
+    internal static bool NeedsCheck(ICombatState combat) =>
+        For(combat)?.HasPending == true || combat.Enemies.Any(HollowPlant.IsCivilian);
+
+    internal static bool NeedsLayout(ICombatState combat) =>
+        Battles.TryGetValue(combat, out var progress) && progress.IsSpawning &&
+        (progress.InFinale || combat.Encounter is { HasScene: false });
 
     internal static void Signal(ICombatState combat, string signal)
     {
@@ -56,7 +76,23 @@ internal static class BlackFlowSpireBattleWaves
     {
         if (await original) return true;
         if (!CanSpawn()) return false;
-        if (For(combat) is not { HasPending: true, IsSpawning: false } progress) return false;
+        var progress = For(combat);
+        if (progress?.IsSpawning == true) return false;
+        // A weather finale is separate from the stage. Resolve escapes before its clear gate.
+        if (progress == null || progress.NextWave == progress.Waves.Count && progress.Spawns.Count == 0)
+        {
+            var living = combat.Enemies.Where(e => e.IsAlive).ToArray();
+            if (living.Length > 0 && living.All(HollowPlant.IsCivilian))
+            {
+                foreach (var civilian in living)
+                {
+                    await CreatureCmd.Escape(civilian);
+                    BlackFlowSpireCombatHealthRuntime.RecordCivilianEscape(combat);
+                }
+                return CanSpawn() && await manager.CheckWinCondition();
+            }
+        }
+        if (progress is not { HasPending: true }) return false;
 
         var spawned = false;
         progress.IsSpawning = true;
@@ -88,10 +124,19 @@ internal static class BlackFlowSpireBattleWaves
 
     private static bool TryQueueNextWave(CombatState combat, Progress progress)
     {
-        if (progress.NextWave >= progress.Waves.Count) return false;
-        var wave = progress.Waves[progress.NextWave];
         var battlefieldClear = !progress.NativeBlocksClear && !combat.Enemies.Any(enemy => enemy.IsAlive && enemy.IsPrimaryEnemy);
-        if (!wave.IsReady(combat.RoundNumber, battlefieldClear, progress.Signals)) return false;
+        if (progress.NextWave >= progress.Waves.Count)
+        {
+            if (!battlefieldClear || progress.HoundsRemaining == 0) return false;
+            // Use the native floor layout even when the previous encounter has fewer markers than hounds.
+            var hound = new BlackFlowSpireEnemySlot(ModelDb.Monster<HoundProto>().Id.ToString(), null);
+            for (var i = 0; i < progress.HoundsRemaining; i++) progress.Spawns.Enqueue(hound);
+            progress.HoundsRemaining = 0;
+            progress.InFinale = true;
+            return true;
+        }
+        var wave = progress.Waves[progress.NextWave];
+        if (!wave.IsReady(combat.RoundNumber, battlefieldClear, progress.Signals, progress.FirstDeathRound)) return false;
 
         var enemies = wave.Enemies;
         if (combat.Encounter is { HasScene: true } encounter)
@@ -104,6 +149,16 @@ internal static class BlackFlowSpireBattleWaves
         foreach (var enemy in enemies) progress.Spawns.Enqueue(enemy);
         progress.NextWave++;
         return true;
+    }
+}
+
+[HarmonyPatch(typeof(Hook), nameof(Hook.AfterDeath))]
+internal static class BlackFlowSpireWaveDeathPatch
+{
+    private static void Prefix(ICombatState? combatState, Creature creature, bool wasRemovalPrevented)
+    {
+        if (!wasRemovalPrevented && creature.Side == CombatSide.Enemy && combatState != null)
+            BlackFlowSpireBattleWaves.RecordEnemyDeath(combatState);
     }
 }
 
@@ -123,7 +178,7 @@ internal static class BlackFlowSpireBattleWaveAdvancePatch
     private static void Postfix(CombatManager __instance, object __0, ref Task<bool> __result)
     {
         var combat = BlackFlowSpireNativeTurnAccess.State(__0);
-        if (BlackFlowSpireEncounterFactory.TryGet(combat.Encounter, out var setup) && setup.Stage!.Waves.Count > 0)
+        if (BlackFlowSpireBattleWaves.NeedsCheck(combat))
             __result = BlackFlowSpireBattleWaves.AfterWinCheck(__result, __instance, combat, BlackFlowSpireNativeTurnAccess.Token(__0));
     }
 }
@@ -148,8 +203,8 @@ internal static class BlackFlowSpireBattleWaveLayoutPatch
 
     private static void Postfix(NCombatRoom __instance, Creature creature)
     {
-        if (!creature.IsEnemy || creature.CombatState is not { Encounter: { HasScene: false } encounter } combat
-            || !BlackFlowSpireBattleWaves.IsSpawning(combat)) return;
+        if (!creature.IsEnemy || creature.CombatState is not { Encounter: { } encounter } combat
+            || !BlackFlowSpireBattleWaves.NeedsLayout(combat)) return;
         var enemies = __instance.CreatureNodes.Where(node => node.Entity.IsEnemy && node.Entity.IsAlive)
             .OrderBy(node => node.Entity.CombatId).ToList();
         PositionEnemies(__instance, enemies, encounter.GetCameraScaling());

@@ -4,6 +4,9 @@ internal sealed class BlackFlowSpireCombatHealth
 {
     public const int InitialTargetLife = 10;
     private long _teamHpLost;
+    private int _escapedCivilians;
+
+    public void RecordCivilianEscape() => _escapedCivilians++;
 
     public void RecordLoss(int hpLost) => _teamHpLost += hpLost;
 
@@ -17,6 +20,6 @@ internal sealed class BlackFlowSpireCombatHealth
             steps *= 2;
         var totalLost = Math.Min(totalAvailable, steps);
         var shieldUsed = (int)Math.Min(shield, totalLost);
-        return ((int)(totalLost - shieldUsed), shieldUsed);
+        return (Math.Min(targetLife, (int)(totalLost - shieldUsed) + _escapedCivilians), shieldUsed);
     }
 }

@@ -1,4 +1,9 @@
 {
+  "BLACK_FLOW_SPIRE.ENEMIES.BUTCHER.name": "Butcher",
+  "BLACK_FLOW_SPIRE.ENEMIES.URSUS_CIVILIAN.name": "Ursus Civilian",
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_MERCENARY_CASTER.name": "Sarkaz Mercenary Caster",
+  "BLACK_FLOW_SPIRE.ENEMIES.HOUND_PROTO.name": "Hound Proto",
+  "BLACK_FLOW_SPIRE.ENEMIES.HOUND_PROTO.pounce": "Latches onto {Target} and reduces accuracy to 20% per hit. Deal 12 HP damage to the hound before its next attack to break free.",
   "BLACK_FLOW_SPIRE.ENEMIES.R11_ASSAULT_ARMOR.name": "R-11 Assault Power Armor",
   "BLACK_FLOW_SPIRE.ENEMIES.HANKO.name": "Hanko",
   "BLACK_FLOW_SPIRE.ENEMIES.PRESIDENT_HANKO.name": "“President” Hanko",

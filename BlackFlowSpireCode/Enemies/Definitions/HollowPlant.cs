@@ -1,18 +1,16 @@
 using BlackFlowSpire.Integration;
+using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Ui;
-using MegaCrit.Sts2.Core.Animation;
-using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
-using STS2RitsuLib.Scaffolding.Content;
 
 namespace BlackFlowSpire.Enemies.Definitions;
 
@@ -23,61 +21,75 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
     private BlackFlowSpireDisguiseTarget? _configuredTarget;
     private bool _revealed;
 
-    private BlackFlowSpireDisguiseTarget DisguiseTarget => _configuredTarget ?? ModelDb.Monster<R11AssaultArmor>();
-    private MonsterModel Appearance => _revealed ? ModelDb.Monster<Inklet>() : DisguiseTarget;
-    private static readonly MonsterAssetProfile BodyVisuals = ContentAssetProfiles.Monster("inklet");
+    public static BlackFlowSpireEnemySlot DisguisedAs<T>(string? slot = null) where T : BlackFlowSpireDisguiseTarget =>
+        new(ModelDb.GetId<HollowPlant>().ToString(), slot, ModelDb.GetId<T>().ToString());
+
+    private BlackFlowSpireDisguiseTarget? ActiveDisguise => _revealed ? null : _configuredTarget;
+
+    internal static bool IsCivilian(Creature creature) =>
+        creature.IsAlive && creature.Monster is HollowPlant { ActiveDisguise: UrsusCivilian };
+
+    public override bool ShouldAllowHitting(Creature creature) => creature != Creature || ActiveDisguise is not UrsusCivilian;
+
+    // A blocked enemy hit still exposes a civilian. Unblocked hits use the shared damage cancellation below.
+    public override Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
+        ValueProp props, Creature? dealer, CardModel? cardSource) =>
+        target == Creature && ActiveDisguise is UrsusCivilian && dealer?.Side == CombatSide.Enemy
+            ? Reveal() : Task.CompletedTask;
 
     internal string? ConfiguredDisguiseId => _configuredTarget?.Id.ToString();
 
-    public override string SourceEnemyId => "enemy_2133_shdopl_b";
-    public override LocString Title => _revealed
-        ? BlackFlowSpireLocalization.CreateLocString("ENEMIES.HOLLOW_PLANT.name") : DisguiseTarget.Title;
+    public override string SourceEnemyId => BodyKey;
+    internal override string PrefabKey => ActiveDisguise?.PrefabKey ?? BodyKey;
+    private const string BodyKey = "enemy_2133_shdopl";
+    public override LocString Title => ActiveDisguise?.Title
+        ?? BlackFlowSpireLocalization.CreateLocString("ENEMIES.HOLLOW_PLANT.name");
     public override int MinInitialHp => 32;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;
-    public override MonsterAssetProfile AssetProfile => _revealed ? BodyVisuals : DisguiseTarget.AssetProfile;
-    public override IEnumerable<string> AssetPaths => base.AssetPaths.Append(BodyVisuals.VisualsScenePath!).Distinct();
+    public override IEnumerable<string> AssetPaths => base.AssetPaths.Append(EnemyBody.AtlasPath(BodyKey)).Distinct();
 
-    internal void ConfigureDisguise(BlackFlowSpireDisguiseTarget? target)
+    internal void ConfigureDisguise(BlackFlowSpireDisguiseTarget target)
     {
         AssertMutable();
         _configuredTarget = target;
     }
 
-    public override CreatureAnimator GenerateAnimator(MegaSprite controller) => Appearance.GenerateAnimator(controller);
-    public override void SetupSkins(MegaSprite spine, MegaSkeleton skeleton) => Appearance.SetupSkins(spine, skeleton);
-
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         var wait = new MoveState(WaitMoveId, _ => Task.CompletedTask, new SleepIntent());
         wait.FollowUpState = wait;
-        var moves = DisguiseTarget.BuildDisguiseMoves(this);
+        // The canonical model is queried for preload intents before a formation supplies its target.
+        if (ActiveDisguise is not { } disguise) return new MonsterMoveStateMachine([wait], wait);
+        var moves = disguise.BuildDisguiseMoves(this);
         wait.RegisterStates(moves.States);
         return moves;
     }
 
     public override Task AfterAddedToRoom()
     {
-        BlackFlowSpireDisguiseVisuals.MarkDisguise(Creature.GetCreatureNode());
+        if (ActiveDisguise != null) BlackFlowSpireDisguiseVisuals.MarkDisguise(Creature.GetCreatureNode());
         return Task.CompletedTask;
     }
 
     public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState) =>
-        _revealed ? Task.CompletedTask : DisguiseTarget.UpdateDisguiseMoves(this, combatState);
+        ActiveDisguise?.UpdateDisguiseMoves(this, combatState) ?? Task.CompletedTask;
 
     public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing) =>
-        !_revealed && target == Creature && amount >= 1m ? 0m : amount;
+        ActiveDisguise != null && target == Creature && amount >= 1m ? 0m : amount;
 
-    public override Task AfterModifyingHpLostAfterOsty()
+    public override Task AfterModifyingHpLostAfterOsty() => Reveal();
+
+    private Task Reveal()
     {
-        if (_revealed || MoveStateMachine?.States.GetValueOrDefault(WaitMoveId) is not MoveState wait)
+        if (ActiveDisguise == null || MoveStateMachine?.States.GetValueOrDefault(WaitMoveId) is not MoveState wait)
             return Task.CompletedTask;
 
         // The game calls this only when applying damage changed by this model. Previews only read the modifier.
         _revealed = true;
         SetMoveImmediate(wait, forceTransition: true);
-        BlackFlowSpireDisguiseVisuals.Reveal(Creature.GetCreatureNode(), Appearance);
+        BlackFlowSpireDisguiseVisuals.Reveal(Creature.GetCreatureNode(), this);
         return Task.CompletedTask;
     }
 }

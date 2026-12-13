@@ -155,12 +155,16 @@ internal static class BlackFlowSpireEncounterFactory
     private static void ConfigureDisguise(MonsterModel monster, BlackFlowSpireEnemySlot enemy)
     {
         var disguise = GetDisguise(enemy, monster);
-        if (monster is HollowPlant plant) plant.ConfigureDisguise(disguise);
+        if (monster is HollowPlant plant && disguise != null) plant.ConfigureDisguise(disguise);
     }
 
     private static BlackFlowSpireDisguiseTarget? GetDisguise(BlackFlowSpireEnemySlot enemy, MonsterModel monster)
     {
-        if (enemy.DisguiseMonsterId is not { } id) return null;
+        if (enemy.DisguiseMonsterId is not { } id)
+        {
+            if (monster is HollowPlant) throw new InvalidDataException("HollowPlant requires a disguise target.");
+            return null;
+        }
         if (monster is not HollowPlant || string.IsNullOrWhiteSpace(id) || GetMonster(id) is not BlackFlowSpireDisguiseTarget target)
             throw new InvalidDataException($"Invalid disguise '{id}' for '{enemy.MonsterId}'.");
         return target;

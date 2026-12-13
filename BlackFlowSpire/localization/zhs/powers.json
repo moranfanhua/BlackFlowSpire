@@ -1,4 +1,13 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.HOUND_BLIND.title": "命中率下降",
+  "BLACK_FLOW_SPIRE.POWERS.HOUND_BLIND.description": "有 {Amount} 只猎犬扑附。每段攻击只有 20% 的概率命中。降幅不叠加，所有猎犬脱落后恢复。",
+  "BLACK_FLOW_SPIRE.POWERS.HOUND_ATTACHMENT.title": "扑附",
+  "BLACK_FLOW_SPIRE.POWERS.HOUND_ATTACHMENT.description": "挣脱还需 {Amount} 点生命损失。打断后连咬改为单击 4，不再造成狂躁损伤。未打断时，连咬至少一段造成生命损失就会累积 350 狂躁损伤。",
   "BLACK_FLOW_SPIRE.POWERS.OTHER_BOND.title": "他缚",
-  "BLACK_FLOW_SPIRE.POWERS.OTHER_BOND.description": "受到的伤害翻倍。自己的回合结束时失去 1 层，层数归零时移除。"
+  "BLACK_FLOW_SPIRE.POWERS.OTHER_BOND.description": "受到的伤害翻倍。自己的回合结束时失去 1 层，层数归零时移除。",
+  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_INJURY.title": "狂躁损伤",
+  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_INJURY.description": "累计 {Amount}/{Threshold}。满时清空所有元素损伤并进入狂躁爆发，持续 3 个自身回合。",
+  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.title": "狂躁爆发",
+  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.description": "剩余 {Amount} 回合。自身能量上限 +1。回合结束时受到 {Tick} 点无视格挡的伤害。每打出一张攻击牌，此伤害提高 1，至多 12，爆发结束时重置。期间不再积累元素损伤。",
+  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.monster": "剩余 {Amount} 回合。自身每段攻击伤害 +2。回合结束时依次受到 7、16、25 点无视格挡的伤害，本次为 {Tick} 点。期间不再积累元素损伤。"
 }

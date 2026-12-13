@@ -1,19 +1,14 @@
 using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Ui;
-using MegaCrit.Sts2.Core.Animation;
-using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using STS2RitsuLib.Interop.AutoRegistration;
-using STS2RitsuLib.Scaffolding.Content;
 
 namespace BlackFlowSpire.Enemies.Definitions;
 
@@ -25,24 +20,25 @@ public class Hanko : BlackFlowSpireEnemyModel
     private const int HeavyShotDamage = 28;
     private const string DoubleShotId = "DOUBLE_SHOT_MOVE";
     private const string HeavyShotId = "HEAVY_SHOT_MOVE";
-    private static readonly MonsterAssetProfile Visuals = ContentAssetProfiles.Monster("flail_knight");
     private int _lastSmokeRound = -1;
 
     public override string SourceEnemyId => "enemy_2138_shdbjg";
     public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.HANKO.name");
     public override int MinInitialHp => 160;
     public override int MaxInitialHp => MinInitialHp;
-    public override MonsterAssetProfile AssetProfile => Visuals;
     public override bool HasDeathSfx => false;
-
-    public override CreatureAnimator GenerateAnimator(MegaSprite controller) => ModelDb.Monster<FlailKnight>().GenerateAnimator(controller);
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         var doubleShot = SingleTargetAttack(DoubleShotId, () => DoubleShotDamage, hits: 2, presentation: attack =>
-            attack.WithAttackerAnim("FlailAttack", 0.5f).WithHitFx("vfx/vfx_attack_blunt").OnlyPlayAnimOnce());
+        {
+            // Both variants emit OnAttack on frames 10 and 16 of the same clip.
+            int hit = 0;
+            attack.WithAttackerAnim("Attack", 10f / 30f).WithHitFx("vfx/vfx_attack_blunt").OnlyPlayAnimOnce()
+                .BeforeDamage(() => ++hit == 2 ? Cmd.CustomScaledWait(0.1f, 6f / 30f) : Task.CompletedTask);
+        });
         var heavyShot = SingleTargetAttack(HeavyShotId, () => HeavyShotDamage, presentation: attack =>
-            attack.WithAttackerAnim("RamAttack", 0.5f).WithHitFx("vfx/vfx_attack_blunt"));
+            attack.WithAttackerAnim("Combat", 16f / 30f).WithHitFx("vfx/vfx_attack_blunt"));
         return ChangeAttackAtRound(doubleShot, heavyShot, HeavyAttackRound);
     }
 
