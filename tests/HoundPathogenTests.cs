@@ -25,6 +25,19 @@ public sealed class HoundPathogenTests
         Assert.True(wave.IsReady(2, false, signals, 1));
     }
 
+    [Theory]
+    [InlineData(BlackFlowSpireBattleVariant.Normal, 2)]
+    [InlineData(BlackFlowSpireBattleVariant.Emergency, 1)]
+    public void AltarPulsesEveryOtherEnemyTurn(BlackFlowSpireBattleVariant variant, int first)
+    {
+        var version = BlackFlowSpireStageCatalog.Get("HOUND_PATHOGEN").GetVersion(variant);
+        var slot = Assert.Single(version.BuildDevices(0));
+        Assert.Equal("ORIGINIUM_ALTAR", slot.Id);
+        Assert.Equal(4, slot.Damage);
+        Assert.Equal(new[] { first, first + 2, first + 4 },
+            Enumerable.Range(1, 6).Where(round => slot.RoundsUntil(round) == 0));
+    }
+
     [Fact]
     public void EachEscapeCostsOneTargetLifeIndependentOfCombatDamage()
     {

@@ -116,3 +116,11 @@ Mod 自带素材在游戏运行时只使用 `BlackFlowSpire/` 中随 PCK 打包�
 卡牌招募券留存取自 `rogue_6.ab` 的 `panel_stash_ticket_button`、`stash_ticket_dialog`、`panel_stashed_ticket_window`、`stashed_ticket_item`、`stashed_ticket_title_item`、`stashed_ticket_use_view`、`stashed_ticket_use_item` 和 `panel_menu`。`RoguelikeSelectCharStashTicketButton.Render` 通过 `CheckCanStashTicket` 切换可用和满额图层，`EventOnClickStash` 打开确认，`RoguelikeStashTicketDialog.EventOnConfirmClicked` 再检查容量。库存按 `RL06MenuStashedTicketObject._Render` 和 `RL06MenuStashedTicketWindow.Render` 绑定数量及券项。用券的选中、确认和取消对应 `RoguelikeStashedTicketUseState._OnItemClicked`、`_OnConfirmUseStashedTicket`、`_OnLeaveBtnClick` 和 `_OnCancelLeaveClick`。
 
 Godot 界面沿用原图、确认区、库存列表和两列用券布局，采用 `popup_stash_ticket` 的主要淡入和位移关键帧，以及 `rl6_stashed_ticket_use_view_entry_anim` 的入场时序。弹窗背景采用原贴图图层。券面复用黑流尖塔战利品页的券图，最终候选牌由尖塔卡牌组件显示。[场景](../BlackFlowSpire/Scenes/Ui/StashedTickets/) · [战斗留存入口](../BlackFlowSpireCode/Ui/BlackFlowSpireCardPackRarityScreen.cs) · [用券界面](../BlackFlowSpireCode/Ui/BlackFlowSpireStashedTicketUi.cs) · [用券结算](../BlackFlowSpireCode/Integration/BlackFlowSpireStashedTicketService.cs)
+
+## 源石祭坛
+
+「猎犬病原」普通和紧急共用 level_rogue6_1-1 的预置装置 trap_011_ore#1。原版资源来自 pkgrps/btl_pfb_tokens_0 的 trap_011_ore.prefab。Graphic/Mesh/S_curse_device 的 MeshFilter 指向 polySurface979，MeshRenderer 使用 MT_curse_device 的 TX_curse_device。解包后保留网格及 UV，以 OBJ 和原纹理导入 [Altar.tscn](../BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/Altar.tscn)，用正交相机渲染。
+
+反编译 Torappu.Battle.MeshAnimator.PlayAnimationInternal 通过 GetAnimationData 取配置后调用 PlayAnimation。该预制体的待机、出生与死亡片段引用 trap_006 系列，曲线指向本模型没有的 antidr_master 骨骼，故使用静态网格。CommonAbilies/Effect 引用 curse_buff_02_start，取其 guangyun 层的 star_02 贴图。光晕与脉冲扩散由 Godot 实现，未复刻 Unity 全套粒子和音效。
+
+[OriginiumAltar](../BlackFlowSpireCode/BattleDevices/Definitions/OriginiumAltar.cs) 在敌方轮末用 CreatureCmd.Damage 结算无施加者的可格挡伤害。普通偶数轮、紧急奇数轮。术师按预制体 Mode/Rage 的 Idle_2 切换姿态，吸收脉冲后下次群攻从 11 提升到 14，重复吸收不叠加。回合间隔、伤害和强化数值为尖塔化设定。

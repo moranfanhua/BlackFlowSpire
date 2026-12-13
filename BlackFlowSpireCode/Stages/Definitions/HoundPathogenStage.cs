@@ -29,6 +29,9 @@ internal sealed class HoundPathogenVersion(bool emergency) : BlackFlowSpireStage
         new(Monster + "HOLLOW_PLANT", null, Monster + "URSUS_CIVILIAN")
     ];
 
+    public override IReadOnlyList<BlackFlowSpireBattleDeviceSlot> BuildDevices(ulong seed) =>
+        [new("ORIGINIUM_ALTAR", FirstRound: emergency ? 1 : 2, Interval: 2, Damage: 4, Y: 0.48f)];
+
     public override IReadOnlyList<BlackFlowSpireBattleWave> BuildWaves(ulong seed) =>
     [
         new([new(Caster, null)], EarliestRound: emergency ? 2 : 3, WaitForClear: false,
