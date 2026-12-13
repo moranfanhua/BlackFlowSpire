@@ -3,5 +3,6 @@
   "BLACK_FLOW_SPIRE.UI.TARGETED_ATTACK.multi": "Targets {Target} for {Damage} damage {Repeat} times.",
   "BLACK_FLOW_SPIRE.UI.TARGETED_ATTACK.lost": "No locked target. This attack will miss.",
   "BLACK_FLOW_SPIRE.UI.TARGETED_ATTACK.splash": "Targets {Target} for {Damage} damage. Splash damage hits {Splash}.",
+  "BLACK_FLOW_SPIRE.UI.TARGETED_ATTACK.splash_preview": "Deals {Damage} splash damage to {Target}.",
   "BLACK_FLOW_SPIRE.UI.TARGETED_ATTACK.splash_hit": "{Target} for {Damage}"
 }

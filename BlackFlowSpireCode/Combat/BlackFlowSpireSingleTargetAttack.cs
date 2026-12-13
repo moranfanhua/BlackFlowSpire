@@ -20,6 +20,12 @@ using STS2RitsuLib.Utils;
 
 namespace BlackFlowSpire.Combat;
 
+internal interface ILockedIntent
+{
+    Creature? LockedTarget { get; }
+    bool IsSplash => false;
+}
+
 internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
 {
     private readonly TargetedIntent _intent;
@@ -46,7 +52,9 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
 
     internal void Prepare() => _intent.Prepare();
 
-    private sealed class TargetedIntent : AttackIntent
+    internal IEnumerable<AbstractIntent> SplashPreviews() => _intent.SplashPreviews();
+
+    private sealed class TargetedIntent : AttackIntent, ILockedIntent
     {
         private readonly BlackFlowSpireEnemyModel _monster;
         private readonly string _moveId;
@@ -112,6 +120,36 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
         }
 
         private Creature? Resolve(Creature owner) => Resolve(owner, _lockedId);
+
+        public Creature? LockedTarget => Resolve(_monster.Creature);
+
+        internal IEnumerable<AbstractIntent> SplashPreviews()
+        {
+            if (_splashDamage == null || LockedTarget == null) yield break;
+            foreach (var neighbor in ResolveNeighbors(_monster.Creature))
+                yield return new SplashPreview(this, neighbor.CombatId, _splashDamage);
+        }
+
+        // Only the UI gets these extra icons. Combat hooks still see one attack.
+        private sealed class SplashPreview(TargetedIntent primary, uint? id, Func<decimal> damage)
+            : SingleAttackIntent(damage), ILockedIntent
+        {
+            public bool IsSplash => true;
+            public Creature? LockedTarget => primary.LockedTarget == null ? null : Resolve(primary._monster.Creature, id);
+
+            public override int GetTotalDamage(IEnumerable<Creature> targets, Creature owner) =>
+                LockedTarget is { } target ? DamageAgainst(owner, target, DamageCalc!()) : 0;
+
+            protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner)
+            {
+                if (LockedTarget is not { } target)
+                    return BlackFlowSpireLocalization.CreateLocString("UI.TARGETED_ATTACK.lost");
+                var text = BlackFlowSpireLocalization.CreateLocString("UI.TARGETED_ATTACK.splash_preview");
+                text.Add("Target", target.Name);
+                text.Add("Damage", GetTotalDamage(targets, owner));
+                return text;
+            }
+        }
 
         private static Creature? Resolve(Creature owner, uint? id) =>
             owner.CombatState?.GetCreature(id) is { } target &&

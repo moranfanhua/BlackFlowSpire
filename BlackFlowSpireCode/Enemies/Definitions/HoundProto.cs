@@ -52,8 +52,10 @@ public sealed class HoundProto : BlackFlowSpireEnemyModel
     private static void AnimateBite(AttackCommand attack) =>
         attack.WithAttackerAnim("Attack", 20f / 30f).WithHitFx("vfx/vfx_attack_slash");
 
-    private sealed class PounceIntent(HoundProto hound) : DebuffIntent
+    private sealed class PounceIntent(HoundProto hound) : DebuffIntent, ILockedIntent
     {
+        public Creature? LockedTarget => hound.Victim;
+
         protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner)
         {
             if (hound.Victim is not { } victim) return BlackFlowSpireLocalization.CreateLocString("UI.TARGETED_ATTACK.lost");
