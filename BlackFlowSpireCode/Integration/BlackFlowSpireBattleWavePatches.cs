@@ -3,12 +3,15 @@ using System.Runtime.CompilerServices;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Stages;
+using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.addons.mega_text;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 
@@ -27,10 +30,44 @@ internal static class BlackFlowSpireBattleWaves
         public bool NativeBlocksClear { get; set; }
         public int HoundsRemaining { get; set; }
         public bool InFinale { get; set; }
+        public int CurrentWave => 1 + NextWave + (InFinale ? 1 : 0);
+        public int TotalWaves => 1 + Waves.Count + (HoundsRemaining > 0 || InFinale ? 1 : 0);
+        public int AnnouncedWave { get; set; }
+        public NActBanner? Banner { get; set; }
         public bool HasPending => HoundsRemaining > 0 || NextWave < Waves.Count || Spawns.Count > 0 || IsSpawning;
     }
 
     private static readonly ConditionalWeakTable<ICombatState, Progress> Battles = new();
+
+    // CombatBegan runs after BeforeCombatStart has scheduled any weather finale.
+    internal static void Register() => CombatManager.Instance.CombatBegan += combat =>
+    {
+        if (For(combat) is { } progress) ShowWave(combat, progress);
+    };
+
+    private static void ShowWave(CombatState combat, Progress progress)
+    {
+        if (progress.TotalWaves <= 1 || progress.AnnouncedWave == progress.CurrentWave
+            || NCombatUi.IsDebugHideTextVfx || NCombatRoom.Instance is not { } room) return;
+        var banner = NActBanner.Create(combat.RunState.Act, combat.RunState.CurrentActIndex);
+        if (banner == null) return;
+        progress.AnnouncedWave = progress.CurrentWave;
+        if (GodotObject.IsInstanceValid(progress.Banner)) progress.Banner.Hide();
+        progress.Banner = banner;
+
+        // Keep NActBanner's 1080-unit tween coordinates, centering ActNumber (440 + 54/2)
+        // above the native combat and turn banners. _Ready binds the act text on insertion.
+        banner.AnchorTop = banner.AnchorBottom = 0.25f;
+        banner.OffsetTop = -467;
+        banner.OffsetBottom = 1080 - 467;
+        banner.GetNode<MegaLabel>("ActName").Hide();
+        var strip = banner.GetNode<ColorRect>("%Banner");
+        strip.AnchorTop = strip.AnchorBottom = 0;
+        strip.OffsetTop = 427;
+        strip.OffsetBottom = 507;
+        room.AddChild(banner);
+        banner.GetNode<MegaLabel>("ActNumber").SetTextAutoSize($"Wave {progress.CurrentWave}/{progress.TotalWaves}");
+    }
 
     private static Progress? For(ICombatState combat)
     {
@@ -98,8 +135,15 @@ internal static class BlackFlowSpireBattleWaves
         progress.IsSpawning = true;
         try
         {
-            while (CanSpawn() && (progress.Spawns.Count > 0 || TryQueueNextWave(combat, progress)))
+            while (CanSpawn())
             {
+                if (progress.Spawns.Count == 0)
+                {
+                    if (!TryQueueNextWave(combat, progress)) break;
+                    ShowWave(combat, progress);
+                    await Cmd.CustomScaledWait(0.8f, 1.5f, cancellationToken: cancellation);
+                    if (!CanSpawn()) break;
+                }
                 var enemy = progress.Spawns.Peek();
                 var monster = BlackFlowSpireEncounterFactory.CreateFormationMonster(enemy);
                 // Own the entry before any native spawn hook can reenter the victory check.

@@ -29,6 +29,7 @@ public static class Entry
         BlackFlowSpireCollectibleReward.Register();
         BlackFlowSpirePartReward.Register();
         BlackFlowSpireTeam.Register();
+        BlackFlowSpireBattleWaves.Register();
         BlackFlowSpireNaturalCardGain.Register();
         RitsuLibFramework.RegisterHealHookListener(new BlackFlowSpireCollectibleHealing());
         BlackFlowSpireMusicDirector.RegisterAssets();
