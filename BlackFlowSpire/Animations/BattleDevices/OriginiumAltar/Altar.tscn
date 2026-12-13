@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Mesh" path="res://BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/S_curse_device.obj" id="1"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/TX_curse_device.png" id="2"]
@@ -8,9 +8,6 @@
 shading_mode = 0
 cull_mode = 2
 albedo_texture = ExtResource("2")
-
-[sub_resource type="CanvasItemMaterial" id="Light"]
-blend_mode = 1
 
 [node name="Altar" type="Node2D"]
 
@@ -45,9 +42,3 @@ size = 1.12
 position = Vector3(0, 1.37, 2.82)
 rotation = Vector3(-0.35, 0, 0)
 current = true
-
-[node name="Glow" type="Sprite2D" parent="."]
-material = SubResource("Light")
-texture = ExtResource("3")
-position = Vector2(0, -31)
-modulate = Color(1, 0.14, 0.04, 0.65)

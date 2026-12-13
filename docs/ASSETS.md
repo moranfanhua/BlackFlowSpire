@@ -121,6 +121,9 @@ Godot 界面沿用原图、确认区、库存列表和两列用券布局，采�
 
 「猎犬病原」普通和紧急共用 level_rogue6_1-1 的预置装置 trap_011_ore#1。原版资源来自 pkgrps/btl_pfb_tokens_0 的 trap_011_ore.prefab。Graphic/Mesh/S_curse_device 的 MeshFilter 指向 polySurface979，MeshRenderer 使用 MT_curse_device 的 TX_curse_device。解包后保留网格及 UV，以 OBJ 和原纹理导入 [Altar.tscn](../BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/Altar.tscn)，用正交相机渲染。
 
-反编译 Torappu.Battle.MeshAnimator.PlayAnimationInternal 通过 GetAnimationData 取配置后调用 PlayAnimation。该预制体的待机、出生与死亡片段引用 trap_006 系列，曲线指向本模型没有的 antidr_master 骨骼，故使用静态网格。CommonAbilies/Effect 引用 curse_buff_02_start，取其 guangyun 层的 star_02 贴图。光晕与脉冲扩散由 Godot 实现，未复刻 Unity 全套粒子和音效。
+反编译 Torappu.Battle.MeshAnimator.PlayAnimationInternal 通过 GetAnimationData 取配置后调用 PlayAnimation。该预制体的待机、出生与死亡片段引用 trap_006 系列，曲线指向本模型没有的 antidr_master 骨骼，故使用静态网格。
+祭坛的 _startEffect 引用 icer_birth_01_start，CommonAbilies/Effect 引用 curse_buff_02_start，技能 sktok_ore 的 _castEffects 引用单次播放的 curse_buff_01_start。依次对应 [Born](../BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/Born.tscn)、[Aura](../BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/Aura.tscn) 和 [Pulse](../BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/Pulse.tscn)。Torappu.Battle.Abilities.UberEffectEmitter.OnCastStart 遍历施法效果。按 Unity 的粒子发射数、延时、生命期、尺寸与颜色曲线以及动画片段采样至 Godot。二维投影、拖尾、随机轨迹与材质溶解为近似实现。技能 _preDelay 与闪光、烟尘和火星的延时同为 0.6 秒。
+
+Torappu.Battle.AbilityStandard.DoEmitAudioSignalForSpellOn 通过 Ability.get_signalId 取信号，调用 BattleController.PlayAudioAtPos。cn_audio_data 的 battle.ON_ABILITY_ON.sktok_ore 指向 Ambience/a_bat/a_bat_volcano。原包 ambience.84265c.ab 中的 AudioClip 解码为单声道 44100 Hz WAV，音高范围 0.8 至 1.2。尖塔内沿用玩家主音量和音效音量。
 
 [OriginiumAltar](../BlackFlowSpireCode/BattleDevices/Definitions/OriginiumAltar.cs) 在敌方轮末用 CreatureCmd.Damage 结算无施加者的可格挡伤害。普通偶数轮、紧急奇数轮。术师按预制体 Mode/Rage 的 Idle_2 切换姿态，吸收脉冲后下次群攻从 11 提升到 14，重复吸收不叠加。回合间隔、伤害和强化数值为尖塔化设定。

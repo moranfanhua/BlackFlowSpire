@@ -1,3 +1,4 @@
+using BlackFlowSpire.Audio;
 using BlackFlowSpire.Ui;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
@@ -15,16 +16,16 @@ public interface IOriginiumPulseReceiver
 public sealed class OriginiumAltar : BlackFlowSpireBattleDevice
 {
     private Label? _label;
-    private Sprite2D? _glow;
+    private const string Directory = "res://BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/";
     public override string Id => "ORIGINIUM_ALTAR";
     public override string SourceDeviceId => "trap_011_ore";
 
     protected override void BuildVisual(Control view)
     {
-        var altar = GD.Load<PackedScene>("res://BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/Altar.tscn")
-            .Instantiate<Node2D>();
-        view.AddChild(altar);
-        _glow = altar.GetNode<Sprite2D>("Glow");
+        view.AddChild(GD.Load<PackedScene>(Directory + "Altar.tscn").Instantiate<Node2D>());
+        AddEffect(view, "Aura");
+        AddEffect(view, "Born", 3.1);
+
         _label = new Label
         {
             Position = new Vector2(-220, -124), Size = new Vector2(440, 36),
@@ -37,6 +38,17 @@ public sealed class OriginiumAltar : BlackFlowSpireBattleDevice
         view.AddChild(_label);
     }
 
+    private static void AddEffect(Control view, string name, double duration = 0)
+    {
+        var effect = GD.Load<PackedScene>(Directory + name + ".tscn").Instantiate<Node2D>();
+        effect.Position = new Vector2(0, 50);
+        view.AddChild(effect);
+        if (duration <= 0) return;
+        var timer = effect.CreateTween();
+        timer.TweenInterval(duration);
+        timer.TweenCallback(Callable.From(effect.QueueFree));
+    }
+
     protected override void UpdatePreview(int roundsUntil)
     {
         var text = BlackFlowSpireLocalization.CreateLocString(roundsUntil == 0
@@ -45,21 +57,16 @@ public sealed class OriginiumAltar : BlackFlowSpireBattleDevice
         text.Add("Rounds", roundsUntil);
         _label!.Text = text.GetFormattedText();
         _label.Modulate = roundsUntil == 0 ? new Color("ff9969") : new Color("ffdfb0");
-        _glow!.Scale = Vector2.One * (roundsUntil == 0 ? 1.6f : 0.8f);
     }
 
     protected override async Task Activate(ICombatState combat)
     {
+        if (GodotObject.IsInstanceValid(View)) AddEffect(View!, "Pulse", 3.7);
+        // sktok_ore._preDelay and the flash, smoke and spark bursts all meet at frame 18.
+        await Cmd.CustomScaledWait(0.6f, 0.6f);
+        if (!CombatManager.Instance.IsInProgress || CombatManager.Instance.IsOverOrEnding) return;
         if (GodotObject.IsInstanceValid(View))
-        {
-            var pulse = (Sprite2D)_glow!.Duplicate();
-            View!.AddChild(pulse);
-            var tween = pulse.CreateTween();
-            tween.TweenProperty(pulse, "scale", new Vector2(21, 8), 0.55);
-            tween.Parallel().TweenProperty(pulse, "modulate:a", 0f, 0.55);
-            tween.TweenCallback(Callable.From(pulse.QueueFree));
-        }
-
+            BlackFlowSpireUiSound.Play(View!, "a_bat_volcano", 0.8f + Random.Shared.NextSingle() * 0.4f);
         var targets = combat.Creatures.Where(c => c.IsAlive).OrderBy(c => c.CombatId).ToArray();
         foreach (var receiver in targets.Select(c => c.Monster).OfType<IOriginiumPulseReceiver>())
             await receiver.AbsorbPulse();
