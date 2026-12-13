@@ -4,6 +4,8 @@ using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Nodes.HoverTips;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace BlackFlowSpire.BattleDevices.Definitions;
@@ -15,8 +17,11 @@ public interface IOriginiumPulseReceiver
 
 public sealed class OriginiumAltar : BlackFlowSpireBattleDevice
 {
-    private Label? _label;
     private const string Directory = "res://BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/";
+    private Control? _hoverArea;
+    private int _roundsUntil;
+    private bool _hovered;
+
     public override string Id => "ORIGINIUM_ALTAR";
     public override string SourceDeviceId => "trap_011_ore";
 
@@ -26,16 +31,22 @@ public sealed class OriginiumAltar : BlackFlowSpireBattleDevice
         AddEffect(view, "Aura");
         AddEffect(view, "Born", 3.1);
 
-        _label = new Label
+        _hoverArea = new Control
         {
-            Position = new Vector2(-220, -124), Size = new Vector2(440, 36),
-            HorizontalAlignment = HorizontalAlignment.Center, MouseFilter = Control.MouseFilterEnum.Ignore
+            Name = "AltarHover", Position = new Vector2(-71, -64), Size = new Vector2(142, 148),
+            MouseFilter = Control.MouseFilterEnum.Pass
         };
-        _label.AddThemeFontOverride("font", GD.Load<Font>("res://BlackFlowSpire/Fonts/NotoSansHans-Medium.otf"));
-        _label.AddThemeFontSizeOverride("font_size", 23);
-        _label.AddThemeConstantOverride("outline_size", 7);
-        _label.AddThemeColorOverride("font_outline_color", new Color("17100e"));
-        view.AddChild(_label);
+        view.AddChild(_hoverArea);
+        _hoverArea.MouseEntered += () =>
+        {
+            _hovered = true;
+            ShowDetails();
+        };
+        _hoverArea.MouseExited += () =>
+        {
+            _hovered = false;
+            NHoverTipSet.Remove(_hoverArea);
+        };
     }
 
     private static void AddEffect(Control view, string name, double duration = 0)
@@ -49,14 +60,23 @@ public sealed class OriginiumAltar : BlackFlowSpireBattleDevice
         timer.TweenCallback(Callable.From(effect.QueueFree));
     }
 
+    private void ShowDetails()
+    {
+        var title = BlackFlowSpireLocalization.CreateLocString("MAP.STAGE.ALTAR.title");
+        var text = BlackFlowSpireLocalization.CreateLocString(_roundsUntil == 0
+            ? "MAP.STAGE.ALTAR.now" : "MAP.STAGE.ALTAR.later");
+        text.Add("Rounds", _roundsUntil);
+        var rules = BlackFlowSpireLocalization.CreateLocString("MAP.STAGE.ALTAR.rules");
+        rules.Add("Damage", Slot.Damage);
+        rules.Add("Interval", Slot.Interval);
+        var tip = new HoverTip(title, text.GetFormattedText() + "\n" + rules.GetFormattedText());
+        NHoverTipSet.CreateAndShow(_hoverArea!, tip, HoverTipAlignment.Left);
+    }
+
     protected override void UpdatePreview(int roundsUntil)
     {
-        var text = BlackFlowSpireLocalization.CreateLocString(roundsUntil == 0
-            ? "MAP.STAGE.ALTAR.now" : "MAP.STAGE.ALTAR.later");
-        text.Add("Damage", Slot.Damage);
-        text.Add("Rounds", roundsUntil);
-        _label!.Text = text.GetFormattedText();
-        _label.Modulate = roundsUntil == 0 ? new Color("ff9969") : new Color("ffdfb0");
+        _roundsUntil = roundsUntil;
+        if (_hovered) ShowDetails();
     }
 
     protected override async Task Activate(ICombatState combat)

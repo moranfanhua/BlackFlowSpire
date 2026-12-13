@@ -127,3 +127,5 @@ Godot 界面沿用原图、确认区、库存列表和两列用券布局，采�
 Torappu.Battle.AbilityStandard.DoEmitAudioSignalForSpellOn 通过 Ability.get_signalId 取信号，调用 BattleController.PlayAudioAtPos。cn_audio_data 的 battle.ON_ABILITY_ON.sktok_ore 指向 Ambience/a_bat/a_bat_volcano。原包 ambience.84265c.ab 中的 AudioClip 解码为单声道 44100 Hz WAV，音高范围 0.8 至 1.2。尖塔内沿用玩家主音量和音效音量。
 
 [OriginiumAltar](../BlackFlowSpireCode/BattleDevices/Definitions/OriginiumAltar.cs) 在敌方轮末用 CreatureCmd.Damage 结算无施加者的可格挡伤害。普通偶数轮、紧急奇数轮。术师按预制体 Mode/Rage 的 Idle_2 切换姿态，吸收脉冲后下次群攻从 11 提升到 14，重复吸收不叠加。回合间隔、伤害和强化数值为尖塔化设定。
+
+祭坛详情复用尖塔 NHoverTipSet.CreateAndShow 与 Remove。OriginiumAltar.BuildVisual 在模型范围内添加鼠标悬停区域，ShowDetails 使用本地化 HoverTip。鼠标离开即移除，停留时 UpdatePreview 根据下一轮的脉冲间隔刷新。NHoverTipSet.CreateAndRegister 注册的退出回调负责战斗节点释放时的清理。
