@@ -18,6 +18,7 @@ public sealed class BlackFlowSpireStageSnapshot
     public BlackFlowSpireBalanceProfile Balance { get; set; } = new();
     public List<BlackFlowSpireMonsterRule> MonsterRules { get; set; } = [];
     public List<BlackFlowSpireBattleWave> Waves { get; set; } = [];
+    public List<BlackFlowSpireBattleDeviceSlot> Devices { get; set; } = [];
     public bool UseGenericEnemyLayout { get; set; }
 
     public void Validate()
@@ -31,6 +32,9 @@ public sealed class BlackFlowSpireStageSnapshot
         if (Waves == null || Waves.Any(wave => wave == null))
             throw new InvalidDataException("Invalid saved stage waves.");
         foreach (var wave in Waves) wave.Validate();
+        if (Devices == null || Devices.Any(device => device == null))
+            throw new InvalidDataException("Invalid saved stage devices.");
+        foreach (var device in Devices) device.Validate();
     }
 
     public BlackFlowSpireNodeDetailsSource CreateDetails() => new() { TitleKey = TitleKey, DescriptionKey = DescriptionKey };
@@ -40,6 +44,7 @@ public sealed class BlackFlowSpireStageSnapshot
         StageId = StageId, VersionId = VersionId, Variant = Variant, Revision = Revision,
         UsesCustomFormation = UsesCustomFormation, SourceEncounterId = SourceEncounterId, TitleKey = TitleKey, DescriptionKey = DescriptionKey,
         Balance = Balance.Copy(), MonsterRules = MonsterRules.Select(rule => rule.Copy()).ToList(),
+        Devices = [.. Devices],
         Waves = Waves.Select(wave => wave.Copy()).ToList(),
         UseGenericEnemyLayout = UseGenericEnemyLayout
     };

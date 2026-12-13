@@ -1,0 +1,59 @@
+using System.Runtime.CompilerServices;
+using BlackFlowSpire.BattleDevices;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using STS2RitsuLib.Utils.HarmonyIl;
+
+namespace BlackFlowSpire.Integration;
+
+[HarmonyPatch]
+internal static class BlackFlowSpireBattleDevicePatches
+{
+    private static readonly ConditionalWeakTable<ICombatState, BlackFlowSpireBattleDevice[]> Active = new();
+
+    [HarmonyPostfix, HarmonyPatch(typeof(Hook), nameof(Hook.BeforeCombatStart))]
+    private static void Start(ICombatState? combatState, ref Task __result)
+    {
+        if (combatState == null || !BlackFlowSpireEncounterFactory.TryGet(combatState.Encounter, out var setup)
+            || setup.Stage!.Devices is not { Count: > 0 } slots) return;
+        __result = HarmonyAsyncTaskBridge.After(__result, () =>
+        {
+            if (Active.TryGetValue(combatState, out _)) return Task.CompletedTask;
+            var devices = slots.Select(slot => BlackFlowSpireBattleDeviceRegistry.Create(slot.Id)).ToArray();
+            Active.Add(combatState, devices);
+            for (var i = 0; i < devices.Length; i++)
+                devices[i].Start(slots[i], NCombatRoom.Instance?.SceneContainer, combatState.RoundNumber);
+            return Task.CompletedTask;
+        });
+    }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(Hook), nameof(Hook.AfterSideTurnEnd))]
+    private static void EndRound(ICombatState combatState, CombatSide side, ref Task __result)
+    {
+        if (side != CombatSide.Enemy || !Active.TryGetValue(combatState, out var devices)) return;
+        __result = HarmonyAsyncTaskBridge.After(__result, async () =>
+        {
+            foreach (var device in devices)
+            {
+                if (!CombatManager.Instance.IsInProgress || CombatManager.Instance.IsOverOrEnding) break;
+                await device.EndRound(combatState);
+            }
+        });
+    }
+
+    [HarmonyPrefix, HarmonyPatch(typeof(Hook), nameof(Hook.AfterCombatEnd))]
+    private static void Stop(ICombatState? combatState)
+    {
+        if (combatState == null || !Active.TryGetValue(combatState, out var devices)) return;
+        Active.Remove(combatState);
+        foreach (var device in devices) device.Stop();
+    }
+
+    [HarmonyPrefix, HarmonyPatch(typeof(CombatManager), "ProcessPendingLoss")]
+    private static void Defeat(CombatManager __instance, object __0)
+    {
+        if (__instance.IsAboutToLose) Stop(BlackFlowSpireNativeTurnAccess.State(__0));
+    }
+}

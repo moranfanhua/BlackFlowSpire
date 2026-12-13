@@ -198,3 +198,9 @@ await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, ta
    - `blackflowspire_hope +10`
    - `blackflowspire_reveal` / `blackflowspire_free_move on`
 4. **本地化核对**：确认 `BlackFlowSpire/localization/zhs/` 与 `eng/` 下新增或修改的键名一致、JSON 格式合法。
+
+## 战场装置
+
+在 BattleDevices/Definitions 下为每种装置实现一个 BlackFlowSpireBattleDevice 子类，提供无参构造函数和唯一 Id。关卡版本的 BuildDevices(seed) 返回有序槽位，关卡生成时将参数冻结到 Devices。X、Y 为战斗场景归一化坐标。FirstRound 从 1 起算，Interval 至少为 1。
+
+Hook.BeforeCombatStart 为每个槽位单独创建实例。敌方 Hook.AfterSideTurnEnd 按槽位顺序调用 Activate，同轮不会重复发动。BuildVisual 和 UpdatePreview 只负责表现，无场景时也必须能结算。装置不占敌方站位，不参与胜负判定。战斗结束或失败时释放节点。
