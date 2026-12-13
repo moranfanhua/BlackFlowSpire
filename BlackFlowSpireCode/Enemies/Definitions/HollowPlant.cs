@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 
@@ -66,11 +67,8 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
         return moves;
     }
 
-    public override Task AfterAddedToRoom()
-    {
-        if (ActiveDisguise != null) BlackFlowSpireDisguiseVisuals.MarkDisguise(Creature.GetCreatureNode());
-        return Task.CompletedTask;
-    }
+    protected override NCreatureVisuals TryCreateCreatureVisuals() =>
+        ActiveDisguise?.CreateDisguiseVisuals() ?? base.TryCreateCreatureVisuals();
 
     public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState) =>
         ActiveDisguise?.UpdateDisguiseMoves(this, combatState) ?? Task.CompletedTask;

@@ -1,12 +1,23 @@
+using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 
 namespace BlackFlowSpire.Enemies;
 
 /// <summary>A monster whose moves can be performed by its own creature or by a disguise.</summary>
 public abstract class BlackFlowSpireDisguiseTarget : BlackFlowSpireEnemyModel
 {
+    // Keep the effect on the temporary visuals so revealing the owner removes it with the disguise.
+    internal NCreatureVisuals CreateDisguiseVisuals()
+    {
+        var visuals = TryCreateCreatureVisuals();
+        var effect = GD.Load<PackedScene>("res://BlackFlowSpire/Animations/Enemies/HollowPlant/Disguise.tscn");
+        visuals.AddChild(effect.Instantiate<Node2D>());
+        return visuals;
+    }
+
     protected internal abstract MonsterMoveStateMachine BuildDisguiseMoves(BlackFlowSpireEnemyModel actor);
 
     protected internal virtual Task UpdateDisguiseMoves(BlackFlowSpireEnemyModel actor, ICombatState combat) => Task.CompletedTask;

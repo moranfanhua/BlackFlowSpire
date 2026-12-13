@@ -26,6 +26,12 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 空植体伪装
+
+[伪装目标基类](../BlackFlowSpireCode/Abstract/BlackFlowSpireDisguiseTarget.cs) 的 `CreateDisguiseVisuals` 在临时外观下挂载[伪装特效](../BlackFlowSpire/Animations/Enemies/HollowPlant/Disguise.tscn)。仅 `HollowPlant.TryCreateCreatureVisuals` 在伪装期间调用。参照 `Torappu.Battle.Entity.AddBuffEffect` 调用 `BattleController.CreateEffect`、`RemoveBuffEffect` 调用 `Effect.FinishMe` 的生命周期，`BlackFlowSpireDisguiseVisuals.Reveal` 隐藏并释放旧外观时同步移除特效。
+
+`enemy_shdopl_skill_01_buff` 随宿主循环，使用原七张贴图。将 `baodian_add_01` 和 `an_02` 的重叠粒子合成为流动材质与光晕，四组碎片使用原颜色曲线和 Godot CPU 粒子。材质混合、噪声运动及三维发射范围按二维画面近似。平民的 `NeutralTag` 身份标记不在此特效中。
+
 ## 动画与音效
 
 | 界面 | 原资源与运行入口 | Mod 实现 |
@@ -37,7 +43,7 @@
 | 事件和商店 | `RoguelikeChoiceView._IntroCoroutine` 先等正文打字，再等待点击或超时，最后移动正文与选项。商店使用 `shop_switch`、`shop_batch_recycle_view_show`、`select_item_view_show` 和 `plant_tree_result`。 | [事件正文与选项](../BlackFlowSpire/Scripts/Events/BlackFlowSpireEventChoice.gd)、[事件退场](../BlackFlowSpire/Scripts/Events/BlackFlowSpireExitArtwork.gd)、[买卖切换](../BlackFlowSpireCode/Ui/BlackFlowSpireShopSaleUi.cs)、[批量出售](../BlackFlowSpireCode/Ui/BlackFlowSpireShopBatchSaleScreen.cs)、[培育结算](../BlackFlowSpireCode/Ui/BlackFlowSpireCultivationScreen.cs)。 |
 | 零件、藏品与留存券 | `RL06ScrapDetailDialog._GenerateNextAnim` 和 `_GeneratePrevAnim` 调度详情切换，`RL06WarehouseEyeView._GenerateChangeAnim` 播放超载恢复。底栏与弹窗使用 `relic_object_show`、`popup_gain_relic`、`popup_stash_ticket` 和 `rl6_stashed_ticket_use_exit_check`。 | [零件详情](../BlackFlowSpire/Scripts/Ui/BlackFlowSpireWarehouseDetail.gd)、[零件箱球体](../BlackFlowSpire/Scripts/Ui/BlackFlowSpireWarehouseEye.gd)、[藏品底栏与获得提示](../BlackFlowSpireCode/Ui/BlackFlowSpireCollectibleBar.cs)、[留存弹窗](../BlackFlowSpireCode/Ui/BlackFlowSpireCardPackRarityScreen.cs)、[用券](../BlackFlowSpireCode/Ui/BlackFlowSpireStashedTicketUi.cs)。 |
 | R-11突击动力装甲与两种汉科 | 暂用尖塔本体 `scenes/creature_visuals/axebot.tscn` 和 `scenes/creature_visuals/flail_knight.tscn`，沿用 `Axebot.GenerateAnimator` 与 `FlailKnight.GenerateAnimator` 的攻击动画。 | [R-11](../BlackFlowSpireCode/Enemies/Definitions/R11AssaultArmor.cs)、[汉科](../BlackFlowSpireCode/Enemies/Definitions/Hanko.cs)、[“大总统”汉科](../BlackFlowSpireCode/Enemies/Definitions/PresidentHanko.cs)。 |
-| 军用猎狗与空植体 | 军用猎狗暂用尖塔本体 `scenes/creature_visuals/two_tailed_rat.tscn` 与 `TwoTailedRat.GenerateAnimator`，从 `TwoTailedRat.SetupSkins` 选用一套固定皮肤。空植体使用伪装对象的场景，揭露后换为 `scenes/creature_visuals/inklet.tscn` 与 `Inklet.GenerateAnimator`。 | [军用猎狗](../BlackFlowSpireCode/Enemies/Definitions/MilitaryHound.cs)、[空植体](../BlackFlowSpireCode/Enemies/Definitions/HollowPlant.cs)、[揭露时的形象切换](../BlackFlowSpireCode/Integration/BlackFlowSpireDisguiseVisuals.cs)。 |
+| 军用猎狗与空植体 | 军用猎狗暂用尖塔本体 `scenes/creature_visuals/two_tailed_rat.tscn` 与 `TwoTailedRat.GenerateAnimator`，从 `TwoTailedRat.SetupSkins` 选用一套固定皮肤。空植体使用伪装对象的外观，揭露后切换为 `enemy_2133_shdopl`。 | [军用猎狗](../BlackFlowSpireCode/Enemies/Definitions/MilitaryHound.cs)、[空植体](../BlackFlowSpireCode/Enemies/Definitions/HollowPlant.cs)、[揭露时的形象切换](../BlackFlowSpireCode/Integration/BlackFlowSpireDisguiseVisuals.cs)。 |
 | 炮手与炮击组长 | 暂用尖塔本体 `scenes/creature_visuals/turret_operator.tscn` 与 `TurretOperator.GenerateAnimator` 的 `Attack` 动画。 | [炮手](../BlackFlowSpireCode/Enemies/Definitions/MortarGunner.cs)、[炮击组长](../BlackFlowSpireCode/Enemies/Definitions/MortarLeader.cs)。 |
 
 Mod 自带素材在游戏运行时只使用 `BlackFlowSpire/` 中随 PCK 打包的资源（界面代码同时也会加载《杀戮尖塔 2》原版的 UI 场景与图集）；下表记录各界面与素材对应的原作预制体/类参考及 Mod 内的编辑入口。

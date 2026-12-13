@@ -12,11 +12,6 @@ internal static class BlackFlowSpireDisguiseVisuals
     private static readonly Action<NCreature, Node> UpdateBounds =
         AccessTools.Method(typeof(NCreature), "UpdateBounds", [typeof(Node)]).CreateDelegate<Action<NCreature, Node>>();
 
-    internal static void MarkDisguise(NCreature? node)
-    {
-        if (node != null) node.Visuals.Modulate = new Color(0.73f, 0.82f, 1f, 0.82f);
-    }
-
     internal static void Reveal(NCreature? node, MonsterModel body)
     {
         if (node == null) return;
