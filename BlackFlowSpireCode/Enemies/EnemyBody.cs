@@ -11,6 +11,9 @@ internal partial class EnemyBody : Node2D
 
     private sealed class Motion
     {
+        // Scale the mesh and its anchors together before deriving the idle bounds.
+        private const float ModelScale = 1.3f;
+
         internal readonly Dictionary<string, Clip> Clips = new();
         internal readonly float HitHeight;
         internal readonly float HeadHeight;
@@ -22,8 +25,8 @@ internal partial class EnemyBody : Node2D
                 ?? throw new InvalidDataException(key);
             using var reader = new BinaryReader(new GZipStream(resource, CompressionMode.Decompress));
             int count = reader.ReadUInt16();
-            HitHeight = reader.ReadSingle();
-            HeadHeight = reader.ReadSingle();
+            HitHeight = reader.ReadSingle() * ModelScale;
+            HeadHeight = reader.ReadSingle() * ModelScale;
             for (int i = 0; i < count; i++)
             {
                 string name = reader.ReadString();
@@ -38,7 +41,7 @@ internal partial class EnemyBody : Node2D
                     var colors = new Color[vertices];
                     for (int k = 0; k < vertices; k++)
                     {
-                        points[k] = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+                        points[k] = new Vector2(reader.ReadSingle(), reader.ReadSingle()) * ModelScale;
                         uvs[k] = new Vector2(reader.ReadSingle(), reader.ReadSingle());
                         colors[k] = Color.Color8(reader.ReadByte(), reader.ReadByte(), reader.ReadByte(), reader.ReadByte());
                         if (name == "Idle") Bounds = Bounds.Expand(points[k]);
