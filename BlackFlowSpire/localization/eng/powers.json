@@ -1,4 +1,6 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.FLIGHT.title": "Flight",
+  "BLACK_FLOW_SPIRE.POWERS.FLIGHT.description": "Takes 50% less attack damage while airborne.",
   "BLACK_FLOW_SPIRE.POWERS.SARKAZ_ALARM.title": "Alarm",
   "BLACK_FLOW_SPIRE.POWERS.SARKAZ_ALARM.description": "The first time this Sentinel loses HP and survives, wake all enemies on standby and give all enemies 2 Strength and 6 Block. Sentinels retreat when left alone.",
   "BLACK_FLOW_SPIRE.POWERS.SARKAZ_STANDBY.title": "Standby",

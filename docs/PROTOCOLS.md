@@ -159,6 +159,8 @@
 - 所有空植体共用 `HollowPlant`。开场和增援调用 `HollowPlant.DisguisedAs<MortarGunner>(slot)`，将目标写入 `DisguiseMonsterId`。不同原始 ID 只作为关卡别名，按本关 `summon.enemy_key` 指定目标，缺少目标时报错。若本关随机选择伪装对象，在 `BuildFormation` 或 `BuildWaves` 中用关卡种子确定目标并写入快照。
 - 可供伪装的敌人继承 `BlackFlowSpireDisguiseTarget`，用 `BuildDisguiseMoves(actor)` 为传入的作战单位构建每场战斗独立的行动和意图。行动中的攻击、锁定和状态都归到 `actor`。空植体使用所选目标的外观，并在第一次即将损失生命时吸收该次伤害和切换到本体待机。
 
+- `PursuitAttack(moveId, damage, pursuit)` 对同一锁定目标追加一次独立攻击。追击基础伤害为零时不显示也不执行，主攻落空或目标失效时不另选目标。力量分别作用于主攻和追击。
+- `FullyBlocked(command)` 仅在有伤害结算且每段都被完全格挡时成立。`FlightPower` 提供 50% 攻击减伤，由施加方控制起降。`BlackFlowSpireShellPower` 统一带壳单位的减伤、嘲讽与清理，具体反击行为由子类实现。
 - `MultiTargetAttack(moveId, damage, count)` 在意图生成时锁定最多 count 个不同的存活玩家。每名玩家独立显示实线箭头和伤害，同一条攻击命令结算所有目标。失效的目标留空，不重选。
 - 将 Power 及其抽象类放在 `BlackFlowSpireCode/Powers/`。可伪装单位通过 `EnterDisguise(actor)` 初始化实际作战单位的能力，`LeaveDisguise(actor)` 在揭露时移除。待命能力继承 `BlackFlowSpireStandbyPower`，指定唤醒后的招式 ID。调用 `Wake()` 会立刻切换意图，直接移除待命则不会唤醒。
 - 仅作支援的敌人可覆盖 `RetreatWhenAlone`。其他战斗单位清空且没有后续关卡增援时，支援单位自动撤走，不消耗目标生命。

@@ -33,8 +33,9 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
 
     internal BlackFlowSpireTargetedAttack(BlackFlowSpireEnemyModel monster, string id, Func<decimal> damage,
         BlackFlowSpireEnemyTargetRule rule, int hits, Action<AttackCommand>? presentation, Func<decimal>? splashDamage = null,
-        Func<uint?>? fixedTarget = null, int targetCount = 1, params AbstractIntent[] additionalIntents)
-        : this(id, new TargetedIntent(monster, id, damage, rule, hits, presentation, splashDamage, fixedTarget, targetCount), additionalIntents)
+        Func<uint?>? fixedTarget = null, int targetCount = 1, Func<decimal>? pursuit = null,
+        params AbstractIntent[] additionalIntents)
+        : this(id, new TargetedIntent(monster, id, damage, rule, hits, presentation, splashDamage, fixedTarget, targetCount, pursuit), additionalIntents)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(hits);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(targetCount);
@@ -66,6 +67,7 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
         private readonly Func<decimal>? _splashDamage;
         private readonly Func<uint?>? _fixedTarget;
         private readonly int _targetCount;
+        private readonly Func<decimal>? _pursuit;
         private uint[] _lockedGroup = [];
         private uint? _lockedId;
         private (uint? Left, uint? Right) _lockedNeighbors;
@@ -74,7 +76,7 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
 
         internal TargetedIntent(BlackFlowSpireEnemyModel monster, string moveId, Func<decimal> damage,
             BlackFlowSpireEnemyTargetRule rule, int hits, Action<AttackCommand>? presentation, Func<decimal>? splashDamage,
-            Func<uint?>? fixedTarget, int targetCount)
+            Func<uint?>? fixedTarget, int targetCount, Func<decimal>? pursuit)
         {
             _monster = monster;
             _moveId = moveId;
@@ -83,6 +85,7 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
             _splashDamage = splashDamage;
             _fixedTarget = fixedTarget;
             _targetCount = targetCount;
+            _pursuit = pursuit;
             DamageCalc = damage;
             Repeats = hits;
         }
@@ -139,6 +142,8 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
 
         internal IEnumerable<AbstractIntent> ExtraPreviews()
         {
+            if (_pursuit != null && LockedTarget != null && _pursuit() > 0)
+                yield return new ExtraPreview(this, _lockedId, _pursuit);
             foreach (var id in _lockedGroup.Skip(1))
                 yield return new ExtraPreview(this, id, DamageCalc!);
             if (_splashDamage == null || LockedTarget == null) yield break;
@@ -146,7 +151,7 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
                 yield return new ExtraPreview(this, neighbor.CombatId, _splashDamage);
         }
 
-        // Only the UI gets these extra icons. Combat hooks still see one attack.
+        // Keep secondary icons out of the native attack count.
         private sealed class ExtraPreview(TargetedIntent primary, uint? id, Func<decimal> damage)
             : SingleAttackIntent(damage), ILockedIntent
         {
@@ -193,18 +198,33 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
             }
             var target = Resolve(_monster.Creature);
             if (target == null) return;
-            var attack = DamageCmd.Attack(DamageCalc!()).WithHitCount(Repeats);
-            BlackFlowSpireMonsterAttackTargetPatch.SetTarget(attack, target);
-            attack.FromMonster(_monster);
-            if (attack.SingleTarget != target) throw new InvalidOperationException("The targeted monster attack patch was not applied.");
-            _presentation?.Invoke(attack);
+            var attack = CreateStrike(target, DamageCalc!(), Repeats);
             if (_splashDamage == null)
             {
+                var pursuit = _pursuit?.Invoke() ?? 0;
                 await attack.Execute(null);
+                if (pursuit > 0 && _monster.Creature.IsAlive && Resolve(_monster.Creature) == target &&
+                    attack.Results.SelectMany(hit => hit).Any(result => result.Receiver == target))
+                    await CreateStrike(target, pursuit, 1).Execute(null);
                 return;
             }
 
             var context = new BlockingPlayerChoiceContext();
+            await ExecuteSplash(attack, context);
+        }
+
+        private AttackCommand CreateStrike(Creature target, decimal damage, int hits)
+        {
+            var attack = DamageCmd.Attack(damage).WithHitCount(hits);
+            BlackFlowSpireMonsterAttackTargetPatch.SetTarget(attack, target);
+            attack.FromMonster(_monster);
+            if (attack.SingleTarget != target) throw new InvalidOperationException("The targeted monster attack patch was not applied.");
+            _presentation?.Invoke(attack);
+            return attack;
+        }
+
+        private async Task ExecuteSplash(AttackCommand attack, PlayerChoiceContext context)
+        {
             // Resolve and record the splash inside the primary attack so the salvo runs attack hooks once.
             attack.BeforeDamage(async () =>
             {
@@ -214,7 +234,7 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
                     playVfxOnCreatureCenter = true
                 }).ToArray();
                 if (targets.Length > 0)
-                    attack.AddResultsInternal(await CreatureCmd.Damage(context, targets, _splashDamage(),
+                    attack.AddResultsInternal(await CreatureCmd.Damage(context, targets, _splashDamage!(),
                         attack.DamageProps, _monster.Creature, null, null));
             });
             await attack.Execute(context);

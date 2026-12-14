@@ -27,6 +27,18 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
         Action<AttackCommand>? presentation = null, params AbstractIntent[] additionalIntents) =>
         new BlackFlowSpireTargetedAttack(this, moveId, damage, rule, hits, presentation, additionalIntents: additionalIntents);
 
+    /// <summary>A second, separately powered strike against the same locked target. Zero disables it.</summary>
+    protected internal MoveState PursuitAttack(string moveId, Func<decimal> damage, Func<decimal> pursuit,
+        Action<AttackCommand>? presentation = null) =>
+        new BlackFlowSpireTargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1,
+            presentation, pursuit: pursuit);
+
+    protected static bool FullyBlocked(AttackCommand command)
+    {
+        var results = command.Results.SelectMany(hit => hit).ToArray();
+        return results.Length > 0 && results.All(hit => hit.WasFullyBlocked);
+    }
+
     /// <summary>Locks up to count distinct targets for a single simultaneous attack.</summary>
     protected internal MoveState MultiTargetAttack(string moveId, Func<decimal> damage, int count,
         Action<AttackCommand>? presentation = null) =>

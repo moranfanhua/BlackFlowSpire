@@ -1,4 +1,6 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.FLIGHT.title": "飞行",
+  "BLACK_FLOW_SPIRE.POWERS.FLIGHT.description": "飞行期间受到的攻击伤害降低 50%。",
   "BLACK_FLOW_SPIRE.POWERS.SARKAZ_ALARM.title": "警报",
   "BLACK_FLOW_SPIRE.POWERS.SARKAZ_ALARM.description": "首次损失生命且存活时，唤醒所有待命的敌人，并使全体敌人获得 2 点力量和 6 点格挡。仅剩哨兵时撤退。",
   "BLACK_FLOW_SPIRE.POWERS.SARKAZ_STANDBY.title": "待命",
