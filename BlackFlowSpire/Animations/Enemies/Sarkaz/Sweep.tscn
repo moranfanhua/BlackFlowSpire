@@ -1,0 +1,111 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/smoke_10.png" id="smoke_10"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/star_02.png" id="star_02"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/dilie_05.png" id="dilie_05"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/trail_05.png" id="trail_05"]
+
+[sub_resource type="Gradient" id="heiyan"]
+offsets = PackedFloat32Array(0, 0.18236, 0.40294, 0.75883, 1)
+colors = PackedColorArray(0.088235, 0, 0, 0, 0.067031, 0, 0, 0.15371, 0.041382, 0, 0, 0.091851, 0, 0, 0, 0.037101, 0, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_heiyan"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.50127), 0.0, 0.0, 0, 0, Vector2(0.25, 0.72756), 0.0, 0.0, 0, 0, Vector2(0.375, 0.77296), 0.0, 0.0, 0, 0, Vector2(0.5, 0.81837), 0.0, 0.0, 0, 0, Vector2(0.625, 0.86378), 0.0, 0.0, 0, 0, Vector2(0.75, 0.90919), 0.0, 0.0, 0, 0, Vector2(0.875, 0.95459), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="dilieliang"]
+offsets = PackedFloat32Array(0, 0.15883, 0.43235, 0.52354, 1)
+colors = PackedColorArray(1, 1, 1, 0.503, 0.97547, 0.75683, 0.75683, 0.503, 0.93324, 0.33808, 0.33808, 0.34471, 0.91916, 0.28377, 0.28377, 0.29194, 0.84559, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_dilieliang"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.05), 0.0, 0.0, 0, 0, Vector2(0.125, 0.05), 0.0, 0.0, 0, 0, Vector2(0.25, 0.05), 0.0, 0.0, 0, 0, Vector2(0.375, 0.05), 0.0, 0.0, 0, 0, Vector2(0.5, 0.05), 0.0, 0.0, 0, 0, Vector2(0.625, 0.05), 0.0, 0.0, 0, 0, Vector2(0.75, 0.05), 0.0, 0.0, 0, 0, Vector2(0.875, 0.05), 0.0, 0.0, 0, 0, Vector2(1.0, 0.05), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="dilie"]
+offsets = PackedFloat32Array(0, 0.15883, 0.21765, 0.82058, 1)
+colors = PackedColorArray(0.42279, 0, 0, 0.5, 0.19475, 0, 0, 0.5, 0.11029, 0, 0, 0.5, 0.11029, 0, 0, 0.5, 0.11029, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_dilie"]
+max_value = 2.0
+_data = [Vector2(0.0, 2), 0.0, 0.0, 0, 0, Vector2(0.125, 2), 0.0, 0.0, 0, 0, Vector2(0.25, 2), 0.0, 0.0, 0, 0, Vector2(0.375, 2), 0.0, 0.0, 0, 0, Vector2(0.5, 2), 0.0, 0.0, 0, 0, Vector2(0.625, 2), 0.0, 0.0, 0, 0, Vector2(0.75, 2), 0.0, 0.0, 0, 0, Vector2(0.875, 2), 0.0, 0.0, 0, 0, Vector2(1.0, 2), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="baoci"]
+offsets = PackedFloat32Array(0, 0.14412, 0.2, 0.43529, 0.62058, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.72061, 0.90601, 0.88272, 0.88272, 1, 0.51021, 0.38889, 0.38889, 0.54902, 0.19853, 0, 0, 0.36888, 0.19853, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_baoci"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.25563), 0.0, 0.0, 0, 0, Vector2(0.25, 0.51126), 0.0, 0.0, 0, 0, Vector2(0.375, 0.62123), 0.0, 0.0, 0, 0, Vector2(0.5, 0.65698), 0.0, 0.0, 0, 0, Vector2(0.625, 0.69274), 0.0, 0.0, 0, 0, Vector2(0.75, 0.72849), 0.0, 0.0, 0, 0, Vector2(0.875, 0.76425), 0.0, 0.0, 0, 0, Vector2(1.0, 0.8), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Sweep" type="Node2D"]
+
+[node name="heiyan" type="CPUParticles2D" parent="."]
+position = Vector2(-55.26, -0)
+amount = 10
+lifetime = 1
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("smoke_10")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_heiyan")
+direction = Vector2(0, -1)
+spread = 160.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.70312
+scale_amount_max = 0.70312
+color_ramp = SubResource("heiyan")
+
+[node name="dilieliang" type="CPUParticles2D" parent="."]
+position = Vector2(-73.8, -0)
+amount = 1
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_dilieliang")
+scale_amount_min = 1.4062
+scale_amount_max = 1.4062
+color_ramp = SubResource("dilieliang")
+
+[node name="dilie" type="CPUParticles2D" parent="."]
+position = Vector2(-55.26, 2.52)
+amount = 1
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("dilie_05")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_dilie")
+scale_amount_min = 1.4062
+scale_amount_max = 1.4062
+color_ramp = SubResource("dilie")
+
+[node name="baoci" type="CPUParticles2D" parent="."]
+position = Vector2(-73.8, -0)
+amount = 5
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("trail_05")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_baoci")
+direction = Vector2(0, -1)
+spread = 160.0
+initial_velocity_min = 5.4
+initial_velocity_max = 18
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.5625
+scale_amount_max = 0.5625
+color_ramp = SubResource("baoci")

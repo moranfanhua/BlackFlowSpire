@@ -14,6 +14,9 @@
 | `enemy_1108_uterer` | Idle | Attack 12，啃咬连续播放两次 | Die |
 | `enemy_1024_mortar`、`enemy_1024_mortar_2` | Idle_1 | Attack 16 | Die |
 | `enemy_1034_laxe` | Idle | Attack 28 | Die |
+| `enemy_1073_dscout` | Idle → Skill_Idle | Skill_Begin 12 发出警报，无普攻 | Die |
+| `enemy_1075_dmgswd` | Idle | Attack 19，斩击和剑气共用 | Die |
+| `enemy_1501_demonk` | Idle | Attack 34，两个目标共用一次攻击 | Die |
 | `enemy_1085_sotiwz_3` | Idle | 复用 `enemy_1085_sotiwz/spine/3`，无 Attack，未启用 Rage | Die |
 | `enemy_3001_upeopl` | Idle | 乌萨斯平民仅作伪装，破伪装后切换为空植体 | Die |
 | `enemy_1256_lyacpa` | Idle | Attack 25、Attack_2 25 | Die_2 |
@@ -28,6 +31,14 @@
 扑附使用 `enemy_shsdgo_skill_01_trap_loop` 和 `enemy_shsdgo_skill_01_trap_loop_hit`。后者由 `Skills/Jump/Channeling._castTargetEffects` 引用。反编译的 `Torappu.Battle.Abilities.ChannelingEffectEmitter.OnCastOnTarget` 调用 `BattleController.CreateEffect`，`OnAttackFinished`、`OnTick` 经停止和清理逻辑调用 `Effect.FinishMe`。回合制中由 [HoundAttachmentPower.AttachVisual 和 AfterRemoved](../BlackFlowSpireCode/Powers/HoundAttachmentPower.cs) 管理每次扑附的独立实例。TrapLoop 保留在猎犬站位，TrapLoopHit 跟随目标的 VfxSpawnPosition。移除扑附状态时同时清理两处特效。
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
+
+### 萨卡兹哨兵、魔剑士和百夫长
+
+三名敌人均使用对应预制体的 Spine 数据和 `OnAttack` 事件。[动作与特效入口](../BlackFlowSpireCode/Enemies/SarkazVisuals.cs) 通过 `AttackCommand.AfterAttackerAnim` 和 `WithHitVfxNode` 分别播放出手与命中特效。[粒子与贴图](../BlackFlowSpire/Animations/Enemies/Sarkaz) 从本地 `battle/prefabs/effects` 的 dscout、dmgswd、demonk 包提取，选择原版图层和颜色、尺寸曲线，用 Godot 二维粒子近似。未接入原版声音。
+
+- [哨兵](../BlackFlowSpireCode/Enemies/Definitions/SarkazSentinel.cs) 的 `Mode/Normal/Skill/Awake` 触发警报，使用 `dscout_skill_01_range`。[警报](../BlackFlowSpireCode/Powers/SarkazAlarmPower.cs) 在尖塔 `AfterDamageReceived` 检查实际生命损失和存活状态。每名哨兵仅触发一次，原版攻防加成换算为全体敌人 2 力量和 6 格挡。
+- [魔剑士](../BlackFlowSpireCode/Enemies/Definitions/SarkazMagicSwordsman.cs) 的 `Mode/Sleep` 和 `Mode/Normal` 下 `Talent/Revive` 分别指定 `dscout_skill_01_buff` 和 `dscout_skill_01_buff_02`。[待命](../BlackFlowSpireCode/Powers/SarkazStandbyPower.cs) 绑定实际作战单位，真身和空植体分别唤醒。攻击使用 `dmgswd_attack_01_start_02` 和 `dmgswd_attack_01_hit`。
+- [百夫长](../BlackFlowSpireCode/Enemies/Definitions/SarkazCenturion.cs) 使用 `demonk_attack_01_start`、`demonk_attack_01_hit`。横扫锁定至多两名不同玩家，防御斩击只锁定一人。两套招式都可供空植体使用。
 
 ### 乌萨斯裂兽与异质源石虫
 

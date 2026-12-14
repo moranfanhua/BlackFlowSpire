@@ -1,0 +1,143 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/star_02.png" id="star_02"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/trail_08.png" id="trail_08"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/star_05.png" id="star_05"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/star_06.png" id="star_06"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/star_54.png" id="star_54"]
+
+[sub_resource type="Gradient" id="baoshan"]
+offsets = PackedFloat32Array(0, 0.15, 0.15883, 0.39413, 0.42942, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.503, 1, 1, 1, 0.49209, 0.73874, 0.32353, 1, 0.20141, 0.70495, 0.30468, 1, 0.1578, 0.15862, 0, 1, 0)
+
+[sub_resource type="Curve" id="Size_baoshan"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.35898), 0.0, 0.0, 0, 0, Vector2(0.125, 0.52759), 0.0, 0.0, 0, 0, Vector2(0.25, 0.6962), 0.0, 0.0, 0, 0, Vector2(0.375, 0.83747), 0.0, 0.0, 0, 0, Vector2(0.5, 0.86998), 0.0, 0.0, 0, 0, Vector2(0.625, 0.90248), 0.0, 0.0, 0, 0, Vector2(0.75, 0.93499), 0.0, 0.0, 0, 0, Vector2(0.875, 0.96749), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="suduxina"]
+offsets = PackedFloat32Array(0, 0.094118, 0.44411, 0.64706, 1)
+colors = PackedColorArray(0.064941, 0, 0.86765, 1, 0.06184, 0, 0.86765, 1, 0.050306, 0, 0.86765, 1, 0.043618, 0, 0.86765, 0.63492, 0.043618, 0, 0.86765, 0)
+
+[sub_resource type="Curve" id="Size_suduxina"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.7), 0.0, 0.0, 0, 0, Vector2(0.125, 0.7), 0.0, 0.0, 0, 0, Vector2(0.25, 0.69882), 0.0, 0.0, 0, 0, Vector2(0.375, 0.67706), 0.0, 0.0, 0, 0, Vector2(0.5, 0.6553), 0.0, 0.0, 0, 0, Vector2(0.625, 0.63355), 0.0, 0.0, 0, 0, Vector2(0.75, 0.61179), 0.0, 0.0, 0, 0, Vector2(0.875, 0.59003), 0.0, 0.0, 0, 0, Vector2(1.0, 0.56827), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="baodian"]
+offsets = PackedFloat32Array(0, 0.15, 0.33236, 0.36765, 0.68235, 1)
+colors = PackedColorArray(0.63359, 0.31815, 0.83207, 0, 0.46839, 0.18835, 0.72189, 1, 0.26755, 0.030542, 0.58794, 0.79216, 0.22868, 0, 0.56201, 0.75028, 0.01938, 0, 0.56201, 0.37689, 0.31385, 0.57133, 0.99265, 0)
+
+[sub_resource type="Curve" id="Size_baodian"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.58239), 0.0, 0.0, 0, 0, Vector2(0.25, 0.82047), 0.0, 0.0, 0, 0, Vector2(0.375, 0.85424), 0.0, 0.0, 0, 0, Vector2(0.5, 0.88407), 0.0, 0.0, 0, 0, Vector2(0.625, 0.91305), 0.0, 0.0, 0, 0, Vector2(0.75, 0.94204), 0.0, 0.0, 0, 0, Vector2(0.875, 0.97102), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="baodian_an"]
+offsets = PackedFloat32Array(0, 0.017655, 0.15, 0.44411, 1)
+colors = PackedColorArray(0, 0.38362, 0.65441, 0, 0, 0.38362, 0.65441, 0.051906, 0.012275, 0.26457, 0.47871, 0.441, 0.039554, 0, 0.088235, 0.40928, 0, 0, 0, 0.34934)
+
+[sub_resource type="Curve" id="Size_baodian_an"]
+max_value = 2.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.49502), 0.0, 0.0, 0, 0, Vector2(0.25, 0.99004), 0.0, 0.0, 0, 0, Vector2(0.375, 1.4851), 0.0, 0.0, 0, 0, Vector2(0.5, 1.7225), 0.0, 0.0, 0, 0, Vector2(0.625, 1.7919), 0.0, 0.0, 0, 0, Vector2(0.75, 1.8612), 0.0, 0.0, 0, 0, Vector2(0.875, 1.9306), 0.0, 0.0, 0, 0, Vector2(1.0, 2), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="xingdian"]
+offsets = PackedFloat32Array(0, 0.094118, 0.44411, 0.64706, 1)
+colors = PackedColorArray(0.064941, 0, 0.86765, 1, 0.06184, 0, 0.86765, 1, 0.050306, 0, 0.86765, 1, 0.043618, 0, 0.86765, 0.63492, 0.043618, 0, 0.86765, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Sheet_xingdian"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Size_xingdian"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.40753), 0.0, 0.0, 0, 0, Vector2(0.25, 0.762), 0.0, 0.0, 0, 0, Vector2(0.375, 0.80167), 0.0, 0.0, 0, 0, Vector2(0.5, 0.84133), 0.0, 0.0, 0, 0, Vector2(0.625, 0.881), 0.0, 0.0, 0, 0, Vector2(0.75, 0.92067), 0.0, 0.0, 0, 0, Vector2(0.875, 0.96033), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="SlashHit" type="Node2D"]
+
+[node name="baoshan" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.15
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_baoshan")
+scale_amount_min = 1.6875
+scale_amount_max = 1.6875
+color_ramp = SubResource("baoshan")
+
+[node name="suduxina" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 7
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("trail_08")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_suduxina")
+direction = Vector2(0, -1)
+spread = 160.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.98437
+scale_amount_max = 0.98437
+color_ramp = SubResource("suduxina")
+
+[node name="baodian" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_05")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_baodian")
+scale_amount_min = 1.6875
+scale_amount_max = 1.6875
+color_ramp = SubResource("baodian")
+
+[node name="baodian_an" type="CPUParticles2D" parent="."]
+position = Vector2(-0, 3.271e-05)
+amount = 1
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_06")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_baodian_an")
+scale_amount_min = 1.4062
+scale_amount_max = 1.4062
+color_ramp = SubResource("baodian_an")
+
+[node name="xingdian" type="CPUParticles2D" parent="."]
+material = SubResource("Sheet_xingdian")
+position = Vector2(-0, -0)
+amount = 7
+lifetime = 1
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_54")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_xingdian")
+anim_offset_max = 1.0
+direction = Vector2(0, -1)
+spread = 160.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.35156
+scale_amount_max = 0.35156
+color_ramp = SubResource("xingdian")

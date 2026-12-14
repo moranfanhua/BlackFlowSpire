@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/star_02.png" id="star_02"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/dilie_07.png" id="dilie_07"]
+
+[sub_resource type="Gradient" id="dilieliang"]
+offsets = PackedFloat32Array(0, 0.15883, 0.49706, 0.52354, 1)
+colors = PackedColorArray(0.73424, 0, 0, 0.878, 0.66044, 0, 0, 0.878, 0.5033, 0, 0, 0.53633, 0.48746, 0, 0, 0.50958, 0.20248, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_dilieliang"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.98826), 0.0, 0.0, 0, 0, Vector2(0.25, 0.98994), 0.0, 0.0, 0, 0, Vector2(0.375, 0.99161), 0.0, 0.0, 0, 0, Vector2(0.5, 0.99329), 0.0, 0.0, 0, 0, Vector2(0.625, 0.99497), 0.0, 0.0, 0, 0, Vector2(0.75, 0.99665), 0.0, 0.0, 0, 0, Vector2(0.875, 0.99832), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="dilie"]
+offsets = PackedFloat32Array(0, 0.15883, 0.60882, 1)
+colors = PackedColorArray(0.47253, 0, 0, 0.466, 0.41706, 0, 0, 0.466, 0.2599, 0, 0, 0.466, 0.12327, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_dilie"]
+max_value = 2.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 1.4824), 0.0, 0.0, 0, 0, Vector2(0.25, 1.4849), 0.0, 0.0, 0, 0, Vector2(0.375, 1.4874), 0.0, 0.0, 0, 0, Vector2(0.5, 1.4899), 0.0, 0.0, 0, 0, Vector2(0.625, 1.4925), 0.0, 0.0, 0, 0, Vector2(0.75, 1.495), 0.0, 0.0, 0, 0, Vector2(0.875, 1.4975), 0.0, 0.0, 0, 0, Vector2(1.0, 1.5), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="SweepHit" type="Node2D"]
+
+[node name="dilieliang" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.15
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_dilieliang")
+scale_amount_min = 1.8281
+scale_amount_max = 1.8281
+color_ramp = SubResource("dilieliang")
+
+[node name="dilie" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("dilie_07")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_dilie")
+scale_amount_min = 1.6875
+scale_amount_max = 1.6875
+color_ramp = SubResource("dilie")

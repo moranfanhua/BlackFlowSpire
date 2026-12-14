@@ -1,4 +1,8 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.SARKAZ_ALARM.title": "Alarm",
+  "BLACK_FLOW_SPIRE.POWERS.SARKAZ_ALARM.description": "The first time this Sentinel loses HP and survives, wake all enemies on standby and give all enemies 2 Strength and 6 Block. Sentinels retreat when left alone.",
+  "BLACK_FLOW_SPIRE.POWERS.SARKAZ_STANDBY.title": "Standby",
+  "BLACK_FLOW_SPIRE.POWERS.SARKAZ_STANDBY.description": "Does not attack until it loses HP or hears an alarm. Immediately switches to an attack intent when awakened.",
   "BLACK_FLOW_SPIRE.POWERS.HETEROGENEOUS_SHELL.title": "Heterogeneous Shell",
   "BLACK_FLOW_SPIRE.POWERS.HETEROGENEOUS_SHELL.description": "Takes 50% less attack damage. After each attack received, deals 2 blockable damage to the attacker. At the start of each round, has a 20% chance to taunt a random player.",
   "BLACK_FLOW_SPIRE.POWERS.TAUNTED.title": "Taunted",
