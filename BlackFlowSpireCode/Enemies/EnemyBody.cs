@@ -57,6 +57,8 @@ internal partial class EnemyBody : Node2D
     private Motion _motion = null!;
     private Texture2D _atlas = null!;
     private Clip _clip = null!;
+    private string _formPrefix = "";
+    private bool _dying;
     private int _frame;
     private double _elapsed;
     private const double DamageFlashDuration = 0.3;
@@ -76,15 +78,31 @@ internal partial class EnemyBody : Node2D
         Play(motion.Clips.ContainsKey("Born") ? "Born" : "Idle");
     }
 
+    // A form supplies its own Idle/Attack/Die clips. Unchanged actions fall back to the base set.
+    internal void SetForm(string prefix, string? transition = null)
+    {
+        if (_dying) return;
+        if (!_motion.Clips.ContainsKey(prefix + "Idle"))
+            throw new ArgumentException($"Missing idle animation for form '{prefix}'.", nameof(prefix));
+        _formPrefix = prefix;
+        Play(transition ?? "Idle");
+    }
+
     internal void Play(string trigger)
     {
+        if (_dying) return;
         if (trigger == "Hit")
         {
             _flashRemaining = DamageFlashDuration;
             return;
         }
-        if (!_motion.Clips.TryGetValue(trigger, out var clip)) return;
-        if (trigger == "Die") Show();
+        if (!_motion.Clips.TryGetValue(_formPrefix + trigger, out var clip) &&
+            !_motion.Clips.TryGetValue(trigger, out clip)) return;
+        if (trigger == "Die")
+        {
+            _dying = true;
+            Show();
+        }
         _clip = clip;
         _frame = 0;
         _elapsed = 0;
@@ -104,7 +122,7 @@ internal partial class EnemyBody : Node2D
         if (_elapsed >= _clip.Duration)
         {
             if (_clip.Loop) _elapsed %= _clip.Duration;
-            else if (_clip != _motion.Clips["Die"]) Play("Idle");
+            else if (!_dying) Play("Idle");
         }
         int next = (int)(Math.Min(1, _elapsed / _clip.Duration) * _clip.Frames.Length);
         next = Math.Min(next, _clip.Frames.Length - 1);

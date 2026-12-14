@@ -66,7 +66,7 @@ public sealed class WaterSage : BlackFlowSpireEnemyModel
         {
             if (Creature.GetCreatureNode() is not { } caster || Creature.GetVfxContainer() is not { } layer) return;
             var origin = layer.GetGlobalTransform().AffineInverse() * caster.Visuals.GlobalPosition;
-            layer.AddChild(CreateEffect("Cast", origin));
+            layer.AddChild(EnemyVisuals.CreateEffect(Effects + "Cast.tscn", origin));
             var start = origin + new Vector2(-70, -108);
             IEnumerable<Creature> targets = attack.SingleTarget is { } victim ? [victim] : CombatState.PlayerCreatures;
             foreach (var target in targets)
@@ -88,20 +88,7 @@ public sealed class WaterSage : BlackFlowSpireEnemyModel
         }).WithHitVfxNode(target =>
         {
             if (target.GetCreatureNode() is not { } node || target.GetVfxContainer() is not { } layer) return null;
-            return CreateEffect("Impact", layer.GetGlobalTransform().AffineInverse() * node.VfxSpawnPosition);
+            return EnemyVisuals.CreateEffect(Effects + "Impact.tscn", layer.GetGlobalTransform().AffineInverse() * node.VfxSpawnPosition);
         });
-    }
-
-    private static Node2D CreateEffect(string name, Vector2 position)
-    {
-        var effect = GD.Load<PackedScene>(Effects + name + ".tscn").Instantiate<Node2D>();
-        effect.Position = position;
-        effect.Ready += () =>
-        {
-            var tween = effect.CreateTween();
-            tween.TweenInterval(1.1);
-            tween.TweenCallback(Callable.From(effect.QueueFree));
-        };
-        return effect;
     }
 }

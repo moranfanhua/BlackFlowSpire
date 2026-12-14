@@ -30,6 +30,19 @@ internal static class EnemyVisuals
         return visuals;
     }
 
+    internal static Node2D CreateEffect(string scenePath, Vector2 position)
+    {
+        var effect = GD.Load<PackedScene>(scenePath).Instantiate<Node2D>();
+        effect.Position = position;
+        effect.Ready += () =>
+        {
+            var tween = effect.CreateTween();
+            tween.TweenInterval(1.1);
+            tween.TweenCallback(Callable.From(effect.QueueFree));
+        };
+        return effect;
+    }
+
     [HarmonyPatch(typeof(NCreature), nameof(NCreature.SetAnimationTrigger))]
     private static class Trigger
     {
