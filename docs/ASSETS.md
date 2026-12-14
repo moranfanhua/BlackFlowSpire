@@ -17,6 +17,7 @@
 | `enemy_1256_lyacpa` | Idle | Attack 25、Attack_2 25 | Die_2 |
 | `enemy_1325_cbgpro` | Idle | Attack 14 | Die |
 | `enemy_2133_shdopl` | Idle | 显形时 Born 对应 Start，随后等待 | Die |
+| `enemy_2134_shrshep` | Idle | Attack 12，水弹与水涌共用 | Die |
 | `enemy_2137_shsdgo` | Idle | Attack 20，扑附 Skill_Begin → Skill_Loop → Skill_End | Die |
 | `enemy_2138_shdbjg`、`enemy_2139_shdbj2` | Idle | Attack 10、16，Combat 16 | Die |
 
@@ -25,6 +26,12 @@
 扑附使用 `enemy_shsdgo_skill_01_trap_loop` 和 `enemy_shsdgo_skill_01_trap_loop_hit`。后者由 `Skills/Jump/Channeling._castTargetEffects` 引用。反编译的 `Torappu.Battle.Abilities.ChannelingEffectEmitter.OnCastOnTarget` 调用 `BattleController.CreateEffect`，`OnAttackFinished`、`OnTick` 经停止和清理逻辑调用 `Effect.FinishMe`。回合制中由 [HoundAttachmentPower.AttachVisual 和 AfterRemoved](../BlackFlowSpireCode/Combat/HoundAttachmentPower.cs) 管理每次扑附的独立实例。TrapLoop 保留在猎犬站位，TrapLoopHit 跟随目标的 VfxSpawnPosition。移除扑附状态时同时清理两处特效。
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
+
+### 颂水贤者
+
+[WaterSage](../BlackFlowSpireCode/Enemies/Definitions/WaterSage.cs) 使用 `enemy_2134_shrshep/spine/1` 的骨骼、图集与贴图。`AnimateWater` 在原版 Attack 的第 12 帧经 `AttackCommand.AfterAttackerAnim` 发射水弹，`WithHitVfxNode` 在每个目标处播放命中特效。[水弹资源](../BlackFlowSpire/Animations/Enemies/WaterSage) 来自 `enemy_shrshep_attack_01_start/trail/hit`，选取原版闪光、水滴、溅射等图层与颜色、尺寸曲线，用二维粒子和直线飞行近似原版材质与轨迹。
+
+回合制改编由 `GenerateMoveStateMachine` 和 `AfterAttack` 实现。水弹 7 → 祷告 8 格挡 → 水涌群攻 9。攻击对每个损失生命的目标施加 350 狂躁损伤。每轮首次受攻击整组结算后获得 1 层原生缓冲，格挡也可触发。未使用传送动作或特效。
 
 ### 空植体伪装
 
