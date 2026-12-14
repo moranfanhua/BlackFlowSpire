@@ -18,6 +18,12 @@ public abstract class BlackFlowSpireDisguiseTarget : BlackFlowSpireEnemyModel
         return visuals;
     }
 
+    // The template may be shared. Attach state only to the actual combatant.
+    protected internal virtual Task EnterDisguise(BlackFlowSpireEnemyModel actor) => Task.CompletedTask;
+    protected internal virtual Task LeaveDisguise(BlackFlowSpireEnemyModel actor) => Task.CompletedTask;
+
+    public override Task AfterAddedToRoom() => EnterDisguise(this);
+
     protected internal abstract MonsterMoveStateMachine BuildDisguiseMoves(BlackFlowSpireEnemyModel actor);
 
     protected internal virtual Task UpdateDisguiseMoves(BlackFlowSpireEnemyModel actor, ICombatState combat) => Task.CompletedTask;

@@ -70,6 +70,8 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
     protected override NCreatureVisuals TryCreateCreatureVisuals() =>
         ActiveDisguise?.CreateDisguiseVisuals() ?? base.TryCreateCreatureVisuals();
 
+    public override Task AfterAddedToRoom() => ActiveDisguise?.EnterDisguise(this) ?? Task.CompletedTask;
+
     public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState) =>
         ActiveDisguise?.UpdateDisguiseMoves(this, combatState) ?? Task.CompletedTask;
 
@@ -81,13 +83,13 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
 
     private Task Reveal()
     {
-        if (ActiveDisguise == null || MoveStateMachine?.States.GetValueOrDefault(WaitMoveId) is not MoveState wait)
+        if (ActiveDisguise is not { } disguise || MoveStateMachine?.States.GetValueOrDefault(WaitMoveId) is not MoveState wait)
             return Task.CompletedTask;
 
         // The game calls this only when applying damage changed by this model. Previews only read the modifier.
         _revealed = true;
         SetMoveImmediate(wait, forceTransition: true);
         BlackFlowSpireDisguiseVisuals.Reveal(Creature.GetCreatureNode(), this);
-        return Task.CompletedTask;
+        return disguise.LeaveDisguise(this);
     }
 }

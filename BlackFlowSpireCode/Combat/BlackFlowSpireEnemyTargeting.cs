@@ -24,6 +24,19 @@ internal static class BlackFlowSpireEnemyTargeting
             ? ordered.MinBy(candidate => candidate.Health).Id : ordered[random.Next(ordered.Length)].Id;
     }
 
+    internal static uint[] SelectDistinct(IEnumerable<uint> candidates, int count, StableRandom random)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(count);
+        var ids = candidates.Distinct().Order().ToArray();
+        int take = Math.Min(count, ids.Length);
+        for (int i = 0; i < take; i++)
+        {
+            int selected = i + random.Next(ids.Length - i);
+            (ids[i], ids[selected]) = (ids[selected], ids[i]);
+        }
+        return ids[..take];
+    }
+
     internal static (uint? Left, uint? Right) AdjacentPlayerSeats(IReadOnlyList<uint?> seats, uint targetId)
     {
         for (var index = 0; index < seats.Count; index++)

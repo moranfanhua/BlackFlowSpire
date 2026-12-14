@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using BlackFlowSpire.Enemies;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Stages;
@@ -88,8 +89,11 @@ internal static class BlackFlowSpireBattleWaves
         if (For(combat) is { HasPending: true } progress) progress.FirstDeathRound ??= combat.RoundNumber;
     }
 
+    private static bool Retreats(Creature enemy) =>
+        enemy.IsAlive && enemy.Monster is BlackFlowSpireEnemyModel { RetreatWhenAlone: true };
+
     internal static bool NeedsCheck(ICombatState combat) =>
-        For(combat)?.HasPending == true || combat.Enemies.Any(HollowPlant.IsCivilian);
+        For(combat)?.HasPending == true || combat.Enemies.Any(e => HollowPlant.IsCivilian(e) || Retreats(e));
 
     internal static bool NeedsLayout(ICombatState combat) =>
         Battles.TryGetValue(combat, out var progress) && progress.IsSpawning &&
@@ -119,12 +123,13 @@ internal static class BlackFlowSpireBattleWaves
         if (progress == null || progress.NextWave == progress.Waves.Count && progress.Spawns.Count == 0)
         {
             var living = combat.Enemies.Where(e => e.IsAlive).ToArray();
-            if (living.Length > 0 && living.All(HollowPlant.IsCivilian))
+            if (living.Length > 0 && living.All(e => HollowPlant.IsCivilian(e) || Retreats(e)))
             {
-                foreach (var civilian in living)
+                foreach (var enemy in living)
                 {
-                    await CreatureCmd.Escape(civilian);
-                    BlackFlowSpireCombatHealthRuntime.RecordCivilianEscape(combat);
+                    bool civilian = HollowPlant.IsCivilian(enemy);
+                    await CreatureCmd.Escape(enemy);
+                    if (civilian) BlackFlowSpireCombatHealthRuntime.RecordCivilianEscape(combat);
                 }
                 return CanSpawn() && await manager.CheckWinCondition();
             }
@@ -168,7 +173,7 @@ internal static class BlackFlowSpireBattleWaves
 
     private static bool TryQueueNextWave(CombatState combat, Progress progress)
     {
-        var battlefieldClear = !progress.NativeBlocksClear && !combat.Enemies.Any(enemy => enemy.IsAlive && enemy.IsPrimaryEnemy);
+        var battlefieldClear = !progress.NativeBlocksClear && !combat.Enemies.Any(enemy => enemy.IsAlive && enemy.IsPrimaryEnemy && !Retreats(enemy));
         if (progress.NextWave >= progress.Waves.Count)
         {
             if (!battlefieldClear || progress.HoundsRemaining == 0) return false;

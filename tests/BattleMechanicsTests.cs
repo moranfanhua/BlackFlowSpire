@@ -9,6 +9,17 @@ namespace BlackFlowSpire.Tests;
 public sealed class BattleMechanicsTests
 {
     [Fact]
+    public void SimultaneousTargetsAreDistinctStableAndBoundedByTeamSize()
+    {
+        uint[] Pick(params uint[] ids) => BlackFlowSpireEnemyTargeting.SelectDistinct(ids, 2, new("test", 0, "sweep"));
+        Assert.Empty(Pick());
+        Assert.Equal(new uint[] { 7 }, Pick(7, 7));
+        var pair = Pick(9, 1, 4);
+        Assert.Equal(2, pair.Distinct().Count());
+        Assert.Equal(pair, Pick(4, 9, 1));
+    }
+
+    [Fact]
     public void WaveSnapshotPreservesTriggerAndSpawnOrderAcrossPeers()
     {
         var map = MapFixture.Create();

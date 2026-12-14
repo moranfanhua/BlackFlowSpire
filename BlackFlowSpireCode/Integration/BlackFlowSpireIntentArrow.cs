@@ -22,8 +22,8 @@ internal static class BlackFlowSpireIntentPatch
         for (var i = 0; i < move.Intents.Count; i++)
             Bind(container.GetChild<NIntent>(i), move.Intents[i] as ILockedIntent, i);
 
-        if (move is not BlackFlowSpireSingleTargetAttack attack) return;
-        foreach (var preview in attack.SplashPreviews())
+        if (move is not BlackFlowSpireTargetedAttack attack) return;
+        foreach (var preview in attack.ExtraPreviews())
         {
             var index = container.GetChildCount();
             var icon = NIntent.Create(__instance.GetHashCode() * 0.01f + index * 0.3f);
@@ -39,7 +39,7 @@ internal static class BlackFlowSpireIntentPatch
         var arrow = holder.GetNodeOrNull<BlackFlowSpireIntentArrow>("BfsIntentArrow");
         if (arrow != null)
         {
-            if (arrow.Intent.IsSplash) icon.Show();
+            if (arrow.Intent.IsExtraPreview) icon.Show();
             holder.RemoveChild(arrow);
             arrow.QueueFree();
         }
@@ -77,7 +77,7 @@ internal partial class BlackFlowSpireIntentArrow : Node2D
 
     public override void _Process(double delta)
     {
-        if (Intent.IsSplash) Icon.Visible = _locked != null;
+        if (Intent.IsExtraPreview) Icon.Visible = _locked != null;
         if (!GodotObject.IsInstanceValid(_target) || _target!.Entity != _locked || !_target.IsInsideTree())
             _target = _locked == null ? null : NCombatRoom.Instance?.GetCreatureNode(_locked);
         Visible = _target is { Visible: true } && _target.IsVisibleInTree();

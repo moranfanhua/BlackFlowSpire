@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace BlackFlowSpire.Enemies;
@@ -14,6 +15,7 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
     /// <summary>The enemy ID in the source blackflow data. Formations use the model's own <c>Id</c>.</summary>
     public abstract string SourceEnemyId { get; }
 
+    internal virtual bool RetreatWhenAlone => false;
     internal virtual string PrefabKey => SourceEnemyId;
     protected override string VisualsPath => EnemyBody.AtlasPath(PrefabKey);
     protected override NCreatureVisuals TryCreateCreatureVisuals() => EnemyVisuals.Create(PrefabKey);
@@ -22,13 +24,19 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
     /// <summary>Creates an attack that announces and keeps one target for all its hits.</summary>
     protected internal MoveState SingleTargetAttack(string moveId, Func<decimal> damage,
         BlackFlowSpireEnemyTargetRule rule = BlackFlowSpireEnemyTargetRule.RandomPlayer, int hits = 1,
+        Action<AttackCommand>? presentation = null, params AbstractIntent[] additionalIntents) =>
+        new BlackFlowSpireTargetedAttack(this, moveId, damage, rule, hits, presentation, additionalIntents: additionalIntents);
+
+    /// <summary>Locks up to count distinct targets for a single simultaneous attack.</summary>
+    protected internal MoveState MultiTargetAttack(string moveId, Func<decimal> damage, int count,
         Action<AttackCommand>? presentation = null) =>
-        new BlackFlowSpireSingleTargetAttack(this, moveId, damage, rule, hits, presentation);
+        new BlackFlowSpireTargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1,
+            presentation, targetCount: count);
 
     /// <summary>Locks a player and the occupied team seats immediately next to them.</summary>
     protected internal MoveState AdjacentSplashAttack(string moveId, Func<decimal> damage, Func<decimal> splashDamage,
         Action<AttackCommand>? presentation = null) =>
-        new BlackFlowSpireSingleTargetAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, presentation, splashDamage);
+        new BlackFlowSpireTargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, presentation, splashDamage);
 
     /// <summary>Releases waves waiting for this event at the next native combat checkpoint.</summary>
     protected void SignalBattleWave(string signal) => BlackFlowSpireBattleWaves.Signal(CombatState, signal);

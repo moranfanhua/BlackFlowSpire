@@ -25,7 +25,7 @@
 
 猎犬 proto 使用 `enemies/enemy_2137_shsdgo/prefab.json` 和同目录 `spine/1`。原骨骼 Attack 在第 20 帧触发 OnAttack。原版 Skill_Loop 的 300 帧本体均为空。[HoundProto.Pounce](../BlackFlowSpireCode/Enemies/Definitions/HoundProto.cs) 在扑附和连咬期间隐藏犬身，保留原地红眼、选中框、意图与血条。脱落或连咬结束播放 Skill_End。
 
-扑附使用 `enemy_shsdgo_skill_01_trap_loop` 和 `enemy_shsdgo_skill_01_trap_loop_hit`。后者由 `Skills/Jump/Channeling._castTargetEffects` 引用。反编译的 `Torappu.Battle.Abilities.ChannelingEffectEmitter.OnCastOnTarget` 调用 `BattleController.CreateEffect`，`OnAttackFinished`、`OnTick` 经停止和清理逻辑调用 `Effect.FinishMe`。回合制中由 [HoundAttachmentPower.AttachVisual 和 AfterRemoved](../BlackFlowSpireCode/Combat/HoundAttachmentPower.cs) 管理每次扑附的独立实例。TrapLoop 保留在猎犬站位，TrapLoopHit 跟随目标的 VfxSpawnPosition。移除扑附状态时同时清理两处特效。
+扑附使用 `enemy_shsdgo_skill_01_trap_loop` 和 `enemy_shsdgo_skill_01_trap_loop_hit`。后者由 `Skills/Jump/Channeling._castTargetEffects` 引用。反编译的 `Torappu.Battle.Abilities.ChannelingEffectEmitter.OnCastOnTarget` 调用 `BattleController.CreateEffect`，`OnAttackFinished`、`OnTick` 经停止和清理逻辑调用 `Effect.FinishMe`。回合制中由 [HoundAttachmentPower.AttachVisual 和 AfterRemoved](../BlackFlowSpireCode/Powers/HoundAttachmentPower.cs) 管理每次扑附的独立实例。TrapLoop 保留在猎犬站位，TrapLoopHit 跟随目标的 VfxSpawnPosition。移除扑附状态时同时清理两处特效。
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
@@ -33,7 +33,7 @@
 
 [乌萨斯裂兽](../BlackFlowSpireCode/Enemies/Definitions/UrsusBeast.cs) 使用 `enemy_1108_uterer/spine/1`，合并独立透明通道。[异质源石虫](../BlackFlowSpireCode/Enemies/Definitions/HeterogeneousSlug.cs) 使用 `enemy_10126_rkbomb/spine/1`。按预制体 `Modes/Default/Body/Combat` 与 `Modes/M1/Body/Combat` 的攻击动作、`M1Start` 的 Trans 配置，A 组作为默认动作，B 组保留前缀。[EnemyBody.SetForm](../BlackFlowSpireCode/Enemies/EnemyBody.cs) 切换动作前缀，转换结束返回新形态待机，死亡停在对应形态末帧。两形态共用初始选取框。保留 `BreakShell` 供后续机制调用，玩家攻击不会破壳。
 
-[粒子场景](../BlackFlowSpire/Animations/Enemies/HeterogeneousSlug) 取自 `enemy_rkbomb_attack_start_01`、`attack_hit_01`、`hit_03`、`birth_01`，分别用于起手、命中、反击与形态转换。原贴图、颜色与尺寸曲线通过 Godot 二维粒子近似播放。[外壳](../BlackFlowSpireCode/Combat/HeterogeneousShellPower.cs) 沿用 Shield.damage_resistance 的 50% 攻击减伤，反击在 `AfterAttack` 按整次攻击结算，使用可格挡的 2 点非攻击伤害。[嘲讽](../BlackFlowSpireCode/Combat/TauntedPower.cs) 按来源分实例，通过尖塔 `CardModel.IsValidTarget` 限制受影响玩家的单体攻击牌。每只带壳虫每轮独立判定 20%，多来源同时生效时任选一个有效来源。
+[粒子场景](../BlackFlowSpire/Animations/Enemies/HeterogeneousSlug) 取自 `enemy_rkbomb_attack_start_01`、`attack_hit_01`、`hit_03`、`birth_01`，分别用于起手、命中、反击与形态转换。原贴图、颜色与尺寸曲线通过 Godot 二维粒子近似播放。[外壳](../BlackFlowSpireCode/Powers/HeterogeneousShellPower.cs) 沿用 Shield.damage_resistance 的 50% 攻击减伤，反击在 `AfterAttack` 按整次攻击结算，使用可格挡的 2 点非攻击伤害。[嘲讽](../BlackFlowSpireCode/Powers/TauntedPower.cs) 按来源分实例，通过尖塔 `CardModel.IsValidTarget` 限制受影响玩家的单体攻击牌。每只带壳虫每轮独立判定 20%，多来源同时生效时任选一个有效来源。
 
 ### 颂水贤者
 

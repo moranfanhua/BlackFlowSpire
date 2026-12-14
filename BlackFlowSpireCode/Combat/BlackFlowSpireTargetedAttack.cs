@@ -24,22 +24,25 @@ internal interface ILockedIntent
 {
     Creature? LockedTarget { get; }
     bool IsSplash => false;
+    bool IsExtraPreview => false;
 }
 
-internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
+internal sealed class BlackFlowSpireTargetedAttack : MoveState
 {
     private readonly TargetedIntent _intent;
 
-    internal BlackFlowSpireSingleTargetAttack(BlackFlowSpireEnemyModel monster, string id, Func<decimal> damage,
+    internal BlackFlowSpireTargetedAttack(BlackFlowSpireEnemyModel monster, string id, Func<decimal> damage,
         BlackFlowSpireEnemyTargetRule rule, int hits, Action<AttackCommand>? presentation, Func<decimal>? splashDamage = null,
-        Func<uint?>? fixedTarget = null)
-        : this(id, new TargetedIntent(monster, id, damage, rule, hits, presentation, splashDamage, fixedTarget))
+        Func<uint?>? fixedTarget = null, int targetCount = 1, params AbstractIntent[] additionalIntents)
+        : this(id, new TargetedIntent(monster, id, damage, rule, hits, presentation, splashDamage, fixedTarget, targetCount), additionalIntents)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(hits);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(targetCount);
         if (!Enum.IsDefined(rule)) throw new ArgumentOutOfRangeException(nameof(rule));
     }
 
-    private BlackFlowSpireSingleTargetAttack(string id, TargetedIntent intent) : base(id, intent.Execute, intent) => _intent = intent;
+    private BlackFlowSpireTargetedAttack(string id, TargetedIntent intent, AbstractIntent[] additionalIntents)
+        : base(id, intent.Execute, [intent, .. additionalIntents]) => _intent = intent;
 
     // Forced moves enter here before the native intent refresh. The initial move is also prepared after RollMove.
     public override void OnEnterState() => Prepare();
@@ -52,7 +55,7 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
 
     internal void Prepare() => _intent.Prepare();
 
-    internal IEnumerable<AbstractIntent> SplashPreviews() => _intent.SplashPreviews();
+    internal IEnumerable<AbstractIntent> ExtraPreviews() => _intent.ExtraPreviews();
 
     private sealed class TargetedIntent : AttackIntent, ILockedIntent
     {
@@ -62,6 +65,8 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
         private readonly Action<AttackCommand>? _presentation;
         private readonly Func<decimal>? _splashDamage;
         private readonly Func<uint?>? _fixedTarget;
+        private readonly int _targetCount;
+        private uint[] _lockedGroup = [];
         private uint? _lockedId;
         private (uint? Left, uint? Right) _lockedNeighbors;
         private bool _hasPrepared;
@@ -69,7 +74,7 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
 
         internal TargetedIntent(BlackFlowSpireEnemyModel monster, string moveId, Func<decimal> damage,
             BlackFlowSpireEnemyTargetRule rule, int hits, Action<AttackCommand>? presentation, Func<decimal>? splashDamage,
-            Func<uint?>? fixedTarget)
+            Func<uint?>? fixedTarget, int targetCount)
         {
             _monster = monster;
             _moveId = moveId;
@@ -77,6 +82,7 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
             _presentation = presentation;
             _splashDamage = splashDamage;
             _fixedTarget = fixedTarget;
+            _targetCount = targetCount;
             DamageCalc = damage;
             Repeats = hits;
         }
@@ -87,6 +93,7 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
         {
             _hasPrepared = false;
             _lockedId = null;
+            _lockedGroup = [];
             _lockedNeighbors = default;
         }
 
@@ -106,6 +113,13 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
             var stream = FormattableString.Invariant($"enemy-target/{attackerId}/{_moveId}/{_lockNumber++}");
             var random = new StableRandom(FormattableString.Invariant($"{seed}"), combat.RunState.CurrentActIndex, stream);
             var candidates = BlackFlowSpireEnemyTargeting.IncludesSummons(_rule) ? combat.Allies : combat.PlayerCreatures;
+            if (_targetCount > 1)
+            {
+                _lockedGroup = BlackFlowSpireEnemyTargeting.SelectDistinct(candidates
+                    .Where(c => c.IsHittable && c.CombatId.HasValue).Select(c => c.CombatId!.Value), _targetCount, random);
+                if (_lockedGroup.Length > 0) _lockedId = _lockedGroup[0];
+                return;
+            }
             _lockedId = BlackFlowSpireEnemyTargeting.Select(candidates.Where(candidate => candidate.IsHittable)
                 .Concat(combat.Enemies.Where(HollowPlant.IsCivilian)).Where(candidate => candidate.CombatId.HasValue)
                 .Select(candidate => (candidate.CombatId!.Value, candidate.CurrentHp)), _rule, random);
@@ -123,19 +137,22 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
 
         public Creature? LockedTarget => Resolve(_monster.Creature);
 
-        internal IEnumerable<AbstractIntent> SplashPreviews()
+        internal IEnumerable<AbstractIntent> ExtraPreviews()
         {
+            foreach (var id in _lockedGroup.Skip(1))
+                yield return new ExtraPreview(this, id, DamageCalc!);
             if (_splashDamage == null || LockedTarget == null) yield break;
             foreach (var neighbor in ResolveNeighbors(_monster.Creature))
-                yield return new SplashPreview(this, neighbor.CombatId, _splashDamage);
+                yield return new ExtraPreview(this, neighbor.CombatId, _splashDamage);
         }
 
         // Only the UI gets these extra icons. Combat hooks still see one attack.
-        private sealed class SplashPreview(TargetedIntent primary, uint? id, Func<decimal> damage)
+        private sealed class ExtraPreview(TargetedIntent primary, uint? id, Func<decimal> damage)
             : SingleAttackIntent(damage), ILockedIntent
         {
-            public bool IsSplash => true;
-            public Creature? LockedTarget => primary.LockedTarget == null ? null : Resolve(primary._monster.Creature, id);
+            public bool IsExtraPreview => true;
+            public bool IsSplash => primary._splashDamage != null;
+            public Creature? LockedTarget => IsSplash && primary.LockedTarget == null ? null : Resolve(primary._monster.Creature, id);
 
             public override int GetTotalDamage(IEnumerable<Creature> targets, Creature owner) =>
                 LockedTarget is { } target ? DamageAgainst(owner, target, DamageCalc!()) : 0;
@@ -144,7 +161,7 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
             {
                 if (LockedTarget is not { } target)
                     return BlackFlowSpireLocalization.CreateLocString("UI.TARGETED_ATTACK.lost");
-                var text = BlackFlowSpireLocalization.CreateLocString("UI.TARGETED_ATTACK.splash_preview");
+                var text = BlackFlowSpireLocalization.CreateLocString(IsSplash ? "UI.TARGETED_ATTACK.splash_preview" : "UI.TARGETED_ATTACK.single");
                 text.Add("Target", target.Name);
                 text.Add("Damage", GetTotalDamage(targets, owner));
                 return text;
@@ -164,6 +181,16 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
         internal async Task Execute(IReadOnlyList<Creature> _)
         {
             Prepare();
+            if (_targetCount > 1)
+            {
+                var victims = _lockedGroup.Select(id => Resolve(_monster.Creature, id)).OfType<Creature>().ToArray();
+                if (victims.Length == 0) return;
+                var groupAttack = DamageCmd.Attack(DamageCalc!()).FromMonster(_monster);
+                BlackFlowSpireAttackTargetsPatch.LockedGroups.Set(groupAttack, victims);
+                _presentation?.Invoke(groupAttack);
+                await groupAttack.Execute(null);
+                return;
+            }
             var target = Resolve(_monster.Creature);
             if (target == null) return;
             var attack = DamageCmd.Attack(DamageCalc!()).WithHitCount(Repeats);
@@ -233,10 +260,17 @@ internal sealed class BlackFlowSpireSingleTargetAttack : MoveState
 }
 
 [HarmonyPatch(typeof(AttackCommand), "GetPossibleTargets")]
-internal static class BlackFlowSpireCivilianTargetsPatch
+internal static class BlackFlowSpireAttackTargetsPatch
 {
+    internal static readonly AttachedState<AttackCommand, Creature[]> LockedGroups = new();
+
     private static void Postfix(AttackCommand __instance, ref IReadOnlyList<Creature> __result)
     {
+        if (LockedGroups.TryGetValue(__instance, out var group))
+        {
+            __result = group;
+            return;
+        }
         if (!__instance.IsMultiTargeted || __instance.Attacker?.CombatState is not { } combat ||
             !combat.Enemies.Any(HollowPlant.IsCivilian)) return;
         __result = __instance.Attacker.Side == CombatSide.Enemy
@@ -250,7 +284,7 @@ internal static class BlackFlowSpirePrepareTargetedMovePatch
 {
     private static void Postfix(MonsterModel __instance)
     {
-        if (__instance.NextMove is BlackFlowSpireSingleTargetAttack move) move.Prepare();
+        if (__instance.NextMove is BlackFlowSpireTargetedAttack move) move.Prepare();
     }
 }
 

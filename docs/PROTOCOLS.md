@@ -159,9 +159,13 @@
 - 所有空植体共用 `HollowPlant`。开场和增援调用 `HollowPlant.DisguisedAs<MortarGunner>(slot)`，将目标写入 `DisguiseMonsterId`。不同原始 ID 只作为关卡别名，按本关 `summon.enemy_key` 指定目标，缺少目标时报错。若本关随机选择伪装对象，在 `BuildFormation` 或 `BuildWaves` 中用关卡种子确定目标并写入快照。
 - 可供伪装的敌人继承 `BlackFlowSpireDisguiseTarget`，用 `BuildDisguiseMoves(actor)` 为传入的作战单位构建每场战斗独立的行动和意图。行动中的攻击、锁定和状态都归到 `actor`。空植体使用所选目标的外观，并在第一次即将损失生命时吸收该次伤害和切换到本体待机。
 
+- `MultiTargetAttack(moveId, damage, count)` 在意图生成时锁定最多 count 个不同的存活玩家。每名玩家独立显示实线箭头和伤害，同一条攻击命令结算所有目标。失效的目标留空，不重选。
+- 将 Power 及其抽象类放在 `BlackFlowSpireCode/Powers/`。可伪装单位通过 `EnterDisguise(actor)` 初始化实际作战单位的能力，`LeaveDisguise(actor)` 在揭露时移除。待命能力继承 `BlackFlowSpireStandbyPower`，指定唤醒后的招式 ID。调用 `Wake()` 会立刻切换意图，直接移除待命则不会唤醒。
+- 仅作支援的敌人可覆盖 `RetreatWhenAlone`。其他战斗单位清空且没有后续关卡增援时，支援单位自动撤走，不消耗目标生命。
+
 ### 元素损伤与爆发
 
-[元素损伤基类](../BlackFlowSpireCode/Abstract/BlackFlowSpireElementalInjuryPower.cs)采用两个 Power。继承 `BlackFlowSpireElementalInjuryPower` 的计数器分别累计，继承 `BlackFlowSpireElementalBurstPower` 的爆发效果负责共享冷却。两个具体类都标注 `[RegisterPower]`。在伤害结算处传入当前选择上下文、实际目标和非负整数损伤量。例如一次造成 250 点狂躁损伤可调用
+[元素损伤基类](../BlackFlowSpireCode/Powers/BlackFlowSpireElementalInjuryPower.cs)采用两个 Power。继承 `BlackFlowSpireElementalInjuryPower` 的计数器分别累计，继承 `BlackFlowSpireElementalBurstPower` 的爆发效果负责共享冷却。两个具体类都标注 `[RegisterPower]`。在伤害结算处传入当前选择上下文、实际目标和非负整数损伤量。例如一次造成 250 点狂躁损伤可调用
 
 ```csharp
 await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, target, 250, attacker);
@@ -170,7 +174,7 @@ await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, ta
 - 单位默认阈值为 1000，首领房的主敌人为 2000。特殊阈值可覆写 `Threshold`。既支持首次直接爆发，也支持叠层后达到阈值。不同来源共用同一个目标的同种计数器。
 - 对照原作 `EPController.OnElementBreak`、`_CreateBrokenBuff`、`_StartEPRecovery` 和 `OnTick`。达到阈值时由 `StartBurst` 施加爆发 Power，随后清空所有元素，包括溢出部分。冷却期间不再累计，结束后各元素从零开始。原版规则见 [PRTS 元素](https://prts.wiki/w/元素)。
 - 爆发层数表示剩余自身回合。`TickBurst` 在持有者回合结束时执行，然后基类扣除一层。需要即时伤害的元素可在爆发 Power 的 `AfterApplied` 处理。损伤是减益，爆发作为增益登记，避免神器重复抵消。
-- [狂躁](../BlackFlowSpireCode/Combat/RampageInjuryPower.cs)将 15 秒换算为 3 个自身回合，未修改团队攻速。玩家个人能量上限提高 1，回合末基础伤害为 2，每张攻击牌提高 1，跨回合保留，上限 12。多段与同一次出牌的重复打出只计一次。怪物自身每段攻击加 2，回合末基础伤害依次为 7、16、25。双方反噬均使用无来源的 `Unblockable | Unpowered`，仍走尖塔伤害钩子。
+- [狂躁](../BlackFlowSpireCode/Powers/RampageInjuryPower.cs)将 15 秒换算为 3 个自身回合，未修改团队攻速。玩家个人能量上限提高 1，回合末基础伤害为 2，每张攻击牌提高 1，跨回合保留，上限 12。多段与同一次出牌的重复打出只计一次。怪物自身每段攻击加 2，回合末基础伤害依次为 7、16、25。双方反噬均使用无来源的 `Unblockable | Unpowered`，仍走尖塔伤害钩子。
 - 测试可用 `power BLACK_FLOW_SPIRE_POWER_RAMPAGE_INJURY_POWER 1000 0` 给战斗列表第 0 个单位施加 1000 点损伤。末位为单位索引。
 
 ---
