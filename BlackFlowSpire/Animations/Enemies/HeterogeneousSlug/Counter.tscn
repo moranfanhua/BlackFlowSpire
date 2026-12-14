@@ -1,0 +1,99 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HeterogeneousSlug/star_06.png" id="star_06"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HeterogeneousSlug/trail_08.png" id="trail_08"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HeterogeneousSlug/star_02.png" id="star_02"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HeterogeneousSlug/ray_26.png" id="ray_26"]
+
+[sub_resource type="Gradient" id="burst_03"]
+offsets = PackedFloat32Array(0, 0.22353, 0.24353, 0.5353, 0.58529, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.90551, 0.97263, 1, 0.522, 0.89706, 0.97018, 1, 0.522, 0.4566, 0.17567, 0.33651, 0.522, 0.38113, 0.039551, 0.22284, 0.46585, 0.38113, 0.039551, 0.22284, 0)
+
+[sub_resource type="Curve" id="Size_burst_03"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.5285), 0.0, 0.0, 0, 0, Vector2(0.25, 0.72362), 0.0, 0.0, 0, 0, Vector2(0.375, 0.84279), 0.0, 0.0, 0, 0, Vector2(0.5, 0.92161), 0.0, 0.0, 0, 0, Vector2(0.625, 0.96841), 0.0, 0.0, 0, 0, Vector2(0.75, 0.99151), 0.0, 0.0, 0, 0, Vector2(0.875, 0.99927), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="lizi"]
+offsets = PackedFloat32Array(0, 0.067643, 0.35177, 0.72589, 0.77647, 1)
+colors = PackedColorArray(0.49265, 0.49265, 0.49265, 0, 0.45228, 0.45495, 0.48192, 0.509, 0.28273, 0.29661, 0.43688, 0.509, 0.11712, 0, 0.034529, 0.509, 0.12947, 0, 0.036436, 0.509, 0.18405, 0, 0.04486, 0)
+
+[sub_resource type="Curve" id="Size_lizi"]
+max_value = 2.0
+_data = [Vector2(0.0, 1.25), 0.0, 0.0, 0, 0, Vector2(0.125, 1.0938), 0.0, 0.0, 0, 0, Vector2(0.25, 0.9375), 0.0, 0.0, 0, 0, Vector2(0.375, 0.78125), 0.0, 0.0, 0, 0, Vector2(0.5, 0.625), 0.0, 0.0, 0, 0, Vector2(0.625, 0.46875), 0.0, 0.0, 0, 0, Vector2(0.75, 0.3125), 0.0, 0.0, 0, 0, Vector2(0.875, 0.15625), 0.0, 0.0, 0, 0, Vector2(1.0, 0), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="dark"]
+offsets = PackedFloat32Array(0, 0.23235, 1)
+colors = PackedColorArray(0.084893, 0.069427, 0.18491, 0, 0.084893, 0.069427, 0.18491, 0.28329, 0.084893, 0.069427, 0.18491, 0)
+
+[sub_resource type="Gradient" id="circle_04"]
+offsets = PackedFloat32Array(0, 0.2853, 0.28824, 0.3706, 0.37942, 1)
+colors = PackedColorArray(0.38113, 0.38113, 0.38113, 0, 0.38113, 0.38113, 0.38113, 0.23746, 0.37465, 0.37166, 0.37256, 0.23991, 0.19343, 0.10684, 0.13277, 0.17633, 0.17403, 0.078476, 0.10709, 0.17386, 0.034377, -1.0579e-17, 0.016166, 0)
+
+[sub_resource type="Curve" id="Size_circle_04"]
+max_value = 2.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.7393), 0.0, 0.0, 0, 0, Vector2(0.25, 0.96372), 0.0, 0.0, 0, 0, Vector2(0.375, 1.1294), 0.0, 0.0, 0, 0, Vector2(0.5, 1.264), 0.0, 0.0, 0, 0, Vector2(0.625, 1.3679), 0.0, 0.0, 0, 0, Vector2(0.75, 1.4416), 0.0, 0.0, 0, 0, Vector2(0.875, 1.4855), 0.0, 0.0, 0, 0, Vector2(1.0, 1.5), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Counter" type="Node2D"]
+
+[node name="burst_03" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_06")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_burst_03")
+scale_amount_min = 1.1953
+scale_amount_max = 1.1953
+color_ramp = SubResource("burst_03")
+
+[node name="lizi" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 3
+lifetime = 0.15
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("trail_08")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_lizi")
+direction = Vector2(0, -1)
+spread = 160.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.35156
+scale_amount_max = 0.35156
+color_ramp = SubResource("lizi")
+
+[node name="dark" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_min = 1.4062
+scale_amount_max = 1.4062
+color_ramp = SubResource("dark")
+
+[node name="circle_04" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("ray_26")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_circle_04")
+scale_amount_min = 0.42188
+scale_amount_max = 0.42188
+color_ramp = SubResource("circle_04")

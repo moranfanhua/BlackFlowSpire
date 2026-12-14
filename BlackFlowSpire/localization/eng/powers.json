@@ -1,4 +1,8 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.HETEROGENEOUS_SHELL.title": "Heterogeneous Shell",
+  "BLACK_FLOW_SPIRE.POWERS.HETEROGENEOUS_SHELL.description": "Takes 50% less attack damage. After each attack received, deals 2 blockable damage to the attacker. At the start of each round, has a 20% chance to taunt a random player.",
+  "BLACK_FLOW_SPIRE.POWERS.TAUNTED.title": "Taunted",
+  "BLACK_FLOW_SPIRE.POWERS.TAUNTED.description": "This turn, single-target Attack cards can only target enemies taunting you.",
   "BLACK_FLOW_SPIRE.POWERS.HOUND_BLIND.title": "Reduced Accuracy",
   "BLACK_FLOW_SPIRE.POWERS.HOUND_BLIND.description": "Hounds attached: {Amount}. Each attack hit has a 20% chance to land. The penalty does not stack and ends when all hounds detach.",
   "BLACK_FLOW_SPIRE.POWERS.HOUND_ATTACHMENT.title": "Latched",

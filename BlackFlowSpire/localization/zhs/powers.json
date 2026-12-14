@@ -1,4 +1,8 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.HETEROGENEOUS_SHELL.title": "异质外壳",
+  "BLACK_FLOW_SPIRE.POWERS.HETEROGENEOUS_SHELL.description": "受到的攻击伤害降低 50%。每次受到攻击后，对攻击者造成 2 点可格挡伤害。每轮开始时有 20% 的概率嘲讽一名随机玩家。",
+  "BLACK_FLOW_SPIRE.POWERS.TAUNTED.title": "嘲讽",
+  "BLACK_FLOW_SPIRE.POWERS.TAUNTED.description": "本回合，单体攻击牌只能选择嘲讽你的敌人。",
   "BLACK_FLOW_SPIRE.POWERS.HOUND_BLIND.title": "命中率下降",
   "BLACK_FLOW_SPIRE.POWERS.HOUND_BLIND.description": "有 {Amount} 只猎犬扑附。每段攻击只有 20% 的概率命中。降幅不叠加，所有猎犬脱落后恢复。",
   "BLACK_FLOW_SPIRE.POWERS.HOUND_ATTACHMENT.title": "扑附",
