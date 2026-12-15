@@ -52,6 +52,7 @@ public sealed class RepairAssistant : BlackFlowSpireEnemyModel
         service.AddState(repair, () => Terminal != null);
         service.AddState(guard, () => true);
         repair.FollowUpState = guard.FollowUpState = crash;
+        crash.FollowUpState = crash;
         return new MonsterMoveStateMachine([search, service, repair, guard, crash], search);
     }
 
