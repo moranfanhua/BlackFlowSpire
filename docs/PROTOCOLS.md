@@ -184,6 +184,14 @@
 - 战场环境继承 `BlackFlowSpireBattleEnvironment`，放入 `BattleEnvironments/Definitions/`。通过 `BlackFlowSpireBattleEnvironments.Apply<T>(combat)` 按战斗和类型创建或刷新。持续时间按完整敌方回合计算，敌方行动中首次生效或刷新时不扣当轮。重复调用 `Show` 应复用已有节点，`Hide` 负责清理悬停提示和表现。
 - `EnemyAttackMultiplier` 在尖塔 `Hook.ModifyDamageInternal` 的乘算阶段作用于敌方攻击，意图预览和实际结算共用此倍率。
 
+### 战场装置
+
+在 `BattleDevices/Definitions/` 下为每种装置实现一个 `BlackFlowSpireBattleDevice` 子类，提供无参构造函数和唯一的 `Id`。关卡版本的 `BuildDevices(seed)` 返回有序槽位，关卡生成时将参数冻结到快照的 `Devices` 中。生成和读档时均检查装置与计量条 ID 是否已注册。
+
+槽位的 `X`、`Y` 为战斗场景归一化坐标，取值范围为 [0, 1]。`FirstRound` 从 1 起算，`Interval` 至少为 1，`Damage` 不能为负。
+
+`Hook.BeforeCombatStart` 为每个槽位单独创建实例。敌方回合结束时，`Hook.AfterSideTurnEnd` 按槽位顺序调用 `Activate`，同轮不会重复发动。`BuildVisual` 和 `UpdatePreview` 只负责表现，无场景时也必须能结算。装置不占敌方站位，不参与胜负判定。战斗结束或失败时释放节点。
+
 ### 战场共享计量条
 
 在 `BattleGauges/Definitions/` 下继承 `BlackFlowSpireBattleGauge`，提供唯一 ID、来源、容量、持续回合和显示逻辑。框架反射注册定义，按战斗隔离实例。视图只负责表现，未创建视图时数值仍正常结算。
@@ -231,9 +239,3 @@ await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, ta
    - `blackflowspire_hope +10`
    - `blackflowspire_reveal` / `blackflowspire_free_move on`
 4. **本地化核对**：确认 `BlackFlowSpire/localization/zhs/` 与 `eng/` 下新增或修改的键名一致、JSON 格式合法。
-
-## 战场装置
-
-在 BattleDevices/Definitions 下为每种装置实现一个 BlackFlowSpireBattleDevice 子类，提供无参构造函数和唯一 Id。关卡版本的 BuildDevices(seed) 返回有序槽位，关卡生成时将参数冻结到 Devices。X、Y 为战斗场景归一化坐标。FirstRound 从 1 起算，Interval 至少为 1。
-
-Hook.BeforeCombatStart 为每个槽位单独创建实例。敌方 Hook.AfterSideTurnEnd 按槽位顺序调用 Activate，同轮不会重复发动。BuildVisual 和 UpdatePreview 只负责表现，无场景时也必须能结算。装置不占敌方站位，不参与胜负判定。战斗结束或失败时释放节点。
