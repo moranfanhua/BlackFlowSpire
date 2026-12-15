@@ -231,7 +231,7 @@ await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, ta
 ### 6.1 联机同步约定
 
 - 所有会修改共享状态（地图、行动力、源石锭/金币、零件、藏品、事件进度、理想域状态）的操作，均须经由房主/当前操作员执行并通过 RitsuLib 存档槽与联机动作同步（参考 `Multiplayer/TeamSync.cs` 与 `Persistence/BlackFlowSpireGenerationService.cs`）。
-- 战斗中涉及随机数或金币变动时，遵循项目现有的 `StableRandom` / `run.Rng` 与 `BlackFlowSpireTeam.RecordGold` 约定，避免客机与房主状态分叉。
+- 战斗中涉及随机数或金币变动时，遵循项目现有的 `StableRandom` / `run.Rng` 与 `TeamSync.RecordGold` 约定，避免客机与房主状态分叉。
 
 ### 6.2 UI 与资源约定
 
