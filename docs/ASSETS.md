@@ -32,6 +32,14 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 内测版自助出餐终端、迷茫的修理小助手与转译基底·α
+
+三者均使用战斗预制体关联的 `spine/1` 图集与网格，按 30 帧每秒采样到 [Enemies](../BlackFlowSpire/Animations/Enemies)。以下帧号来自 Spine 事件，回合节奏与数值为尖塔化设计。
+
+- [内测版自助出餐终端](../BlackFlowSpireCode/Enemies/Definitions/MealTerminal.cs) 对应 `enemy_10077_mpbarr`。原版数据库技能 `Spawn` 的 `enemy_key` 指向 `enemy_10073_mpcar`。在 `Skill` 第 27 帧调用尖塔 `CreatureCmd.Add<RepairAssistant>`，每次召唤一台，不检查在场数和累计次数。随后自护 8，再在 `Attack` 第 20 帧发动群攻 6，循环执行。
+- [迷茫的修理小助手](../BlackFlowSpireCode/Enemies/Definitions/RepairAssistant.cs) 对应 `enemy_10073_mpcar`。首动寻路，次动修复缺失生命最多的存活终端 6 点，同值按战斗 ID 排序。没有终端则自护 4。修复和冲撞使用 `Attack` 第 14 帧，冲撞 6 在 `AfterAttack` 中报废，完全格挡也会报废。
+- [转译基底·α](../BlackFlowSpireCode/Enemies/Definitions/TranslationBaseAlpha.cs) 对应 `enemy_10081_mpplai`。按预制体 `ChangeToB/C/D` 选取 `A_Die_B/C/D` 切换动画。初始形态没有独立死亡动作，使用 `A_Die_C`。在 `AfterDamageReceived` 分开累计实际造成生命损失的攻击与非攻击段数，先达到 4 段的一类立即决定形态。B 形态连击 4×2，D 形态群攻 7，均在攻击第 20 帧命中。两动观察后到第三动仍未变形则进入 C 形态，自护 10，之后每动撞击 9。C 没有独立攻击动画，撞击播放一次 `C_Move`。
+
 ### 提亚卡乌、雷遁忍者、游击队与异质裂兽
 
 下表的 ID 省略 `enemy_` 前缀。各自的战斗预制体关联到 [Enemies](../BlackFlowSpire/Animations/Enemies) 下同名的图集和网格。以 30 帧每秒采样 Spine 动作，攻击帧取自 `Attack` 的事件。[JungleVisuals.Attack](../BlackFlowSpireCode/Enemies/JungleVisuals.cs) 将起手特效放在施放者脚下，命中特效放在目标受击点。[Jungle](../BlackFlowSpire/Animations/Enemies/Jungle) 内的场景使用解包贴图和粒子参数，在 Godot 中近似还原原版效果。
