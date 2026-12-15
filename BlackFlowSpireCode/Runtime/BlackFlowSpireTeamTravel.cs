@@ -1,4 +1,4 @@
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Map;

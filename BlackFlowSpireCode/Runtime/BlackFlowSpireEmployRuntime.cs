@@ -3,6 +3,7 @@ using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Context;

@@ -4,6 +4,7 @@ using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Ui;
 using HarmonyLib;

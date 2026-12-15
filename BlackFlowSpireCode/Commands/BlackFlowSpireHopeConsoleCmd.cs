@@ -1,5 +1,5 @@
 using BlackFlowSpire.Abstract.Commands;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
 using MegaCrit.Sts2.Core.Combat;

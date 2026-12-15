@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 using STS2RitsuLib.Networking.ManagedActions;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Multiplayer;
 
 internal static partial class BlackFlowSpireTeam
 {

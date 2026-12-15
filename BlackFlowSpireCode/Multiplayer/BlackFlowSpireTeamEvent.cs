@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Multiplayer;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib.Networking.Sidecar;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Multiplayer;
 
 internal enum ForestEventPage { Map, Rest, Wish, Sacrifice, FloorExit, Passage, HuntNotice, HuntDetails, HuntIntel, ExpeditionResult }
 

@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using BlackFlowSpire.Abstract.Topia;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Topia;

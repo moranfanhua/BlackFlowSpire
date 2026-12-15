@@ -1,4 +1,5 @@
 using BlackFlowSpire.Collectibles;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Ui;

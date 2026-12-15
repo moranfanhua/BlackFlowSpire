@@ -1,6 +1,6 @@
 using BlackFlowSpire.Audio;
 using BlackFlowSpire.Map.Presentation;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Shop;
 using Godot;

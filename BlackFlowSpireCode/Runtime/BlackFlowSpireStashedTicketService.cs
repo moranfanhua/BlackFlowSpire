@@ -1,8 +1,8 @@
 using System.Text.Json;
 using BlackFlowSpire.Combat;
-using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Shop;

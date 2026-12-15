@@ -1,6 +1,7 @@
 using BlackFlowSpire.Abstract.Commands;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Integration;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Runtime;
 using MegaCrit.Sts2.Core.DevConsole;
 using MegaCrit.Sts2.Core.DevConsole.ConsoleCommands;

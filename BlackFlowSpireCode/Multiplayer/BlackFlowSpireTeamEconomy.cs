@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Gold;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Multiplayer;
 
 // Native gold commands and reward synchronization still run once for their actual owner.
 // Replicas of the wallet update the vanilla HUD without running reward or spending hooks again.

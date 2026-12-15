@@ -1,10 +1,10 @@
 using System.Text.Json;
-using BlackFlowSpire.Integration;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Incidents;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts;
 using MegaCrit.Sts2.Core.Runs;
 

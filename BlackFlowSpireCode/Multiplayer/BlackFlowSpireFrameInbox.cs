@@ -1,4 +1,4 @@
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Multiplayer;
 
 internal sealed class BlackFlowSpireFrameInbox<T>
 {

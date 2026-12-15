@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Saves.Runs;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Multiplayer;
 
 internal static partial class BlackFlowSpireTeam
 {

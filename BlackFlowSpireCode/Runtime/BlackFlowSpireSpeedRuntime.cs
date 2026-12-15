@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Integration;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Topia;
 using HarmonyLib;

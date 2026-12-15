@@ -1,9 +1,10 @@
 using System.Reflection;
-using BlackFlowSpire.Combat;
-using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Audio;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Combat;
 using BlackFlowSpire.Integration;
+using BlackFlowSpire.Multiplayer;
+using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Ui;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;

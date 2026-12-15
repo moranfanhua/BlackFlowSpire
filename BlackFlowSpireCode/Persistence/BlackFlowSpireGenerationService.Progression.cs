@@ -1,6 +1,6 @@
-using BlackFlowSpire.Combat;
 using BlackFlowSpire.Collectibles;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Combat;
+using BlackFlowSpire.Multiplayer;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Runs;
 

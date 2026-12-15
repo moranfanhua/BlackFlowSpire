@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Multiplayer;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib.Networking.Sidecar;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Multiplayer;
 
 internal enum ForestBoundary { Begin, CrossClearing, EnterNode, HuntBattle, CombatArrival, NextAct, FloorGenerated, Finish }
 internal sealed record BlackFlowSpireGoldChange(ulong Player, int Amount, bool Personal = false, bool Lost = false);
