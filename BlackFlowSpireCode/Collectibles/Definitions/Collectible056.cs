@@ -1,5 +1,7 @@
 // 人偶之家
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible056Behavior : BlackFlowSpireCollectibleBehavior

@@ -1,4 +1,5 @@
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Combat;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -9,19 +10,19 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 
-namespace BlackFlowSpire.Combat;
+namespace BlackFlowSpire.Powers;
 
 [RegisterPower]
 public sealed class RampageInjuryPower : BlackFlowSpireElementalInjuryPower
 {
     public override string CustomIconPath => "res://BlackFlowSpire/Images/Collectibles/rogue_6_relic_fight_21.png";
     public override string CustomBigIconPath => CustomIconPath;
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.RAMPAGE_INJURY.title");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.RAMPAGE_INJURY.title");
     public override LocString Description
     {
         get
         {
-            var text = BlackFlowSpireLocalization.CreateLocString("POWERS.RAMPAGE_INJURY.description");
+            var text = ModLocalization.CreateLocString("POWERS.RAMPAGE_INJURY.description");
             text.Add("Threshold", IsMutable && Owner != null ? Threshold(Owner) : ElementalInjuryRules.Threshold(false));
             return text;
         }
@@ -39,13 +40,13 @@ public sealed class RampageBurstPower : BlackFlowSpireElementalBurstPower
 
     public override string CustomIconPath => "res://BlackFlowSpire/Images/Collectibles/rogue_6_relic_fight_23.png";
     public override string CustomBigIconPath => CustomIconPath;
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.RAMPAGE_BURST.title");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.RAMPAGE_BURST.title");
     public override LocString Description
     {
         get
         {
             bool monster = IsMutable && Owner?.IsMonster == true;
-            var text = BlackFlowSpireLocalization.CreateLocString(monster
+            var text = ModLocalization.CreateLocString(monster
                 ? "POWERS.RAMPAGE_BURST.monster" : "POWERS.RAMPAGE_BURST.description");
             text.Add("Tick", IsMutable ? TickDamage : 2);
             return text;

@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles;
 
 public static class BlackFlowSpireCollectibleRegistry

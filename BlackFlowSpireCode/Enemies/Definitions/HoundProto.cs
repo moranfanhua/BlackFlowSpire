@@ -1,5 +1,7 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Combat;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Powers;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -23,7 +25,7 @@ public sealed class HoundProto : BlackFlowSpireEnemyModel
     private Creature? Victim => CombatState.GetCreature(_victimId) is { IsHittable: true } target ? target : null;
 
     public override string SourceEnemyId => "enemy_2137_shsdgo";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.HOUND_PROTO.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.HOUND_PROTO.name");
     public override int MinInitialHp => 32;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;
@@ -36,10 +38,10 @@ public sealed class HoundProto : BlackFlowSpireEnemyModel
             AnimateBite(attack);
         });
         var pounce = new MoveState("POUNCE_MOVE", Pounce, new PounceIntent(this));
-        var flurry = new BlackFlowSpireTargetedAttack(this, Flurry, () => 3,
+        var flurry = new TargetedAttack(this, Flurry, () => 3,
             BlackFlowSpireEnemyTargetRule.RandomPlayer, 3, attack =>
                 attack.WithAttackerAnim(null, 0).WithHitFx("vfx/vfx_attack_slash"), fixedTarget: () => _victimId);
-        var interrupted = new BlackFlowSpireTargetedAttack(this, Interrupted, () => 4,
+        var interrupted = new TargetedAttack(this, Interrupted, () => 4,
             BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, AnimateBite, fixedTarget: () => _victimId);
         var bite = SingleTargetAttack(Bite, () => 6, presentation: AnimateBite);
         bite.FollowUpState = bite;
@@ -58,8 +60,8 @@ public sealed class HoundProto : BlackFlowSpireEnemyModel
 
         protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner)
         {
-            if (hound.Victim is not { } victim) return BlackFlowSpireLocalization.CreateLocString("UI.TARGETED_ATTACK.lost");
-            var text = BlackFlowSpireLocalization.CreateLocString("ENEMIES.HOUND_PROTO.pounce");
+            if (hound.Victim is not { } victim) return ModLocalization.CreateLocString("UI.TARGETED_ATTACK.lost");
+            var text = ModLocalization.CreateLocString("ENEMIES.HOUND_PROTO.pounce");
             text.Add("Target", victim.Name);
             return text;
         }

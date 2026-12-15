@@ -1,6 +1,7 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Enemies;
-using BlackFlowSpire.Integration;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Integration.Adapters;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -18,8 +19,8 @@ public sealed class MagentaSteam : BlackFlowSpireBattleEnvironment
     private Control? _area;
     private bool _hovered;
 
-    public static void Release(ICombatState combat) => BlackFlowSpireBattleEnvironments.Apply<MagentaSteam>(combat);
-    public static bool IsActive(ICombatState combat) => BlackFlowSpireBattleEnvironments.Find<MagentaSteam>(combat) != null;
+    public static void Release(ICombatState combat) => BattleEnvironmentRuntime.Apply<MagentaSteam>(combat);
+    public static bool IsActive(ICombatState combat) => BattleEnvironmentRuntime.Find<MagentaSteam>(combat) != null;
 
     protected override void Show()
     {
@@ -55,8 +56,8 @@ public sealed class MagentaSteam : BlackFlowSpireBattleEnvironment
     protected override void UpdatePreview()
     {
         if (!_hovered || !GodotObject.IsInstanceValid(_area)) return;
-        var title = BlackFlowSpireLocalization.CreateLocString("MAP.STAGE.STEAM.title");
-        var rules = BlackFlowSpireLocalization.CreateLocString("MAP.STAGE.STEAM.rules");
+        var title = ModLocalization.CreateLocString("MAP.STAGE.STEAM.title");
+        var rules = ModLocalization.CreateLocString("MAP.STAGE.STEAM.rules");
         rules.Add("Turns", Remaining);
         rules.Add("Bonus", (int)((EnemyAttackMultiplier - 1) * 100));
         NHoverTipSet.CreateAndShow(_area!, new HoverTip(title, rules.GetFormattedText()), HoverTipAlignment.Left);

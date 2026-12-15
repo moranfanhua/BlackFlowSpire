@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Parts;
+
 namespace BlackFlowSpire.Parts.Definitions.Processed;
 
 internal sealed class CannotsTentaclePart : BlackFlowSpireProcessedPartBehavior

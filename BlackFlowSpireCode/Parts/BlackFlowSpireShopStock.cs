@@ -29,7 +29,7 @@ public sealed class BlackFlowSpireSecretShopStock
     public List<int> PendingHarvest { get; set; } = [];
 }
 
-internal static class BlackFlowSpireTraderStock
+internal static class TraderStock
 {
     internal static List<BlackFlowSpireCollectibleStock> RollCollectibles(string seed, int act, int node, int refresh, BlackFlowSpireEngineInventory engine)
     {

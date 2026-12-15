@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Incidents;
 using BlackFlowSpire.Map.Models;
 
 namespace BlackFlowSpire.Incidents.Definitions;

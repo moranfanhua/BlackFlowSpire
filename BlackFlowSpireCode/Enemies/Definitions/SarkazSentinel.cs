@@ -1,5 +1,6 @@
-using BlackFlowSpire.Combat;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Powers;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
@@ -13,7 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SarkazSentinel : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1073_dscout";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.SARKAZ_SENTINEL.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SARKAZ_SENTINEL.name");
     public override int MinInitialHp => 24;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

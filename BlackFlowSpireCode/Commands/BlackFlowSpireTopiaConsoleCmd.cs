@@ -1,7 +1,10 @@
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Abstract.Commands;
+using BlackFlowSpire.Integration.Adapters;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Stages.Runtime;
 using BlackFlowSpire.Topia;
 using MegaCrit.Sts2.Core.DevConsole;
 using MegaCrit.Sts2.Core.DevConsole.ConsoleCommands;
@@ -21,21 +24,21 @@ public sealed class BlackFlowSpireTopiaConsoleCmd : BlackFlowSpireConsoleCmd
         {
             return args switch
             {
-                [] => BlackFlowSpireExplorationConsole.Apply((map, progress) => (Describe(map, progress), false)),
+                [] => ExplorationConsole.Apply((map, progress) => (Describe(map, progress), false)),
                 ["set", var main] => SetTopia(main, null),
                 ["set", var main, var sub] => SetTopia(main, sub),
-                ["clear"] => BlackFlowSpireExplorationConsole.Apply((map, progress) =>
+                ["clear"] => ExplorationConsole.Apply((map, progress) =>
                 {
                     var changed = BlackFlowSpireTopiaRules.ClearTopia(map, progress);
                     return (Describe(map, progress), changed);
                 }),
-                ["utopia", var id] => BlackFlowSpireExplorationConsole.Apply((map, progress) =>
+                ["utopia", var id] => ExplorationConsole.Apply((map, progress) =>
                 {
                     var changed = BlackFlowSpireTopiaRules.SetUtopia(map, id == "none" ? null : id);
                     if (changed && BlackFlowSpireTopiaRules.ForcesResidentStronghold(map))
                     {
-                        BlackFlowSpireResidentAssignments.Populate(map);
-                        BlackFlowSpireResidentEncounterService.Populate(map);
+                        ResidentAssignments.Populate(map);
+                        ResidentEncounterService.Populate(map);
                         if (BlackFlowSpireRuntime.State?.Map is BlackFlowSpireActMap adapter) adapter.RefreshPointTypes();
                     }
                     return (Describe(map, progress), changed);
@@ -49,7 +52,7 @@ public sealed class BlackFlowSpireTopiaConsoleCmd : BlackFlowSpireConsoleCmd
         }
     }
 
-    private static CmdResult SetTopia(string main, string? sub) => BlackFlowSpireExplorationConsole.Apply((map, progress) =>
+    private static CmdResult SetTopia(string main, string? sub) => ExplorationConsole.Apply((map, progress) =>
     {
         BlackFlowSpireTopiaRules.ApplyTopia(map, main, sub);
         return (Describe(map, progress), true);

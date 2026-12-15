@@ -1,8 +1,10 @@
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Shop;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Rewards;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -30,10 +32,10 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
     protected override string IconPath => ImageHelper.GetImagePath("ui/reward_screen/reward_icon_card.png");
     public override int RewardsSetIndex => 5;
     public override bool IsPopulated => true;
-    private string TextKey => BlackFlowSpireCardPack.TextKey(kind);
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString(TextKey + ".title");
+    private string TextKey => ShopCardPack.TextKey(kind);
+    public override LocString Description => ModLocalization.CreateLocString(TextKey + ".title");
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [new HoverTip(Description, BlackFlowSpireLocalization.CreateLocString(TextKey + ".description"))];
+        [new HoverTip(Description, ModLocalization.CreateLocString(TextKey + ".description"))];
 
     public static BlackFlowSpireBattleCardPackReward? Draw(Player player, RoomType roomType)
     {
@@ -43,8 +45,8 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
         {
             var index = rng.NextInt(kinds.Count);
             var kind = kinds[index];
-            var options = BlackFlowSpireCardPack.CreateBattleOptions(player, kind, roomType);
-            var pool = BlackFlowSpireCardPack.GetPossibleCards(player, options).ToArray();
+            var options = ShopCardPack.CreateBattleOptions(player, kind, roomType);
+            var pool = ShopCardPack.GetPossibleCards(player, options).ToArray();
             if (pool.Length > 0)
                 return new BlackFlowSpireBattleCardPackReward(player, kind, options, pool.Select(card => card.Rarity).ToHashSet(), pool[0], roomType);
             kinds.RemoveAt(index);
@@ -57,11 +59,11 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
     protected override async Task<bool> OnSelect()
     {
         var run = (RunState)Player.RunState;
-        var (choiceId, index) = await BlackFlowSpireCardPackSelection.ChooseIndex(Player,
+        var (choiceId, index) = await CardPackSelection.ChooseIndex(Player,
             () => BlackFlowSpireCardPackRarityScreen.Choose(Player, TextKey, Choices, available, _opened?.Index, cardStyle, canStash: true));
         if (index == StashOption)
         {
-            if (!BlackFlowSpireStashedTicketService.TryStash(run, Player, kind, roomType, _opened)) return false;
+            if (!StashedTicketService.TryStash(run, Player, kind, roomType, _opened)) return false;
             if (_opened is { } stashed)
                 foreach (var candidate in stashed.Cards) run.RemoveCard(candidate.Card);
             _opened = null;
@@ -74,10 +76,10 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
         var cards = _opened?.Cards;
         if (cards == null)
         {
-            if (!await BlackFlowSpireTeam.TryPayHope(run, Player, choiceId, cost)) return false;
+            if (!await TeamSync.TryPayHope(run, Player, choiceId, cost)) return false;
             try
             {
-                cards = BlackFlowSpireCardPack.Draw(Player, options, rarity);
+                cards = ShopCardPack.Draw(Player, options, rarity);
                 if (cards.Count == 0) return false;
                 _opened = (option, cards);
             }
@@ -86,7 +88,7 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
                 if (!_opened.HasValue) BlackFlowSpireGenerationService.RefundHope(run, Player.NetId, cost);
             }
         }
-        var selected = await BlackFlowSpireCardPackSelection.ChooseCard(cards, Player);
+        var selected = await CardPackSelection.ChooseCard(cards, Player);
         if (selected == null) return false;
         var result = await CardPileCmd.Add(selected, PileType.Deck);
         if (!result.success) return false;

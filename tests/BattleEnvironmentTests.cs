@@ -1,4 +1,5 @@
-using BlackFlowSpire.BattleEnvironments;
+
+using BlackFlowSpire.Abstract.Combat;
 
 namespace BlackFlowSpire.Tests;
 

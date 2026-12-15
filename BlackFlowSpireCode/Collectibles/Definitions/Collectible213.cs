@@ -1,5 +1,6 @@
 // “鸡尾酒针”
 
+using BlackFlowSpire.Abstract.Collectibles;
 using BlackFlowSpire.Map.Models;
 
 namespace BlackFlowSpire.Collectibles.Definitions;

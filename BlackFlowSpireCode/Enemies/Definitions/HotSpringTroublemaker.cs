@@ -1,5 +1,6 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.BattleEnvironments.Definitions;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
@@ -13,7 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class HotSpringTroublemaker : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1344_ddlamb";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.HOT_SPRING_TROUBLEMAKER.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.HOT_SPRING_TROUBLEMAKER.name");
     public override int MinInitialHp => 24;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

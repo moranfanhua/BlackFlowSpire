@@ -1,6 +1,7 @@
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Integration.Adapters;
 using BlackFlowSpire.Map.Models;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -44,7 +45,7 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
     internal override string PrefabKey => ActiveDisguise?.PrefabKey ?? BodyKey;
     private const string BodyKey = "enemy_2133_shdopl";
     public override LocString Title => ActiveDisguise?.Title
-        ?? BlackFlowSpireLocalization.CreateLocString("ENEMIES.HOLLOW_PLANT.name");
+        ?? ModLocalization.CreateLocString("ENEMIES.HOLLOW_PLANT.name");
     public override int MinInitialHp => 32;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;
@@ -89,7 +90,7 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
         // The game calls this only when applying damage changed by this model. Previews only read the modifier.
         _revealed = true;
         SetMoveImmediate(wait, forceTransition: true);
-        BlackFlowSpireDisguiseVisuals.Reveal(Creature.GetCreatureNode(), this);
+        DisguiseVisuals.Reveal(Creature.GetCreatureNode(), this);
         return disguise.LeaveDisguise(this);
     }
 }

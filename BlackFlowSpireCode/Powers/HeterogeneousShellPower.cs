@@ -1,5 +1,5 @@
 using BlackFlowSpire.Enemies.Definitions;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -7,13 +7,13 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 
-namespace BlackFlowSpire.Combat;
+namespace BlackFlowSpire.Powers;
 
 [RegisterPower]
 public sealed class HeterogeneousShellPower : BlackFlowSpireShellPower
 {
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.HETEROGENEOUS_SHELL.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.HETEROGENEOUS_SHELL.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.HETEROGENEOUS_SHELL.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.HETEROGENEOUS_SHELL.description");
 
     public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
     {

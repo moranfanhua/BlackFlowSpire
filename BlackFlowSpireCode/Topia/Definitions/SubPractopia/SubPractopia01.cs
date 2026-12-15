@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Topia;
+
 namespace BlackFlowSpire.Topia.Definitions.SubPractopia;
 
 internal sealed class SubPractopia01 : BlackFlowSpireSubPractopiaBehavior

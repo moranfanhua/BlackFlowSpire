@@ -1,5 +1,6 @@
 // 《杜林地上环游记》
 
+using BlackFlowSpire.Abstract.Collectibles;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Parts;

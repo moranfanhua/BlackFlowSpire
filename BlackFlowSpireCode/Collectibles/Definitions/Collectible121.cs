@@ -1,5 +1,7 @@
 // 战术背心
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible121Behavior : BlackFlowSpireCollectibleBehavior

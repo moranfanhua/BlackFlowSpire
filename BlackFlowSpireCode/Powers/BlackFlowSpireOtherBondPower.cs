@@ -1,5 +1,5 @@
 using BlackFlowSpire.Collectibles;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -12,15 +12,15 @@ using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
-namespace BlackFlowSpire.Combat;
+namespace BlackFlowSpire.Powers;
 
 [RegisterPower]
 public sealed class BlackFlowSpireOtherBondPower : ModPowerTemplate
 {
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.OTHER_BOND.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.OTHER_BOND.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.OTHER_BOND.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.OTHER_BOND.description");
     public override string? CustomIconPath => BlackFlowSpireCollectibleCatalog.Find(123)?.IconPath;
     public override string? CustomBigIconPath => CustomIconPath;
 

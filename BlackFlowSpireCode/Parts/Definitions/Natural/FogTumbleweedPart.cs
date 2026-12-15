@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Parts;
+
 namespace BlackFlowSpire.Parts.Definitions.Natural;
 
 internal sealed class FogTumbleweedPart : BlackFlowSpireNaturalPartBehavior

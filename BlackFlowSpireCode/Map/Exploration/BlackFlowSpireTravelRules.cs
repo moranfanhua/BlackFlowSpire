@@ -211,8 +211,8 @@ public static class BlackFlowSpireTravelRules
 
     internal static bool RequiresSettlement(BlackFlowSpireMap map, BlackFlowSpireNode node, bool requiresRoom) =>
         requiresRoom || BlackFlowSpireFloorExitRules.IsChoice(map, node) || BlackFlowSpireRestRules.IsChoice(map, node)
-        || BlackFlowSpireSacrificeRules.IsChoice(map, node) || BlackFlowSpireWishRules.IsChoice(map, node)
-        || BlackFlowSpireExpeditionRules.IsChoice(map, node) || BlackFlowSpireEmployRules.IsChoice(map, node)
+        || SacrificeRules.IsChoice(map, node) || WishRules.IsChoice(map, node)
+        || ExpeditionRules.IsChoice(map, node) || EmployRules.IsChoice(map, node)
         || BlackFlowSpireIncidentRules.IsChoice(map, node) || BlackFlowSpirePortalRules.IsChoice(map, node);
 
     public static bool CompleteEncounter(BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)

@@ -1,5 +1,7 @@
 // 林间夜话
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible009Behavior : BlackFlowSpireCollectibleBehavior

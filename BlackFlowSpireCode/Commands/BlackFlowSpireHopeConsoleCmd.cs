@@ -1,5 +1,7 @@
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Abstract.Commands;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Runtime;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.DevConsole;
 using MegaCrit.Sts2.Core.DevConsole.ConsoleCommands;
@@ -23,7 +25,7 @@ public sealed class BlackFlowSpireHopeConsoleCmd : BlackFlowSpireConsoleCmd
         if (args.Length == 0) return new(true, FormatHope(run));
         if (args is not [var value] || !int.TryParse(value, out var delta))
             return new(false, $"Usage: {CmdName} {Args}");
-        if (!BlackFlowSpireTeam.CanManage(run) || BlackFlowSpireRuntime.IsTraveling || CombatManager.Instance.IsInProgress)
+        if (!TeamSync.CanManage(run) || BlackFlowSpireRuntime.IsTraveling || CombatManager.Instance.IsInProgress)
             return new(false, "Only the exploration leader can change Hope while exploration is idle.");
         if (!BlackFlowSpireGenerationService.TryChangeHope(run, delta))
             return new(false, $"{FormatHope(run)}. Change rejected.");

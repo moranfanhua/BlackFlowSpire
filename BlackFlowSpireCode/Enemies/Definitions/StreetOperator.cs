@@ -1,5 +1,6 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.BattleEnvironments.Definitions;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -15,7 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class StreetOperator : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1345_tplamb";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.STREET_OPERATOR.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.STREET_OPERATOR.name");
     public override int MinInitialHp => 38;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

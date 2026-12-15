@@ -1,4 +1,5 @@
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -16,7 +17,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class RepairAssistant : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10073_mpcar";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.REPAIR_ASSISTANT.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.REPAIR_ASSISTANT.name");
     public override int MinInitialHp => 16;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

@@ -11,7 +11,7 @@ public sealed class BattleMechanicsTests
     [Fact]
     public void SimultaneousTargetsAreDistinctStableAndBoundedByTeamSize()
     {
-        uint[] Pick(params uint[] ids) => BlackFlowSpireEnemyTargeting.SelectDistinct(ids, 2, new("test", 0, "sweep"));
+        uint[] Pick(params uint[] ids) => EnemyTargeting.SelectDistinct(ids, 2, new("test", 0, "sweep"));
         Assert.Empty(Pick());
         Assert.Equal(new uint[] { 7 }, Pick(7, 7));
         var pair = Pick(9, 1, 4);
@@ -87,8 +87,8 @@ public sealed class BattleMechanicsTests
     public void TargetSelectionUsesCombatIdsAndIgnoresPeerEnumerationOrder(BlackFlowSpireEnemyTargetRule rule)
     {
         (uint Id, int Health)[] candidates = [(9, 12), (1, 0), (6, 12), (4, 20)];
-        var host = BlackFlowSpireEnemyTargeting.Select(candidates, rule, new("peer-test", 1, "enemies/3"));
-        var peer = BlackFlowSpireEnemyTargeting.Select(candidates.Reverse(), rule, new("peer-test", 1, "enemies/3"));
+        var host = EnemyTargeting.Select(candidates, rule, new("peer-test", 1, "enemies/3"));
+        var peer = EnemyTargeting.Select(candidates.Reverse(), rule, new("peer-test", 1, "enemies/3"));
         Assert.Equal(host, peer);
         Assert.Contains(host!.Value, new uint[] { 4, 6, 9 });
         if (rule == BlackFlowSpireEnemyTargetRule.LowestHealthAlly) Assert.Equal(6u, host);
@@ -97,17 +97,17 @@ public sealed class BattleMechanicsTests
     [Fact]
     public void EncounterWithNoLivingTargetsDoesNotPickAnId()
     {
-        Assert.Null(BlackFlowSpireEnemyTargeting.Select([(0u, 0)], BlackFlowSpireEnemyTargetRule.RandomPlayer,
+        Assert.Null(EnemyTargeting.Select([(0u, 0)], BlackFlowSpireEnemyTargetRule.RandomPlayer,
             new("empty", 0, "enemies/0")));
     }
 
     [Fact]
     public void SplashUsesTheAdjacentTeamSeatsWithoutWrappingOrSkippingGaps()
     {
-        Assert.Equal(((uint?)7, (uint?)2), BlackFlowSpireEnemyTargeting.AdjacentPlayerSeats([7, 9, 2, 5], 9));
-        Assert.Equal((null, (uint?)9), BlackFlowSpireEnemyTargeting.AdjacentPlayerSeats([7, 9, 2], 7));
-        Assert.Equal(((uint?)9, null), BlackFlowSpireEnemyTargeting.AdjacentPlayerSeats([7, 9, 2], 2));
-        Assert.Equal(((uint?)7, null), BlackFlowSpireEnemyTargeting.AdjacentPlayerSeats([7, 9, null, 5], 9));
-        Assert.Equal((null, null), BlackFlowSpireEnemyTargeting.AdjacentPlayerSeats([9], 9));
+        Assert.Equal(((uint?)7, (uint?)2), EnemyTargeting.AdjacentPlayerSeats([7, 9, 2, 5], 9));
+        Assert.Equal((null, (uint?)9), EnemyTargeting.AdjacentPlayerSeats([7, 9, 2], 7));
+        Assert.Equal(((uint?)9, null), EnemyTargeting.AdjacentPlayerSeats([7, 9, 2], 2));
+        Assert.Equal(((uint?)7, null), EnemyTargeting.AdjacentPlayerSeats([7, 9, null, 5], 9));
+        Assert.Equal((null, null), EnemyTargeting.AdjacentPlayerSeats([9], 9));
     }
 }

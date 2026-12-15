@@ -1,5 +1,7 @@
 // 凉拌海草
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible002Behavior : BlackFlowSpireCollectibleBehavior

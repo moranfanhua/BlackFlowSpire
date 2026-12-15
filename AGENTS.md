@@ -15,7 +15,7 @@ commit时，严格遵循约定式提交+中文描述文本的方式写提交信�
 | 路径 | 来源 | 用途 |
 | --- | --- | --- |
 | `project.godot`、`BlackFlowSpire.csproj`、`BlackFlowSpire.sln` | 公开仓库 | Godot 工程、C# 主项目和解决方案。 |
-| `BlackFlowSpireCode/` | 公开仓库 | Mod 的 C# 源码。`Entry.cs` 是入口；`Abstract/` 存放全部可扩展玩法域的抽象基类；五大玩法域独立位于顶层并采用反射自动注册：`Collectibles/`（藏品）、`Parts/`（零件）、`Topia/`（实托邦与乌托邦）、`Incidents/`（不期而遇事件）、`Stages/`（关卡）；`Map/` 负责地图生成、探索规则、表现与序列化；`Combat/`、`Shop/`、`Persistence/`、`Integration/`、`Ui/`、`Audio/`、`Commands/` 分别负责战斗、商店、存档、原版对接、UI、音频和调试命令。 |
+| `BlackFlowSpireCode/` | 公开仓库 | Mod 的 C# 源码。`Entry.cs` 是入口；`Abstract/` 存放全部可扩展玩法域的抽象基类；五大玩法域独立位于顶层并采用反射自动注册：`Collectibles/`（藏品）、`Parts/`（零件）、`Topia/`（实托邦与乌托邦）、`Incidents/`（不期而遇事件）、`Stages/`（关卡）；`Map/` 负责地图生成、探索规则、表现与序列化；`Runtime/` 协调局内流程，`Multiplayer/` 负责联机同步，`Persistence/` 管理存档，`Integration/` 存放原版补丁与适配代码。`Combat/`、`Shop/`、`Ui/`、`Audio/`、`Commands/` 分别负责战斗、商店、UI、音频和调试命令。 |
 | `BlackFlowSpire/` | 公开仓库 | Mod 的 Godot 资源。`Scenes/` 存放 `.tscn` 场景，`Scripts/`、`Shaders/`、`Materials/`、`Animations/` 支撑界面表现，`Images/`、`Fonts/`、`Audio/` 存放素材，`Data/` 和 `localization/` 存放数据与中英文案。 |
 | `README.md`、`docs/PROTOCOLS.md`、`docs/ASSETS.md` | 公开仓库 | 安装和构建说明、各玩法模块扩展协议、素材索引。 |
 | `dll/`、`dllsrc/` | 开发者本地准备 | `dll/` 存放构建必需的游戏 DLL 与 RitsuLib 依赖（按 `README.md` 准备）；`dllsrc/` 为可选的反编译与框架参考源码。 |

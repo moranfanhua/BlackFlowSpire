@@ -1,4 +1,5 @@
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Localization;
@@ -18,7 +19,7 @@ public sealed class R11AssaultArmor : BlackFlowSpireDisguiseTarget
     private const string BreachId = "BREACH_MOVE";
 
     public override string SourceEnemyId => "enemy_1256_lyacpa";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.R11_ASSAULT_ARMOR.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.R11_ASSAULT_ARMOR.name");
     public override int MinInitialHp => 100;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

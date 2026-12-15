@@ -1,10 +1,11 @@
 using System.Text.Json;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Map.Generation;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
@@ -23,10 +24,10 @@ internal sealed class BlackFlowSpireCollectibleReward(Player player, BlackFlowSp
     internal string EffectText => item.Description;
     public override RewardType ModRewardType => _definition.RewardType;
     public override int RewardsSetIndex => 3;
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString(item.TextKey + ".name");
+    public override LocString Description => ModLocalization.CreateLocString(item.TextKey + ".name");
     protected override string RewardIconPath => item.IconPath;
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [new HoverTip(Description, BlackFlowSpireLocalization.CreateLocString(item.TextKey + ".desc"))];
+        [new HoverTip(Description, ModLocalization.CreateLocString(item.TextKey + ".desc"))];
 
     internal static void Register() => _definition = ModRewardRegistry.Register(Entry.ModId + ":Collectible",
         (_, owner, json) => new BlackFlowSpireCollectibleReward(owner,
@@ -41,8 +42,8 @@ internal sealed class BlackFlowSpireCollectibleReward(Player player, BlackFlowSp
         var run = (RunState)Player.RunState;
         var map = BlackFlowSpireGenerationService.GetOrGenerate(run);
         BlackFlowSpireGenerationService.GrantCollectible(run, map, item);
-        await BlackFlowSpireCollectibleService.SettleGold(run, map, replicated: BlackFlowSpireTeam.IsOnline);
-        BlackFlowSpireTeam.Publish(run);
+        await BlackFlowSpireCollectibleService.SettleGold(run, map, replicated: TeamSync.IsOnline);
+        TeamSync.Publish(run);
         return true;
     }
 
@@ -57,7 +58,7 @@ internal sealed class BlackFlowSpireCollectibleReward(Player player, BlackFlowSp
     {
         if (!rewards.Any(reward => reward is RelicReward)) return;
         // Combat rewards pay into the team inventory once, through the exploration leader's reward set.
-        if (room is CombatRoom && BlackFlowSpireTeam.IsOnline && player != BlackFlowSpireTeam.Owner(run))
+        if (room is CombatRoom && TeamSync.IsOnline && player != TeamSync.Owner(run))
         {
             rewards.RemoveAll(reward => reward is RelicReward);
             return;

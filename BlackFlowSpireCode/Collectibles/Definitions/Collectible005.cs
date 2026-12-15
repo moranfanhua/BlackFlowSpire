@@ -1,5 +1,7 @@
 // 咖啡平原咖啡糖
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible005Behavior : BlackFlowSpireCollectibleBehavior

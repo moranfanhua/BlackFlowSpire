@@ -1,5 +1,7 @@
 // 至宝指环
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible025Behavior : BlackFlowSpireCollectibleBehavior

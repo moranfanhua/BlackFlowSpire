@@ -1,5 +1,6 @@
-using BlackFlowSpire.Combat;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Powers;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -16,7 +17,7 @@ public sealed class SarkazMagicSwordsman : BlackFlowSpireDisguiseTarget
 {
     internal const string Slash = "MAGIC_SLASH_MOVE";
     public override string SourceEnemyId => "enemy_1075_dmgswd";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.SARKAZ_MAGIC_SWORDSMAN.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SARKAZ_MAGIC_SWORDSMAN.name");
     public override int MinInitialHp => 36;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

@@ -1,5 +1,5 @@
 using BlackFlowSpire.Enemies;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
-namespace BlackFlowSpire.Combat;
+namespace BlackFlowSpire.Powers;
 
 [RegisterPower]
 public sealed class SarkazAlarmPower : ModPowerTemplate
@@ -21,8 +21,8 @@ public sealed class SarkazAlarmPower : ModPowerTemplate
     public override PowerStackType StackType => PowerStackType.Single;
     public override string CustomIconPath => SarkazVisuals.Directory + "enemy_04.png";
     public override string CustomBigIconPath => CustomIconPath;
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.SARKAZ_ALARM.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.SARKAZ_ALARM.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.SARKAZ_ALARM.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.SARKAZ_ALARM.description");
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target,
         DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)

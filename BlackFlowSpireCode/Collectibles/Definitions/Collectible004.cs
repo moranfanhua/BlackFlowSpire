@@ -1,5 +1,7 @@
 // 尖叫樱桃
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible004Behavior : BlackFlowSpireCollectibleBehavior

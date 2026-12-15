@@ -1,8 +1,10 @@
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Abstract.Commands;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Ui.Map;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.DevConsole;
 using MegaCrit.Sts2.Core.DevConsole.ConsoleCommands;
@@ -20,7 +22,7 @@ public sealed class BlackFlowSpireRevealConsoleCmd : BlackFlowSpireConsoleCmd
     public override string Description => "Reveal all nodes on the current forest floor.";
 
     public override CmdResult Process(Player? issuingPlayer, string[] args) => args.Length == 0
-        ? BlackFlowSpireExplorationConsole.Apply(map =>
+        ? ExplorationConsole.Apply(map =>
         {
             var count = BlackFlowSpireFog.RevealAll(map).Count;
             return ($"Revealed {count} new nodes on this floor.", count > 0);
@@ -39,7 +41,7 @@ public sealed class BlackFlowSpireFreeMoveConsoleCmd : BlackFlowSpireConsoleCmd
         var mode = args.Length == 0 ? "on" : args[0].ToLowerInvariant();
         if (args.Length > 1 || mode is not ("on" or "off")) return new(false, $"Usage: {CmdName} {Args}");
         var enabled = mode == "on";
-        return BlackFlowSpireExplorationConsole.Apply(map =>
+        return ExplorationConsole.Apply(map =>
         {
             var changed = map.IgnoreMovementRange != enabled;
             map.IgnoreMovementRange = enabled;
@@ -48,7 +50,7 @@ public sealed class BlackFlowSpireFreeMoveConsoleCmd : BlackFlowSpireConsoleCmd
     }
 }
 
-internal static class BlackFlowSpireExplorationConsole
+internal static class ExplorationConsole
 {
     internal static CmdResult Apply(Func<BlackFlowSpireMap, (string Message, bool Changed)> change) => Apply((map, _) => change(map));
 
@@ -56,7 +58,7 @@ internal static class BlackFlowSpireExplorationConsole
     {
         if (!BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.State is not { } state)
             return new(false, "No active forest run.");
-        if (!BlackFlowSpireTeam.CanManage(state) || BlackFlowSpireRuntime.IsTraveling || CombatManager.Instance.IsInProgress)
+        if (!TeamSync.CanManage(state) || BlackFlowSpireRuntime.IsTraveling || CombatManager.Instance.IsInProgress)
             return new(false, "Only the exploration leader can use this command while exploration is idle.");
 
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
@@ -65,7 +67,7 @@ internal static class BlackFlowSpireExplorationConsole
         if (changed)
         {
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
-            BlackFlowSpireTeam.Publish(state);
+            TeamSync.Publish(state);
             if (NMapScreen.Instance is { IsOpen: true } screen)
                 BlackFlowSpireMapUi.Show(screen, state, BlackFlowSpireMapUi.IsInspection(screen));
             TaskHelper.RunSafely(SaveManager.Instance.SaveRun(null));

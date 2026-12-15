@@ -1,6 +1,7 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Audio;
-using BlackFlowSpire.Integration;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Integration.Adapters;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -17,7 +18,7 @@ public sealed class BloodDebtGauge : BlackFlowSpireBattleGauge
     public override int Capacity => 5;
     public override int Duration => 2;
 
-    public static BloodDebtGauge? For(ICombatState combat) => BlackFlowSpireBattleGauges.Find<BloodDebtGauge>(combat);
+    public static BloodDebtGauge? For(ICombatState combat) => BattleGaugeRuntime.Find<BloodDebtGauge>(combat);
 
     private const string Directory = "res://BlackFlowSpire/Images/BattleGauges/BloodDebt/";
     private static readonly Color Red = new("ab2a2a");
@@ -102,7 +103,7 @@ public sealed class BloodDebtGauge : BlackFlowSpireBattleGauge
             }
             if (Active && !_casting)
             {
-                BlackFlowSpireUiSound.Play(_bar, "e_skill_gunctrl_u", 0.8f + Random.Shared.NextSingle() * 0.4f);
+                UiSound.Play(_bar, "e_skill_gunctrl_u", 0.8f + Random.Shared.NextSingle() * 0.4f);
                 _strike = _bar.CreateTween();
                 _strike.TweenMethod(Callable.From<float>(AnimateClaw), 0f, 1f, 1);
             }
@@ -128,8 +129,8 @@ public sealed class BloodDebtGauge : BlackFlowSpireBattleGauge
 
     private void ShowDetails()
     {
-        var title = BlackFlowSpireLocalization.CreateLocString(Active ? "MAP.STAGE.DEBT.active" : "MAP.STAGE.DEBT.title");
-        var description = BlackFlowSpireLocalization.CreateLocString(Active ? "MAP.STAGE.DEBT.countdown" : "MAP.STAGE.DEBT.progress");
+        var title = ModLocalization.CreateLocString(Active ? "MAP.STAGE.DEBT.active" : "MAP.STAGE.DEBT.title");
+        var description = ModLocalization.CreateLocString(Active ? "MAP.STAGE.DEBT.countdown" : "MAP.STAGE.DEBT.progress");
         description.Add("Amount", Active ? Remaining : Value);
         description.Add("Capacity", Capacity);
         description.Add("Duration", Duration);

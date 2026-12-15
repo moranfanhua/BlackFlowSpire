@@ -1,5 +1,6 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Audio;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -62,11 +63,11 @@ public sealed class OriginiumAltar : BlackFlowSpireBattleDevice
 
     private void ShowDetails()
     {
-        var title = BlackFlowSpireLocalization.CreateLocString("MAP.STAGE.ALTAR.title");
-        var text = BlackFlowSpireLocalization.CreateLocString(_roundsUntil == 0
+        var title = ModLocalization.CreateLocString("MAP.STAGE.ALTAR.title");
+        var text = ModLocalization.CreateLocString(_roundsUntil == 0
             ? "MAP.STAGE.ALTAR.now" : "MAP.STAGE.ALTAR.later");
         text.Add("Rounds", _roundsUntil);
-        var rules = BlackFlowSpireLocalization.CreateLocString("MAP.STAGE.ALTAR.rules");
+        var rules = ModLocalization.CreateLocString("MAP.STAGE.ALTAR.rules");
         rules.Add("Damage", Slot.Damage);
         rules.Add("Interval", Slot.Interval);
         var tip = new HoverTip(title, text.GetFormattedText() + "\n" + rules.GetFormattedText());
@@ -86,7 +87,7 @@ public sealed class OriginiumAltar : BlackFlowSpireBattleDevice
         await Cmd.CustomScaledWait(0.6f, 0.6f);
         if (!CombatManager.Instance.IsInProgress || CombatManager.Instance.IsOverOrEnding) return;
         if (GodotObject.IsInstanceValid(View))
-            BlackFlowSpireUiSound.Play(View!, "a_bat_volcano", 0.8f + Random.Shared.NextSingle() * 0.4f);
+            UiSound.Play(View!, "a_bat_volcano", 0.8f + Random.Shared.NextSingle() * 0.4f);
         var targets = combat.Creatures.Where(c => c.IsAlive).OrderBy(c => c.CombatId).ToArray();
         foreach (var receiver in targets.Select(c => c.Monster).OfType<IOriginiumPulseReceiver>())
             await receiver.AbsorbPulse();

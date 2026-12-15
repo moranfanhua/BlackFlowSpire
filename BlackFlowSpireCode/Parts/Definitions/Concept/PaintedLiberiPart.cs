@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Parts;
+
 namespace BlackFlowSpire.Parts.Definitions.Concept;
 
 internal sealed class PaintedLiberiPart : BlackFlowSpireConceptPartBehavior

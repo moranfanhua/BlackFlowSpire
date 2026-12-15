@@ -1,4 +1,4 @@
-using BlackFlowSpire.BattleGauges;
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Stages;
 
 namespace BlackFlowSpire.Tests;

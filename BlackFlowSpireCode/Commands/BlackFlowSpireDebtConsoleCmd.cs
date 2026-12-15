@@ -1,5 +1,7 @@
+using BlackFlowSpire.Abstract.Commands;
 using BlackFlowSpire.BattleGauges.Definitions;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Integration.Adapters;
+using BlackFlowSpire.Stages.Runtime;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.DevConsole;
 using MegaCrit.Sts2.Core.DevConsole.ConsoleCommands;
@@ -17,12 +19,12 @@ public sealed class BlackFlowSpireDebtConsoleCmd : BlackFlowSpireConsoleCmd
     {
         if (!CombatManager.Instance.IsInProgress || CombatManager.Instance.IsOverOrEnding ||
             CombatManager.Instance.DebugOnlyGetState() is not { Players.Count: 1 } combat ||
-            !BlackFlowSpireEncounterFactory.TryGet(combat.Encounter, out _))
+            !EncounterFactory.TryGet(combat.Encounter, out _))
             return new(false, "Requires a solo forest battle.");
         int amount = 0;
         if (args.Length > 1 || args.Length == 1 && (!int.TryParse(args[0], out amount) || amount < 0))
             return new(false, $"Usage: {CmdName} {Args}");
-        var gauge = BlackFlowSpireBattleGauges.Enable(combat, BloodDebtGauge.GaugeId);
+        var gauge = BattleGaugeRuntime.Enable(combat, BloodDebtGauge.GaugeId);
         gauge.Add(amount);
         return new(true, gauge.Active ? $"Reckoning: {gauge.Remaining}" : $"Blood Debt: {gauge.Value}/{gauge.Capacity}");
     }

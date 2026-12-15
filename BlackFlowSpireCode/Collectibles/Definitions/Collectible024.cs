@@ -1,5 +1,6 @@
 // 《旧高卢地名源流考》
 
+using BlackFlowSpire.Abstract.Collectibles;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Parts;

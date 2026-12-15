@@ -1,5 +1,7 @@
 // 《大静谧》
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible077Behavior : BlackFlowSpireCollectibleBehavior

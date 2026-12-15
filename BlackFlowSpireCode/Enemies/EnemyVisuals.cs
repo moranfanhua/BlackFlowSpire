@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands.Builders;

@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Topia;
+
 namespace BlackFlowSpire.Topia.Definitions.Utopia;
 
 internal sealed class Utopia08 : BlackFlowSpireUtopiaBehavior

@@ -140,14 +140,14 @@ public static class BlackFlowSpireMapGenerator
         BlackFlowSpireTopiaAssignments.Populate(map);
         // A forced stronghold reserves a room before passages can take the last available pair.
         if (BlackFlowSpireTopiaRules.ForcesResidentStronghold(map))
-            BlackFlowSpireResidentAssignments.AssignStronghold(map);
-        BlackFlowSpirePassageAssignments.Populate(map);
-        BlackFlowSpireVantageAssignments.Populate(map);
-        BlackFlowSpireResidentAssignments.Populate(map);
+            ResidentAssignments.AssignStronghold(map);
+        PassageAssignments.Populate(map);
+        VantageAssignments.Populate(map);
+        ResidentAssignments.Populate(map);
         BlackFlowSpireRestRules.Populate(map);
-        BlackFlowSpireSacrificeRules.Populate(map);
-        BlackFlowSpireExpeditionRules.Populate(map);
-        BlackFlowSpireEmployRules.Populate(map);
+        SacrificeRules.Populate(map);
+        ExpeditionRules.Populate(map);
+        EmployRules.Populate(map);
         BlackFlowSpirePortalRules.Populate(map);
         BlackFlowSpireFog.RevealNearby(map);
         foreach (var node in map.Nodes.Where(node => node.Content == BlackFlowSpireNodeContent.Light))

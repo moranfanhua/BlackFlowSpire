@@ -1,4 +1,4 @@
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
-namespace BlackFlowSpire.Combat;
+namespace BlackFlowSpire.Powers;
 
 [RegisterPower]
 public sealed class TauntedPower : ModPowerTemplate
@@ -21,8 +21,8 @@ public sealed class TauntedPower : ModPowerTemplate
     public override PowerInstanceType InstanceType => PowerInstanceType.InstancedPerApplier;
     public override string CustomIconPath => "res://BlackFlowSpire/Images/Collectibles/rogue_6_relic_fight_18.png";
     public override string CustomBigIconPath => CustomIconPath;
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.TAUNTED.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.TAUNTED.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.TAUNTED.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.TAUNTED.description");
 
     public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants) =>
         side == Owner.Side ? PowerCmd.Remove(this) : Task.CompletedTask;

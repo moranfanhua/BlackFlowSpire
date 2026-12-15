@@ -19,7 +19,24 @@
 | 不期而遇 | `Incidents/` (`BlackFlowSpire.Incidents`) | `BlackFlowSpireIncidentBehavior` | `BlackFlowSpireIncidentRegistry` | `Incidents/Definitions/` |
 | 关卡 | `Stages/` (`BlackFlowSpire.Stages`) | `BlackFlowSpireStageDefinition` 及 `Paired`/`Boss` 基类 | `BlackFlowSpireStageRegistry` | `Stages/Definitions/` |
 
-- **引擎对接层（`Integration/`、`Ui/`、`Persistence/`）**：Harmony 补丁、联机同步、RitsuLib 存档与 Godot 场景控制器。所有规则判断尽量下沉到纯 C# 领域层，`Integration/` 只做薄桥接。
+- **局内流程**：顶层 `Runtime/` 协调跨玩法流程。`Collectibles/Runtime/`、`Parts/Runtime/`、`Stages/Runtime/` 存放依赖游戏的域内服务，测试项目编译纯规则时排除这些子目录。
+- **联机与存档**：`Multiplayer/` 处理队伍命令、消息和快照。`Persistence/RunStore.cs` 管理 RitsuLib 存档槽，`BlackFlowSpireGenerationService` 的分部文件按业务职责组织。
+- **引擎对接与界面**：`Integration/Patches/` 存放 Harmony 补丁，`Integration/Adapters/` 对接原版对象，`Ui/` 按界面功能组织 Godot 控制器。玩法规则尽量放在纯 C# 领域层。
+
+#### 命名空间与目录
+
+以 `BlackFlowSpire` 为根命名空间，按 `BlackFlowSpireCode/` 下的相对目录逐级追加名称。分部类的所有文件放在同一目录。
+
+- `Abstract/Parts/` 的基类属于 `BlackFlowSpire.Abstract.Parts`。在 `Parts/Definitions/Natural/` 新建天然零件时，声明 `namespace BlackFlowSpire.Parts.Definitions.Natural;`，并用 `using BlackFlowSpire.Abstract.Parts;` 引入基类。
+- 顶层 `Runtime/` 使用 `BlackFlowSpire.Runtime`，零件运行时服务使用 `BlackFlowSpire.Parts.Runtime`。联机同步使用 `BlackFlowSpire.Multiplayer`。
+- 界面、适配器和补丁也按目录引用，如 `BlackFlowSpire.Ui.Shop`、`BlackFlowSpire.Integration.Adapters`、`BlackFlowSpire.Integration.Patches.Combat`。
+
+#### 内部类型命名
+
+- 普通 `internal` 类型使用 PascalCase，默认省略 `BlackFlowSpire` 前缀。名称应说明职责，如 `RunStore` 负责存档访问，`TeamSync` 负责队伍同步。短名容易与引擎或原版类型混淆时，补充领域信息，如用 `UiTheme` 区分 Godot 的 `Theme`。
+- Godot 节点类、Harmony 补丁类和由框架注册的奖励或模型沿用 `BlackFlowSpire` 前缀，如 `BlackFlowSpireNativeHud`、`BlackFlowSpireAttackTargetsPatch`、`BlackFlowSpireCollectibleReward`。公开类型沿用各模块的命名约定。
+- 主文件通常与类型同名，如 `TeamSync.cs`。分部文件按 `类型名.职责.cs` 命名，如 `TeamSync.Shop.cs`。重命名脚本时一并移动对应的 `.cs.uid`，同步更新测试项目引用和文档链接。
+- 重命名已有类型前，检查反射查找、场景绑定和序列化是否依赖类型名。仅调整 C# 名称时，保持资源路径、存档键、联机消息标识和序列化字段名不变。
 
 ### 0.2 反射注册与确定性规则
 
@@ -33,14 +50,14 @@
 
 ## 1. 藏品协议（`Collectibles`）
 
-- **抽象基类**：`BlackFlowSpireCode/Abstract/BlackFlowSpireCollectibleBehavior.cs`
+- **抽象基类**：`BlackFlowSpireCode/Abstract/Collectibles/BlackFlowSpireCollectibleBehavior.cs`
 - **注册表与规则**：`BlackFlowSpireCode/Collectibles/BlackFlowSpireCollectibleRegistry.cs`、`BlackFlowSpireCollectibleRules.cs`
 - **数据表**：`BlackFlowSpire/Data/collectibles.json`、`BlackFlowSpire/localization/{zhs,eng}/collectibles.json`
 - **调试命令**：`blackflowspire_collectible`（示例：`blackflowspire_collectible list`、`blackflowspire_collectible give 1`）
 
 ### 新增或修改藏品步骤
 
-1. 在 `BlackFlowSpireCode/Collectibles/Definitions/` 新建或编辑 `Collectible<NNN>.cs`（继承 `BlackFlowSpireCollectibleBehavior`，命名空间 `BlackFlowSpire.Collectibles`）。
+1. 在 `BlackFlowSpireCode/Collectibles/Definitions/` 新建或编辑 `Collectible<NNN>.cs`（继承 `BlackFlowSpireCollectibleBehavior`，命名空间 `BlackFlowSpire.Collectibles.Definitions`）。
 2. 实现必填属性 `public override int Number => <编号>;`，并按需重写虚属性/虚方法：
    - **获取与升级**：`SupportsGradedUpgrades`、`IsSpecialSource`、`CanAcquire(...)`、`OnAcquired(...)`（可使用基类辅助方法 `GradeAmount(owned, basic, alpha, beta, gamma)` 处理分档数值）。
    - **手牌/能量/机制**：`GetHandSizeBonus`、`GetFirstTurnEnergy`、`GetFirstTurnDrawPenalty`、`GetMaxEnergyBonus`、`GetEnergyCostDiscount`、`ShufflesCardCosts`、`GetOtherBondStacks`、`GetDeploymentBuffer`、`AllyTargetCardBonus`、`StunsOnKnockdown`。
@@ -49,14 +66,14 @@
    - **经济与探索**：`ModifyBattleGold`、`ModifyShopPrice`、`ModifyEmployHirePrice`、`GetWishOfferBonus`、`GetChessboxRecruits`、`GetFloorEntryRelics`、`CanReenterFloor`、`ModifyGenerationOptions`、`RevealsEntireMap`、`RevealMap`、`GetSurveyReward`。
    - **零件联动**：`MakesLastPartUseFree`、`OnProcessedPartExhausted`、`ReimbursesPartDiscard`、`GetPartDiscardGold`。
 3. 如为全新编号，在 `BlackFlowSpire/Data/collectibles.json`、`BlackFlowSpire/localization/{zhs,eng}/collectibles.json` 补齐目录与文案，并将图标放入 `BlackFlowSpire/Images/Collectibles/`。
-4. 若引入了新的战斗/引擎触发点，在 `BlackFlowSpireCollectibleBehavior` 新增虚方法、在 `BlackFlowSpireCollectibleRules` 增加聚合方法，并在 `Integration/BlackFlowSpireCollectiblePatches.cs` 接入一次即可复用。
+4. 若引入了新的战斗/引擎触发点，在 `BlackFlowSpireCollectibleBehavior` 新增虚方法、在 `BlackFlowSpireCollectibleRules` 增加聚合方法，并在 `Integration/Patches/BlackFlowSpireCollectiblePatches.cs` 接入一次即可复用。
 
 ---
 
 ## 2. 零件协议（`Parts`）
 
 - **抽象基类**：
-  - 公共基类：`BlackFlowSpireCode/Abstract/BlackFlowSpirePartBehavior.cs`（`IconId`、`PurchaseOriginium`、`IsSoldAtTrader`、`GrantTo`）
+  - 公共基类：`BlackFlowSpireCode/Abstract/Parts/BlackFlowSpirePartBehavior.cs`（`IconId`、`PurchaseOriginium`、`IsSoldAtTrader`、`GrantTo`）
   - 加工零件：`BlackFlowSpireProcessedPartBehavior`
   - 自然零件：`BlackFlowSpireNaturalPartBehavior`
   - 概念零件：`BlackFlowSpireConceptPartBehavior`
@@ -83,11 +100,11 @@
 ## 3. 理想域协议（`Topia`：实托邦与乌托邦）
 
 - **抽象基类**：
-  - 公共基类：`BlackFlowSpireCode/Abstract/BlackFlowSpireTopiaBehavior.cs`（实现 `IBlackFlowSpireTopiaEffect`：`EffectId`、`Order`、`OnFloorEntered`、`OnAffectedNodePassed`、`OnNodeCompleted`、`OnTopiaCleared`）
+  - 公共基类：`BlackFlowSpireCode/Abstract/Topia/BlackFlowSpireTopiaBehavior.cs`（实现 `IBlackFlowSpireTopiaEffect`：`EffectId`、`Order`、`OnFloorEntered`、`OnAffectedNodePassed`、`OnNodeCompleted`、`OnTopiaCleared`）
   - 主实托邦：`BlackFlowSpirePractopiaBehavior`（按系列定义，自动生成早期/中期/晚期 1/2/3 级 `BlackFlowSpirePractopiaDefinition`）
   - 方针副词条：`BlackFlowSpireSubPractopiaBehavior`
   - 乌托邦：`BlackFlowSpireUtopiaBehavior`
-- **注册表、规则与钩子**：`BlackFlowSpireTopiaRegistry.cs`、`BlackFlowSpireTopiaCatalog.cs`、`BlackFlowSpireTopiaRules.cs`、`Integration/BlackFlowSpireTopiaPatches.cs`
+- **注册表、规则与钩子**：`BlackFlowSpireTopiaRegistry.cs`、`BlackFlowSpireTopiaCatalog.cs`、`BlackFlowSpireTopiaRules.cs`、`Integration/Patches/BlackFlowSpireTopiaPatches.cs`
 - **资源与本地化**：`BlackFlowSpire/Images/Map/Topia/`、`BlackFlowSpire/Scenes/Map/BlackFlowSpire*Topia*.tscn`、`BlackFlowSpire/Scripts/Map/BlackFlowSpire*Topia*.gd`、`BlackFlowSpire/Shaders/Map/BlackFlowSpire_topia_*.gdshader`、`BlackFlowSpire/localization/{zhs,eng}/topia.json`（键前缀 `BLACK_FLOW_SPIRE.TOPIA.*`）
 - **调试命令**：`blackflowspire_topia`（示例：`blackflowspire_topia`、`blackflowspire_topia utopia utopia_01`）
 
@@ -107,13 +124,13 @@
 
 ## 4. 不期而遇事件协议（`Incidents`）
 
-- **抽象基类**：`BlackFlowSpireCode/Abstract/BlackFlowSpireIncidentBehavior.cs`
+- **抽象基类**：`BlackFlowSpireCode/Abstract/Incidents/BlackFlowSpireIncidentBehavior.cs`
 - **注册表、模型与规则**：`BlackFlowSpireCode/Incidents/BlackFlowSpireIncidentRegistry.cs`、`BlackFlowSpireIncidentModels.cs`、`BlackFlowSpireIncidentRules.cs`
-- **运行时与存档**：`Integration/BlackFlowSpireIncidentRuntime.cs`、`Persistence/BlackFlowSpireIncidentSave.cs`
+- **运行时与存档**：`Runtime/BlackFlowSpireRuntime.Incident.cs`、`Persistence/BlackFlowSpireGenerationService.Incident.cs`
 
 ### 新增事件步骤
 
-1. 在 `BlackFlowSpireCode/Incidents/Definitions/` 新建 `<Name>Incident.cs`（继承 `BlackFlowSpireIncidentBehavior`，命名空间 `BlackFlowSpire.Incidents`）。
+1. 在 `BlackFlowSpireCode/Incidents/Definitions/` 新建 `<Name>Incident.cs`（继承 `BlackFlowSpireIncidentBehavior`，命名空间 `BlackFlowSpire.Incidents.Definitions`）。
 2. 指定必填属性：
    - `Id`：全局唯一事件 ID（与本地化表对应）。
    - `Order`：全局唯一整数顺序号（**不要修改已有事件的 `Order`**，以免破坏确定性种子抽选回归）。
@@ -128,9 +145,9 @@
 ## 5. 关卡协议（`Stages`）
 
 - **抽象基类**：
-  - `BlackFlowSpireCode/Abstract/BlackFlowSpireStageDefinition.cs`
-  - `BlackFlowSpireCode/Abstract/BlackFlowSpirePairedStageDefinition.cs`（常规关卡，包含 `Normal` 与 `Emergency` 两个版本）
-  - `BlackFlowSpireCode/Abstract/BlackFlowSpireBossStageDefinition.cs`（Boss 关卡，仅含 `Boss` 版本）
+  - `BlackFlowSpireCode/Abstract/Stages/BlackFlowSpireStageDefinition.cs`
+  - `BlackFlowSpireCode/Abstract/Stages/BlackFlowSpirePairedStageDefinition.cs`（常规关卡，包含 `Normal` 与 `Emergency` 两个版本）
+  - `BlackFlowSpireCode/Abstract/Stages/BlackFlowSpireBossStageDefinition.cs`（Boss 关卡，仅含 `Boss` 版本）
 - **注册表与目录**：`BlackFlowSpireCode/Stages/BlackFlowSpireStageRegistry.cs`、`BlackFlowSpireStageCatalog.cs`
 
 ### 新增关卡步骤
@@ -148,14 +165,14 @@
 ### 追猎关卡
 
 - 每关继承 `BlackFlowSpireHuntStageDefinition`，定义一个 `Hunt` 版本。追猎复用普通战斗房间，使用 `Special = Hunt` 识别结算和奖励。追猎定义不参与普通、紧急和首领抽取。
-- 主地图生成时，`BlackFlowSpireStageAssignments.BuildHunt` 用独立种子从本层 `RO6_{ActIndex + 1}` 追猎池按编号排序后抽取一关。楼层由投放表决定，不能从原关卡编号推断。未接入的楼层保留占位战斗和通用追猎提示。`BlackFlowSpireEncounterService.Populate` 将编成、增援和共享计量条保存到 `map.HuntSetup`。详情、敌情、进战和读档共用这份快照。传送门地图不抽取追猎。
+- 主地图生成时，`BlackFlowSpireStageAssignments.BuildHunt` 用独立种子从本层 `RO6_{ActIndex + 1}` 追猎池按编号排序后抽取一关。楼层由投放表决定，不能从原关卡编号推断。未接入的楼层保留占位战斗和通用追猎提示。`EncounterService.Populate` 将编成、增援和共享计量条保存到 `map.HuntSetup`。详情、敌情、进战和读档共用这份快照。传送门地图不抽取追猎。
 - `level_rogue6_c-1`、`level_rogue6_c-1-b`、`level_rogue6_c-1-c` 分别对应 `BloodNightStage`、`WoolGameStage`、`NoEscapeStage`。血债由关卡启用，蒸汽与死亡增援由敌人触发。实托邦猎犬仍在关卡清空后独立出场。
 
 ### 增援波次
 
 - 定时波次可设置 `AdvanceOnClear: true`，在达到指定轮次或提前清空战场时出现。与 `AdvanceAfterFirstDeath` 不同，后者在首次死亡的下一轮提前出场，无需清场。敌情统计开场和所有预定增援，不预估战斗中动态召唤的数量。
 
-- 实托邦 `rogue_6_weather_1` 在战斗开始时按当前等级登记独立尾波，依次为 1、1、2 只猎犬 proto。原编成和脚本波次全部结束、原生胜利条件满足后，`BlackFlowSpireBattleWaves` 才放出这批猎犬。尾波使用原生地面布局，不占用上一波的固定槽位。击败猎犬后统一结算一次。
+- 实托邦 `rogue_6_weather_1` 在战斗开始时按当前等级登记独立尾波，依次为 1、1、2 只猎犬 proto。原编成和脚本波次全部结束、原生胜利条件满足后，`BattleWaves` 才放出这批猎犬。尾波使用原生地面布局，不占用上一波的固定槽位。击败猎犬后统一结算一次。
 
 - 关卡版本可以重写 `BuildWaves(seed)`，按出场顺序返回 `BlackFlowSpireBattleWave`。开场阵容仍由 `BuildFormation` 决定。随机编成在生图时用传入的种子确定，最终波次随关卡快照保存和同步。
 - 波次默认在清空主要敌人后进入。定时增援设置 `EarliestRound` 和 `WaitForClear: false`。Boss 转阶段等事件可以配置 `Signal`，由敌人在同步的战斗逻辑里调用 `SignalBattleWave`。如果为同一波填写多个条件，需同时满足。后续波次依照声明顺序执行。
@@ -163,10 +180,10 @@
 
 ### 敌人定义（`Enemies`）
 
-- 在 `BlackFlowSpireCode/Enemies/Definitions/` 为每种敌人建立一个具体类，继承 [`BlackFlowSpireEnemyModel`](../BlackFlowSpireCode/Abstract/BlackFlowSpireEnemyModel.cs)，提供公开无参构造并标注 `[RegisterMonster]`。RitsuLib 在启动时自动注册到尖塔 `ModelDb`。
+- 在 `BlackFlowSpireCode/Enemies/Definitions/` 为每种敌人建立一个具体类，继承 [`BlackFlowSpireEnemyModel`](../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireEnemyModel.cs)，提供公开无参构造并标注 `[RegisterMonster]`。RitsuLib 在启动时自动注册到尖塔 `ModelDb`。
 - `SourceEnemyId` 记录黑流树海敌人表的原始 ID。关卡编成使用 `ModelDb.GetId<TMonster>()` 取得尖塔模型 ID。
 - 子类实现 `MinInitialHp`、`MaxInitialHp` 和 `GenerateMoveStateMachine()`。尖塔会在预加载时构建行动状态机来读取意图，构建时应允许战斗尚未开始。关卡负责出场时机和本关数值覆盖。
-- 敌人外观默认使用 `SourceEnemyId` 作为 `PrefabKey`。需要切换外观时，可像 [HollowPlant](../BlackFlowSpireCode/Enemies/Definitions/HollowPlant.cs) 一样重写 `PrefabKey`。[基类](../BlackFlowSpireCode/Abstract/BlackFlowSpireEnemyModel.cs) 通过 `EnemyBody.AtlasPath(PrefabKey)` 定位图集，调用 `EnemyVisuals.Create(PrefabKey)` 创建战斗节点，由 `EnemyBody` 播放网格动画。资源格式见[敌人战斗外观](ASSETS.md#敌人战斗外观)。
+- 敌人外观默认使用 `SourceEnemyId` 作为 `PrefabKey`。需要切换外观时，可像 [HollowPlant](../BlackFlowSpireCode/Enemies/Definitions/HollowPlant.cs) 一样重写 `PrefabKey`。[基类](../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireEnemyModel.cs) 通过 `EnemyBody.AtlasPath(PrefabKey)` 定位图集，调用 `EnemyVisuals.Create(PrefabKey)` 创建战斗节点，由 `EnemyBody` 播放网格动画。资源格式见[敌人战斗外观](ASSETS.md#敌人战斗外观)。
 - 单目标招式通过 `SingleTargetAttack(moveId, damage, rule, hits)` 创建 `MoveState`。规则可以锁定随机或当前生命最低的玩家，也可以允许召唤物成为目标。显示意图时绑定的目标会用于所有攻击段数，目标失效时这次攻击落空。联机随机以战斗种子和双方共用的 `CombatId` 为依据。
 - `AdjacentSplashAttack(moveId, damage, splashDamage)` 会在生成意图时锁定一名随机玩家，以及队伍席位中紧邻左右两席的可受击玩家。队伍席位顺序由联机共同的玩家列表决定。主目标失效时整发落空，邻位空缺或失效时跳过该侧。
 - 所有空植体共用 `HollowPlant`。开场和增援调用 `HollowPlant.DisguisedAs<MortarGunner>(slot)`，将目标写入 `DisguiseMonsterId`。不同原始 ID 只作为关卡别名，按本关 `summon.enemy_key` 指定目标，缺少目标时报错。若本关随机选择伪装对象，在 `BuildFormation` 或 `BuildWaves` 中用关卡种子确定目标并写入快照。
@@ -181,7 +198,7 @@
 ### 死亡增援与战场环境
 
 - 在 `AfterDeath` 中确认死亡未被阻止，再调用 `DeployOnDeath`。按出场顺序传入 `ModelDb.Monster<T>()`，每个位置生成独立实例。玩家阶段生成的单位先执行一次待机，再恢复首次意图。敌方行动中生成的单位不在 `CombatManager.ExecuteEnemyTurn` 已取得的行动名单中，无需额外待机。存活单位的主动召唤仍用 `Summon<T>()`。
-- 战场环境继承 `BlackFlowSpireBattleEnvironment`，放入 `BattleEnvironments/Definitions/`。通过 `BlackFlowSpireBattleEnvironments.Apply<T>(combat)` 按战斗和类型创建或刷新。持续时间按完整敌方回合计算，敌方行动中首次生效或刷新时不扣当轮。重复调用 `Show` 应复用已有节点，`Hide` 负责清理悬停提示和表现。
+- 战场环境继承 `BlackFlowSpireBattleEnvironment`，放入 `BattleEnvironments/Definitions/`。通过 `BattleEnvironmentRuntime.Apply<T>(combat)` 按战斗和类型创建或刷新。持续时间按完整敌方回合计算，敌方行动中首次生效或刷新时不扣当轮。重复调用 `Show` 应复用已有节点，`Hide` 负责清理悬停提示和表现。
 - `EnemyAttackMultiplier` 在尖塔 `Hook.ModifyDamageInternal` 的乘算阶段作用于敌方攻击，意图预览和实际结算共用此倍率。
 
 ### 战场装置
@@ -220,8 +237,8 @@ await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, ta
 
 ### 6.1 联机同步约定
 
-- 所有会修改共享状态（地图、行动力、源石锭/金币、零件、藏品、事件进度、理想域状态）的操作，均须经由房主/当前操作员执行并通过 RitsuLib 存档槽与联机动作同步（参考 `Integration/BlackFlowSpireTeam.cs` 与 `Persistence/BlackFlowSpireGenerationService.cs`）。
-- 战斗中涉及随机数或金币变动时，遵循项目现有的 `StableRandom` / `run.Rng` 与 `BlackFlowSpireTeam.RecordGold` 约定，避免客机与房主状态分叉。
+- 所有会修改共享状态（地图、行动力、源石锭/金币、零件、藏品、事件进度、理想域状态）的操作，均须经由房主/当前操作员执行并通过 RitsuLib 存档槽与联机动作同步（参考 `Multiplayer/TeamSync.cs` 与 `Persistence/BlackFlowSpireGenerationService.cs`）。
+- 战斗中涉及随机数或金币变动时，遵循项目现有的 `StableRandom` / `run.Rng` 与 `TeamSync.RecordGold` 约定，避免客机与房主状态分叉。
 
 ### 6.2 UI 与资源约定
 

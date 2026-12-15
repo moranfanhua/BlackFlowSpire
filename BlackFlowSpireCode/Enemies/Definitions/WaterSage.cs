@@ -1,5 +1,6 @@
-using BlackFlowSpire.Combat;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Powers;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
@@ -21,7 +22,7 @@ public sealed class WaterSage : BlackFlowSpireEnemyModel
     private int _bufferRound = -1;
 
     public override string SourceEnemyId => "enemy_2134_shrshep";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.WATER_SAGE.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.WATER_SAGE.name");
     public override int MinInitialHp => 42;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

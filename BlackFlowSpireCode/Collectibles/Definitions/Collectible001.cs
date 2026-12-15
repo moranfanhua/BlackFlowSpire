@@ -1,5 +1,7 @@
 // 精选兽肉罐头
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible001Behavior : BlackFlowSpireCollectibleBehavior

@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Parts;
+
 namespace BlackFlowSpire.Parts;
 
 public static class BlackFlowSpirePartRegistry

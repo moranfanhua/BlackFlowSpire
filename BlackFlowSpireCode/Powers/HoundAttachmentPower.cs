@@ -1,5 +1,5 @@
 using BlackFlowSpire.Enemies;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Localization;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
-namespace BlackFlowSpire.Combat;
+namespace BlackFlowSpire.Powers;
 
 [RegisterPower]
 public sealed class HoundAttachmentPower : ModPowerTemplate
@@ -91,6 +91,6 @@ public sealed class HoundAttachmentPower : ModPowerTemplate
     public override PowerStackType StackType => PowerStackType.Counter;
     public override string CustomIconPath => "res://BlackFlowSpire/Images/Collectibles/rogue_6_relic_fight_30.png";
     public override string CustomBigIconPath => CustomIconPath;
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.HOUND_ATTACHMENT.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.HOUND_ATTACHMENT.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.HOUND_ATTACHMENT.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.HOUND_ATTACHMENT.description");
 }

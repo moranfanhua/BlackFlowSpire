@@ -1,5 +1,7 @@
 // 红日冠冕
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible113Behavior : BlackFlowSpireCollectibleBehavior

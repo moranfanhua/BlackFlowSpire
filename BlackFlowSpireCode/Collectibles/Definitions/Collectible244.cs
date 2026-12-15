@@ -1,5 +1,7 @@
 // “荣耀套餐”
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible244Behavior : BlackFlowSpireCollectibleBehavior

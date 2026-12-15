@@ -1,5 +1,7 @@
 // 微缩舞台模型
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible057Behavior : BlackFlowSpireCollectibleBehavior

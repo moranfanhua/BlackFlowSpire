@@ -1,5 +1,6 @@
 // 女妖之吻
 
+using BlackFlowSpire.Abstract.Collectibles;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Parts;

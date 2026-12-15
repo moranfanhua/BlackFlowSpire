@@ -1,5 +1,7 @@
 // 演出用香水
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible080Behavior : BlackFlowSpireCollectibleBehavior

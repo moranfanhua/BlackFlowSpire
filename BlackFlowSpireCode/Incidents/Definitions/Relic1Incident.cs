@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Incidents;
+
 namespace BlackFlowSpire.Incidents.Definitions;
 
 internal sealed class Relic1Incident : BlackFlowSpireIncidentBehavior

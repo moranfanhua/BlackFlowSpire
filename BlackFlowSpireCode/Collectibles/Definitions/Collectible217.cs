@@ -1,5 +1,6 @@
 // 《去踏足》
 
+using BlackFlowSpire.Abstract.Collectibles;
 using BlackFlowSpire.Map.Models;
 
 namespace BlackFlowSpire.Collectibles.Definitions;

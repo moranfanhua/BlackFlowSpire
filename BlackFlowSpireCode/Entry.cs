@@ -1,9 +1,11 @@
 using System.Reflection;
-using BlackFlowSpire.Combat;
-using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Audio;
-using BlackFlowSpire.Ui;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Combat;
+using BlackFlowSpire.Integration.Patches.Combat;
+using BlackFlowSpire.Integration.Patches;
+using BlackFlowSpire.Multiplayer;
+using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Ui.Common;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
@@ -23,15 +25,15 @@ public static class Entry
     {
         if (_initialized) return;
         Logger = RitsuLibFramework.CreateLogger(ModId);
-        BlackFlowSpireLocalization.AttachLocaleManager();
+        ModLocalization.AttachLocaleManager();
         ModTypeDiscoveryHub.RegisterModAssembly(ModId, Assembly.GetExecutingAssembly());
-        BlackFlowSpireGenerationService.Register();
+        RunStore.Register();
         BlackFlowSpireCollectibleReward.Register();
         BlackFlowSpirePartReward.Register();
-        BlackFlowSpireTeam.Register();
-        BlackFlowSpireBattleWaves.Register();
-        BlackFlowSpireNaturalCardGain.Register();
-        RitsuLibFramework.RegisterHealHookListener(new BlackFlowSpireCollectibleHealing());
+        TeamSync.Register();
+        BattleWaves.Register();
+        NaturalCardGain.Register();
+        RitsuLibFramework.RegisterHealHookListener(new CollectibleHealing());
         BlackFlowSpireMusicDirector.RegisterAssets();
         ApplyHarmonyPatches(Assembly.GetExecutingAssembly());
         Logger.Info("BlackFlowSpire ready: select the mode from the Play screen.");

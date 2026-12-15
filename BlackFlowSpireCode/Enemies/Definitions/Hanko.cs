@@ -1,6 +1,7 @@
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Map.Generation;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Stages.Runtime;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -23,7 +24,7 @@ public class Hanko : BlackFlowSpireEnemyModel
     private int _lastSmokeRound = -1;
 
     public override string SourceEnemyId => "enemy_2138_shdbjg";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.HANKO.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.HANKO.name");
     public override int MinInitialHp => 160;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;
@@ -56,7 +57,7 @@ public class Hanko : BlackFlowSpireEnemyModel
         if (side != CombatSide.Player || !Creature.IsAlive || round == _lastSmokeRound) return;
         _lastSmokeRound = round;
 
-        var seed = BlackFlowSpireEncounterFactory.TryGetFixedSetup(combatState.Encounter, out var setup)
+        var seed = EncounterFactory.TryGetFixedSetup(combatState.Encounter, out var setup)
             ? setup.Seed : combatState.RunState.Rng.Seed;
         var random = new StableRandom(FormattableString.Invariant($"{seed}"), combatState.RunState.CurrentActIndex,
             FormattableString.Invariant($"hanko-smoke/{Creature.CombatId}/{round}"));

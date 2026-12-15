@@ -1,5 +1,7 @@
 // 军团护心镜
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible048Behavior : BlackFlowSpireCollectibleBehavior
