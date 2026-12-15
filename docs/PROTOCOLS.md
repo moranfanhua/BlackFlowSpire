@@ -31,6 +31,13 @@
 - 顶层 `Runtime/` 使用 `BlackFlowSpire.Runtime`，零件运行时服务使用 `BlackFlowSpire.Parts.Runtime`。联机同步使用 `BlackFlowSpire.Multiplayer`。
 - 界面、适配器和补丁也按目录引用，如 `BlackFlowSpire.Ui.Shop`、`BlackFlowSpire.Integration.Adapters`、`BlackFlowSpire.Integration.Patches.Combat`。
 
+#### 内部类型命名
+
+- 普通 `internal` 类型使用 PascalCase，默认省略 `BlackFlowSpire` 前缀。名称应说明职责，如 `RunStore` 负责存档访问，`TeamSync` 负责队伍同步。短名容易与引擎或原版类型混淆时，补充领域信息，如用 `UiTheme` 区分 Godot 的 `Theme`。
+- Godot 节点类、Harmony 补丁类和由框架注册的奖励或模型沿用 `BlackFlowSpire` 前缀，如 `BlackFlowSpireNativeHud`、`BlackFlowSpireAttackTargetsPatch`、`BlackFlowSpireCollectibleReward`。公开类型沿用各模块的命名约定。
+- 主文件通常与类型同名，如 `TeamSync.cs`。分部文件按 `类型名.职责.cs` 命名，如 `TeamSync.Shop.cs`。重命名脚本时一并移动对应的 `.cs.uid`，同步更新测试项目引用和文档链接。
+- 重命名已有类型前，检查反射查找、场景绑定和序列化是否依赖类型名。仅调整 C# 名称时，保持资源路径、存档键、联机消息标识和序列化字段名不变。
+
 ### 0.2 反射注册与确定性规则
 
 1. **无参构造要求**：所有 `Definitions/` 下的具体子类必须具备无参构造函数（`public` 或 `internal`/`private` 均可，注册表通过 `Activator.CreateInstance(type, nonPublic: true)` 实例化）。
