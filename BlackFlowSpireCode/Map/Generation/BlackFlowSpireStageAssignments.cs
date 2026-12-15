@@ -20,9 +20,10 @@ public static class BlackFlowSpireStageAssignments
 
     internal static BlackFlowSpireStageAssignment? BuildHunt(BlackFlowSpireMap map)
     {
-        if (map.IsPortal || map.ActIndex != 0) return null;
+        if (map.IsPortal) return null;
+        var region = $"RO6_{map.ActIndex + 1}";
         var pool = BlackFlowSpireStageCatalog.Definitions.OfType<BlackFlowSpireHuntStageDefinition>()
-            .Where(stage => stage.Region == "RO6_1")
+            .Where(stage => stage.Region == region)
             .OrderBy(stage => stage.Id, StringComparer.Ordinal).ToArray();
         if (pool.Length == 0) return null;
         var random = new StableRandom(map.Seed, map.ActIndex, "hunt-stage/v1");

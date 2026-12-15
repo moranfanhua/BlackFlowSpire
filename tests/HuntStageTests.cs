@@ -11,7 +11,13 @@ public sealed class HuntStageTests
     public void HuntSelectionIsIndependentAndStable()
     {
         var map = MapFixture.Create();
-        Assert.Null(BlackFlowSpireStageAssignments.BuildHunt(map));
+        for (int act = 1; act < 5; act++)
+        {
+            map.ActIndex = act;
+            var other = BlackFlowSpireStageAssignments.BuildHunt(map);
+            if (other != null)
+                Assert.Equal($"RO6_{act + 1}", BlackFlowSpireStageCatalog.Get(other.Stage.StageId).Region);
+        }
         map.ActIndex = 0;
         map.IsPortal = true;
         Assert.Null(BlackFlowSpireStageAssignments.BuildHunt(map));
@@ -60,6 +66,9 @@ public sealed class HuntStageTests
         Assert.Equal(second.Split(',').Select(s => prefix + s), wave.Enemies.Select(e => e.MonsterId));
         if (id == "BLOOD_NIGHT") Assert.Equal("BLOOD_DEBT", Assert.Single(setup.Stage.Gauges));
         else Assert.Empty(setup.Stage.Gauges);
+        loaded.ActIndex = 1;
+        Assert.Throws<InvalidDataException>(() => BlackFlowSpireMapJson.Serialize(loaded));
+        loaded.ActIndex = 0;
         setup.Special = BlackFlowSpireSpecialEncounter.Resident;
         Assert.Throws<InvalidDataException>(() => BlackFlowSpireMapJson.Serialize(loaded));
     }

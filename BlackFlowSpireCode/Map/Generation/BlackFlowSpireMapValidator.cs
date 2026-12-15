@@ -14,7 +14,12 @@ public static class BlackFlowSpireMapValidator
             throw new InvalidDataException("Unsupported forest map version.");
         ArgumentException.ThrowIfNullOrWhiteSpace(map.Seed);
         if (map.ActIndex < 0) throw new InvalidDataException("Invalid act index.");
-        if (map.HuntSetup is { } hunt) BlackFlowSpireHuntStageDefinition.ValidateSetup(hunt);
+        if (map.HuntSetup is { } hunt)
+        {
+            BlackFlowSpireHuntStageDefinition.ValidateSetup(hunt);
+            if (map.IsPortal || BlackFlowSpireStageCatalog.Get(hunt.Stage!.StageId).Region != $"RO6_{map.ActIndex + 1}")
+                throw new InvalidDataException("The hunt does not belong to this floor.");
+        }
         map.Options.Validate();
         if (map.Nodes.Count != map.Options.NodeCount)
             throw new InvalidDataException("Map node count differs from generation settings.");
