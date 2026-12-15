@@ -143,6 +143,12 @@
 
 一层的 `OVERGROWTH` 和 `UNDERDOCKS` 共用 `RO6_1` 常规池。新关卡将 `Region` 设为 `RO6_1`，可继承 `BlackFlowSpireForestStageVersion` 复用自由排布、双语键名和敌人编号规则。节点生成与刷新均按该池抽取，首领仍按原生遭遇编号匹配。
 
+### 追猎关卡
+
+- 每关继承 `BlackFlowSpireHuntStageDefinition`，定义一个 `Hunt` 版本。追猎复用普通战斗房间，使用 `Special = Hunt` 识别结算和奖励。追猎定义不参与普通、紧急和首领抽取。
+- 一层主地图生成时，`BlackFlowSpireStageAssignments.BuildHunt` 用独立种子从按编号排序的 `RO6_1` 追猎池抽取一关。`BlackFlowSpireEncounterService.Populate` 将编成、增援和共享计量条保存到 `map.HuntSetup`。详情、敌情、进战和读档共用这份快照。传送门地图不抽取追猎。
+- `level_rogue6_c-1`、`level_rogue6_c-1-b`、`level_rogue6_c-1-c` 分别对应 `BloodNightStage`、`WoolGameStage`、`NoEscapeStage`。血债由关卡启用，蒸汽与死亡增援由敌人触发。实托邦猎犬仍在关卡清空后独立出场。
+
 ### 增援波次
 
 - 定时波次可设置 `AdvanceOnClear: true`，在达到指定轮次或提前清空战场时出现。与 `AdvanceAfterFirstDeath` 不同，后者在首次死亡的下一轮提前出场，无需清场。敌情统计开场和所有预定增援，不预估战斗中动态召唤的数量。
