@@ -62,6 +62,6 @@ public abstract class BlackFlowSpireIncidentBehavior
         new(Id, Background, Stages, MinAct, MaxAct, Repeatable, Weight, GuideTarget, IncludedInIncidentPool);
 
     private static bool IsGuideTarget(BlackFlowSpireMap map, BlackFlowSpireNode node, BlackFlowSpireNodeContent content) =>
-        content == BlackFlowSpireNodeContent.Employ ? BlackFlowSpireEmployRules.IsChoice(map, node)
+        content == BlackFlowSpireNodeContent.Employ ? EmployRules.IsChoice(map, node)
             : node.Content == content && !node.Completed;
 }

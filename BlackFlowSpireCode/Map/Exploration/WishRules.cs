@@ -7,7 +7,7 @@ namespace BlackFlowSpire.Map.Exploration;
 
 public sealed record BlackFlowSpireWishProgress(bool Refreshed = false, string? ClaimedId = null);
 
-internal static class BlackFlowSpireWishRules
+internal static class WishRules
 {
     internal const int RefreshPrice = 4;
     internal const int Refresh = -1;

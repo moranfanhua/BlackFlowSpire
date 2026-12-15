@@ -42,7 +42,7 @@ internal partial class BlackFlowSpireExpeditionUi(RunState state, NMapScreen scr
             || NRun.Instance?.HasNode("BlackFlowSpireZoneEntry") == true
             || NModalContainer.Instance is not { OpenModal: null } container) return;
         var notice = HasNotice(state, progress) ? progress.ExpeditionReturn : null;
-        if (notice == null && (!BlackFlowSpireExpeditionRules.IsPending(map, progress)
+        if (notice == null && (!ExpeditionRules.IsPending(map, progress)
             || !BlackFlowSpireTeam.CanOperate && progress.ExpeditionScene != BlackFlowSpireExpeditionScene.Intro)) return;
         container.Add(new BlackFlowSpireExpeditionScreen(state, screen, map, progress, notice, () =>
         {
@@ -107,8 +107,8 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
             _eventView = new(this, index =>
             {
                 if (index == 0) OpenPicker();
-                else Submit(BlackFlowSpireExpeditionRules.Rest);
-            }, () => Submit(BlackFlowSpireExpeditionRules.Leave));
+                else Submit(ExpeditionRules.Rest);
+            }, () => Submit(ExpeditionRules.Leave));
             if (BlackFlowSpireTeam.IsOnline && BlackFlowSpireTeam.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state) { ZIndex = 1 });
         }
         BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
@@ -119,7 +119,7 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
     {
         if (!BlackFlowSpireRuntime.CanContinueRun || !ReferenceEquals(BlackFlowSpireRuntime.State, state)
             || !GodotObject.IsInstanceValid(screen) || !screen.IsOpen
-            || notice == null && !BlackFlowSpireExpeditionRules.IsPending(map, progress))
+            || notice == null && !ExpeditionRules.IsPending(map, progress))
         {
             BlackFlowSpireExpeditionUi.Dismiss(screen);
             return;
@@ -232,7 +232,7 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
 
     private void Submit(int choice)
     {
-        if (Busy || _waiting || choice == BlackFlowSpireExpeditionRules.Leave && !BlackFlowSpireTeam.CanTravel(state)) return;
+        if (Busy || _waiting || choice == ExpeditionRules.Leave && !BlackFlowSpireTeam.CanTravel(state)) return;
         _submitting = true;
         _eventView!.SetBusy(true);
         _picker?.SetBusy(true);

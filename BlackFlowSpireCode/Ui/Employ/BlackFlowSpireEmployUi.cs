@@ -188,13 +188,13 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
 
         var hires = _stock?.RemainingHires ?? 0;
         _displayedHires = hires;
-        var nextPrice = _stock == null ? null : BlackFlowSpireEmployRules.RefreshGold(_stock);
+        var nextPrice = _stock == null ? null : EmployRules.RefreshGold(_stock);
         if (_refreshQuote.HasValue && (_refreshQuote != nextPrice || player.Gold < _refreshQuote)) CloseRefresh();
         if (_leaveRequested && !_busy && !BlackFlowSpireTeam.IsOperator(state)) SetLeaveConfirmation(false);
         var refreshEnabled = _interactive && nextPrice is int price && price <= player.Gold && slots.Length > 0;
         var collectibles = BlackFlowSpireCollectibleService.GetInventory(state);
         var hireEnabled = _interactive && _stock != null && _selected is int selected
-            && BlackFlowSpireEmployRules.CanHire(_stock, slots[selected], player.Gold, collectibles);
+            && EmployRules.CanHire(_stock, slots[selected], player.Gold, collectibles);
         _refresh.Disabled = !refreshEnabled;
         _refresh.TooltipText = nextPrice == null ? Text("refresh_limit")
             : player.Gold < nextPrice ? Text("unaffordable") : Text("refresh");
@@ -212,9 +212,9 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
         _hire.GetNode<Control>("RemainAvailable").Visible = hireEnabled;
         _hire.GetNode<Control>("RemainUnavailable").Visible = !hireEnabled;
         var remain = _hire.GetNode<Label>("Remain");
-        remain.Text = Text("hire_remaining", ("remaining", hires), ("limit", BlackFlowSpireEmployRules.HireLimit));
+        remain.Text = Text("hire_remaining", ("remaining", hires), ("limit", EmployRules.HireLimit));
         _hire.TooltipText = hires == 0 ? Text("hire_limit")
-            : Text("hire_remaining_explained", ("remaining", hires), ("limit", BlackFlowSpireEmployRules.HireLimit));
+            : Text("hire_remaining_explained", ("remaining", hires), ("limit", EmployRules.HireLimit));
         remain.AddThemeColorOverride("font_color", hireEnabled ? RemainActive : RemainInactive);
         var dialogue = _stock == null ? "loading" : slots.Length == 0 ? "no_candidates"
             : hires == 0 && _message.StartsWith("dialogue.enter.", StringComparison.Ordinal) ? "hire_limit" : _message;
@@ -222,13 +222,13 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
             ? Text(dialogue, ("card", card.Title)) : Text(dialogue);
         _refreshLayer.GetNode<Label>("Price").Text = _refreshQuote?.ToString() ?? "";
         _refreshLayer.GetNode<Label>("Remaining").Text = Text("refresh_remaining",
-            ("remaining", BlackFlowSpireEmployRules.RefreshLimit - Math.Max(0, refreshes)));
+            ("remaining", EmployRules.RefreshLimit - Math.Max(0, refreshes)));
         _refreshConfirm.Disabled = !refreshEnabled;
         for (var i = 0; i < slots.Length; i++)
         {
             var tile = _tiles[i];
             var slot = slots[i];
-            var hirePrice = BlackFlowSpireEmployRules.HirePrice(slot, collectibles);
+            var hirePrice = EmployRules.HirePrice(slot, collectibles);
             var affordable = player.Gold >= hirePrice;
             tile.Title.Text = tile.Card.Title;
             tile.Button.TooltipText = tile.Card.Title;
@@ -298,7 +298,7 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
             _selected = null;
             _message = PickDialogue("cancel", 3);
         }
-        else if (BlackFlowSpireEmployRules.CanHire(_stock, slot, player.Gold,
+        else if (EmployRules.CanHire(_stock, slot, player.Gold,
             BlackFlowSpireCollectibleService.GetInventory(state)))
         {
             _selected = index;
@@ -316,7 +316,7 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
     private void OpenRefresh()
     {
         if (_refresh.Disabled || _stock == null || _leaveLayer.Visible) return;
-        _refreshQuote = BlackFlowSpireEmployRules.RefreshGold(_stock);
+        _refreshQuote = EmployRules.RefreshGold(_stock);
         _content.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Disabled;
         _refreshLayer.Show();
         _refreshCancel.GrabFocus();

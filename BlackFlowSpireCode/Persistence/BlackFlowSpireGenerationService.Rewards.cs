@@ -34,8 +34,8 @@ public static partial class BlackFlowSpireGenerationService
         BlackFlowSpireRunStore.Modify(state, data =>
         {
             changed = exchange
-                ? BlackFlowSpireSacrificeRules.TryExchange(map, progress, data.Engine, argument)
-                : BlackFlowSpireSacrificeRules.TryResolve(map, progress, data.Engine, (BlackFlowSpireSacrificeAction)argument, reward =>
+                ? SacrificeRules.TryExchange(map, progress, data.Engine, argument)
+                : SacrificeRules.TryResolve(map, progress, data.Engine, (SacrificeAction)argument, reward =>
                 {
                     if (reward.CollectibleId is { } id && BlackFlowSpireCollectibleCatalog.Find(id) is { } collectible)
                         GrantCollectible(state, data, map, collectible);

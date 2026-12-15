@@ -204,8 +204,8 @@ internal static class BlackFlowSpireRestorePositionPatch
                 }
             }
             else if (current.Completed || current.Content == BlackFlowSpireNodeContent.Door
-                || BlackFlowSpireWishRules.IsPending(map, progress) || BlackFlowSpireExpeditionRules.IsPending(map, progress)
-                || BlackFlowSpireEmployRules.IsPending(map, progress) || BlackFlowSpireIncidentRules.IsPending(map, progress)
+                || WishRules.IsPending(map, progress) || ExpeditionRules.IsPending(map, progress)
+                || EmployRules.IsPending(map, progress) || BlackFlowSpireIncidentRules.IsPending(map, progress)
                 || BlackFlowSpirePortalRules.IsPending(map, progress) || BlackFlowSpirePortalRules.IsStepZeroPending(map, progress))
             {
                 // Finished rooms and passage choices restore directly to the map. Reuse existing

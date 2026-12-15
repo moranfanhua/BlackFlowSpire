@@ -9,12 +9,12 @@ public sealed record BlackFlowSpireEmploySlot(JsonElement Card, int Price, bool 
 
 public sealed class BlackFlowSpireEmployStock
 {
-    public int RemainingHires { get; set; } = BlackFlowSpireEmployRules.HireLimit;
+    public int RemainingHires { get; set; } = EmployRules.HireLimit;
     public int Refreshes { get; set; }
     public Dictionary<ulong, BlackFlowSpireEmploySlot[]> Candidates { get; set; } = [];
 }
 
-internal static class BlackFlowSpireEmployRules
+internal static class EmployRules
 {
     public const int HireLimit = 3;
     public const int RefreshLimit = 4;

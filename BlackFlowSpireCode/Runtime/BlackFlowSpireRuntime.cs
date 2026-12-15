@@ -98,9 +98,9 @@ public static partial class BlackFlowSpireRuntime
         var completedNow = false;
         if (!BlackFlowSpireTeam.IsGuest && !inspection && !CombatManager.Instance.IsInProgress && progress.PendingNodeId.HasValue
             && !BlackFlowSpirePassageRules.IsPending(map, progress) && !BlackFlowSpireFloorExitRules.IsPending(map, progress)
-            && !BlackFlowSpireRestRules.IsPending(map, progress) && !BlackFlowSpireSacrificeRules.IsPending(map, progress)
-            && !BlackFlowSpireWishRules.IsPending(map, progress) && !BlackFlowSpireExpeditionRules.IsPending(map, progress)
-            && !BlackFlowSpireEmployRules.IsPending(map, progress) && !BlackFlowSpireIncidentRules.IsPending(map, progress)
+            && !BlackFlowSpireRestRules.IsPending(map, progress) && !SacrificeRules.IsPending(map, progress)
+            && !WishRules.IsPending(map, progress) && !ExpeditionRules.IsPending(map, progress)
+            && !EmployRules.IsPending(map, progress) && !BlackFlowSpireIncidentRules.IsPending(map, progress)
             && !BlackFlowSpirePortalRules.IsPending(map, progress))
         {
             BlackFlowSpireTravelRules.CompleteEncounter(map, progress);
@@ -170,16 +170,16 @@ public static partial class BlackFlowSpireRuntime
             && BlackFlowSpireRestRules.IsPending(BlackFlowSpireGenerationService.GetOrGenerate(State!),
                 BlackFlowSpireGenerationService.GetProgress(State!))) return;
         if (IsActive && animateOut && !IsTraveling && CanContinueRun
-            && BlackFlowSpireSacrificeRules.IsPending(BlackFlowSpireGenerationService.GetOrGenerate(State!),
+            && SacrificeRules.IsPending(BlackFlowSpireGenerationService.GetOrGenerate(State!),
                 BlackFlowSpireGenerationService.GetProgress(State!))) return;
         if (IsActive && animateOut && !IsTraveling && CanContinueRun
-            && BlackFlowSpireWishRules.IsPending(BlackFlowSpireGenerationService.GetOrGenerate(State!),
+            && WishRules.IsPending(BlackFlowSpireGenerationService.GetOrGenerate(State!),
                 BlackFlowSpireGenerationService.GetProgress(State!))) return;
         if (IsActive && animateOut && !IsTraveling && CanContinueRun
-            && BlackFlowSpireExpeditionRules.IsPending(BlackFlowSpireGenerationService.GetOrGenerate(State!),
+            && ExpeditionRules.IsPending(BlackFlowSpireGenerationService.GetOrGenerate(State!),
                 BlackFlowSpireGenerationService.GetProgress(State!))) return;
         if (IsActive && animateOut && !IsTraveling && CanContinueRun
-            && BlackFlowSpireEmployRules.IsPending(BlackFlowSpireGenerationService.GetOrGenerate(State!),
+            && EmployRules.IsPending(BlackFlowSpireGenerationService.GetOrGenerate(State!),
                 BlackFlowSpireGenerationService.GetProgress(State!))) return;
         if (IsActive && animateOut && !IsTraveling && CanContinueRun
             && BlackFlowSpireIncidentRules.IsPending(BlackFlowSpireGenerationService.GetOrGenerate(State!),

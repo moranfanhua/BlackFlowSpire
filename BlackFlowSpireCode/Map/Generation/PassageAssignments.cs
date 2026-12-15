@@ -2,7 +2,7 @@ using BlackFlowSpire.Map.Models;
 
 namespace BlackFlowSpire.Map.Generation;
 
-internal static class BlackFlowSpirePassageAssignments
+internal static class PassageAssignments
 {
     public static void Populate(BlackFlowSpireMap map)
     {

@@ -27,7 +27,7 @@ internal sealed partial class BlackFlowSpireWishUi(RunState state, NMapScreen sc
             || NModalContainer.Instance is not { OpenModal: null } container) return;
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
-        if (BlackFlowSpireWishRules.IsPending(map, progress))
+        if (WishRules.IsPending(map, progress))
             container.Add(new BlackFlowSpireWishScreen(state, screen, map, progress), showBackstop: false);
     }
 
@@ -55,7 +55,7 @@ internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScree
     {
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
-        _view = new BlackFlowSpireEventView(this, index => Submit(_actions[index]), () => Submit(BlackFlowSpireWishRules.Leave));
+        _view = new BlackFlowSpireEventView(this, index => Submit(_actions[index]), () => Submit(WishRules.Leave));
         if (BlackFlowSpireTeam.IsOnline && BlackFlowSpireTeam.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
         BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
@@ -64,7 +64,7 @@ internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScree
     public override void _Process(double delta)
     {
         if (!BlackFlowSpireRuntime.CanContinueRun || !ReferenceEquals(BlackFlowSpireRuntime.State, state)
-            || !GodotObject.IsInstanceValid(screen) || !screen.IsOpen || !BlackFlowSpireWishRules.IsPending(map, progress))
+            || !GodotObject.IsInstanceValid(screen) || !screen.IsOpen || !WishRules.IsPending(map, progress))
         {
             BlackFlowSpireWishUi.Dismiss(screen);
             return;
@@ -96,7 +96,7 @@ internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScree
         var background = BlackFlowSpireEventView.LoadTexture("pic_rogue_6_25");
         var engine = BlackFlowSpireGenerationService.GetEngine(state);
         var claimed = _shown?.ClaimedId;
-        var offers = claimed == null ? BlackFlowSpireWishRules.Offers(map, engine, _shown?.Refreshed == true) : [];
+        var offers = claimed == null ? WishRules.Offers(map, engine, _shown?.Refreshed == true) : [];
         if (offers.Length == 0)
         {
             _actions = [];
@@ -113,11 +113,11 @@ internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScree
         var actions = offers.Select(item => item.Number).ToList();
         if (_shown == null)
         {
-            var price = BlackFlowSpireWishRules.RefreshPrice * BlackFlowSpirePartService.GoldPerOriginium;
+            var price = WishRules.RefreshPrice * BlackFlowSpirePartService.GoldPerOriginium;
             var affordable = BlackFlowSpireTeam.Owner(state)?.Gold >= price;
-            actions.Add(BlackFlowSpireWishRules.Refresh);
+            actions.Add(WishRules.Refresh);
             options.Add(new(Text("refresh"), Text("refresh.description"), BlackFlowSpireEventView.LoadTexture("rogue_6_gold"),
-                affordable && BlackFlowSpireWishRules.CanRefresh(map, progress, engine)));
+                affordable && WishRules.CanRefresh(map, progress, engine)));
         }
         _actions = actions.ToArray();
         _view.SetOptions(options);

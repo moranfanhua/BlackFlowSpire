@@ -12,7 +12,7 @@ namespace BlackFlowSpire.Runtime;
 
 public static partial class BlackFlowSpireRuntime
 {
-    internal static Task ResolveSacrifice(BlackFlowSpireSacrificeAction action) =>
+    internal static Task ResolveSacrifice(SacrificeAction action) =>
         SubmitTeamAction(BlackFlowSpireTeamAction.Sacrifice, (int)action, () => ResolveSacrificeCore((int)action, exchange: false));
 
     internal static Task ExchangeSacrificeItem(int item) =>
@@ -24,7 +24,7 @@ public static partial class BlackFlowSpireRuntime
         var state = State!;
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
-        if (!BlackFlowSpireSacrificeRules.IsPending(map, progress)) return;
+        if (!SacrificeRules.IsPending(map, progress)) return;
 
         try
         {
@@ -41,7 +41,7 @@ public static partial class BlackFlowSpireRuntime
         }
         finally { IsTraveling = false; }
 
-        if (!BlackFlowSpireSacrificeRules.IsPending(map, progress))
+        if (!SacrificeRules.IsPending(map, progress))
         {
             BlackFlowSpireSacrificeUi.Dismiss(screen);
             await RefreshMapAfterTravel(state, map, progress, screen, focusCurrent: true);

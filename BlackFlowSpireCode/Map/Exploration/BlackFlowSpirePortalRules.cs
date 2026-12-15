@@ -419,8 +419,8 @@ public static class BlackFlowSpirePortalRules
         BlackFlowSpireTopiaRules.SetUtopia(map, utopiaId);
         if (BlackFlowSpireTopiaRules.ForcesResidentStronghold(map))
         {
-            BlackFlowSpireResidentAssignments.AssignStronghold(map);
-            BlackFlowSpireResidentAssignments.Populate(map);
+            ResidentAssignments.AssignStronghold(map);
+            ResidentAssignments.Populate(map);
         }
         BlackFlowSpireFog.RevealNearby(map);
         BlackFlowSpireMapValidator.Validate(map);

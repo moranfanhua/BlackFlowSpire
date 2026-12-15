@@ -28,7 +28,7 @@ public static partial class BlackFlowSpireGenerationService
     {
         var map = GetOrGenerate(state);
         var progress = GetProgress(state);
-        if (map.ActIndex != act || map.PositionNodeId != node || !BlackFlowSpireExpeditionRules.IsPending(map, progress)
+        if (map.ActIndex != act || map.PositionNodeId != node || !ExpeditionRules.IsPending(map, progress)
             || progress.ExpeditionScene != BlackFlowSpireExpeditionScene.Intro || !ChoiceMatches(player, choice)) return false;
         var added = false;
         BlackFlowSpireRunStore.Modify(state, data => { added = data.ExpeditionChoices.TryAdd(player.NetId, choice); });
@@ -37,7 +37,7 @@ public static partial class BlackFlowSpireGenerationService
 
     private static bool ChoiceMatches(Player player, BlackFlowSpireExpeditionSelection choice)
     {
-        if (choice.Card == null) return choice.DeckIndex == BlackFlowSpireExpeditionRules.Rest;
+        if (choice.Card == null) return choice.DeckIndex == ExpeditionRules.Rest;
         if (choice.DeckIndex < 0 || choice.DeckIndex >= player.Deck.Cards.Count) return false;
         var card = player.Deck.Cards[choice.DeckIndex];
         // SerializableCard.Equals omits saved card properties and the floor where the card was obtained.
@@ -50,12 +50,12 @@ public static partial class BlackFlowSpireGenerationService
     internal static bool TryResolveExpedition(RunState state, BlackFlowSpireMap map,
         BlackFlowSpireExplorationProgress progress, int command)
     {
-        if (!BlackFlowSpireExpeditionRules.IsPending(map, progress)) return false;
+        if (!ExpeditionRules.IsPending(map, progress)) return false;
         var resolved = false;
         BlackFlowSpireExpeditionDispatch? departure = null;
         BlackFlowSpireRunStore.Modify(state, data =>
         {
-            if (command == BlackFlowSpireExpeditionRules.Leave)
+            if (command == ExpeditionRules.Leave)
             {
                 if (progress.ExpeditionScene == BlackFlowSpireExpeditionScene.Intro) return;
                 progress.PendingNodeId = null;
@@ -64,14 +64,14 @@ public static partial class BlackFlowSpireGenerationService
             }
             else
             {
-                if (command != BlackFlowSpireExpeditionRules.ConfirmParty || progress.ExpeditionScene != BlackFlowSpireExpeditionScene.Intro
+                if (command != ExpeditionRules.ConfirmParty || progress.ExpeditionScene != BlackFlowSpireExpeditionScene.Intro
                     || !ExpeditionReady(state)) return;
                 // A stored choice must still identify the same card, including after a rejoin.
                 foreach (var player in state.Players)
                     if (data.ExpeditionChoices.TryGetValue(player.NetId, out var pick) && !ChoiceMatches(player, pick))
                         data.ExpeditionChoices.Remove(player.NetId);
                 if (!ExpeditionReady(state)) return;
-                data.ConfirmExpedition(map.ActIndex, map.PositionNodeId, progress, BlackFlowSpireExpeditionRules.DrawReward(map, map.PositionNodeId),
+                data.ConfirmExpedition(map.ActIndex, map.PositionNodeId, progress, ExpeditionRules.DrawReward(map, map.PositionNodeId),
                     state.Players.Select(player => player.NetId), party =>
                     {
                         ApplyExpeditionDeck(state, party, returned: false);

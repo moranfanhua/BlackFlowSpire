@@ -22,17 +22,17 @@ internal sealed class BlackFlowSpireSacrificePicker
     private readonly Button _back;
     private readonly Button _confirm;
     private readonly Control _detailIcon;
-    private readonly IReadOnlyList<BlackFlowSpireSacrificeOffer> _offers;
+    private readonly IReadOnlyList<SacrificeOffer> _offers;
     private readonly bool _parts;
     private readonly Button[] _items;
-    private BlackFlowSpireSacrificeOffer? _selected;
+    private SacrificeOffer? _selected;
     private Tween? _selectionPlayback;
     private Control? _judge;
     private Button? _judgeBack;
 
     public Control DefaultFocus => _judgeBack ?? (_items.Length > 0 ? _items[0] : _back);
 
-    public BlackFlowSpireSacrificePicker(Control parent, IReadOnlyList<BlackFlowSpireSacrificeOffer> offers, bool parts,
+    public BlackFlowSpireSacrificePicker(Control parent, IReadOnlyList<SacrificeOffer> offers, bool parts,
         Action back, Action<int> confirm)
     {
         _parts = parts;
@@ -76,7 +76,7 @@ internal sealed class BlackFlowSpireSacrificePicker
         _canvas.Position = (_view.Size - Design * factor) / 2;
     }
 
-    private void Select(BlackFlowSpireSacrificeOffer? offer)
+    private void Select(SacrificeOffer? offer)
     {
         var hadSelection = _selected != null;
         _selected = offer;
@@ -199,22 +199,22 @@ internal sealed class BlackFlowSpireSacrificePicker
         _view.QueueFree();
     }
 
-    private static string NameOf(BlackFlowSpireSacrificeOffer offer) => offer.Kind == BlackFlowSpireSacrificeKind.Collectible
+    private static string NameOf(SacrificeOffer offer) => offer.Kind == SacrificeKind.Collectible
         ? offer.Collectible!.Title : BlackFlowSpireText.Get(BlackFlowSpireText.PartKey(offer.IconId) + ".name");
 
-    private static string DescriptionOf(BlackFlowSpireSacrificeOffer offer) => offer.Kind switch
+    private static string DescriptionOf(SacrificeOffer offer) => offer.Kind switch
     {
-        BlackFlowSpireSacrificeKind.Collectible => offer.Collectible!.Description,
-        BlackFlowSpireSacrificeKind.Natural => BlackFlowSpirePartsUi.NaturalDescription((BlackFlowSpireNaturalPartKind)offer.SortId),
-        BlackFlowSpireSacrificeKind.Processed => BlackFlowSpirePartsUi.Description((BlackFlowSpireProcessedPartKind)offer.SortId),
-        BlackFlowSpireSacrificeKind.Concept => BlackFlowSpirePartsUi.ConceptDescription((BlackFlowSpireConceptPartKind)offer.SortId),
+        SacrificeKind.Collectible => offer.Collectible!.Description,
+        SacrificeKind.Natural => BlackFlowSpirePartsUi.NaturalDescription((BlackFlowSpireNaturalPartKind)offer.SortId),
+        SacrificeKind.Processed => BlackFlowSpirePartsUi.Description((BlackFlowSpireProcessedPartKind)offer.SortId),
+        SacrificeKind.Concept => BlackFlowSpirePartsUi.ConceptDescription((BlackFlowSpireConceptPartKind)offer.SortId),
         _ => throw new ArgumentOutOfRangeException(nameof(offer))
     };
 
-    private static void AddIcon(Control holder, BlackFlowSpireSacrificeOffer offer, bool detail)
+    private static void AddIcon(Control holder, SacrificeOffer offer, bool detail)
     {
         var scale = holder.Size.X / 180f;
-        if (offer.Kind == BlackFlowSpireSacrificeKind.Collectible)
+        if (offer.Kind == SacrificeKind.Collectible)
         {
             AddTexture(holder, ResourceLoader.Load<Texture2D>(offer.Collectible!.IconPath), Vector2.Zero, new(180, 180), scale);
             return;
@@ -230,8 +230,8 @@ internal sealed class BlackFlowSpireSacrificePicker
         AddTexture(holder, type, new(-0.6f, -1.3f), new(64, 64), scale);
         var maxUses = offer.Kind switch
         {
-            BlackFlowSpireSacrificeKind.Processed => BlackFlowSpireProcessedParts.Get((BlackFlowSpireProcessedPartKind)offer.SortId).Uses,
-            BlackFlowSpireSacrificeKind.Concept => BlackFlowSpireConceptParts.Get((BlackFlowSpireConceptPartKind)offer.SortId).Activations ?? 0,
+            SacrificeKind.Processed => BlackFlowSpireProcessedParts.Get((BlackFlowSpireProcessedPartKind)offer.SortId).Uses,
+            SacrificeKind.Concept => BlackFlowSpireConceptParts.Get((BlackFlowSpireConceptPartKind)offer.SortId).Activations ?? 0,
             _ => 0
         };
         for (var i = 0; i < Math.Min(maxUses, StarPositions.Length); i++)

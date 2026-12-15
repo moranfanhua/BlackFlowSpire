@@ -11,7 +11,7 @@ public sealed record BlackFlowSpireReturnedCard(string Category, string Entry, b
 public sealed record BlackFlowSpireExpeditionReturn(int SourceActIndex, int SourceNodeId,
     Dictionary<ulong, BlackFlowSpireReturnedCard> Cards, BlackFlowSpireProcessedPartKind Reward, int Hope);
 
-internal static class BlackFlowSpireExpeditionRules
+internal static class ExpeditionRules
 {
     public const int Rest = -1;
     public const int Leave = -2;

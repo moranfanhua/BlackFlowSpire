@@ -17,11 +17,11 @@ public static partial class BlackFlowSpireRuntime
 {
     internal static Task ResolveExpedition(int choice)
     {
-        if (choice == BlackFlowSpireExpeditionRules.Leave)
+        if (choice == ExpeditionRules.Leave)
             return SubmitTeamAction(BlackFlowSpireTeamAction.Expedition, choice, () => ResolveExpeditionCore(choice));
         if (!CanContinueRun || IsTraveling || State is not { CurrentRoom: MapRoom } state || LocalContext.GetMe(state) is not { } player)
             return Task.CompletedTask;
-        if (choice != BlackFlowSpireExpeditionRules.Rest && (choice < 0 || choice >= player.Deck.Cards.Count)) return Task.CompletedTask;
+        if (choice != ExpeditionRules.Rest && (choice < 0 || choice >= player.Deck.Cards.Count)) return Task.CompletedTask;
         var selection = new BlackFlowSpireExpeditionSelection(choice, choice >= 0
             ? BlackFlowSpireGenerationService.CaptureExpeditionCard(player.Deck.Cards[choice]) : null);
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
@@ -31,7 +31,7 @@ public static partial class BlackFlowSpireRuntime
             return Task.CompletedTask;
         }
         return BlackFlowSpireGenerationService.RecordExpeditionChoice(state, player, map.ActIndex, map.PositionNodeId, selection)
-            ? ResolveExpeditionCore(BlackFlowSpireExpeditionRules.ConfirmParty) : Task.CompletedTask;
+            ? ResolveExpeditionCore(ExpeditionRules.ConfirmParty) : Task.CompletedTask;
     }
 
     internal static async Task ResolveExpeditionCore(int choice)
@@ -39,7 +39,7 @@ public static partial class BlackFlowSpireRuntime
         if (IsTraveling || !CanContinueRun || CombatManager.Instance.IsInProgress || State is not { CurrentRoom: MapRoom } state) return;
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
-        if (!BlackFlowSpireExpeditionRules.IsPending(map, progress)) return;
+        if (!ExpeditionRules.IsPending(map, progress)) return;
         try
         {
             IsTraveling = true;
@@ -57,7 +57,7 @@ public static partial class BlackFlowSpireRuntime
         }
         finally { IsTraveling = false; }
 
-        if (!BlackFlowSpireExpeditionRules.IsPending(map, progress) && NMapScreen.Instance is { } screen)
+        if (!ExpeditionRules.IsPending(map, progress) && NMapScreen.Instance is { } screen)
         {
             BlackFlowSpireExpeditionUi.Dismiss(screen);
             await RefreshMapAfterTravel(state, map, progress, screen, focusCurrent: true);

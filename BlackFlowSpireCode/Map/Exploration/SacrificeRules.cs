@@ -5,8 +5,8 @@ using BlackFlowSpire.Parts;
 
 namespace BlackFlowSpire.Map.Exploration;
 
-internal enum BlackFlowSpireSacrificeKind { Collectible, Natural, Processed, Concept }
-internal enum BlackFlowSpireSacrificeAction { Decline, Claim, RestoreCivilization, Leave }
+internal enum SacrificeKind { Collectible, Natural, Processed, Concept }
+internal enum SacrificeAction { Decline, Claim, RestoreCivilization, Leave }
 public enum BlackFlowSpireSacrificeScene { Intro, FirstResult, Continue, SecondResult, Declined, Stopped, Finished, Civilization, CivilizationResult }
 
 public sealed record BlackFlowSpireSacrificeProgress(BlackFlowSpireSacrificeScene Scene,
@@ -16,11 +16,11 @@ public sealed record BlackFlowSpireSacrificeReward(string? CollectibleId = null,
     BlackFlowSpireNaturalPartKind? Natural = null, BlackFlowSpireProcessedPartKind? Processed = null,
     BlackFlowSpireConceptPartKind? Concept = null);
 
-internal sealed record BlackFlowSpireSacrificeOffer(int Argument, BlackFlowSpireSacrificeKind Kind, int SortId,
+internal sealed record SacrificeOffer(int Argument, SacrificeKind Kind, int SortId,
     string IconId, BlackFlowSpireSacrificeReward Reward, int? Appraisal = null, int? Uses = null,
     bool Loaded = false, BlackFlowSpireCollectible? Collectible = null);
 
-internal static class BlackFlowSpireSacrificeRules
+internal static class SacrificeRules
 {
     public const int CivilizationCollectible = 238;
     private static readonly BlackFlowSpireNaturalPartKind[] RareNaturals =
@@ -49,7 +49,7 @@ internal static class BlackFlowSpireSacrificeRules
         map.ActIndex >= 2 && progress is { Scene: BlackFlowSpireSacrificeScene.Continue, PartRoute: true }
         && !engine.Collectibles.Has(CivilizationCollectible) && engine.NaturalParts.Count >= 2;
 
-    public static IReadOnlyList<BlackFlowSpireSacrificeOffer> Offers(BlackFlowSpireMap map,
+    public static IReadOnlyList<SacrificeOffer> Offers(BlackFlowSpireMap map,
         BlackFlowSpireSacrificeProgress? progress, BlackFlowSpireEngineInventory engine, bool parts)
     {
         if (!CanOffer(progress, parts)) return [];
@@ -63,7 +63,7 @@ internal static class BlackFlowSpireSacrificeRules
                 .OfType<BlackFlowSpireCollectible>()
                 .Where(item => item.Kind is "RELIC" or "UPGRADE" && item.Number is not (>= 174 and <= 188 or >= 233 and <= 242))
                 .OrderBy(item => item.Number)
-                .Select(item => new BlackFlowSpireSacrificeOffer(item.Number, BlackFlowSpireSacrificeKind.Collectible,
+                .Select(item => new SacrificeOffer(item.Number, SacrificeKind.Collectible,
                     item.Number, item.IconId, new(CollectibleId: reward.Id), Collectible: item)).ToArray();
         }
 
@@ -72,20 +72,20 @@ internal static class BlackFlowSpireSacrificeRules
                 var pool = (part.Kind == BlackFlowSpireNaturalPartKind.ThinBurialGrass
                     ? RareNaturals.AsEnumerable()
                     : BlackFlowSpireNaturalParts.All.Select(item => item.Kind)).Where(kind => kind != part.Kind).ToArray();
-                return new BlackFlowSpireSacrificeOffer(-1 - part.Id, BlackFlowSpireSacrificeKind.Natural, (int)part.Kind,
+                return new SacrificeOffer(-1 - part.Id, SacrificeKind.Natural, (int)part.Kind,
                     BlackFlowSpireShopParts.IconId(part.Kind), new(Natural: pool[random.Next(pool.Length)]), part.Appraisal);
             })
             .Concat(engine.Parts.Select(part =>
             {
                 var pool = BlackFlowSpireProcessedParts.All.Where(item => item.Kind != part.Kind).ToArray();
-                return new BlackFlowSpireSacrificeOffer(-1 - part.Id, BlackFlowSpireSacrificeKind.Processed, (int)part.Kind,
+                return new SacrificeOffer(-1 - part.Id, SacrificeKind.Processed, (int)part.Kind,
                     BlackFlowSpireShopParts.IconId(part.Kind), new(Processed: pool[random.Next(pool.Length)].Kind),
                     Uses: part.RemainingUses, Loaded: engine.LoadedPartId == part.Id);
             }))
             .Concat(engine.ConceptParts.Select(part =>
             {
                 var pool = BlackFlowSpireConceptParts.All.Where(item => item.Kind != part.Kind).ToArray();
-                return new BlackFlowSpireSacrificeOffer(-1 - part.Id, BlackFlowSpireSacrificeKind.Concept, (int)part.Kind,
+                return new SacrificeOffer(-1 - part.Id, SacrificeKind.Concept, (int)part.Kind,
                     BlackFlowSpireShopParts.IconId(part.Kind), new(Concept: pool[random.Next(pool.Length)].Kind),
                     Uses: part.RemainingActivations);
             }))
@@ -103,12 +103,12 @@ internal static class BlackFlowSpireSacrificeRules
         if (offer == null) return false;
         switch (offer.Kind)
         {
-            case BlackFlowSpireSacrificeKind.Collectible:
+            case SacrificeKind.Collectible:
                 if (!engine.Collectibles.OwnedIds.Remove(offer.Collectible!.Id)) return false;
                 break;
-            case BlackFlowSpireSacrificeKind.Natural: engine.DiscardNatural(-1 - argument); break;
-            case BlackFlowSpireSacrificeKind.Processed: engine.Discard(-1 - argument); break;
-            case BlackFlowSpireSacrificeKind.Concept: engine.DiscardConcept(-1 - argument); break;
+            case SacrificeKind.Natural: engine.DiscardNatural(-1 - argument); break;
+            case SacrificeKind.Processed: engine.Discard(-1 - argument); break;
+            case SacrificeKind.Concept: engine.DiscardConcept(-1 - argument); break;
             default: return false;
         }
         progress.Sacrifice = new(progress.Sacrifice == null ? BlackFlowSpireSacrificeScene.FirstResult
@@ -117,18 +117,18 @@ internal static class BlackFlowSpireSacrificeRules
     }
 
     public static bool TryResolve(BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress,
-        BlackFlowSpireEngineInventory engine, BlackFlowSpireSacrificeAction action,
+        BlackFlowSpireEngineInventory engine, SacrificeAction action,
         Func<BlackFlowSpireSacrificeReward, bool> claim)
     {
         if (!IsPending(map, progress)) return false;
         var current = progress.Sacrifice ?? new(BlackFlowSpireSacrificeScene.Intro);
         switch (action)
         {
-            case BlackFlowSpireSacrificeAction.Decline when current.Scene is BlackFlowSpireSacrificeScene.Intro or BlackFlowSpireSacrificeScene.Continue:
+            case SacrificeAction.Decline when current.Scene is BlackFlowSpireSacrificeScene.Intro or BlackFlowSpireSacrificeScene.Continue:
                 progress.Sacrifice = current with { Scene = current.Scene == BlackFlowSpireSacrificeScene.Intro
                     ? BlackFlowSpireSacrificeScene.Declined : BlackFlowSpireSacrificeScene.Stopped };
                 return true;
-            case BlackFlowSpireSacrificeAction.Claim when current.Reward is { } reward:
+            case SacrificeAction.Claim when current.Reward is { } reward:
                 if (!claim(reward)) return false;
                 progress.Sacrifice = current with
                 {
@@ -141,7 +141,7 @@ internal static class BlackFlowSpireSacrificeRules
                     }
                 };
                 return true;
-            case BlackFlowSpireSacrificeAction.RestoreCivilization when CanRestoreCivilization(map, current, engine):
+            case SacrificeAction.RestoreCivilization when CanRestoreCivilization(map, current, engine):
                 var candidates = engine.NaturalParts.Select(part => part.Id).Order().ToList();
                 RandomFor(map, current).Shuffle(candidates);
                 engine.DiscardNatural(candidates[0]);
@@ -149,7 +149,7 @@ internal static class BlackFlowSpireSacrificeRules
                 progress.Sacrifice = new(BlackFlowSpireSacrificeScene.Civilization,
                     new(CollectibleId: "rogue_6_relic_final_6"), PartRoute: true);
                 return true;
-            case BlackFlowSpireSacrificeAction.Leave when IsEnding(current.Scene):
+            case SacrificeAction.Leave when IsEnding(current.Scene):
                 progress.PendingNodeId = null;
                 progress.Sacrifice = null;
                 BlackFlowSpireTravelRules.CompleteArrival(map, progress, map.GetNode(map.PositionNodeId));

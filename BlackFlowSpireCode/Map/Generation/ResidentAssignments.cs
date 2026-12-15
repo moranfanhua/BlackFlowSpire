@@ -4,7 +4,7 @@ using BlackFlowSpire.Topia;
 
 namespace BlackFlowSpire.Map.Generation;
 
-internal static class BlackFlowSpireResidentAssignments
+internal static class ResidentAssignments
 {
     public static void Populate(BlackFlowSpireMap map)
     {

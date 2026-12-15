@@ -389,13 +389,13 @@ public static class BlackFlowSpireMapUi
             field.Call("set_interaction_enabled", false);
             root.AddChild(new BlackFlowSpireRestUi(state, screen) { Name = "BlackFlowSpireRest" });
         }
-        else if (canLead && BlackFlowSpireSacrificeRules.IsPending(map, progress))
+        else if (canLead && SacrificeRules.IsPending(map, progress))
         {
             DefaultFocus = null;
             field.Call("set_interaction_enabled", false);
             root.AddChild(new BlackFlowSpireSacrificeUi(state, screen) { Name = "BlackFlowSpireSacrifice" });
         }
-        else if (canLead && BlackFlowSpireWishRules.IsPending(map, progress))
+        else if (canLead && WishRules.IsPending(map, progress))
         {
             DefaultFocus = null;
             field.Call("set_interaction_enabled", false);
@@ -408,7 +408,7 @@ public static class BlackFlowSpireMapUi
             root.FocusBehaviorRecursive = Control.FocusBehaviorRecursiveEnum.Disabled;
             root.AddChild(new BlackFlowSpireIncidentUi(state, screen, map.PositionNodeId) { Name = "BlackFlowSpireIncident" });
         }
-        var expeditionPending = BlackFlowSpireExpeditionRules.IsPending(map, progress)
+        var expeditionPending = ExpeditionRules.IsPending(map, progress)
             && (BlackFlowSpireTeam.CanOperate || progress.ExpeditionScene == BlackFlowSpireExpeditionScene.Intro);
         if (!expeditionPending || BlackFlowSpireTeam.IsGuest && progress.ExpeditionScene != BlackFlowSpireExpeditionScene.Intro) BlackFlowSpireExpeditionUi.Dismiss(screen, choiceOnly: true);
         if (!inspection && (expeditionPending || BlackFlowSpireExpeditionUi.HasNotice(state, progress)))
@@ -430,7 +430,7 @@ public static class BlackFlowSpireMapUi
                 PreviewRoute(info.CanMove ? info.Route : null);
             }));
         }
-        if (!inspection && BlackFlowSpireEmployRules.IsPending(map, progress))
+        if (!inspection && EmployRules.IsPending(map, progress))
         {
             field.Call("set_interaction_enabled", false);
             root.FocusBehaviorRecursive = Control.FocusBehaviorRecursiveEnum.Disabled;

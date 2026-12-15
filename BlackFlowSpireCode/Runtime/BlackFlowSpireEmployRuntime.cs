@@ -23,7 +23,7 @@ public static partial class BlackFlowSpireRuntime
 {
     internal static bool PrepareEmployStock(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)
     {
-        if (BlackFlowSpireTeam.IsGuest || !BlackFlowSpireEmployRules.IsPending(map, progress)
+        if (BlackFlowSpireTeam.IsGuest || !EmployRules.IsPending(map, progress)
             || progress.EmployStock.ContainsKey(map.PositionNodeId)) return false;
         progress.EmployStock.Add(map.PositionNodeId, new() { Candidates = DrawEmployCandidates(state, map, 0) });
         return true;
@@ -46,7 +46,7 @@ public static partial class BlackFlowSpireRuntime
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
         if (action == BlackFlowSpireTeamAction.EmployLeave)
         {
-            if (!BlackFlowSpireEmployRules.TryLeave(map, progress)) return false;
+            if (!EmployRules.TryLeave(map, progress)) return false;
             ((BlackFlowSpireActMap)state.Map).RefreshPointTypes();
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
             if (progress.PendingTopiaOriginium > 0)
@@ -56,13 +56,13 @@ public static partial class BlackFlowSpireRuntime
         }
         else
         {
-            if (!BlackFlowSpireEmployRules.IsPending(map, progress)
+            if (!EmployRules.IsPending(map, progress)
                 || !progress.EmployStock.TryGetValue(map.PositionNodeId, out var stock) || stock.Refreshes != refreshes
                 || !stock.Candidates.TryGetValue(player.NetId, out var slots) || slots.Length == 0) return false;
             int price;
             if (action == BlackFlowSpireTeamAction.EmployRefresh)
             {
-                if (BlackFlowSpireEmployRules.RefreshGold(stock) is not int cost || player.Gold < cost) return false;
+                if (EmployRules.RefreshGold(stock) is not int cost || player.Gold < cost) return false;
                 // Prepare all player lineups before applying the player's payment.
                 stock.Candidates = DrawEmployCandidates(state, map, stock.Refreshes + 1);
                 stock.Refreshes++;
@@ -72,12 +72,12 @@ public static partial class BlackFlowSpireRuntime
             {
                 var collectibles = BlackFlowSpireCollectibleService.GetInventory(state);
                 if (action != BlackFlowSpireTeamAction.EmployHire || (uint)index >= (uint)slots.Length
-                    || !BlackFlowSpireEmployRules.CanHire(stock, slots[index], player.Gold, collectibles)) return false;
+                    || !EmployRules.CanHire(stock, slots[index], player.Gold, collectibles)) return false;
                 var slot = slots[index];
                 BlackFlowSpireGenerationService.AddEmployedCard(state, player.NetId, slot.Card);
                 slots[index] = slot with { Hired = true };
                 stock.RemainingHires--;
-                price = BlackFlowSpireEmployRules.HirePrice(slot, collectibles);
+                price = EmployRules.HirePrice(slot, collectibles);
             }
             if (price > 0)
             {
@@ -98,7 +98,7 @@ public static partial class BlackFlowSpireRuntime
             var pool = EmployCardPool(state, player).ToArray();
             var common = pool.Where(card => card.Rarity == CardRarity.Common).ToList();
             var paid = pool.Where(card => card.Rarity is CardRarity.Uncommon or CardRarity.Rare).ToList();
-            candidates.Add(player.NetId, BlackFlowSpireEmployRules.Draw(map, player.NetId, refreshes, common, paid, canonical =>
+            candidates.Add(player.NetId, EmployRules.Draw(map, player.NetId, refreshes, common, paid, canonical =>
                 CaptureUpgradedEmployCard(canonical, player)));
         }
         return candidates;

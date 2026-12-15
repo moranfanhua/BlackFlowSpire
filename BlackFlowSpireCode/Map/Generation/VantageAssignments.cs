@@ -2,7 +2,7 @@ using BlackFlowSpire.Map.Models;
 
 namespace BlackFlowSpire.Map.Generation;
 
-internal static class BlackFlowSpireVantageAssignments
+internal static class VantageAssignments
 {
     public static void Populate(BlackFlowSpireMap map)
     {

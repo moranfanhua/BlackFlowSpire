@@ -37,7 +37,7 @@ public sealed class BlackFlowSpireTopiaConsoleCmd : BlackFlowSpireConsoleCmd
                     var changed = BlackFlowSpireTopiaRules.SetUtopia(map, id == "none" ? null : id);
                     if (changed && BlackFlowSpireTopiaRules.ForcesResidentStronghold(map))
                     {
-                        BlackFlowSpireResidentAssignments.Populate(map);
+                        ResidentAssignments.Populate(map);
                         BlackFlowSpireResidentEncounterService.Populate(map);
                         if (BlackFlowSpireRuntime.State?.Map is BlackFlowSpireActMap adapter) adapter.RefreshPointTypes();
                     }

@@ -35,7 +35,7 @@ public sealed partial class BlackFlowSpireRunData
         }
         else
         {
-            GrantHopeToPlayers(players, BlackFlowSpireExpeditionRules.RestHope);
+            GrantHopeToPlayers(players, ExpeditionRules.RestHope);
             progress.ExpeditionScene = BlackFlowSpireExpeditionScene.Rested;
         }
         ExpeditionChoices.Clear();
@@ -48,7 +48,7 @@ public sealed partial class BlackFlowSpireRunData
         if (cards.Count != party.Cards.Count || !party.Cards.Keys.All(cards.ContainsKey))
             throw new InvalidOperationException("Not every scouting card has returned.");
         Engine.Add(party.Reward);
-        var hope = players.Count > 1 ? BlackFlowSpireExpeditionRules.RestHope : 0;
+        var hope = players.Count > 1 ? ExpeditionRules.RestHope : 0;
         GrantHopeToPlayers(players, hope);
         progress.ExpeditionReturn = new(party.SourceActIndex, party.SourceNodeId, cards, party.Reward, hope);
         ExpeditionDispatch = null;

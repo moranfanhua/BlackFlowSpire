@@ -93,15 +93,15 @@ internal partial class BlackFlowSpireTeamEventUi(RunState state, NMapScreen scre
     {
         ForestEventPage.Rest when BlackFlowSpireRestRules.IsPending(map, progress) =>
             new BlackFlowSpireRestScreen(state, screen, progress, BlackFlowSpireRestRules.Options(map, map.PositionNodeId)),
-        ForestEventPage.Wish when BlackFlowSpireWishRules.IsPending(map, progress) => new BlackFlowSpireWishScreen(state, screen, map, progress),
-        ForestEventPage.Sacrifice when BlackFlowSpireSacrificeRules.IsPending(map, progress) => new BlackFlowSpireSacrificeScreen(state, screen, map, progress),
+        ForestEventPage.Wish when WishRules.IsPending(map, progress) => new BlackFlowSpireWishScreen(state, screen, map, progress),
+        ForestEventPage.Sacrifice when SacrificeRules.IsPending(map, progress) => new BlackFlowSpireSacrificeScreen(state, screen, map, progress),
         ForestEventPage.FloorExit when BlackFlowSpireFloorExitRules.IsPending(map, progress) => new BlackFlowSpireFloorExitScreen(state, screen),
         ForestEventPage.Passage when BlackFlowSpirePassageRules.IsPending(map, progress) => new BlackFlowSpirePassageNotice(state, screen),
         ForestEventPage.HuntNotice when progress.HuntPhase == BlackFlowSpireHuntPhase.NoticePending => new BlackFlowSpireHuntNotice(state, screen),
         ForestEventPage.HuntDetails when progress.HuntPhase == BlackFlowSpireHuntPhase.AwaitingBattle => new BlackFlowSpireHuntLayer(state, screen),
         ForestEventPage.HuntIntel when progress.HuntPhase == BlackFlowSpireHuntPhase.AwaitingBattle =>
             new BlackFlowSpireEnemyIntelModal(BlackFlowSpireResidentEncounterService.CreateHunt(map), hunt: true),
-        ForestEventPage.ExpeditionResult when BlackFlowSpireExpeditionRules.IsPending(map, progress)
+        ForestEventPage.ExpeditionResult when ExpeditionRules.IsPending(map, progress)
             && progress.ExpeditionScene != BlackFlowSpireExpeditionScene.Intro =>
             new BlackFlowSpireExpeditionScreen(state, screen, map, progress, null, () => { }),
         _ => null

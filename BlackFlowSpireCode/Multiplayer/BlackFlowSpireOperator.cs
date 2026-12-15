@@ -104,11 +104,11 @@ internal static partial class BlackFlowSpireTeam
         {
             var progress = BlackFlowSpireGenerationService.GetProgress(state);
             var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
-            return state.CurrentRoom is MapRoom && BlackFlowSpireEmployRules.IsPending(map, progress)
+            return state.CurrentRoom is MapRoom && EmployRules.IsPending(map, progress)
                 && await Queue(state, cmd with { Id = session.Completed + 1 });
         }
         if (cmd.Id != session.Completed + 1 || !Enum.IsDefined(cmd.Action) || cmd.Action is BlackFlowSpireTeamAction.RestoreRoom or BlackFlowSpireTeamAction.ResumeExit
-            || cmd.Action == BlackFlowSpireTeamAction.Expedition && cmd.Argument != BlackFlowSpireExpeditionRules.Leave
+            || cmd.Action == BlackFlowSpireTeamAction.Expedition && cmd.Argument != ExpeditionRules.Leave
             || data.Turn.Number != request.Turn || data.Turn.PlayerId != sender) return false;
         bool shop = cmd.Action is BlackFlowSpireTeamAction.ShopOffer or BlackFlowSpireTeamAction.ShopPart
             or BlackFlowSpireTeamAction.ShopCollectible or BlackFlowSpireTeamAction.ShopRefresh or BlackFlowSpireTeamAction.SellParts

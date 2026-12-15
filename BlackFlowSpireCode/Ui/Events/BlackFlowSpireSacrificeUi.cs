@@ -28,7 +28,7 @@ internal partial class BlackFlowSpireSacrificeUi(RunState state, NMapScreen scre
             || NModalContainer.Instance is not { OpenModal: null } container) return;
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
-        if (BlackFlowSpireSacrificeRules.IsPending(map, progress))
+        if (SacrificeRules.IsPending(map, progress))
             container.Add(new BlackFlowSpireSacrificeScreen(state, screen, map, progress), showBackstop: false);
     }
 
@@ -53,7 +53,7 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
     public NMapScreen Screen => screen;
     public NetScreenType ScreenType => NetScreenType.Room;
     public Control? DefaultFocusedControl => Busy ? null : _picker is { } picker ? picker.DefaultFocus
-        : BlackFlowSpireSacrificeRules.IsEnding(Scene) ? _eventView?.LeaveButton
+        : SacrificeRules.IsEnding(Scene) ? _eventView?.LeaveButton
         : Enumerable.Range(0, _choices.Count).Select(index => _eventView?.GetChoice(index)).FirstOrDefault(button => button is { Disabled: false });
     private BlackFlowSpireSacrificeScene Scene => progress.Sacrifice?.Scene ?? BlackFlowSpireSacrificeScene.Intro;
     private BlackFlowSpireEngineInventory Engine => BlackFlowSpireGenerationService.GetEngine(state);
@@ -75,7 +75,7 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
         SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft);
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
-        _eventView = new BlackFlowSpireEventView(this, index => _choices[index].Action(), () => Resolve(BlackFlowSpireSacrificeAction.Leave));
+        _eventView = new BlackFlowSpireEventView(this, index => _choices[index].Action(), () => Resolve(SacrificeAction.Leave));
         if (BlackFlowSpireTeam.IsOnline && BlackFlowSpireTeam.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state) { ZIndex = 1 });
         BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
@@ -85,7 +85,7 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
     {
         if (!BlackFlowSpireRuntime.CanContinueRun || !ReferenceEquals(BlackFlowSpireRuntime.State, state)
             || !GodotObject.IsInstanceValid(screen) || !screen.IsOpen
-            || !BlackFlowSpireSacrificeRules.IsPending(map, progress))
+            || !SacrificeRules.IsPending(map, progress))
         {
             BlackFlowSpireSacrificeUi.Dismiss(screen);
             return;
@@ -140,7 +140,7 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
             _ => "story.intro"
         };
         _eventView.SetStory(BlackFlowSpireSacrificePicker.Asset("pic_rogue_6_24"), Text("title"), Text(description));
-        if (BlackFlowSpireSacrificeRules.IsEnding(Scene))
+        if (SacrificeRules.IsEnding(Scene))
         {
             _eventView.ShowResult(Text("leave.title"));
             return;
@@ -152,7 +152,7 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
             var key = civilization ? "claim_civilization" : current.PartRoute ? "claim_part" : "claim_relic";
             var item = RewardPresentation(reward);
             _choices.Add((new(Text(key + ".title"), Text(key + ".description", ("Item", item.Name)), item.Icon),
-                () => Resolve(BlackFlowSpireSacrificeAction.Claim)));
+                () => Resolve(SacrificeAction.Claim)));
         }
         else
         {
@@ -160,10 +160,10 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
             var first = Scene == BlackFlowSpireSacrificeScene.Intro;
             if (first || !current!.PartRoute) AddExchangeOption(engine, parts: false, first);
             if (first || current!.PartRoute) AddExchangeOption(engine, parts: true, first);
-            if (map.ActIndex >= 2 && current is { PartRoute: true } && !engine.Collectibles.Has(BlackFlowSpireSacrificeRules.CivilizationCollectible))
-                AddOption("civilization", "unknown", () => Resolve(BlackFlowSpireSacrificeAction.RestoreCivilization),
-                    BlackFlowSpireSacrificeRules.CanRestoreCivilization(map, current, engine));
-            AddOption(first ? "leave" : "stop", "leave", () => Resolve(BlackFlowSpireSacrificeAction.Decline));
+            if (map.ActIndex >= 2 && current is { PartRoute: true } && !engine.Collectibles.Has(SacrificeRules.CivilizationCollectible))
+                AddOption("civilization", "unknown", () => Resolve(SacrificeAction.RestoreCivilization),
+                    SacrificeRules.CanRestoreCivilization(map, current, engine));
+            AddOption(first ? "leave" : "stop", "leave", () => Resolve(SacrificeAction.Decline));
         }
         _eventView.SetOptions(_choices.Select(choice => choice.Option).ToArray());
         _picker?.Refresh();
@@ -171,7 +171,7 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
 
     private void AddExchangeOption(BlackFlowSpireEngineInventory engine, bool parts, bool first)
     {
-        var options = BlackFlowSpireSacrificeRules.Offers(map, progress.Sacrifice, engine, parts);
+        var options = SacrificeRules.Offers(map, progress.Sacrifice, engine, parts);
         AddOption(first ? parts ? "offer_part" : "offer_relic" : "offer_again",
             parts ? "sacrifice_scrap" : "sacrifice", () => OpenPicker(parts), options.Count > 0);
     }
@@ -184,7 +184,7 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
     private void OpenPicker(bool parts)
     {
         if (Busy || _picker != null) return;
-        var offers = BlackFlowSpireSacrificeRules.Offers(map, progress.Sacrifice, Engine, parts);
+        var offers = SacrificeRules.Offers(map, progress.Sacrifice, Engine, parts);
         if (offers.Count == 0) return;
         _eventView.Visible = false;
         _picker = new(this, offers, parts, ClosePicker, argument => Submit(() => BlackFlowSpireRuntime.ExchangeSacrificeItem(argument)));
@@ -202,7 +202,7 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
         ActiveScreenContext.Instance.Update();
     }
 
-    private void Resolve(BlackFlowSpireSacrificeAction action) => Submit(() => BlackFlowSpireRuntime.ResolveSacrifice(action));
+    private void Resolve(SacrificeAction action) => Submit(() => BlackFlowSpireRuntime.ResolveSacrifice(action));
 
     private void Submit(Func<Task> submit)
     {
