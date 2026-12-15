@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
-using BlackFlowSpire.Combat;
 using BlackFlowSpire.Collectibles;
+using BlackFlowSpire.Combat;
+using BlackFlowSpire.Integration;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Topia;
 using HarmonyLib;
@@ -9,7 +10,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Runtime;
 
 public static class BlackFlowSpireSpeedRuntime
 {

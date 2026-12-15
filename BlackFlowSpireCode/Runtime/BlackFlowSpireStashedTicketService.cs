@@ -1,5 +1,6 @@
 using System.Text.Json;
 using BlackFlowSpire.Combat;
+using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Parts;
@@ -19,7 +20,7 @@ using MegaCrit.Sts2.Core.Runs.History;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Saves.Runs;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Runtime;
 
 internal static class BlackFlowSpireStashedTicketService
 {

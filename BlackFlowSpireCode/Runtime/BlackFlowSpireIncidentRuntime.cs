@@ -1,5 +1,6 @@
 using System.Text.Json;
 using BlackFlowSpire.Incidents;
+using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
@@ -19,7 +20,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Runtime;
 
 public static partial class BlackFlowSpireRuntime
 {

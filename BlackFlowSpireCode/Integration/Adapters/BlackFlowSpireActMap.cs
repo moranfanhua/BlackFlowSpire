@@ -1,5 +1,6 @@
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Runtime;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Rooms;
 

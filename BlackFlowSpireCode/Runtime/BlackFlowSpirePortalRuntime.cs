@@ -1,3 +1,4 @@
+using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Persistence;
@@ -9,7 +10,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Runtime;
 
 public static partial class BlackFlowSpireRuntime
 {

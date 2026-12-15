@@ -1,3 +1,4 @@
+using BlackFlowSpire.Integration;
 using BlackFlowSpire.Persistence;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Map;
@@ -5,7 +6,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Runtime;
 
 public static partial class BlackFlowSpireRuntime
 {
