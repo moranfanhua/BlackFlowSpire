@@ -44,7 +44,7 @@ internal static class BlackFlowSpireStashedTicketUi
 
     internal static BlackFlowSpireStashedTicketUseView? TryShow(Control owner, RunState state, Action close)
     {
-        if (!BlackFlowSpireTeam.CanTravel(state) || LocalContext.GetMe(state) is not { } player
+        if (!TeamSync.CanTravel(state) || LocalContext.GetMe(state) is not { } player
             || BlackFlowSpireStashedTicketService.For(state, player.NetId).Count == 0) return null;
         var view = new BlackFlowSpireStashedTicketUseView(state, player, close);
         owner.AddChild(view);
@@ -235,7 +235,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
 
     private async Task Confirm()
     {
-        if (_busy || _selected is not { } selection || !BlackFlowSpireTeam.CanTravel(state)) return;
+        if (_busy || _selected is not { } selection || !TeamSync.CanTravel(state)) return;
         var ticket = BlackFlowSpireStashedTicketService.For(state, player.NetId).FirstOrDefault(item => item.Id == selection.Id);
         if (ticket == null)
         {
@@ -282,7 +282,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         {
             var ticket = BlackFlowSpireStashedTicketService.For(state, player.NetId).FirstOrDefault(item => item.Id == id);
             if (ticket is { OpenedOption: not null, Cards.Length: > 0 }) return ticket;
-            if (!BlackFlowSpireTeam.IsGuest || !RunManager.Instance.NetService.IsConnected) break;
+            if (!TeamSync.IsGuest || !RunManager.Instance.NetService.IsConnected) break;
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         }
         return null;
@@ -340,7 +340,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
             if (await BlackFlowSpireStashedTicketService.RedeemForPlayer(state, player, id, index) && IsInsideTree())
             {
                 var until = Time.GetTicksMsec() + 5000;
-                while (BlackFlowSpireTeam.IsGuest && RunManager.Instance.NetService.IsConnected && IsInsideTree()
+                while (TeamSync.IsGuest && RunManager.Instance.NetService.IsConnected && IsInsideTree()
                     && BlackFlowSpireStashedTicketService.For(state, player.NetId).Any(ticket => ticket.Id == id)
                     && Time.GetTicksMsec() < until)
                     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);

@@ -9,7 +9,7 @@ using STS2RitsuLib.Networking.ManagedActions;
 
 namespace BlackFlowSpire.Multiplayer;
 
-internal static partial class BlackFlowSpireTeam
+internal static partial class TeamSync
 {
     private sealed record ExpeditionPickMessage(int Act, int Node, BlackFlowSpireExpeditionSelection Selection);
 
@@ -31,6 +31,6 @@ internal static partial class BlackFlowSpireTeam
     internal static void ConfirmExpeditionIfReady(RunState state)
     {
         if (IsHost && BlackFlowSpireGenerationService.ExpeditionReady(state))
-            QueueAutomatic(state, BlackFlowSpireTeamAction.Expedition, ExpeditionRules.ConfirmParty);
+            QueueAutomatic(state, TeamAction.Expedition, ExpeditionRules.ConfirmParty);
     }
 }

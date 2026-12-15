@@ -18,7 +18,7 @@ namespace BlackFlowSpire.Runtime;
 public static partial class BlackFlowSpireRuntime
 {
     internal static Task ResolveWish(int choice) =>
-        SubmitTeamAction(BlackFlowSpireTeamAction.Wish, choice, () => ResolveWishCore(choice));
+        SubmitTeamAction(TeamAction.Wish, choice, () => ResolveWishCore(choice));
 
     internal static async Task ResolveWishCore(int choice)
     {
@@ -37,10 +37,10 @@ public static partial class BlackFlowSpireRuntime
             if (choice == WishRules.Refresh)
             {
                 var price = WishRules.RefreshPrice * BlackFlowSpirePartService.GoldPerOriginium;
-                if (BlackFlowSpireTeam.Owner(state) is not { } player || player.Gold < price
+                if (TeamSync.Owner(state) is not { } player || player.Gold < price
                     || !WishRules.CanRefresh(map, progress, engine)) return;
                 await PlayerCmd.LoseGold(price, player, GoldLossType.Spent);
-                BlackFlowSpireTeam.RecordGold(state, -price);
+                TeamSync.RecordGold(state, -price);
                 progress.Wish = new(Refreshed: true);
             }
             else if (choice == WishRules.Leave)
@@ -56,7 +56,7 @@ public static partial class BlackFlowSpireRuntime
             }
 
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
-            await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: BlackFlowSpireTeam.IsOnline);
+            await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
             await SaveManager.Instance.SaveRun(null);
         }
         catch (Exception error)

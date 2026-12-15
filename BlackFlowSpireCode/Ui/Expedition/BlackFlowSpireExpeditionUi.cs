@@ -43,7 +43,7 @@ internal partial class BlackFlowSpireExpeditionUi(RunState state, NMapScreen scr
             || NModalContainer.Instance is not { OpenModal: null } container) return;
         var notice = HasNotice(state, progress) ? progress.ExpeditionReturn : null;
         if (notice == null && (!ExpeditionRules.IsPending(map, progress)
-            || !BlackFlowSpireTeam.CanOperate && progress.ExpeditionScene != BlackFlowSpireExpeditionScene.Intro)) return;
+            || !TeamSync.CanOperate && progress.ExpeditionScene != BlackFlowSpireExpeditionScene.Intro)) return;
         container.Add(new BlackFlowSpireExpeditionScreen(state, screen, map, progress, notice, () =>
         {
             if (notice == null) return;
@@ -109,7 +109,7 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
                 if (index == 0) OpenPicker();
                 else Submit(ExpeditionRules.Rest);
             }, () => Submit(ExpeditionRules.Leave));
-            if (BlackFlowSpireTeam.IsOnline && BlackFlowSpireTeam.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state) { ZIndex = 1 });
+            if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state) { ZIndex = 1 });
         }
         BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
@@ -191,7 +191,7 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
         var story = _shown switch
         {
             BlackFlowSpireExpeditionScene.Rested => "story.rested",
-            BlackFlowSpireExpeditionScene.Departed => BlackFlowSpireTeam.IsOnline ? "story.team_departed" : "story.departed",
+            BlackFlowSpireExpeditionScene.Departed => TeamSync.IsOnline ? "story.team_departed" : "story.departed",
             _ when _waiting => "story.waiting",
             _ => "story.intro"
         };
@@ -203,8 +203,8 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
             _eventView.SetOptions([
                 new(Text("dispatch.title"), Text(hasCards ? "dispatch.description" : "dispatch.empty"),
                     ResourceLoader.Load<Texture2D>("res://BlackFlowSpire/Images/Map/Nodes/icon_expedition.png"), hasCards),
-                new(Text(BlackFlowSpireTeam.IsOnline ? "pass.title" : "rest.title"),
-                    Text(BlackFlowSpireTeam.IsOnline ? "pass.description" : "rest.description"), BlackFlowSpireEventView.LoadTexture("population"))
+                new(Text(TeamSync.IsOnline ? "pass.title" : "rest.title"),
+                    Text(TeamSync.IsOnline ? "pass.description" : "rest.description"), BlackFlowSpireEventView.LoadTexture("population"))
             ]);
             _picker?.RefreshLocale();
         }
@@ -232,7 +232,7 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
 
     private void Submit(int choice)
     {
-        if (Busy || _waiting || choice == ExpeditionRules.Leave && !BlackFlowSpireTeam.CanTravel(state)) return;
+        if (Busy || _waiting || choice == ExpeditionRules.Leave && !TeamSync.CanTravel(state)) return;
         _submitting = true;
         _eventView!.SetBusy(true);
         _picker?.SetBusy(true);

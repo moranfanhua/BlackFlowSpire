@@ -23,13 +23,13 @@ public static class BlackFlowSpireCollectibleService
         if (relics > 0) BlackFlowSpireConceptService.QueueRewards(state, new BlackFlowSpireConceptEffects { Relics = relics });
         if (map.ActIndex == 2 && !collectibles.ThirdFloorEntered)
             BlackFlowSpireGenerationService.ModifyEngine(state, engine => engine.Collectibles.ThirdFloorEntered = true);
-        return relics > 0 ? BlackFlowSpireConceptService.SettleRewards(state, replicated: BlackFlowSpireTeam.IsOnline) : Task.CompletedTask;
+        return relics > 0 ? BlackFlowSpireConceptService.SettleRewards(state, replicated: TeamSync.IsOnline) : Task.CompletedTask;
     }
 
     public static async Task Grant(RunState state, BlackFlowSpireCollectible item)
     {
         if (!ReferenceEquals(BlackFlowSpireRuntime.State, state) || !BlackFlowSpireRuntime.CanContinueRun
-            || BlackFlowSpireRuntime.IsTraveling || CombatManager.Instance.IsInProgress || !BlackFlowSpireTeam.CanManage(state))
+            || BlackFlowSpireRuntime.IsTraveling || CombatManager.Instance.IsInProgress || !TeamSync.CanManage(state))
             throw new InvalidOperationException("No idle forest run is active.");
         if (!BlackFlowSpireCollectibleRules.CanAcquire(item))
             throw new InvalidOperationException("This collectible is available as a reference entry.");
@@ -57,13 +57,13 @@ public static class BlackFlowSpireCollectibleService
         QueueSurvey(state, map);
         var amount = GetInventory(state).PendingGold;
         if (amount <= 0) return false;
-        var player = BlackFlowSpireTeam.Owner(state) ?? throw new InvalidOperationException("No player owns the collectible reward.");
+        var player = TeamSync.Owner(state) ?? throw new InvalidOperationException("No player owns the collectible reward.");
         var before = player.Gold;
         BlackFlowSpireGenerationService.ModifyEngine(state, engine => engine.Collectibles.PendingGold -= amount);
         try
         {
             await PlayerCmd.GainGold(amount, player);
-            BlackFlowSpireTeam.RecordGold(state, amount);
+            TeamSync.RecordGold(state, amount);
         }
         catch
         {
@@ -71,7 +71,7 @@ public static class BlackFlowSpireCollectibleService
                 BlackFlowSpireGenerationService.ModifyEngine(state, engine => engine.Collectibles.PendingGold += amount);
             throw;
         }
-        if (!replicated && !BlackFlowSpireTeam.InCommand(state) && player.Gold > before)
+        if (!replicated && !TeamSync.InCommand(state) && player.Gold > before)
             RunManager.Instance.RewardSynchronizer.SyncLocalObtainedGold(player.Gold - before);
         return true;
     }

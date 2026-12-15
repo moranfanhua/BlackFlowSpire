@@ -37,15 +37,15 @@ internal partial class BlackFlowSpireTeamEventUi(RunState state, NMapScreen scre
             CloseMirror();
             return;
         }
-        if (BlackFlowSpireTeam.IsOperator(state))
+        if (TeamSync.IsOperator(state))
         {
             CloseMirror();
             if (container.OpenModal is Node modal && !modal.IsNodeReady()) return;
             var view = ReadHostPage(container.OpenModal);
-            BlackFlowSpireTeam.ShareEventView(state, map.PositionNodeId, progress.StepsTaken, view);
+            TeamSync.ShareEventView(state, map.PositionNodeId, progress.StepsTaken, view);
             return;
         }
-        var remote = BlackFlowSpireTeam.ReadEventView(state, map.PositionNodeId, progress.StepsTaken);
+        var remote = TeamSync.ReadEventView(state, map.PositionNodeId, progress.StepsTaken);
         if (_mirror != null && (!ReferenceEquals(container.OpenModal, _mirror) || _mirror.Page != remote.Page)) CloseMirror();
         if (remote.Page == ForestEventPage.Map)
         {
@@ -117,8 +117,8 @@ internal partial class BlackFlowSpireTeamEventUi(RunState state, NMapScreen scre
     private void OnClosed()
     {
         CloseMirror();
-        if (BlackFlowSpireTeam.IsOperator(state) && ReferenceEquals(state, BlackFlowSpireRuntime.State))
-            BlackFlowSpireTeam.ShareEventView(state, map.PositionNodeId, progress.StepsTaken, ForestEventView.Map);
+        if (TeamSync.IsOperator(state) && ReferenceEquals(state, BlackFlowSpireRuntime.State))
+            TeamSync.ShareEventView(state, map.PositionNodeId, progress.StepsTaken, ForestEventView.Map);
     }
 
     public override void _ExitTree()

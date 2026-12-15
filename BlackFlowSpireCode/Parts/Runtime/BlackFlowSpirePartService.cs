@@ -35,7 +35,7 @@ public static class BlackFlowSpirePartService
     {
         BlackFlowSpireCollectibleService.QueueSurvey(state, map);
         BlackFlowSpireConceptService.PrepareMovement(state, map, result);
-        var teamEffects = BlackFlowSpireTeam.IsOnline ? result.ConceptEffects : null;
+        var teamEffects = TeamSync.IsOnline ? result.ConceptEffects : null;
         if (result.HopeGain == 0 && result.OriginiumGain == 0
             && result.NaturalPaymentIds is not { Count: > 0 } && teamEffects == null) return;
         if (progress.PendingPartReward != null) throw new InvalidOperationException("A previous part reward has not settled.");
@@ -47,7 +47,7 @@ public static class BlackFlowSpirePartService
 
     internal static async Task SettleMovementRewards(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)
     {
-        var replicated = BlackFlowSpireTeam.IsOnline;
+        var replicated = TeamSync.IsOnline;
         var settledTransit = await BlackFlowSpireGenerationService.SettleTopiaTransit(state, progress);
         // The native room-entry checkpoint contains the pending reward. Apply
         // its Hope and clear the record together in the new room's history.
@@ -68,9 +68,9 @@ public static class BlackFlowSpirePartService
         if (reward.Originium > 0)
         {
             var gold = checked(reward.Originium * GoldPerOriginium);
-            var player = BlackFlowSpireTeam.Owner(state) ?? throw new InvalidOperationException("No player owns the part reward.");
+            var player = TeamSync.Owner(state) ?? throw new InvalidOperationException("No player owns the part reward.");
             await PlayerCmd.GainGold(gold, player);
-            BlackFlowSpireTeam.RecordGold(state, gold);
+            TeamSync.RecordGold(state, gold);
             if (!replicated) RunManager.Instance.RewardSynchronizer.SyncLocalObtainedGold(gold);
         }
         await BlackFlowSpireNaturalService.PayMovementCosts(state, reward.NaturalPaymentIds, replicated);
@@ -97,7 +97,7 @@ public static class BlackFlowSpirePartService
     internal static async Task ExhaustActionPoints(RunState state)
     {
         if (!ReferenceEquals(BlackFlowSpireRuntime.State, state) || !BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.IsTraveling
-            || CombatManager.Instance.IsInProgress || !(BlackFlowSpireTeam.IsHost && BlackFlowSpireTeam.InCommand(state) || BlackFlowSpireTeam.CanTravel(state))
+            || CombatManager.Instance.IsInProgress || !(TeamSync.IsHost && TeamSync.InCommand(state) || TeamSync.CanTravel(state))
             || NMapScreen.Instance is not { IsOpen: true } screen || BlackFlowSpireMapUi.IsInspection(screen)) return;
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
@@ -105,7 +105,7 @@ public static class BlackFlowSpirePartService
             ? BlackFlowSpirePortalRules.TryExhaust(map, progress, BlackFlowSpireGenerationService.GetEngine(state))
             : BlackFlowSpireHuntRules.TryExhaust(map, progress, BlackFlowSpireGenerationService.GetEngine(state));
         if (!exhausted) return;
-        if (BlackFlowSpireTeam.IsHost) BlackFlowSpireGenerationService.TeamData(state).Turn.EnteredNode = true;
+        if (TeamSync.IsHost) BlackFlowSpireGenerationService.TeamData(state).Turn.EnteredNode = true;
         BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
         await SaveAndRefresh(state);
     }
@@ -139,14 +139,14 @@ public static class BlackFlowSpirePartService
         BlackFlowSpireGenerationService.ModifyEngine(state, inventory => inventory.Discard(id));
         var gold = SaleGold(BlackFlowSpireGenerationService.GetActiveMap(state));
         await PlayerCmd.GainGold(gold, LocalContext.GetMe(state) ?? throw new InvalidOperationException("No local player."));
-        if (BlackFlowSpireTeam.InCommand(state)) BlackFlowSpireTeam.RecordGold(state, gold);
+        if (TeamSync.InCommand(state)) TeamSync.RecordGold(state, gold);
         else RunManager.Instance.RewardSynchronizer.SyncLocalObtainedGold(gold);
         await SaveAndRefresh(state);
     }
 
     public static Task UseRandomPart()
     {
-        if (!BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.State is not { } state || !BlackFlowSpireTeam.CanTravel(state)) return Task.CompletedTask;
+        if (!BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.State is not { } state || !TeamSync.CanTravel(state)) return Task.CompletedTask;
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
         var target = BlackFlowSpireProcessedPartRules.RandomTarget(map, progress, BlackFlowSpireGenerationService.GetEngine(state));
@@ -183,7 +183,7 @@ public static class BlackFlowSpirePartService
         foreach (var price in prices.Where(price => price > 0))
         {
             await PlayerCmd.GainGold(price, player);
-            if (BlackFlowSpireTeam.InCommand(state)) BlackFlowSpireTeam.RecordGold(state, price);
+            if (TeamSync.InCommand(state)) TeamSync.RecordGold(state, price);
             else RunManager.Instance.RewardSynchronizer.SyncLocalObtainedGold(price);
         }
         foreach (var natural in naturals) await BlackFlowSpireNaturalService.FinishSale(state, natural);
@@ -193,7 +193,7 @@ public static class BlackFlowSpirePartService
     private static RunState RequireState()
     {
         if (!BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.IsTraveling
-            || !BlackFlowSpireTeam.CanManage(BlackFlowSpireRuntime.State!) || (BlackFlowSpireTeam.IsOnline && CombatManager.Instance.IsInProgress))
+            || !TeamSync.CanManage(BlackFlowSpireRuntime.State!) || (TeamSync.IsOnline && CombatManager.Instance.IsInProgress))
             throw new InvalidOperationException("No idle forest run is active.");
         return BlackFlowSpireRuntime.State!;
     }
@@ -210,7 +210,7 @@ public static class BlackFlowSpirePartService
                 BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
         }
         await SaveManager.Instance.SaveRun(null);
-        BlackFlowSpireTeam.Publish(state);
+        TeamSync.Publish(state);
         if (ReferenceEquals(BlackFlowSpireRuntime.State, state) && NMapScreen.Instance is { IsOpen: true } screen)
             BlackFlowSpireMapUi.Show(screen, state, BlackFlowSpireMapUi.IsInspection(screen));
     }

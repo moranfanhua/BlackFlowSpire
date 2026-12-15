@@ -19,7 +19,7 @@ public static partial class BlackFlowSpireRuntime
         {
             while (true)
             {
-                var boundary = await BlackFlowSpireTeam.Receive(state);
+                var boundary = await TeamSync.Receive(state);
                 if (boundary == ForestBoundary.Finish) break;
                 if (boundary == ForestBoundary.NextAct)
                 {
@@ -56,6 +56,6 @@ public static partial class BlackFlowSpireRuntime
         }
         if (!CanContinueRun || !ReferenceEquals(State, state)) return;
         if (state.CurrentRoom is MapRoom && NMapScreen.Instance is { IsOpen: false } screen) OpenMap(screen, false);
-        else BlackFlowSpireTeam.RefreshViews(state);
+        else TeamSync.RefreshViews(state);
     }
 }

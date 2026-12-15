@@ -15,7 +15,7 @@ namespace BlackFlowSpire.Runtime;
 
 public static partial class BlackFlowSpireRuntime
 {
-    public static Task ResolveFloorExit(bool accept) => SubmitTeamAction(BlackFlowSpireTeamAction.FloorExit,
+    public static Task ResolveFloorExit(bool accept) => SubmitTeamAction(TeamAction.FloorExit,
         accept ? 1 : 0, () => ResolveFloorExitCore(accept));
 
     internal static async Task ResolveFloorExitCore(bool accept)
@@ -55,7 +55,7 @@ public static partial class BlackFlowSpireRuntime
             BlackFlowSpireTravelRules.CompleteArrival(map, progress, node);
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
             if (!accepted && progress.PendingTopiaOriginium > 0)
-                await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: BlackFlowSpireTeam.IsOnline);
+                await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
             await SaveManager.Instance.SaveRun(null);
         }
         catch (Exception error)
@@ -81,7 +81,7 @@ public static partial class BlackFlowSpireRuntime
             await RefreshMapAfterTravel(state, map, progress, screen);
     }
 
-    public static Task ConfirmHunt() => SubmitTeamAction(BlackFlowSpireTeamAction.Hunt, 0, ConfirmHuntCore);
+    public static Task ConfirmHunt() => SubmitTeamAction(TeamAction.Hunt, 0, ConfirmHuntCore);
 
     internal static async Task ConfirmHuntCore()
     {
@@ -95,7 +95,7 @@ public static partial class BlackFlowSpireRuntime
         await SaveManager.Instance.SaveRun(null);
     }
 
-    public static Task StartHunt() => SubmitTeamAction(BlackFlowSpireTeamAction.HuntBattle, 0, StartHuntCore);
+    public static Task StartHunt() => SubmitTeamAction(TeamAction.HuntBattle, 0, StartHuntCore);
 
     internal static async Task StartHuntCore()
     {
@@ -113,7 +113,7 @@ public static partial class BlackFlowSpireRuntime
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
             await manager.FadeOut();
             // A hunt adds a native room and checkpoint at the current coordinate.
-            BlackFlowSpireTeam.Emit(state, ForestBoundary.HuntBattle);
+            TeamSync.Emit(state, ForestBoundary.HuntBattle);
             await manager.EnterMapPointInternal(progress.StepsTaken, MapPointType.Monster, null, true);
         }
         catch (Exception error)
@@ -127,7 +127,7 @@ public static partial class BlackFlowSpireRuntime
                 BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
                 await SaveManager.Instance.SaveRun(null);
             }
-            if (BlackFlowSpireTeam.InCommand(state)) throw;
+            if (TeamSync.InCommand(state)) throw;
         }
         finally
         {

@@ -68,7 +68,7 @@ internal partial class BlackFlowSpireHuntLayer(RunState state, NMapScreen screen
             intelligence.GetNode<TextureRect>("Image").Modulate = Colors.White;
             intelligence.Pressed += () =>
                 BlackFlowSpireEnemyIntelModal.Open(hunt, hunt: true);
-            if (!start.Disabled && BlackFlowSpireTeam.CanOperate) start.GrabFocus();
+            if (!start.Disabled && TeamSync.CanOperate) start.GrabFocus();
             SetProcess(false);
         }
     }
@@ -134,7 +134,7 @@ internal partial class BlackFlowSpireHuntNotice(RunState state, NMapScreen scree
     private void Confirm()
     {
         if (!HasValidRunContext) return;
-        if (!BlackFlowSpireTeam.CanTravel(state)) return;
+        if (!TeamSync.CanTravel(state)) return;
         TaskHelper.RunSafely(BlackFlowSpireRuntime.ConfirmHunt());
     }
 }

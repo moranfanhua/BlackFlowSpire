@@ -58,14 +58,14 @@ internal sealed partial class BlackFlowSpireIncidentScreen(RunState state, NMapS
         }
     }
 
-    private bool IsBusy => _submitting || BlackFlowSpireRuntime.IsTraveling || !BlackFlowSpireTeam.CanTravel(state);
+    private bool IsBusy => _submitting || BlackFlowSpireRuntime.IsTraveling || !TeamSync.CanTravel(state);
 
     public override void _Ready()
     {
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
         _view = new BlackFlowSpireEventView(this, index => Submit(_choices[index].Id), () => Submit(BlackFlowSpireIncidentRules.Leave));
-        if (BlackFlowSpireTeam.IsOnline) AddChild(new BlackFlowSpireTeamMapStatus(state));
+        if (TeamSync.IsOnline) AddChild(new BlackFlowSpireTeamMapStatus(state));
         BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
         _view.SetBusy(IsBusy);

@@ -35,7 +35,7 @@ internal static class BlackFlowSpirePractopiaVictoryPartPatch
     {
         if (runState is RunState run && BlackFlowSpireGenerationService.GetActiveMap(run) is { } map
             && BlackFlowSpireTopiaRules.VictoryPart(map, BlackFlowSpireGenerationService.GetProgress(run).StepsTaken) is { } part
-            && BlackFlowSpireTeam.Owner(run) is { } owner)
+            && TeamSync.Owner(run) is { } owner)
             room.AddExtraReward(owner, new BlackFlowSpirePartReward(owner, part));
     }
 }
@@ -67,7 +67,7 @@ internal static class BlackFlowSpireBattleRewardsPatch
         var added = new List<Reward>();
         AddGold(added, combat, player, setup.Special, loot.Originium);
         if (pack != null) added.Add(pack);
-        if (!BlackFlowSpireTeam.IsOnline || player == BlackFlowSpireTeam.Owner(run))
+        if (!TeamSync.IsOnline || player == TeamSync.Owner(run))
             AddSharedLoot(added, rewards, run, player, map, setup.Special, loot);
         rewards.InsertRange(rewards.Count - extraCount, added);
     }

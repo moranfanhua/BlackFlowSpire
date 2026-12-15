@@ -31,7 +31,7 @@ public sealed class BlackFlowSpireCollectibleConsoleCmd : BlackFlowSpireConsoleC
         var item = int.TryParse(key, out var number) ? BlackFlowSpireCollectibleCatalog.Find(number) : BlackFlowSpireCollectibleCatalog.Find(key);
         if (item == null || !BlackFlowSpireCollectibleRules.CanAcquire(item)) return new(false, "Collectible effect is unavailable.");
         if (inventory.Has(item.Number)) return new(false, "Collectible already owned.");
-        if (!BlackFlowSpireTeam.CanManage(run)) return new(false, "Only the exploration leader can grant collectibles.");
+        if (!TeamSync.CanManage(run)) return new(false, "Only the exploration leader can grant collectibles.");
         TaskHelper.RunSafely(BlackFlowSpireCollectibleService.Grant(run, item));
         return new(true, "Collectible grant queued.");
     }

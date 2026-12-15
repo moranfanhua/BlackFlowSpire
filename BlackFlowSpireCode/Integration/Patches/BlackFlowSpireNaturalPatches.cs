@@ -45,7 +45,7 @@ internal static class BlackFlowSpireConceptCombatEndPatch
         if (!BlackFlowSpireGenerationService.IsEnabled(state)) return;
         BlackFlowSpireCombatHealthRuntime.RecordSpecialVictory(state, room);
         await BlackFlowSpireConceptService.EndCombat(state);
-        BlackFlowSpireTeam.Publish(state);
+        TeamSync.Publish(state);
     }
 }
 
@@ -56,7 +56,7 @@ internal static class BlackFlowSpireNaturalCardGain
 
     private static void OnCardMoved(CardMovedBetweenPilesEvent evt)
     {
-        if (BlackFlowSpireTeam.IsGuest || evt.PreviousPile == PileType.Deck || evt.Card.Pile?.Type != PileType.Deck
+        if (TeamSync.IsGuest || evt.PreviousPile == PileType.Deck || evt.Card.Pile?.Type != PileType.Deck
             || evt.RunState is not RunState state || !BlackFlowSpireGenerationService.IsEnabled(state)
             || evt.Card.Owner != LocalContext.GetMe(state)) return;
         BlackFlowSpireGenerationService.ModifyEngine(state, BlackFlowSpireNaturalRules.CardObtained);

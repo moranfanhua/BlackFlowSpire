@@ -58,7 +58,7 @@ internal static class BlackFlowSpireExplorationConsole
     {
         if (!BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.State is not { } state)
             return new(false, "No active forest run.");
-        if (!BlackFlowSpireTeam.CanManage(state) || BlackFlowSpireRuntime.IsTraveling || CombatManager.Instance.IsInProgress)
+        if (!TeamSync.CanManage(state) || BlackFlowSpireRuntime.IsTraveling || CombatManager.Instance.IsInProgress)
             return new(false, "Only the exploration leader can use this command while exploration is idle.");
 
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
@@ -67,7 +67,7 @@ internal static class BlackFlowSpireExplorationConsole
         if (changed)
         {
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
-            BlackFlowSpireTeam.Publish(state);
+            TeamSync.Publish(state);
             if (NMapScreen.Instance is { IsOpen: true } screen)
                 BlackFlowSpireMapUi.Show(screen, state, BlackFlowSpireMapUi.IsInspection(screen));
             TaskHelper.RunSafely(SaveManager.Instance.SaveRun(null));

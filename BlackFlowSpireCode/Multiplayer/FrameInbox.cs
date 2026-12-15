@@ -1,6 +1,6 @@
 namespace BlackFlowSpire.Multiplayer;
 
-internal sealed class BlackFlowSpireFrameInbox<T>
+internal sealed class FrameInbox<T>
 {
     private readonly Dictionary<(long Command, int Index), TaskCompletionSource<T>> _frames = [];
     private (long Command, int Index) _read;

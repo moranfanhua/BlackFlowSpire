@@ -30,9 +30,9 @@ internal static class BlackFlowSpireReminiscencePatch
             __result = Task.CompletedTask;
             return false;
         }
-        if (BlackFlowSpireTeam.IsOnline && !BlackFlowSpireTeam.InCommand(state))
+        if (TeamSync.IsOnline && !TeamSync.InCommand(state))
         {
-            __result = BlackFlowSpireTeam.AdvanceFromNativeVote(state);
+            __result = TeamSync.AdvanceFromNativeVote(state);
             return false;
         }
         var collectibles = BlackFlowSpireCollectibleService.GetInventory(state);

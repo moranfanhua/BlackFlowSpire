@@ -45,14 +45,14 @@ internal partial class BlackFlowSpireTeamMapStatus(RunState state, bool observin
         _refreshIn -= delta;
         if (_refreshIn > 0 || !BlackFlowSpireRuntime.CanContinueRun || !ReferenceEquals(BlackFlowSpireRuntime.State, state)) return;
         _refreshIn = 0.75;
-        if (BlackFlowSpireTeam.IsGuest)
+        if (TeamSync.IsGuest)
         {
-            if (!BlackFlowSpireRuntime.IsTraveling && !CombatManager.Instance.IsInProgress) BlackFlowSpireTeam.ReportReady(state, true);
+            if (!BlackFlowSpireRuntime.IsTraveling && !CombatManager.Instance.IsInProgress) TeamSync.ReportReady(state, true);
         }
         else
         {
-            BlackFlowSpireTeam.ResumeExitIfReady(state);
-            BlackFlowSpireTeam.ConfirmExpeditionIfReady(state);
+            TeamSync.ResumeExitIfReady(state);
+            TeamSync.ConfirmExpeditionIfReady(state);
         }
         Visible = NModalContainer.Instance?.OpenModal is not BlackFlowSpireObservedEvent;
         Text = BlackFlowSpireText.Get("UI.TEAM.follow", ("Player", OperatorName()));

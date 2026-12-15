@@ -76,7 +76,7 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
         var cards = _opened?.Cards;
         if (cards == null)
         {
-            if (!await BlackFlowSpireTeam.TryPayHope(run, Player, choiceId, cost)) return false;
+            if (!await TeamSync.TryPayHope(run, Player, choiceId, cost)) return false;
             try
             {
                 cards = BlackFlowSpireCardPack.Draw(Player, options, rarity);

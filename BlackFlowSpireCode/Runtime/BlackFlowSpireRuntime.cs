@@ -43,11 +43,11 @@ public static partial class BlackFlowSpireRuntime
     public static async Task GenerateMap(RunManager manager)
     {
         var state = manager.DebugOnlyGetState()!;
-        BlackFlowSpireTeamEconomy.Initialize(state);
+        TeamEconomy.Initialize(state);
         manager.MapSelectionSynchronizer.BeforeMapGenerated();
-        var following = BlackFlowSpireTeam.IsGuest && BlackFlowSpireTeam.InCommand(state);
+        var following = TeamSync.IsGuest && TeamSync.InCommand(state);
         var reentering = BlackFlowSpireReminiscencePatch.IsReentering(state);
-        if (following) await BlackFlowSpireTeam.ReceiveExpected(state, ForestBoundary.FloorGenerated);
+        if (following) await TeamSync.ReceiveExpected(state, ForestBoundary.FloorGenerated);
         else if (reentering) BlackFlowSpireGenerationService.RegenerateForReminiscence(state);
         else BlackFlowSpireGenerationService.EnterFloor(state);
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
@@ -57,20 +57,20 @@ public static partial class BlackFlowSpireRuntime
             BlackFlowSpireGenerationService.ApplyFloorTransition(state, map, progress, reentering);
             BlackFlowSpireGenerationService.SettleExpeditionReturn(state, map, progress);
         }
-        if (!BlackFlowSpireTeam.IsGuest && BlackFlowSpireTravelRules.EnterFloor(map, progress))
+        if (!TeamSync.IsGuest && BlackFlowSpireTravelRules.EnterFloor(map, progress))
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
         state.Map = new BlackFlowSpireActMap(map);
         state.ExtraFields.StartedWithNeow = false;
-        if (BlackFlowSpireTeam.IsHost && BlackFlowSpireTeam.InCommand(state))
+        if (TeamSync.IsHost && TeamSync.InCommand(state))
         {
             await BlackFlowSpireCollectibleService.OnFloorEntered(state, map);
-            BlackFlowSpireTeam.Emit(state, ForestBoundary.FloorGenerated);
+            TeamSync.Emit(state, ForestBoundary.FloorGenerated);
         }
         if (!state.CurrentMapCoord.HasValue)
             state.AddVisitedMapCoord(new MapCoord(map.GetNode(map.PositionNodeId).X, map.GetNode(map.PositionNodeId).Y));
         NMapScreen.Instance?.SetMap(state.Map, state.Rng.Seed, true);
         Entry.Logger.Info($"[BlackFlowSpire] Map generated: act={state.CurrentActIndex}, seed={map.Seed}, nodes={map.Nodes.Count}");
-        if (!BlackFlowSpireTeam.InCommand(state)) await BlackFlowSpireCollectibleService.OnFloorEntered(state, map);
+        if (!TeamSync.InCommand(state)) await BlackFlowSpireCollectibleService.OnFloorEntered(state, map);
     }
 
     public static void OpenMap(NMapScreen screen, bool fromTopBar, bool focusCurrent = false)
@@ -78,17 +78,17 @@ public static partial class BlackFlowSpireRuntime
         // Intermediate map rooms retain native history/checkpoints without reopening the UI.
         if (!CanContinueRun || screen.IsOpen || IsTraveling) return;
         var state = State!;
-        BlackFlowSpireTeam.Flush(state);
+        TeamSync.Flush(state);
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
         var inspection = fromTopBar && state.CurrentRoom is not MapRoom;
-        if (BlackFlowSpireTeam.IsOnline && state.CurrentRoom is (MerchantRoom or EventRoom { CanonicalEvent.IsShared: true }) && !inspection
-            && progress.PendingNodeId.HasValue && BlackFlowSpireTeam.Idle(state))
+        if (TeamSync.IsOnline && state.CurrentRoom is (MerchantRoom or EventRoom { CanonicalEvent.IsShared: true }) && !inspection
+            && progress.PendingNodeId.HasValue && TeamSync.Idle(state))
         {
-            if (BlackFlowSpireTeam.IsOperator(state)) _ = BlackFlowSpireTeam.Operate(state, BlackFlowSpireTeamAction.LeaveNode);
+            if (TeamSync.IsOperator(state)) _ = TeamSync.Operate(state, TeamAction.LeaveNode);
             return;
         }
-        if (!BlackFlowSpireTeam.IsOnline && !inspection && BlackFlowSpireGenerationService.GetFloorTransition(state) is { } transition
+        if (!TeamSync.IsOnline && !inspection && BlackFlowSpireGenerationService.GetFloorTransition(state) is { } transition
             && transition.SourceActIndex == state.CurrentActIndex)
         {
             // Only an accepted and checkpointed choice may resume a floor transition.
@@ -96,7 +96,7 @@ public static partial class BlackFlowSpireRuntime
             return;
         }
         var completedNow = false;
-        if (!BlackFlowSpireTeam.IsGuest && !inspection && !CombatManager.Instance.IsInProgress && progress.PendingNodeId.HasValue
+        if (!TeamSync.IsGuest && !inspection && !CombatManager.Instance.IsInProgress && progress.PendingNodeId.HasValue
             && !BlackFlowSpirePassageRules.IsPending(map, progress) && !BlackFlowSpireFloorExitRules.IsPending(map, progress)
             && !BlackFlowSpireRestRules.IsPending(map, progress) && !SacrificeRules.IsPending(map, progress)
             && !WishRules.IsPending(map, progress) && !ExpeditionRules.IsPending(map, progress)
@@ -109,7 +109,7 @@ public static partial class BlackFlowSpireRuntime
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
             Entry.Logger.Info($"[BlackFlowSpire] Completed node {map.PositionNodeId}");
         }
-        var huntStarted = !BlackFlowSpireTeam.IsGuest && !inspection && !CombatManager.Instance.IsInProgress
+        var huntStarted = !TeamSync.IsGuest && !inspection && !CombatManager.Instance.IsInProgress
             && (BlackFlowSpireHuntRules.TryBegin(map, progress, BlackFlowSpireGenerationService.GetEngine(state))
                 || BlackFlowSpirePortalRules.TryBeginStepZero(map, progress, BlackFlowSpireGenerationService.GetEngine(state)));
         if (huntStarted)
@@ -123,7 +123,7 @@ public static partial class BlackFlowSpireRuntime
         var preparedIncident = !inspection && BlackFlowSpireGenerationService.PrepareIncident(state, map, progress);
         var preparedPortal = !inspection && BlackFlowSpireGenerationService.PreparePortal(state, map, progress);
         if (stockedEmploy) BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
-        if (!inspection) BlackFlowSpireTeam.UpdateTurn(state, progress);
+        if (!inspection) TeamSync.UpdateTurn(state, progress);
         foreach (var child in screen.GetChildren().OfType<Control>()) child.Hide();
         SetMapFlag(screen, "IsOpen", true);
         screen.ProcessMode = Node.ProcessModeEnum.Inherit;
@@ -134,12 +134,12 @@ public static partial class BlackFlowSpireRuntime
         screen.EmitSignal(NMapScreen.SignalName.Opened);
         if (!inspection && !CombatManager.Instance.IsInProgress)
         {
-            BlackFlowSpireTeam.ReportReady(state, true);
-            BlackFlowSpireTeam.Publish(state);
+            TeamSync.ReportReady(state, true);
+            TeamSync.Publish(state);
         }
         // Save the central opening too: the vanilla pause menu relies on existing autosaves.
         // Cleared rooms persist claimed rewards and completion as one map checkpoint.
-        if (!BlackFlowSpireTeam.IsGuest && !inspection && !CombatManager.Instance.IsInProgress
+        if (!TeamSync.IsGuest && !inspection && !CombatManager.Instance.IsInProgress
             && (progress.PendingTopiaOriginium > 0 || BlackFlowSpireCollectibleService.GetInventory(state).PendingGold > 0))
             TaskHelper.RunSafely(SettleTopiaCompletion(state, map));
         else if (completedNow || huntStarted || stockedEmploy || preparedIncident || preparedPortal || progress.StepsTaken == 0 && state.CurrentRoom is MapRoom)
@@ -148,9 +148,9 @@ public static partial class BlackFlowSpireRuntime
 
     private static async Task SettleTopiaCompletion(RunState state, BlackFlowSpireMap map)
     {
-        await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: BlackFlowSpireTeam.InCommand(state));
+        await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.InCommand(state));
         await SaveManager.Instance.SaveRun(null);
-        BlackFlowSpireTeam.Publish(state);
+        TeamSync.Publish(state);
     }
 
     public static void CloseMap(NMapScreen screen, bool animateOut = true)
@@ -187,7 +187,7 @@ public static partial class BlackFlowSpireRuntime
         if (IsActive && animateOut && !IsTraveling && CanContinueRun
             && BlackFlowSpirePortalRules.IsPending(BlackFlowSpireGenerationService.GetOrGenerate(State!),
                 BlackFlowSpireGenerationService.GetProgress(State!))) return;
-        if (IsActive && !IsTraveling && !BlackFlowSpireMapUi.IsInspection(screen)) BlackFlowSpireTeam.ReportReady(State!, false);
+        if (IsActive && !IsTraveling && !BlackFlowSpireMapUi.IsInspection(screen)) TeamSync.ReportReady(State!, false);
         SetMapFlag(screen, "IsOpen", false);
         screen.Hide();
         screen.ProcessMode = Node.ProcessModeEnum.Disabled;
@@ -224,7 +224,7 @@ public static partial class BlackFlowSpireRuntime
         return ((BlackFlowSpireActMap)state.Map).GetFixedRoomType(new MapCoord(node.X, node.Y)) ?? RoomType.Map;
     }
 
-    public static Task Move(int targetId) => SubmitTeamAction(BlackFlowSpireTeamAction.Move, targetId, () => MoveCore(targetId));
+    public static Task Move(int targetId) => SubmitTeamAction(TeamAction.Move, targetId, () => MoveCore(targetId));
 
     internal static async Task MoveCore(int targetId)
     {
@@ -245,7 +245,7 @@ public static partial class BlackFlowSpireRuntime
             var route = BlackFlowSpireTravelRules.PlanMove(map, progress, targetId, engine);
             var usedXiaoBajie = route.ProcessedPartId.HasValue
                 && engine.LoadedPart?.Kind == BlackFlowSpireProcessedPartKind.XiaoBajie;
-            if (BlackFlowSpireTeam.IsHost) BlackFlowSpireGenerationService.TeamData(state).Turn.EnteredNode = true;
+            if (TeamSync.IsHost) BlackFlowSpireGenerationService.TeamData(state).Turn.EnteredNode = true;
             Entry.Logger.Info($"[BlackFlowSpire] Route {string.Join("->", route.NodeIds)}, steps={route.Steps}, cost={route.ActionPointCost}");
             // Keep the map over the outgoing room until native room entry clears it.
             await manager.FadeOut();
@@ -272,7 +272,7 @@ public static partial class BlackFlowSpireRuntime
                 ((BlackFlowSpireActMap)state.Map).RefreshPointTypes();
                 BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
                 var node = map.GetNode(id);
-                BlackFlowSpireTeam.Emit(state, id == targetId ? ForestBoundary.EnterNode : ForestBoundary.CrossClearing);
+                TeamSync.Emit(state, id == targetId ? ForestBoundary.EnterNode : ForestBoundary.CrossClearing);
                 // Keep every traversed coordinate and native history entry, including return visits.
                 Visited(state).Add(new MapCoord(node.X, node.Y));
                 AccessTools.PropertySetter(typeof(RunState), nameof(RunState.NextRoomId)).Invoke(state, [0]);
@@ -280,7 +280,7 @@ public static partial class BlackFlowSpireRuntime
                 var pointType = state.Map.GetPoint(new MapCoord(node.X, node.Y))!.PointType;
                 // Traversed clearings have no encounter to synchronize. Keep their
                 // history, but run the network room handshake once at the destination.
-                var intermediate = BlackFlowSpireTeam.IsOnline && id != targetId;
+                var intermediate = TeamSync.IsOnline && id != targetId;
                 await manager.EnterMapPointInternal(progress.StepsTaken, pointType, intermediate || surpriseTriggered ? new MapRoom() : null, true);
                 if (intermediate) state.AppendToMapPointHistory(pointType, RoomType.Map, null);
                 var history = state.MapPointHistory.ElementAtOrDefault(state.CurrentActIndex);
@@ -294,7 +294,7 @@ public static partial class BlackFlowSpireRuntime
         {
             LastError = error.Message;
             Entry.Logger.Error($"[BlackFlowSpire] Travel failed: {error}");
-            if (BlackFlowSpireTeam.InCommand(state)) throw;
+            if (TeamSync.InCommand(state)) throw;
         }
         finally
         {
@@ -313,14 +313,14 @@ public static partial class BlackFlowSpireRuntime
         {
             Task Enter() => manager.EnterMapPointInternal(progress.StepsTaken, state.Map.GetPoint(coordinate)!.PointType, preFinishedRoom, saveGame);
             var engine = BlackFlowSpireGenerationService.GetEngine(state);
-            if (!saveGame && BlackFlowSpireTeam.IsOnline && !BlackFlowSpireTeam.InCommand(state) &&
+            if (!saveGame && TeamSync.IsOnline && !TeamSync.InCommand(state) &&
                 (progress.PendingPartReward != null || progress.PendingTopiaOriginium > 0 || progress.PendingTopiaTransit != default
                     || engine.PendingConceptRewards.Count != 0 || engine.Collectibles.PendingGold > 0))
-                await BlackFlowSpireTeam.RestorePendingRoom(state, Enter);
+                await TeamSync.RestorePendingRoom(state, Enter);
             else
             {
                 await Enter();
-                if (!BlackFlowSpireTeam.IsGuest) await BlackFlowSpirePartService.SettleMovementRewards(state, map, progress);
+                if (!TeamSync.IsGuest) await BlackFlowSpirePartService.SettleMovementRewards(state, map, progress);
             }
         }
         finally
@@ -330,7 +330,7 @@ public static partial class BlackFlowSpireRuntime
         if (!alreadyTraveling && CanContinueRun && ReferenceEquals(State, state)
             && state.CurrentRoom is MapRoom && NMapScreen.Instance is { } screen)
             OpenMap(screen, false);
-        if (!alreadyTraveling) BlackFlowSpireTeam.Publish(state);
+        if (!alreadyTraveling) TeamSync.Publish(state);
     }
 
     internal static async Task AdvanceThroughExit()
@@ -348,11 +348,11 @@ public static partial class BlackFlowSpireRuntime
             LastError = null;
             // Send the accepted exit before native room entry so guests use the same collectible state.
             var hasTopiaReward = BlackFlowSpireGenerationService.GetProgress(state).PendingTopiaOriginium > 0;
-            BlackFlowSpireTeam.Emit(state, ForestBoundary.NextAct);
+            TeamSync.Emit(state, ForestBoundary.NextAct);
             await manager.EnterNextAct();
             if (hasTopiaReward)
                 await BlackFlowSpireCollectibleService.SettleGold(state, BlackFlowSpireGenerationService.GetOrGenerate(state),
-                    replicated: BlackFlowSpireTeam.IsOnline);
+                    replicated: TeamSync.IsOnline);
             if (hasTopiaReward || transition.Hope > 0) await SaveManager.Instance.SaveRun(null);
         }
         catch (Exception error)
@@ -378,7 +378,7 @@ public static partial class BlackFlowSpireRuntime
                 catch (Exception saveError) { Entry.Logger.Error($"[BlackFlowSpire] Exit recovery save failed: {saveError}"); }
             }
             if (CanContinueRun && ReferenceEquals(State, state)) await manager.FadeIn();
-            if (BlackFlowSpireTeam.InCommand(state)) throw;
+            if (TeamSync.InCommand(state)) throw;
         }
         finally
         {
@@ -389,7 +389,7 @@ public static partial class BlackFlowSpireRuntime
         }
     }
 
-    public static Task ResolvePassage(bool usePassage) => SubmitTeamAction(BlackFlowSpireTeamAction.Passage,
+    public static Task ResolvePassage(bool usePassage) => SubmitTeamAction(TeamAction.Passage,
         usePassage ? 1 : 0, () => ResolvePassageCore(usePassage));
 
     internal static async Task ResolvePassageCore(bool usePassage)
@@ -417,7 +417,7 @@ public static partial class BlackFlowSpireRuntime
             if (usePassage)
             {
                 var node = map.GetNode(result.NodeId);
-                BlackFlowSpireTeam.Emit(state, ForestBoundary.EnterNode);
+                TeamSync.Emit(state, ForestBoundary.EnterNode);
                 Visited(state).Add(new MapCoord(node.X, node.Y));
                 AccessTools.PropertySetter(typeof(RunState), nameof(RunState.NextRoomId)).Invoke(state, [0]);
                 await manager.EnterMapPointInternal(progress.StepsTaken,
@@ -434,7 +434,7 @@ public static partial class BlackFlowSpireRuntime
         {
             LastError = error.Message;
             Entry.Logger.Error($"[BlackFlowSpire] Passage failed: {error}");
-            if (BlackFlowSpireTeam.InCommand(state)) throw;
+            if (TeamSync.InCommand(state)) throw;
         }
         finally
         {
@@ -454,21 +454,21 @@ public static partial class BlackFlowSpireRuntime
             OpenMap(screen, false, focusCurrent);
             return;
         }
-        if (!BlackFlowSpireTeam.IsGuest && (BlackFlowSpireHuntRules.TryBegin(map, progress, BlackFlowSpireGenerationService.GetEngine(state))
+        if (!TeamSync.IsGuest && (BlackFlowSpireHuntRules.TryBegin(map, progress, BlackFlowSpireGenerationService.GetEngine(state))
             || BlackFlowSpirePortalRules.TryBeginStepZero(map, progress, BlackFlowSpireGenerationService.GetEngine(state))))
         {
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
             await SaveManager.Instance.SaveRun(null);
         }
-        BlackFlowSpireTeam.UpdateTurn(state, progress);
+        TeamSync.UpdateTurn(state, progress);
         BlackFlowSpireMapUi.Show(screen, state, false, focusCurrent: focusCurrent);
     }
 
-    private static Task SubmitTeamAction(BlackFlowSpireTeamAction action, int argument, Func<Task> local)
+    private static Task SubmitTeamAction(TeamAction action, int argument, Func<Task> local)
     {
         if (!CanContinueRun || IsTraveling || CombatManager.Instance.IsInProgress) return Task.CompletedTask;
-        if (!BlackFlowSpireTeam.IsOnline) return local();
-        if (BlackFlowSpireTeam.Request(State!, action, argument)) return Task.CompletedTask;
+        if (!TeamSync.IsOnline) return local();
+        if (TeamSync.Request(State!, action, argument)) return Task.CompletedTask;
         if (NMapScreen.Instance is { IsOpen: true } screen)
             BlackFlowSpireMapUi.Show(screen, State!, BlackFlowSpireMapUi.IsInspection(screen));
         return Task.CompletedTask;

@@ -15,13 +15,13 @@ public static partial class BlackFlowSpireGenerationService
 
     public static void SetDamageMultipliers(RunState state, BlackFlowSpireDamageMultipliers multipliers, bool replicated = false)
     {
-        if (!IsEnabled(state) || (!replicated && BlackFlowSpireTeam.IsGuest)) return;
+        if (!IsEnabled(state) || (!replicated && TeamSync.IsGuest)) return;
         // Team snapshots apply between battles. A change during an online battle
         // must come from a deterministic effect executed on all peers.
-        if (!replicated && BlackFlowSpireTeam.IsOnline && CombatManager.Instance.IsInProgress)
+        if (!replicated && TeamSync.IsOnline && CombatManager.Instance.IsInProgress)
             throw new InvalidOperationException("Changes to damage multipliers during an online battle must be replicated.");
         RestoreDamageMultipliers(state, multipliers);
-        if (!replicated) BlackFlowSpireTeam.Publish(state);
+        if (!replicated) TeamSync.Publish(state);
     }
 
     internal static void RestoreDamageMultipliers(RunState state, BlackFlowSpireDamageMultipliers multipliers)
@@ -36,13 +36,13 @@ public static partial class BlackFlowSpireGenerationService
     public static void SetPlayerLifeMultiplier(RunState state, ulong playerId, decimal multiplier)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(multiplier);
-        if (!IsEnabled(state) || BlackFlowSpireTeam.IsGuest) return;
+        if (!IsEnabled(state) || TeamSync.IsGuest) return;
         BlackFlowSpireRunStore.Modify(state, data =>
         {
             if (multiplier == 1m) data.PlayerLifeMultipliers.Remove(playerId);
             else data.PlayerLifeMultipliers[playerId] = multiplier;
         });
-        BlackFlowSpireTeam.Publish(state);
+        TeamSync.Publish(state);
     }
 
     internal static (int Current, int Maximum, int Shield) GetTargetLife(RunState state)
@@ -55,10 +55,10 @@ public static partial class BlackFlowSpireGenerationService
     {
         ArgumentOutOfRangeException.ThrowIfNegative(maxLifeGain);
         ArgumentOutOfRangeException.ThrowIfNegative(lifeRestored);
-        if (!IsEnabled(state) || BlackFlowSpireTeam.IsGuest) return;
+        if (!IsEnabled(state) || TeamSync.IsGuest) return;
 
         BlackFlowSpireRunStore.Modify(state, data => IncreaseTargetLife(data, maxLifeGain, lifeRestored));
-        BlackFlowSpireTeam.Publish(state);
+        TeamSync.Publish(state);
     }
 
     private static void IncreaseTargetLife(BlackFlowSpireRunData data, int maxLifeGain, int lifeRestored)
@@ -71,9 +71,9 @@ public static partial class BlackFlowSpireGenerationService
     public static void GrantTargetShield(RunState state, int amount, bool replicated = false)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(amount);
-        if (amount == 0 || !IsEnabled(state) || (!replicated && BlackFlowSpireTeam.IsGuest)) return;
+        if (amount == 0 || !IsEnabled(state) || (!replicated && TeamSync.IsGuest)) return;
         BlackFlowSpireRunStore.Modify(state, data => data.TargetShield = checked(data.TargetShield + amount));
-        if (!replicated) BlackFlowSpireTeam.Publish(state);
+        if (!replicated) TeamSync.Publish(state);
     }
 
     internal static int SettleCombatHealth(RunState state, CombatHealth health, long teamMaxHp) =>

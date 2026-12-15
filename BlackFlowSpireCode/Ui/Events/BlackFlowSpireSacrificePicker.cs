@@ -170,7 +170,7 @@ internal sealed class BlackFlowSpireSacrificePicker
         };
         RefreshJudge();
         SetBusy(false);
-        if (BlackFlowSpireTeam.CanOperate) _judgeBack.GrabFocus();
+        if (TeamSync.CanOperate) _judgeBack.GrabFocus();
     }
 
     private void RefreshJudge()
@@ -189,7 +189,7 @@ internal sealed class BlackFlowSpireSacrificePicker
         _judge = null;
         _judgeBack = null;
         SetBusy(false);
-        if (BlackFlowSpireTeam.CanOperate) _confirm.GrabFocus();
+        if (TeamSync.CanOperate) _confirm.GrabFocus();
         return true;
     }
 

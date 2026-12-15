@@ -30,19 +30,19 @@ public static partial class BlackFlowSpireGenerationService
 
     internal static bool TryChangeHope(RunState state, ulong playerId, int delta, bool replicated = false)
     {
-        if (!IsEnabled(state) || (!replicated && BlackFlowSpireTeam.IsGuest)) return false;
+        if (!IsEnabled(state) || (!replicated && TeamSync.IsGuest)) return false;
         if (delta == 0) return true;
         var changed = false;
         BlackFlowSpireRunStore.Modify(state, data => changed = data.TryChangeHope(playerId, delta));
-        if (changed && !replicated) BlackFlowSpireTeam.Publish(state);
+        if (changed && !replicated) TeamSync.Publish(state);
         return changed;
     }
 
     internal static void RefundHope(RunState state, ulong playerId, int amount)
     {
-        if (amount == 0 || BlackFlowSpireTeam.IsGuest) return;
+        if (amount == 0 || TeamSync.IsGuest) return;
         BlackFlowSpireRunStore.Modify(state, data => data.RefundHope(playerId, amount));
-        BlackFlowSpireTeam.Publish(state);
+        TeamSync.Publish(state);
     }
 
     internal static (int Experience, int Hope) GrantCommandExperience(RunState state, int amount)

@@ -20,7 +20,7 @@ public static partial class BlackFlowSpireGenerationService
 
     internal static bool HasExpeditionChoice(RunState state, ulong id) => BlackFlowSpireRunStore.Get(state).ExpeditionChoices.ContainsKey(id);
 
-    internal static bool ExpeditionReady(RunState state) => BlackFlowSpireTeam.IsHost
+    internal static bool ExpeditionReady(RunState state) => TeamSync.IsHost
         ? RunManager.Instance.RunLobby is { } lobby && BlackFlowSpireRunStore.Get(state).HasAllExpeditionChoices(lobby.PlayerIds)
         : LocalContext.GetMe(state) is { } player && HasExpeditionChoice(state, player.NetId);
 
@@ -75,7 +75,7 @@ public static partial class BlackFlowSpireGenerationService
                     state.Players.Select(player => player.NetId), party =>
                     {
                         ApplyExpeditionDeck(state, party, returned: false);
-                        BlackFlowSpireTeam.RecordDeck(state, party, returned: false);
+                        TeamSync.RecordDeck(state, party, returned: false);
                         departure = party;
                     });
             }
@@ -95,7 +95,7 @@ public static partial class BlackFlowSpireGenerationService
             var returned = ApplyExpeditionDeck(state, party, returned: true);
             data.CompleteExpeditionReturn(map.ActIndex, progress, returned, state.Players.Select(player => player.NetId).ToArray());
             data.Progress[map.ActIndex] = progress;
-            BlackFlowSpireTeam.RecordDeck(state, party, returned: true);
+            TeamSync.RecordDeck(state, party, returned: true);
         });
         RefreshExpeditionDecks(state, party);
     }

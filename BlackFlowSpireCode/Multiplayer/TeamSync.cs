@@ -28,37 +28,37 @@ using STS2RitsuLib.RunData;
 
 namespace BlackFlowSpire.Multiplayer;
 
-internal enum BlackFlowSpireTeamAction { Move, Passage, FloorExit, Hunt, ShopOffer, HuntBattle, Rest, Sacrifice, SacrificeItem, Wish, Expedition, ResumeExit, RestoreRoom, ShopPart, ShopCollectible, ShopRefresh, SellParts, Equip, Discard, Exhaust, Cultivate, Harvest, LeaveNode, ClaimOffer, OpenStashedTicket, RedeemStashedTicket, EmployHire, EmployRefresh, EmployLeave, Incident, NativeActAdvance, Portal, PortalStepZero }
+internal enum TeamAction { Move, Passage, FloorExit, Hunt, ShopOffer, HuntBattle, Rest, Sacrifice, SacrificeItem, Wish, Expedition, ResumeExit, RestoreRoom, ShopPart, ShopCollectible, ShopRefresh, SellParts, Equip, Discard, Exhaust, Cultivate, Harvest, LeaveNode, ClaimOffer, OpenStashedTicket, RedeemStashedTicket, EmployHire, EmployRefresh, EmployLeave, Incident, NativeActAdvance, Portal, PortalStepZero }
 
-internal sealed record BlackFlowSpireRoomKey(int Act, int? Column, int? Row, int Visits, int History, RoomType? Room, int? RoomId)
+internal sealed record RoomKey(int Act, int? Column, int? Row, int Visits, int History, RoomType? Room, int? RoomId)
 {
-    internal static BlackFlowSpireRoomKey From(RunState state) => new(state.CurrentActIndex, state.CurrentMapCoord?.col,
+    internal static RoomKey From(RunState state) => new(state.CurrentActIndex, state.CurrentMapCoord?.col,
         state.CurrentMapCoord?.row, state.VisitedMapCoords.Count, state.MapPointHistory.ElementAtOrDefault(state.CurrentActIndex)?.Count ?? 0,
         state.CurrentRoom?.RoomType, state.CurrentRoom?.Id);
 }
-internal sealed record BlackFlowSpireTeamReady(BlackFlowSpireRoomKey Room, long Completed, int Node, int Steps, bool Ready);
-internal sealed record BlackFlowSpireHopePayment(ulong PlayerId, uint ChoiceId, bool Accepted);
-internal sealed record BlackFlowSpireTeamSnapshot(BlackFlowSpireRoomKey Room, long Revision, long Completed, BlackFlowSpireRunData Forest);
-internal sealed record BlackFlowSpireTeamCommand(BlackFlowSpireTeamAction Action, int Argument, long Id, BlackFlowSpireRoomKey Room, ulong Actor = 0, int[]? Items = null, long Ticket = 0, string? Key = null);
+internal sealed record TeamReady(RoomKey Room, long Completed, int Node, int Steps, bool Ready);
+internal sealed record HopePayment(ulong PlayerId, uint ChoiceId, bool Accepted);
+internal sealed record TeamSnapshot(RoomKey Room, long Revision, long Completed, BlackFlowSpireRunData Forest);
+internal sealed record TeamCommand(TeamAction Action, int Argument, long Id, RoomKey Room, ulong Actor = 0, int[]? Items = null, long Ticket = 0, string? Key = null);
 
-internal static partial class BlackFlowSpireTeam
+internal static partial class TeamSync
 {
     private sealed class Session
     {
-        public Dictionary<ulong, BlackFlowSpireTeamReady> Ready { get; } = [];
+        public Dictionary<ulong, TeamReady> Ready { get; } = [];
         public long Completed;
         public long Active;
         public int Sequence;
         public bool NativePurchase;
-        public required BlackFlowSpireFrameInbox<BlackFlowSpireTeamFrame> Frames { get; init; }
-        public readonly List<BlackFlowSpireGoldChange> Gold = [];
+        public required FrameInbox<TeamFrame> Frames { get; init; }
+        public readonly List<GoldChange> Gold = [];
         public BlackFlowSpireExpeditionDispatch? Dispatched;
         public BlackFlowSpireExpeditionDispatch? Returned;
         public long Revision { get; set; }
         public bool CommandQueued { get; set; }
         public bool RosterChanged;
         public bool AttachedToLobby { get; set; }
-        public BlackFlowSpireTeamSnapshot? DeferredSnapshot { get; set; }
+        public TeamSnapshot? DeferredSnapshot { get; set; }
         public ForestEventMessage? EventView { get; set; }
         public bool EventViewSent { get; set; }
         public TaskCompletionSource<bool>? Operation { get; set; }
@@ -69,18 +69,18 @@ internal static partial class BlackFlowSpireTeam
     }
 
     private static readonly ConditionalWeakTable<RunState, Session> Sessions = new();
-    private static readonly ConditionalWeakTable<INetGameService, BlackFlowSpireFrameInbox<BlackFlowSpireTeamFrame>> Connections = new();
+    private static readonly ConditionalWeakTable<INetGameService, FrameInbox<TeamFrame>> Connections = new();
     private static Session SessionFor(RunState state) => Sessions.GetValue(state, static run =>
         new Session { Completed = BlackFlowSpireGenerationService.GetCommandId(run), Frames = IsGuest ? Connections.GetOrCreateValue(Net) : new() });
-    private static readonly RitsuLibManagedNetActionDescriptor<BlackFlowSpireTeamCommand> Command = new(
-        Entry.ModId, "BlackFlowSpire-team-command/v3", Encode, Decode<BlackFlowSpireTeamCommand>, Execute, GameActionType.NonCombat);
-    private static readonly RitsuLibSidecarSyncMessageDescriptor<BlackFlowSpireTeamReady> ReadyMessage = new(
-        Entry.ModId, "BlackFlowSpire-team-ready/v2", Encode, Decode<BlackFlowSpireTeamReady>, OnReady, false, false);
-    private static readonly RitsuLibSidecarSyncMessageDescriptor<BlackFlowSpireTeamSnapshot> SnapshotMessage = new(
-        Entry.ModId, "BlackFlowSpire-team-state/v3", Encode, Decode<BlackFlowSpireTeamSnapshot>, OnSnapshot,
+    private static readonly RitsuLibManagedNetActionDescriptor<TeamCommand> Command = new(
+        Entry.ModId, "BlackFlowSpire-team-command/v3", Encode, Decode<TeamCommand>, Execute, GameActionType.NonCombat);
+    private static readonly RitsuLibSidecarSyncMessageDescriptor<TeamReady> ReadyMessage = new(
+        Entry.ModId, "BlackFlowSpire-team-ready/v2", Encode, Decode<TeamReady>, OnReady, false, false);
+    private static readonly RitsuLibSidecarSyncMessageDescriptor<TeamSnapshot> SnapshotMessage = new(
+        Entry.ModId, "BlackFlowSpire-team-state/v3", Encode, Decode<TeamSnapshot>, OnSnapshot,
         DispatchLocalOnBroadcast: false, ShouldBuffer: false);
-    private static readonly RitsuLibSidecarSyncMessageDescriptor<BlackFlowSpireHopePayment> HopePaymentMessage = new(
-        Entry.ModId, "BlackFlowSpire-hope-payment/v1", Encode, Decode<BlackFlowSpireHopePayment>, OnHopePayment,
+    private static readonly RitsuLibSidecarSyncMessageDescriptor<HopePayment> HopePaymentMessage = new(
+        Entry.ModId, "BlackFlowSpire-hope-payment/v1", Encode, Decode<HopePayment>, OnHopePayment,
         LocationTargeted: true, DispatchLocalOnBroadcast: false, ShouldBuffer: false);
 
     internal static void Register()
@@ -143,7 +143,7 @@ internal static partial class BlackFlowSpireTeam
 
     internal static void EndSession(RunState state)
     {
-        BlackFlowSpireTeamEconomy.Detach(state);
+        TeamEconomy.Detach(state);
         if (!Sessions.TryGetValue(state, out var session)) return;
         session.Operation?.TrySetResult(false);
         foreach (var reply in session.Replies.Values) reply.TrySetResult(false);
@@ -160,7 +160,7 @@ internal static partial class BlackFlowSpireTeam
         if (IsHost)
         {
             var accepted = BlackFlowSpireGenerationService.TryChangeHope(state, player.NetId, -cost, replicated: true);
-            if (!RitsuLibSidecarSyncMessages.Broadcast(Net, HopePaymentMessage, new BlackFlowSpireHopePayment(player.NetId, choiceId, accepted)))
+            if (!RitsuLibSidecarSyncMessages.Broadcast(Net, HopePaymentMessage, new HopePayment(player.NetId, choiceId, accepted)))
             {
                 if (accepted) BlackFlowSpireGenerationService.RefundHope(state, player.NetId, cost);
                 Entry.Logger.Warn("[BlackFlowSpire] Could not synchronize the card pack's Hope payment.");
@@ -177,7 +177,7 @@ internal static partial class BlackFlowSpireTeam
         finally { payments.Remove(key); }
     }
 
-    private static Task OnHopePayment(RitsuLibSidecarSyncMessageContext<BlackFlowSpireHopePayment> context)
+    private static Task OnHopePayment(RitsuLibSidecarSyncMessageContext<HopePayment> context)
     {
         if (Net is NetClientGameService { IsConnected: true } client && context.SenderNetId == client.HostNetId
             && ReferenceEquals(context.NetService, Net) && BlackFlowSpireRuntime.State is { } state)
@@ -221,8 +221,8 @@ internal static partial class BlackFlowSpireTeam
         return RunManager.Instance.RunLobby?.PlayerIds.All(id => id == Net.NetId || session.Ready.GetValueOrDefault(id) == expected) == true;
     }
 
-    private static BlackFlowSpireTeamReady ReadyAt(RunState state, Session session, bool ready) =>
-        new(BlackFlowSpireRoomKey.From(state), session.Completed, BlackFlowSpireGenerationService.GetOrGenerate(state).PositionNodeId,
+    private static TeamReady ReadyAt(RunState state, Session session, bool ready) =>
+        new(RoomKey.From(state), session.Completed, BlackFlowSpireGenerationService.GetOrGenerate(state).PositionNodeId,
             BlackFlowSpireGenerationService.GetProgress(state).StepsTaken, ready);
 
     internal static void ReportReady(RunState state, bool ready)
@@ -234,7 +234,7 @@ internal static partial class BlackFlowSpireTeam
         RitsuLibSidecarSyncMessages.SendToHost(Net, ReadyMessage, ReadyAt(state, session, ready));
     }
 
-    private static Task OnReady(RitsuLibSidecarSyncMessageContext<BlackFlowSpireTeamReady> context)
+    private static Task OnReady(RitsuLibSidecarSyncMessageContext<TeamReady> context)
     {
         if (!context.IsHostIngest || !IsHost || !ReferenceEquals(context.NetService, Net)
             || !BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.State is not { } state
@@ -245,13 +245,13 @@ internal static partial class BlackFlowSpireTeam
         if (prior?.Ready != true && session.EventView is { } view && context.Message.Ready)
             RitsuLibSidecarSyncMessages.SendToPeer(Net, context.SenderNetId, EventMessage, view);
         if (context.Message.Ready && !session.CommandQueued && !RunManager.Instance.IsChangingRooms
-            && context.Message.Completed == session.Completed && context.Message.Room == BlackFlowSpireRoomKey.From(state)
+            && context.Message.Completed == session.Completed && context.Message.Room == RoomKey.From(state)
             && (first || context.Message != ReadyAt(state, session, true)))
             RitsuLibSidecarSyncMessages.SendToPeer(Net, context.SenderNetId, SnapshotMessage, Capture(state));
         return Task.CompletedTask;
     }
 
-    internal static bool Request(RunState state, BlackFlowSpireTeamAction action, int argument)
+    internal static bool Request(RunState state, TeamAction action, int argument)
     {
         if (!CanTravel(state)) return false;
         TaskHelper.RunSafely(Submit());
@@ -268,17 +268,17 @@ internal static partial class BlackFlowSpireTeam
     internal static void ResumeExitIfReady(RunState state)
     {
         if (IsHost && BlackFlowSpireGenerationService.GetFloorTransition(state)?.SourceActIndex == state.CurrentActIndex)
-            QueueAutomatic(state, BlackFlowSpireTeamAction.ResumeExit, 0);
+            QueueAutomatic(state, TeamAction.ResumeExit, 0);
     }
 
-    internal static void QueueAutomatic(RunState state, BlackFlowSpireTeamAction action, int argument)
+    internal static void QueueAutomatic(RunState state, TeamAction action, int argument)
     {
         var session = SessionFor(state);
         if (!IsHost || session.CommandQueued || !TeamReady(state)) return;
-        _ = Queue(state, new(action, argument, session.Completed + 1, BlackFlowSpireRoomKey.From(state), Net.NetId));
+        _ = Queue(state, new(action, argument, session.Completed + 1, RoomKey.From(state), Net.NetId));
     }
 
-    private static async Task<bool> Queue(RunState state, BlackFlowSpireTeamCommand command)
+    private static async Task<bool> Queue(RunState state, TeamCommand command)
     {
         var session = SessionFor(state);
         if (session.CommandQueued) return false;
@@ -300,7 +300,7 @@ internal static partial class BlackFlowSpireTeam
         }
     }
 
-    private static Task Execute(RitsuLibManagedNetActionContext<BlackFlowSpireTeamCommand> context)
+    private static Task Execute(RitsuLibManagedNetActionContext<TeamCommand> context)
     {
         if (!BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.State is not { } state
             || Owner(state)?.NetId != context.Player.NetId) return Task.CompletedTask;
@@ -308,13 +308,13 @@ internal static partial class BlackFlowSpireTeam
     }
 
     internal static Task RestorePendingRoom(RunState state, Func<Task> enter) => RunCommand(state,
-        new(BlackFlowSpireTeamAction.RestoreRoom, 0, SessionFor(state).Completed + 1, BlackFlowSpireRoomKey.From(state)), enter);
+        new(TeamAction.RestoreRoom, 0, SessionFor(state).Completed + 1, RoomKey.From(state)), enter);
 
     // Native act-change voting calls EnterNextAct on all peers. Reuse the command frames to share the host's map and rewards.
     internal static Task AdvanceFromNativeVote(RunState state) => RunCommand(state,
-        new(BlackFlowSpireTeamAction.NativeActAdvance, 0, SessionFor(state).Completed + 1, BlackFlowSpireRoomKey.From(state)));
+        new(TeamAction.NativeActAdvance, 0, SessionFor(state).Completed + 1, RoomKey.From(state)));
 
-    private static async Task RunCommand(RunState state, BlackFlowSpireTeamCommand command, Func<Task>? restore = null)
+    private static async Task RunCommand(RunState state, TeamCommand command, Func<Task>? restore = null)
     {
         var net = Net;
         var session = SessionFor(state);
@@ -326,10 +326,10 @@ internal static partial class BlackFlowSpireTeam
         {
             session.Active = command.Id;
             session.Sequence = 0;
-            session.NativePurchase = command.Action is BlackFlowSpireTeamAction.ShopOffer or BlackFlowSpireTeamAction.ClaimOffer
-                or BlackFlowSpireTeamAction.ShopPart or BlackFlowSpireTeamAction.ShopCollectible
-                or BlackFlowSpireTeamAction.OpenStashedTicket or BlackFlowSpireTeamAction.RedeemStashedTicket;
-            if (command.Id != session.Completed + 1 || command.Room != BlackFlowSpireRoomKey.From(state))
+            session.NativePurchase = command.Action is TeamAction.ShopOffer or TeamAction.ClaimOffer
+                or TeamAction.ShopPart or TeamAction.ShopCollectible
+                or TeamAction.OpenStashedTicket or TeamAction.RedeemStashedTicket;
+            if (command.Id != session.Completed + 1 || command.Room != RoomKey.From(state))
                 throw new InvalidOperationException("Forest command reached a different native room.");
             BlackFlowSpireGenerationService.SetCommandId(state, command.Id);
             if (restore != null)
@@ -344,7 +344,7 @@ internal static partial class BlackFlowSpireTeam
                 if (!session.NativePurchase)
                 {
                     await BlackFlowSpireRuntime.FollowHost(state);
-                    if (command.Action == BlackFlowSpireTeamAction.LeaveNode && state.CurrentRoom is MerchantRoom or EventRoom)
+                    if (command.Action == TeamAction.LeaveNode && state.CurrentRoom is MerchantRoom or EventRoom)
                         ReturnToMap();
                     return;
                 }
@@ -353,41 +353,41 @@ internal static partial class BlackFlowSpireTeam
             success = true;
             switch (command.Action)
             {
-                case BlackFlowSpireTeamAction.RestoreRoom when restore != null: break;
-                case BlackFlowSpireTeamAction.Move: await BlackFlowSpireRuntime.MoveCore(command.Argument); break;
-                case BlackFlowSpireTeamAction.Passage: await BlackFlowSpireRuntime.ResolvePassageCore(command.Argument != 0); break;
-                case BlackFlowSpireTeamAction.FloorExit: await BlackFlowSpireRuntime.ResolveFloorExitCore(command.Argument != 0); break;
-                case BlackFlowSpireTeamAction.ResumeExit: await BlackFlowSpireRuntime.AdvanceThroughExit(); break;
-                case BlackFlowSpireTeamAction.NativeActAdvance:
+                case TeamAction.RestoreRoom when restore != null: break;
+                case TeamAction.Move: await BlackFlowSpireRuntime.MoveCore(command.Argument); break;
+                case TeamAction.Passage: await BlackFlowSpireRuntime.ResolvePassageCore(command.Argument != 0); break;
+                case TeamAction.FloorExit: await BlackFlowSpireRuntime.ResolveFloorExitCore(command.Argument != 0); break;
+                case TeamAction.ResumeExit: await BlackFlowSpireRuntime.AdvanceThroughExit(); break;
+                case TeamAction.NativeActAdvance:
                     Emit(state, ForestBoundary.NextAct);
                     await RunManager.Instance.EnterNextAct();
                     break;
-                case BlackFlowSpireTeamAction.Hunt: await BlackFlowSpireRuntime.ConfirmHuntCore(); break;
-                case BlackFlowSpireTeamAction.HuntBattle: await BlackFlowSpireRuntime.StartHuntCore(); break;
-                case BlackFlowSpireTeamAction.Rest: await BlackFlowSpireRuntime.ResolveRestCore(command.Argument); break;
-                case BlackFlowSpireTeamAction.Sacrifice: await BlackFlowSpireRuntime.ResolveSacrificeCore(command.Argument, exchange: false); break;
-                case BlackFlowSpireTeamAction.SacrificeItem: await BlackFlowSpireRuntime.ResolveSacrificeCore(command.Argument, exchange: true); break;
-                case BlackFlowSpireTeamAction.Wish: await BlackFlowSpireRuntime.ResolveWishCore(command.Argument); break;
-                case BlackFlowSpireTeamAction.Incident: success = await BlackFlowSpireRuntime.ResolveIncidentCore(command.Argument); break;
-                case BlackFlowSpireTeamAction.Portal: await BlackFlowSpireRuntime.ResolvePortalCore(command.Argument); break;
-                case BlackFlowSpireTeamAction.PortalStepZero: await BlackFlowSpireRuntime.ConfirmPortalStepZeroCore(); break;
-                case BlackFlowSpireTeamAction.Expedition: await BlackFlowSpireRuntime.ResolveExpeditionCore(command.Argument); break;
-                case BlackFlowSpireTeamAction.EmployHire:
-                case BlackFlowSpireTeamAction.EmployRefresh:
-                case BlackFlowSpireTeamAction.EmployLeave:
+                case TeamAction.Hunt: await BlackFlowSpireRuntime.ConfirmHuntCore(); break;
+                case TeamAction.HuntBattle: await BlackFlowSpireRuntime.StartHuntCore(); break;
+                case TeamAction.Rest: await BlackFlowSpireRuntime.ResolveRestCore(command.Argument); break;
+                case TeamAction.Sacrifice: await BlackFlowSpireRuntime.ResolveSacrificeCore(command.Argument, exchange: false); break;
+                case TeamAction.SacrificeItem: await BlackFlowSpireRuntime.ResolveSacrificeCore(command.Argument, exchange: true); break;
+                case TeamAction.Wish: await BlackFlowSpireRuntime.ResolveWishCore(command.Argument); break;
+                case TeamAction.Incident: success = await BlackFlowSpireRuntime.ResolveIncidentCore(command.Argument); break;
+                case TeamAction.Portal: await BlackFlowSpireRuntime.ResolvePortalCore(command.Argument); break;
+                case TeamAction.PortalStepZero: await BlackFlowSpireRuntime.ConfirmPortalStepZeroCore(); break;
+                case TeamAction.Expedition: await BlackFlowSpireRuntime.ResolveExpeditionCore(command.Argument); break;
+                case TeamAction.EmployHire:
+                case TeamAction.EmployRefresh:
+                case TeamAction.EmployLeave:
                     success = await BlackFlowSpireRuntime.ResolveEmploy(state, state.Players.Single(p => p.NetId == command.Actor),
                         command.Action, command.Argument, command.Ticket);
                     break;
-                case BlackFlowSpireTeamAction.ShopOffer:
+                case TeamAction.ShopOffer:
                     success = await PurchaseOffer(state, state.Players.Single(p => p.NetId == command.Actor), (BlackFlowSpireShopOfferKind)command.Argument) != null;
                     break;
-                case BlackFlowSpireTeamAction.ClaimOffer:
+                case TeamAction.ClaimOffer:
                     success = await ClaimTicket(state, command);
                     break;
-                case BlackFlowSpireTeamAction.OpenStashedTicket:
+                case TeamAction.OpenStashedTicket:
                     success = BlackFlowSpireStashedTicketService.Open(state, command.Actor, command.Ticket, command.Argument);
                     break;
-                case BlackFlowSpireTeamAction.RedeemStashedTicket:
+                case TeamAction.RedeemStashedTicket:
                     success = await BlackFlowSpireStashedTicketService.Redeem(state, command.Actor, command.Ticket, command.Argument);
                     break;
                 default:
@@ -436,7 +436,7 @@ internal static partial class BlackFlowSpireTeam
                     RefreshViews(state);
                     Publish(state);
                 }
-                else if (command.Action is BlackFlowSpireTeamAction.ShopOffer or BlackFlowSpireTeamAction.ClaimOffer)
+                else if (command.Action is TeamAction.ShopOffer or TeamAction.ClaimOffer)
                     RefreshViews(state);
                 else if (state.CurrentRoom is MerchantRoom && NMerchantRoom.Instance is { } shop)
                     BlackFlowSpireShopUi.Find(shop)?.RefreshSharedStock();
@@ -457,10 +457,10 @@ internal static partial class BlackFlowSpireTeam
         return await offer.OnTryPurchaseUnsynchronized(inventory) ? offer : null;
     }
 
-    private static BlackFlowSpireTeamSnapshot Capture(RunState state)
+    private static TeamSnapshot Capture(RunState state)
     {
         var session = SessionFor(state);
-        return new(BlackFlowSpireRoomKey.From(state), ++session.Revision, session.Completed, BlackFlowSpireGenerationService.CaptureFloor(state));
+        return new(RoomKey.From(state), ++session.Revision, session.Completed, BlackFlowSpireGenerationService.CaptureFloor(state));
     }
 
     internal static void Publish(RunState state)
@@ -471,7 +471,7 @@ internal static partial class BlackFlowSpireTeam
             Entry.Logger.Warn("[BlackFlowSpire] Could not publish shared forest state; next team command carries the current state.");
     }
 
-    private static Task OnSnapshot(RitsuLibSidecarSyncMessageContext<BlackFlowSpireTeamSnapshot> context)
+    private static Task OnSnapshot(RitsuLibSidecarSyncMessageContext<TeamSnapshot> context)
     {
         if (Net is not NetClientGameService { IsConnected: true } client || context.SenderNetId != client.HostNetId
             || !ReferenceEquals(context.NetService, Net) || !BlackFlowSpireRuntime.CanContinueRun
@@ -494,7 +494,7 @@ internal static partial class BlackFlowSpireTeam
             session.DeferredSnapshot = null;
             return;
         }
-        if (RunManager.Instance.IsChangingRooms || snapshot.Room != BlackFlowSpireRoomKey.From(state)
+        if (RunManager.Instance.IsChangingRooms || snapshot.Room != RoomKey.From(state)
             || snapshot.Completed != session.Completed) return;
         session.DeferredSnapshot = null;
         BlackFlowSpireGenerationService.ApplyFloor(state, snapshot.Forest);

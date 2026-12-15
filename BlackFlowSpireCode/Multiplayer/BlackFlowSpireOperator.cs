@@ -16,9 +16,9 @@ using STS2RitsuLib.Networking.Sidecar;
 
 namespace BlackFlowSpire.Multiplayer;
 
-internal static partial class BlackFlowSpireTeam
+internal static partial class TeamSync
 {
-    private sealed record OperatorRequest(long Request, long Turn, BlackFlowSpireTeamCommand Command);
+    private sealed record OperatorRequest(long Request, long Turn, TeamCommand Command);
     private sealed record OperatorReply(long Request, bool Accepted);
     private static readonly RitsuLibSidecarSyncMessageDescriptor<OperatorRequest> OperatorRequestMessage = new(
         Entry.ModId, "operator-request/v1", Encode, Decode<OperatorRequest>, OnOperatorRequest, ShouldBuffer: false);
@@ -50,12 +50,12 @@ internal static partial class BlackFlowSpireTeam
         }
     }
 
-    internal static async Task<bool> Operate(RunState state, BlackFlowSpireTeamAction action, int argument = 0,
+    internal static async Task<bool> Operate(RunState state, TeamAction action, int argument = 0,
         int[]? items = null, long ticket = 0, string? key = null)
     {
         var session = SessionFor(state);
         if (!IsOnline || !Net.IsConnected || !IsPersonalAction(action) && !IsOperator(state)) return false;
-        var command = new BlackFlowSpireTeamCommand(action, argument, session.Completed + 1, BlackFlowSpireRoomKey.From(state),
+        var command = new TeamCommand(action, argument, session.Completed + 1, RoomKey.From(state),
             Net.NetId, items, ticket, key);
         var request = new OperatorRequest(++session.RequestId, BlackFlowSpireGenerationService.TeamData(state).Turn.Number, command);
         if (IsHost) return await Accept(state, Net.NetId, request);
@@ -94,26 +94,26 @@ internal static partial class BlackFlowSpireTeam
         }
         if (!ReferenceEquals(state, BlackFlowSpireRuntime.State) || !BlackFlowSpireRuntime.CanContinueRun || session.CommandQueued || RunManager.Instance.IsChangingRooms
             || CombatManager.Instance.IsInProgress || cmd.Actor != sender
-            || cmd.Room != BlackFlowSpireRoomKey.From(state) || RunManager.Instance.RunLobby?.PlayerIds.Contains(sender) != true)
+            || cmd.Room != RoomKey.From(state) || RunManager.Instance.RunLobby?.PlayerIds.Contains(sender) != true)
             return false;
         var data = BlackFlowSpireGenerationService.TeamData(state);
-        if (cmd.Action == BlackFlowSpireTeamAction.ClaimOffer)
+        if (cmd.Action == TeamAction.ClaimOffer)
             return data.ShopTickets.Any(t => t.Purchase == cmd.Ticket && t.Player == sender)
                 && await Queue(state, cmd with { Id = session.Completed + 1 });
-        if (cmd.Action is BlackFlowSpireTeamAction.EmployHire or BlackFlowSpireTeamAction.EmployRefresh)
+        if (cmd.Action is TeamAction.EmployHire or TeamAction.EmployRefresh)
         {
             var progress = BlackFlowSpireGenerationService.GetProgress(state);
             var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
             return state.CurrentRoom is MapRoom && EmployRules.IsPending(map, progress)
                 && await Queue(state, cmd with { Id = session.Completed + 1 });
         }
-        if (cmd.Id != session.Completed + 1 || !Enum.IsDefined(cmd.Action) || cmd.Action is BlackFlowSpireTeamAction.RestoreRoom or BlackFlowSpireTeamAction.ResumeExit
-            || cmd.Action == BlackFlowSpireTeamAction.Expedition && cmd.Argument != ExpeditionRules.Leave
+        if (cmd.Id != session.Completed + 1 || !Enum.IsDefined(cmd.Action) || cmd.Action is TeamAction.RestoreRoom or TeamAction.ResumeExit
+            || cmd.Action == TeamAction.Expedition && cmd.Argument != ExpeditionRules.Leave
             || data.Turn.Number != request.Turn || data.Turn.PlayerId != sender) return false;
-        bool shop = cmd.Action is BlackFlowSpireTeamAction.ShopOffer or BlackFlowSpireTeamAction.ShopPart
-            or BlackFlowSpireTeamAction.ShopCollectible or BlackFlowSpireTeamAction.ShopRefresh or BlackFlowSpireTeamAction.SellParts
-            or BlackFlowSpireTeamAction.Cultivate or BlackFlowSpireTeamAction.Harvest;
-        if (cmd.Action == BlackFlowSpireTeamAction.LeaveNode)
+        bool shop = cmd.Action is TeamAction.ShopOffer or TeamAction.ShopPart
+            or TeamAction.ShopCollectible or TeamAction.ShopRefresh or TeamAction.SellParts
+            or TeamAction.Cultivate or TeamAction.Harvest;
+        if (cmd.Action == TeamAction.LeaveNode)
         {
             if (data.Progress[state.CurrentActIndex].PendingNodeId == null) return false;
             if (state.CurrentRoom is EventRoom { CanonicalEvent.IsShared: true })
@@ -126,10 +126,10 @@ internal static partial class BlackFlowSpireTeam
         {
             if (state.CurrentRoom is not MerchantRoom || NMapScreen.Instance is { IsOpen: true } open && !BlackFlowSpireMapUi.IsInspection(open)) return false;
         }
-        else if (cmd.Action is not (BlackFlowSpireTeamAction.Equip or BlackFlowSpireTeamAction.Discard)
+        else if (cmd.Action is not (TeamAction.Equip or TeamAction.Discard)
             && (NMapScreen.Instance is not { IsOpen: true } screen || BlackFlowSpireMapUi.IsInspection(screen) || !TeamReady(state)))
             return false;
-        if (cmd.Action == BlackFlowSpireTeamAction.Move)
+        if (cmd.Action == TeamAction.Move)
         {
             var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
             if (!map.Nodes.Any(n => n.Id == cmd.Argument)) return false;
@@ -140,8 +140,8 @@ internal static partial class BlackFlowSpireTeam
         return await Queue(state, cmd);
     }
 
-    private static bool IsPersonalAction(BlackFlowSpireTeamAction action) =>
-        action is BlackFlowSpireTeamAction.ClaimOffer or BlackFlowSpireTeamAction.EmployHire or BlackFlowSpireTeamAction.EmployRefresh;
+    private static bool IsPersonalAction(TeamAction action) =>
+        action is TeamAction.ClaimOffer or TeamAction.EmployHire or TeamAction.EmployRefresh;
 
     internal static void ReturnToMap()
     {
@@ -150,25 +150,25 @@ internal static partial class BlackFlowSpireTeam
         screen.Open(false);
     }
 
-    private static async Task<bool> ExecuteUtility(RunState state, BlackFlowSpireTeamCommand cmd)
+    private static async Task<bool> ExecuteUtility(RunState state, TeamCommand cmd)
     {
         var player = state.Players.Single(p => p.NetId == cmd.Actor);
         var engine = BlackFlowSpireGenerationService.GetEngine(state);
         switch (cmd.Action)
         {
-            case BlackFlowSpireTeamAction.Equip:
+            case TeamAction.Equip:
                 if (cmd.Argument >= 0 && !engine.Parts.Any(p => p.Id == cmd.Argument && p.RemainingUses > 0)) return false;
                 await BlackFlowSpirePartService.Load(cmd.Argument < 0 ? null : cmd.Argument);
                 break;
-            case BlackFlowSpireTeamAction.Exhaust:
+            case TeamAction.Exhaust:
                 await BlackFlowSpirePartService.ExhaustActionPoints(state);
                 break;
-            case BlackFlowSpireTeamAction.Discard:
-            case BlackFlowSpireTeamAction.SellParts:
-                int[] ids = cmd.Action == BlackFlowSpireTeamAction.Discard ? [cmd.Argument] : cmd.Items ?? [];
+            case TeamAction.Discard:
+            case TeamAction.SellParts:
+                int[] ids = cmd.Action == TeamAction.Discard ? [cmd.Argument] : cmd.Items ?? [];
                 var held = BlackFlowSpireShopSaleItem.Get(state).Select(p => p.Id).ToHashSet();
                 if (ids.Length == 0 || ids.Any(id => !held.Contains(id))) return false;
-                if (cmd.Action == BlackFlowSpireTeamAction.Discard)
+                if (cmd.Action == TeamAction.Discard)
                 {
                     if (engine.NaturalParts.Any(p => p.Id == cmd.Argument)) await BlackFlowSpireNaturalService.Discard(cmd.Argument);
                     else if (engine.ConceptParts.Any(p => p.Id == cmd.Argument)) await BlackFlowSpireConceptService.Discard(cmd.Argument);
@@ -176,25 +176,25 @@ internal static partial class BlackFlowSpireTeam
                 }
                 else await BlackFlowSpirePartService.SellBatch(ids);
                 break;
-            case BlackFlowSpireTeamAction.Cultivate:
+            case TeamAction.Cultivate:
                 if (!BlackFlowSpireSecretShop.IsCurrent(state) || cmd.Argument <= 0 || cmd.Argument > BlackFlowSpireSecretShop.SeedCount(state)
                     || BlackFlowSpireSecretShop.GetStock(state).PendingHarvest.Count > 0) return false;
                 await BlackFlowSpireSecretShop.Cultivate(state, cmd.Argument);
                 break;
-            case BlackFlowSpireTeamAction.Harvest:
+            case TeamAction.Harvest:
                 if (!BlackFlowSpireSecretShop.IsCurrent(state)) return false;
                 await BlackFlowSpireSecretShop.AcknowledgeHarvest(state);
                 break;
-            case BlackFlowSpireTeamAction.LeaveNode:
+            case TeamAction.LeaveNode:
                 ReturnToMap();
                 break;
-            case BlackFlowSpireTeamAction.ShopPart:
-            case BlackFlowSpireTeamAction.ShopCollectible:
-            case BlackFlowSpireTeamAction.ShopRefresh:
+            case TeamAction.ShopPart:
+            case TeamAction.ShopCollectible:
+            case TeamAction.ShopRefresh:
                 var inventory = RunManager.Instance.MerchantSynchronizer.GetInventoryFor(player);
                 var stock = BlackFlowSpireShopInventory.Prepare(inventory);
                 stock.ReadSharedStock();
-                if (cmd.Action == BlackFlowSpireTeamAction.ShopRefresh)
+                if (cmd.Action == TeamAction.ShopRefresh)
                 {
                     if (!stock.CanRefresh || player.Gold < stock.RefreshGold) return false;
                     var price = stock.RefreshGold;
@@ -204,13 +204,13 @@ internal static partial class BlackFlowSpireTeam
                 }
                 else
                 {
-                    MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry? entry = cmd.Action == BlackFlowSpireTeamAction.ShopCollectible
+                    MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry? entry = cmd.Action == TeamAction.ShopCollectible
                         ? stock.Collectibles.FirstOrDefault(c => c.Item.Number == cmd.Argument)
                         : stock.Part ?? stock.SecretParts.ElementAtOrDefault(cmd.Argument);
                     if (entry == null || entry is BlackFlowSpireShopPartEntry part && part.Part.Id != cmd.Key
                         || !await entry.OnTryPurchaseUnsynchronized(inventory)) return false;
                 }
-                if (cmd.Action == BlackFlowSpireTeamAction.ShopRefresh) await BlackFlowSpirePartService.SaveAndRefresh(state);
+                if (cmd.Action == TeamAction.ShopRefresh) await BlackFlowSpirePartService.SaveAndRefresh(state);
                 break;
             default: return false;
         }

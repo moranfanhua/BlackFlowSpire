@@ -17,7 +17,7 @@ namespace BlackFlowSpire.Runtime;
 public static partial class BlackFlowSpireRuntime
 {
     public static Task ResolvePortal(int argument) =>
-        SubmitTeamAction(BlackFlowSpireTeamAction.Portal, argument, () => ResolvePortalCore(argument));
+        SubmitTeamAction(TeamAction.Portal, argument, () => ResolvePortalCore(argument));
 
     internal static async Task ResolvePortalCore(int argument)
     {
@@ -48,7 +48,7 @@ public static partial class BlackFlowSpireRuntime
         if (argument == BlackFlowSpirePortalRules.ActionLeave)
         {
             if (progress.PendingTopiaOriginium > 0)
-                await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: BlackFlowSpireTeam.IsOnline);
+                await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
             BlackFlowSpirePortalUi.Dismiss(screen);
             await SaveManager.Instance.SaveRun(null);
             await RefreshMapAfterTravel(state, map, progress, screen);
@@ -72,7 +72,7 @@ public static partial class BlackFlowSpireRuntime
             LastError = null;
             BlackFlowSpireGenerationService.EnterPortal(state, mainMap, mainProgress, session);
             if (mainProgress.PendingTopiaOriginium > 0)
-                await BlackFlowSpireCollectibleService.SettleGold(state, mainMap, replicated: BlackFlowSpireTeam.IsOnline);
+                await BlackFlowSpireCollectibleService.SettleGold(state, mainMap, replicated: TeamSync.IsOnline);
             state.Map = new BlackFlowSpireActMap(session.Map);
             var start = session.Map.GetNode(session.Map.PositionNodeId);
             Visited(state).Add(new MapCoord(start.X, start.Y));
@@ -93,7 +93,7 @@ public static partial class BlackFlowSpireRuntime
     }
 
     public static Task ConfirmPortalStepZero() =>
-        SubmitTeamAction(BlackFlowSpireTeamAction.PortalStepZero, 0, ConfirmPortalStepZeroCore);
+        SubmitTeamAction(TeamAction.PortalStepZero, 0, ConfirmPortalStepZeroCore);
 
     internal static async Task ConfirmPortalStepZeroCore()
     {

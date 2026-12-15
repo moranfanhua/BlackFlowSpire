@@ -22,7 +22,7 @@ public static class BlackFlowSpireConceptService
 
     public static Func<RunState, int, Task>? ShieldRewardHandler { get; set; } = (state, amount) =>
     {
-        BlackFlowSpireGenerationService.GrantTargetShield(state, amount, replicated: BlackFlowSpireTeam.IsOnline);
+        BlackFlowSpireGenerationService.GrantTargetShield(state, amount, replicated: TeamSync.IsOnline);
         return Task.CompletedTask;
     };
 
@@ -50,7 +50,7 @@ public static class BlackFlowSpireConceptService
         BlackFlowSpireGenerationService.ModifyEngine(state, engine => engine.DiscardConcept(id));
         var gold = BlackFlowSpirePartService.SaleGold(BlackFlowSpireGenerationService.GetActiveMap(state));
         await PlayerCmd.GainGold(gold, LocalContext.GetMe(state) ?? throw new InvalidOperationException("No local player."));
-        if (BlackFlowSpireTeam.InCommand(state)) BlackFlowSpireTeam.RecordGold(state, gold);
+        if (TeamSync.InCommand(state)) TeamSync.RecordGold(state, gold);
         else RunManager.Instance.RewardSynchronizer.SyncLocalObtainedGold(gold);
         await BlackFlowSpirePartService.SaveAndRefresh(state);
     }
@@ -64,7 +64,7 @@ public static class BlackFlowSpireConceptService
                 ActIndex = map.ActIndex, NodeId = result.NodeId,
                 AttackSpeed = effects.AttackSpeed, VictoryRelics = effects.VictoryRelics
             });
-        if (!BlackFlowSpireTeam.IsOnline) QueueRewards(state, effects);
+        if (!TeamSync.IsOnline) QueueRewards(state, effects);
     }
 
     internal static void NaturalSold(RunState state, int appraisal)
@@ -138,7 +138,7 @@ public static class BlackFlowSpireConceptService
     {
         if (!MatchesBattle(state, out var battle)) return;
         BlackFlowSpireGenerationService.ModifyEngine(state, engine => engine.ConceptBattle = null);
-        var replicated = BlackFlowSpireTeam.IsOnline;
+        var replicated = TeamSync.IsOnline;
         QueueRewards(state, new BlackFlowSpireConceptEffects { Relics = battle.VictoryRelics });
         await SettleRewards(state, replicated);
     }
@@ -153,8 +153,8 @@ public static class BlackFlowSpireConceptService
 
     private static RunState RequireState()
     {
-        if (!BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.IsTraveling || !BlackFlowSpireTeam.CanManage(BlackFlowSpireRuntime.State!)
-            || (BlackFlowSpireTeam.IsOnline && MegaCrit.Sts2.Core.Combat.CombatManager.Instance.IsInProgress))
+        if (!BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.IsTraveling || !TeamSync.CanManage(BlackFlowSpireRuntime.State!)
+            || (TeamSync.IsOnline && MegaCrit.Sts2.Core.Combat.CombatManager.Instance.IsInProgress))
             throw new InvalidOperationException("No idle forest run is active.");
         return BlackFlowSpireRuntime.State!;
     }

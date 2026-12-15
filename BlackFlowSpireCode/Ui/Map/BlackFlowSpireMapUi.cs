@@ -85,8 +85,8 @@ public static class BlackFlowSpireMapUi
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
         var engine = BlackFlowSpireGenerationService.GetEngine(state);
-        var canLead = !inspection && BlackFlowSpireTeam.CanOperate;
-        if ((!canLead || BlackFlowSpireTeam.IsGuest) && !inspection && MegaCrit.Sts2.Core.Nodes.CommonUi.NModalContainer.Instance is { } modals
+        var canLead = !inspection && TeamSync.CanOperate;
+        if ((!canLead || TeamSync.IsGuest) && !inspection && MegaCrit.Sts2.Core.Nodes.CommonUi.NModalContainer.Instance is { } modals
             && modals.OpenModal is BlackFlowSpireRestScreen or BlackFlowSpireFloorExitScreen or BlackFlowSpireWishScreen
                 or BlackFlowSpireSacrificeScreen or BlackFlowSpirePassageNotice or BlackFlowSpireHuntNotice
                 or BlackFlowSpirePortalScreen or BlackFlowSpirePortalStepZeroNotice) modals.Clear();
@@ -210,7 +210,7 @@ public static class BlackFlowSpireMapUi
 
         void MoveToSelection()
         {
-            if (!selectedNodeId.HasValue || !BlackFlowSpireTeam.CanTravel(state)) return;
+            if (!selectedNodeId.HasValue || !TeamSync.CanTravel(state)) return;
             // Recheck the current rules at confirmation; selection itself never travels.
             var info = BlackFlowSpireNodeInfoPresentation.Get(map, progress, selectedNodeId.Value, !canLead, BlackFlowSpireRuntime.IsTraveling, bossTitle, engine);
             details!.Show(info, map, selectedNodeId.Value);
@@ -328,7 +328,7 @@ public static class BlackFlowSpireMapUi
             BlackFlowSpireEnemyIntelModal.Open(setup);
         });
         field.Connect("background_clicked", Callable.From(ClearSelection));
-        if (inspection || canLead && !BlackFlowSpireTeam.IsGuest && progress.ActionPointsRemaining < map.Options.MoveCost
+        if (inspection || canLead && !TeamSync.IsGuest && progress.ActionPointsRemaining < map.Options.MoveCost
             && progress.HuntPhase == BlackFlowSpireHuntPhase.None && !progress.PortalStepZeroPending)
         {
             var action = new Button { Text = BlackFlowSpireText.Get(inspection ? "UI.ACTION.return" : "UI.ACTION.end") };
@@ -409,8 +409,8 @@ public static class BlackFlowSpireMapUi
             root.AddChild(new BlackFlowSpireIncidentUi(state, screen, map.PositionNodeId) { Name = "BlackFlowSpireIncident" });
         }
         var expeditionPending = ExpeditionRules.IsPending(map, progress)
-            && (BlackFlowSpireTeam.CanOperate || progress.ExpeditionScene == BlackFlowSpireExpeditionScene.Intro);
-        if (!expeditionPending || BlackFlowSpireTeam.IsGuest && progress.ExpeditionScene != BlackFlowSpireExpeditionScene.Intro) BlackFlowSpireExpeditionUi.Dismiss(screen, choiceOnly: true);
+            && (TeamSync.CanOperate || progress.ExpeditionScene == BlackFlowSpireExpeditionScene.Intro);
+        if (!expeditionPending || TeamSync.IsGuest && progress.ExpeditionScene != BlackFlowSpireExpeditionScene.Intro) BlackFlowSpireExpeditionUi.Dismiss(screen, choiceOnly: true);
         if (!inspection && (expeditionPending || BlackFlowSpireExpeditionUi.HasNotice(state, progress)))
         {
             DefaultFocus = null;
@@ -419,7 +419,7 @@ public static class BlackFlowSpireMapUi
         }
         BlackFlowSpirePartsUi.Attach(root, state, screen, inspection, ClearSelection, PreviewMovement);
         BlackFlowSpireTopiaUi.ShowClearBannerIfPending(root, state, map, progress);
-        if (BlackFlowSpireTeam.IsOnline && !inspection)
+        if (TeamSync.IsOnline && !inspection)
         {
             root.AddChild(new BlackFlowSpireTeamMapStatus(state));
             root.AddChild(new BlackFlowSpireTeamEventUi(state, screen, map, progress, () => selectedNodeId, id =>

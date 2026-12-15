@@ -9,14 +9,14 @@ namespace BlackFlowSpire.Multiplayer;
 
 // Native gold commands and reward synchronization still run once for their actual owner.
 // Replicas of the wallet update the vanilla HUD without running reward or spending hooks again.
-internal static class BlackFlowSpireTeamEconomy
+internal static class TeamEconomy
 {
     private static readonly ConditionalWeakTable<RunState, Dictionary<Player, Action>> GoldListeners = new();
     [ThreadStatic] private static bool _updating;
 
     internal static void Initialize(RunState state)
     {
-        if (!BlackFlowSpireTeam.IsOnline || state.Players.Count == 0 || !BlackFlowSpireGenerationService.IsEnabled(state)) return;
+        if (!TeamSync.IsOnline || state.Players.Count == 0 || !BlackFlowSpireGenerationService.IsEnabled(state)) return;
         // The native event still fires when the JIT inlines the Gold setter.
         var listeners = GoldListeners.GetOrCreateValue(state);
         foreach (var player in state.Players)
@@ -50,7 +50,7 @@ internal static class BlackFlowSpireTeamEconomy
 
     internal static Task SpendPersonalGold(Player player, int price)
     {
-        if (BlackFlowSpireTeam.IsOnline && player.RunState is RunState state)
+        if (TeamSync.IsOnline && player.RunState is RunState state)
             BlackFlowSpireGenerationService.TeamData(state).TeamGoldHasPersonalSpending = true;
         var wasUpdating = _updating;
         _updating = true;
@@ -61,7 +61,7 @@ internal static class BlackFlowSpireTeamEconomy
 
     private static void OnGoldChanged(RunState state, Player player, int delta)
     {
-        if (_updating || !ReferenceEquals(player.RunState, state) || !BlackFlowSpireTeam.IsOnline
+        if (_updating || !ReferenceEquals(player.RunState, state) || !TeamSync.IsOnline
             || !BlackFlowSpireGenerationService.IsEnabled(state)
             || !state.Players.Contains(player)) return;
         var data = BlackFlowSpireGenerationService.TeamData(state);

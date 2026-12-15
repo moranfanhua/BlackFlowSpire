@@ -13,7 +13,7 @@ using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace BlackFlowSpire.Multiplayer;
 
-internal static partial class BlackFlowSpireTeam
+internal static partial class TeamSync
 {
     internal static void IssueTickets(RunState state, BlackFlowSpireShopOfferKind kind)
     {
@@ -40,7 +40,7 @@ internal static partial class BlackFlowSpireTeam
     internal static SerializableCard ReadShopCard(JsonElement card) =>
         card.Deserialize<SerializableCard>(JsonSerializationUtility.Options) ?? throw new InvalidDataException("Missing shop card.");
 
-    private static async Task<bool> ClaimTicket(RunState state, BlackFlowSpireTeamCommand command)
+    private static async Task<bool> ClaimTicket(RunState state, TeamCommand command)
     {
         var tickets = BlackFlowSpireGenerationService.TeamData(state).ShopTickets;
         var ticket = tickets.FirstOrDefault(t => t.Player == command.Actor && t.Purchase == command.Ticket);

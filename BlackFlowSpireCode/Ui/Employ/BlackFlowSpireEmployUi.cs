@@ -121,11 +121,11 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
         _leaveConfirm = _leaveLayer.GetNode<Button>("Confirm");
         _refresh.Pressed += OpenRefresh;
         _refreshCancel.Pressed += CloseRefresh;
-        _refreshConfirm.Pressed += () => TaskHelper.RunSafely(Submit(BlackFlowSpireTeamAction.EmployRefresh));
-        _hire.Pressed += () => TaskHelper.RunSafely(Submit(BlackFlowSpireTeamAction.EmployHire));
+        _refreshConfirm.Pressed += () => TaskHelper.RunSafely(Submit(TeamAction.EmployRefresh));
+        _hire.Pressed += () => TaskHelper.RunSafely(Submit(TeamAction.EmployHire));
         _leave.Pressed += () => SetLeaveConfirmation(true);
         _leaveLayer.GetNode<Button>("Backdrop").Pressed += () => SetLeaveConfirmation(false);
-        _leaveConfirm.Pressed += () => TaskHelper.RunSafely(Submit(BlackFlowSpireTeamAction.EmployLeave));
+        _leaveConfirm.Pressed += () => TaskHelper.RunSafely(Submit(TeamAction.EmployLeave));
         _scene.Connect("leave_transition_finished", Callable.From<bool>(OnLeaveTransitionFinished));
         _message = PickDialogue("enter", 8);
         BindLocale();
@@ -136,8 +136,8 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
     {
         var stock = BlackFlowSpireGenerationService.TeamData(state).Progress.GetValueOrDefault(state.CurrentActIndex)?
             .EmployStock.GetValueOrDefault(nodeId);
-        var interactive = !_busy && !BlackFlowSpireRuntime.IsTraveling && BlackFlowSpireTeam.Idle(state);
-        var canLeave = interactive && BlackFlowSpireTeam.IsOperator(state);
+        var interactive = !_busy && !BlackFlowSpireRuntime.IsTraveling && TeamSync.Idle(state);
+        var canLeave = interactive && TeamSync.IsOperator(state);
         if (!ReferenceEquals(stock, _stock) || (stock?.Refreshes ?? -1) != _displayedRefreshes
             || (stock?.RemainingHires ?? 0) != _displayedHires
             || interactive != _interactive || canLeave != _canLeave || player.Gold != _displayedGold)
@@ -173,8 +173,8 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
         _stock = BlackFlowSpireGenerationService.TeamData(state).Progress.GetValueOrDefault(state.CurrentActIndex)?
             .EmployStock.GetValueOrDefault(nodeId);
         _displayedGold = player.Gold;
-        _interactive = !_busy && !BlackFlowSpireRuntime.IsTraveling && BlackFlowSpireTeam.Idle(state);
-        _canLeave = _interactive && BlackFlowSpireTeam.IsOperator(state);
+        _interactive = !_busy && !BlackFlowSpireRuntime.IsTraveling && TeamSync.Idle(state);
+        _canLeave = _interactive && TeamSync.IsOperator(state);
         var refreshes = _stock?.Refreshes ?? -1;
         var slots = _stock?.Candidates.GetValueOrDefault(player.NetId) ?? [];
         if (!ReferenceEquals(previousStock, _stock) || refreshes != _displayedRefreshes || _tiles.Count != slots.Length)
@@ -190,7 +190,7 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
         _displayedHires = hires;
         var nextPrice = _stock == null ? null : EmployRules.RefreshGold(_stock);
         if (_refreshQuote.HasValue && (_refreshQuote != nextPrice || player.Gold < _refreshQuote)) CloseRefresh();
-        if (_leaveRequested && !_busy && !BlackFlowSpireTeam.IsOperator(state)) SetLeaveConfirmation(false);
+        if (_leaveRequested && !_busy && !TeamSync.IsOperator(state)) SetLeaveConfirmation(false);
         var refreshEnabled = _interactive && nextPrice is int price && price <= player.Gold && slots.Length > 0;
         var collectibles = BlackFlowSpireCollectibleService.GetInventory(state);
         var hireEnabled = _interactive && _stock != null && _selected is int selected
@@ -200,7 +200,7 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
             : player.Gold < nextPrice ? Text("unaffordable") : Text("refresh");
         _hire.Disabled = !hireEnabled;
         _leave.Disabled = !_canLeave;
-        _leave.TooltipText = BlackFlowSpireTeam.IsOperator(state) ? Text("leave") : Text("leader_leaves");
+        _leave.TooltipText = TeamSync.IsOperator(state) ? Text("leave") : Text("leader_leaves");
         _leaveConfirm.Disabled = !_canLeave || !_leaveRequested || !_leaveMenuSettled;
         SetArt(_hire, hireEnabled);
         SetArt(_refresh, refreshEnabled);
@@ -351,12 +351,12 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
         (_leave.Disabled || show ? DefaultFocus : _leave)?.GrabFocus();
     }
 
-    private async Task Submit(BlackFlowSpireTeamAction action)
+    private async Task Submit(TeamAction action)
     {
         if (_busy) return;
         var index = _selected ?? -1;
         var refreshes = _displayedRefreshes;
-        var card = action == BlackFlowSpireTeamAction.EmployHire ? _tiles.ElementAtOrDefault(index)?.Card : null;
+        var card = action == TeamAction.EmployHire ? _tiles.ElementAtOrDefault(index)?.Card : null;
         _busy = true;
         _leaveConfirm.Disabled = true;
         UpdateView();
@@ -364,7 +364,7 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
         {
             var success = await BlackFlowSpireRuntime.SubmitEmploy(action, index, refreshes);
             if (!IsInsideTree()) return;
-            if (action == BlackFlowSpireTeamAction.EmployRefresh) CloseRefresh();
+            if (action == TeamAction.EmployRefresh) CloseRefresh();
             if (success)
             {
                 _selected = null;

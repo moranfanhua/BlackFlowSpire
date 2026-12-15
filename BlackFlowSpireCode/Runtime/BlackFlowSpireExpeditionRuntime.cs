@@ -18,16 +18,16 @@ public static partial class BlackFlowSpireRuntime
     internal static Task ResolveExpedition(int choice)
     {
         if (choice == ExpeditionRules.Leave)
-            return SubmitTeamAction(BlackFlowSpireTeamAction.Expedition, choice, () => ResolveExpeditionCore(choice));
+            return SubmitTeamAction(TeamAction.Expedition, choice, () => ResolveExpeditionCore(choice));
         if (!CanContinueRun || IsTraveling || State is not { CurrentRoom: MapRoom } state || LocalContext.GetMe(state) is not { } player)
             return Task.CompletedTask;
         if (choice != ExpeditionRules.Rest && (choice < 0 || choice >= player.Deck.Cards.Count)) return Task.CompletedTask;
         var selection = new BlackFlowSpireExpeditionSelection(choice, choice >= 0
             ? BlackFlowSpireGenerationService.CaptureExpeditionCard(player.Deck.Cards[choice]) : null);
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
-        if (BlackFlowSpireTeam.IsOnline)
+        if (TeamSync.IsOnline)
         {
-            BlackFlowSpireTeam.SubmitExpeditionPick(map.ActIndex, map.PositionNodeId, selection);
+            TeamSync.SubmitExpeditionPick(map.ActIndex, map.PositionNodeId, selection);
             return Task.CompletedTask;
         }
         return BlackFlowSpireGenerationService.RecordExpeditionChoice(state, player, map.ActIndex, map.PositionNodeId, selection)
@@ -46,14 +46,14 @@ public static partial class BlackFlowSpireRuntime
             LastError = null;
             if (!BlackFlowSpireGenerationService.TryResolveExpedition(state, map, progress, choice)) return;
             if (progress.PendingTopiaOriginium > 0)
-                await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: BlackFlowSpireTeam.IsOnline);
+                await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
             await SaveManager.Instance.SaveRun(null);
         }
         catch (Exception error)
         {
             LastError = error.Message;
             Entry.Logger.Error($"[BlackFlowSpire] Expedition choice failed: {error}");
-            if (BlackFlowSpireTeam.InCommand(state)) throw;
+            if (TeamSync.InCommand(state)) throw;
         }
         finally { IsTraveling = false; }
 

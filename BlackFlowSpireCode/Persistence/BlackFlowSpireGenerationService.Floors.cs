@@ -19,7 +19,7 @@ public static partial class BlackFlowSpireGenerationService
         if (engine.LastFloorIndex == floor) return;
 
         var count = BlackFlowSpireCollectibleRules.ChessboxRecruits(engine.Collectibles, floor);
-        var recruits = count > 0 && !BlackFlowSpireTeam.IsGuest ? BlackFlowSpireRuntime.DrawChessboxRecruits(state, count) : [];
+        var recruits = count > 0 && !TeamSync.IsGuest ? BlackFlowSpireRuntime.DrawChessboxRecruits(state, count) : [];
         BlackFlowSpireRunStore.Modify(state, data =>
         {
             if (data.Engine.LastFloorIndex == floor) return;
@@ -55,7 +55,7 @@ public static partial class BlackFlowSpireGenerationService
         var transit = progress.PendingTopiaTransit;
         if (transit == default) return false;
         var owner = transit.OriginiumDelta < 0
-            ? BlackFlowSpireTeam.Owner(state) ?? throw new InvalidOperationException("No player owns the transit cost.")
+            ? TeamSync.Owner(state) ?? throw new InvalidOperationException("No player owns the transit cost.")
             : null;
         var loss = transit.GoldLoss(owner?.Gold ?? 0, BlackFlowSpirePartService.GoldPerOriginium);
         var goldCommand = Task.CompletedTask;
@@ -67,7 +67,7 @@ public static partial class BlackFlowSpireGenerationService
             progress.PendingTopiaTransit = default;
         });
         await goldCommand;
-        if (loss > 0) BlackFlowSpireTeam.RecordGold(state, -loss, owner, lost: true);
+        if (loss > 0) TeamSync.RecordGold(state, -loss, owner, lost: true);
         return true;
     }
 

@@ -15,7 +15,7 @@ public static partial class BlackFlowSpireRuntime
     internal static Task ResolveRest(BlackFlowSpireRestChoice? choice)
     {
         var choiceId = choice.HasValue ? (int)choice.Value : 0;
-        return SubmitTeamAction(BlackFlowSpireTeamAction.Rest, choiceId, () => ResolveRestCore(choiceId));
+        return SubmitTeamAction(TeamAction.Rest, choiceId, () => ResolveRestCore(choiceId));
     }
 
     internal static async Task ResolveRestCore(int choiceId)
@@ -36,7 +36,7 @@ public static partial class BlackFlowSpireRuntime
                 if (!BlackFlowSpireRestRules.TryLeave(map, progress)) return;
                 BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
                 if (progress.PendingTopiaOriginium > 0)
-                    await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: BlackFlowSpireTeam.IsOnline);
+                    await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
             }
             else if (!BlackFlowSpireGenerationService.TryChooseRest(state, map, progress, (BlackFlowSpireRestChoice)choiceId))
                 return;

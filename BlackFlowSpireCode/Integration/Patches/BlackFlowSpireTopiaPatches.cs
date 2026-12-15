@@ -99,7 +99,7 @@ internal static class BlackFlowSpireTopiaCombat
 
     internal static decimal EnemyStatMultiplier(RunState run, BlackFlowSpireMap map) =>
         BlackFlowSpireTopiaRules.EnemyStatMultiplier(map,
-            (BlackFlowSpireTeam.Owner(run)?.Gold ?? 0) / BlackFlowSpirePartService.GoldPerOriginium);
+            (TeamSync.Owner(run)?.Gold ?? 0) / BlackFlowSpirePartService.GoldPerOriginium);
 
     internal static int FindDeckIndex(Player player, CardModel? deckCard)
     {

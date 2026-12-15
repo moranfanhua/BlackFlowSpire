@@ -44,7 +44,7 @@ internal partial class BlackFlowSpireMovementModeScreen(RunState state, NMapScre
     internal static bool CanOpen(RunState state, NMapScreen screen) =>
         ReferenceEquals(BlackFlowSpireRuntime.State, state) && BlackFlowSpireRuntime.CanContinueRun
         && screen.IsOpen && !BlackFlowSpireMapUi.IsInspection(screen) && !BlackFlowSpireRuntime.IsTraveling
-        && !CombatManager.Instance.IsInProgress && BlackFlowSpireTeam.CanOperate
+        && !CombatManager.Instance.IsInProgress && TeamSync.CanOperate
         && BlackFlowSpireGenerationService.GetProgress(state) is { PendingNodeId: null, HuntPhase: BlackFlowSpireHuntPhase.None, PortalStepZeroPending: false };
 
     internal static void Dismiss(NMapScreen screen)
@@ -127,7 +127,7 @@ internal partial class BlackFlowSpireMovementModeScreen(RunState state, NMapScre
 
     private bool CanExhaust()
     {
-        if (!CanOpen(state, _screen) || !BlackFlowSpireTeam.CanTravel(state)) return false;
+        if (!CanOpen(state, _screen) || !TeamSync.CanTravel(state)) return false;
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
         return map.IsPortal
@@ -168,14 +168,14 @@ internal partial class BlackFlowSpireMovementModeScreen(RunState state, NMapScre
             var change = available && selected != Inventory.LoadedPartId
                 && (!selected.HasValue || Inventory.Parts.Any(part => part.Id == selected && part.RemainingUses > 0));
             ClearModal();
-            if (available && exhaust) TaskHelper.RunSafely(BlackFlowSpireTeam.IsOnline ? BlackFlowSpireTeam.Operate(state, BlackFlowSpireTeamAction.Exhaust) : BlackFlowSpirePartService.ExhaustActionPoints(state));
+            if (available && exhaust) TaskHelper.RunSafely(TeamSync.IsOnline ? TeamSync.Operate(state, TeamAction.Exhaust) : BlackFlowSpirePartService.ExhaustActionPoints(state));
             else if (change) TaskHelper.RunSafely(CommitMode(selected));
         };
     }
 
     private async Task CommitMode(int? id)
     {
-        if (BlackFlowSpireTeam.IsOnline) await BlackFlowSpireTeam.Operate(state, BlackFlowSpireTeamAction.Equip, id ?? -1);
+        if (TeamSync.IsOnline) await TeamSync.Operate(state, TeamAction.Equip, id ?? -1);
         else await BlackFlowSpirePartService.Load(id);
         ActiveScreenContext.Instance.Update();
     }

@@ -76,7 +76,7 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
         _eventView = new BlackFlowSpireEventView(this, index => _choices[index].Action(), () => Resolve(SacrificeAction.Leave));
-        if (BlackFlowSpireTeam.IsOnline && BlackFlowSpireTeam.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state) { ZIndex = 1 });
+        if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state) { ZIndex = 1 });
         BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
@@ -206,7 +206,7 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
 
     private void Submit(Func<Task> submit)
     {
-        if (Busy || !BlackFlowSpireTeam.CanTravel(state)) return;
+        if (Busy || !TeamSync.CanTravel(state)) return;
         _submitting = true;
         _eventView.SetBusy(true);
         _picker?.SetBusy(true);

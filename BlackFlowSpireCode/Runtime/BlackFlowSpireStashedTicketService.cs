@@ -27,7 +27,7 @@ internal static class BlackFlowSpireStashedTicketService
     internal static IReadOnlyList<BlackFlowSpireStashedTicket> For(RunState state, ulong player) =>
         BlackFlowSpireGenerationService.TeamData(state).StashedTickets.GetValueOrDefault(player)?.Tickets ?? [];
 
-    internal static ulong? EventPlayer(RunState state) => BlackFlowSpireTeam.IsOnline
+    internal static ulong? EventPlayer(RunState state) => TeamSync.IsOnline
         ? BlackFlowSpireGenerationService.TeamData(state).Turn.PlayerId : LocalContext.GetMe(state)?.NetId;
 
     internal static bool HasEventTickets(RunState state) => EventPlayer(state) is { } id && For(state, id).Count > 0;
@@ -43,11 +43,11 @@ internal static class BlackFlowSpireStashedTicketService
         if (!stash.TryAdd(kind, roomType, opened?.Index, cards)) return false;
         // A remote player's reward may finish after the host has already opened the map.
         BlackFlowSpireGenerationService.SaveTeamChange(state);
-        if (BlackFlowSpireTeam.IsHost && NMapScreen.Instance is { IsOpen: true } mapScreen
+        if (TeamSync.IsHost && NMapScreen.Instance is { IsOpen: true } mapScreen
             && !BlackFlowSpireMapUi.IsInspection(mapScreen)
             && BlackFlowSpireGenerationService.GetProgress(state).PendingNodeId == null)
         {
-            BlackFlowSpireTeam.Publish(state);
+            TeamSync.Publish(state);
             TaskHelper.RunSafely(SaveManager.Instance.SaveRun(null));
         }
         return true;
@@ -61,10 +61,10 @@ internal static class BlackFlowSpireStashedTicketService
 
     private static async Task<bool> ApplyChoice(RunState state, Player player, long ticket, int value, bool redeem)
     {
-        if (!BlackFlowSpireTeam.CanTravel(state)) return false;
-        if (BlackFlowSpireTeam.IsOnline)
-            return await BlackFlowSpireTeam.Operate(state, redeem ? BlackFlowSpireTeamAction.RedeemStashedTicket
-                : BlackFlowSpireTeamAction.OpenStashedTicket, value, ticket: ticket);
+        if (!TeamSync.CanTravel(state)) return false;
+        if (TeamSync.IsOnline)
+            return await TeamSync.Operate(state, redeem ? TeamAction.RedeemStashedTicket
+                : TeamAction.OpenStashedTicket, value, ticket: ticket);
         var success = redeem ? await Redeem(state, player.NetId, ticket, value) : Open(state, player.NetId, ticket, value);
         if (success) await SaveManager.Instance.SaveRun(null);
         return success;

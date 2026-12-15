@@ -67,7 +67,7 @@ public static partial class BlackFlowSpireGenerationService
             if (saved.ActivePortal is { } portal && portal.SourceActIndex == runState.CurrentActIndex)
             {
                 BlackFlowSpireMapValidator.Validate(portal.Map);
-                if (BlackFlowSpireTeam.IsGuest) return portal.Map;
+                if (TeamSync.IsGuest) return portal.Map;
                 var portalRevealed = BlackFlowSpireFog.RevealNearby(portal.Map, saved.Engine).Count > 0;
                 portalRevealed |= BlackFlowSpireCollectibleRules.RevealMap(portal.Map, saved.Engine);
                 if (portalRevealed)
@@ -80,7 +80,7 @@ public static partial class BlackFlowSpireGenerationService
             if (saved.Maps.TryGetValue(runState.CurrentActIndex, out var existing))
             {
                 BlackFlowSpireMapValidator.Validate(existing);
-                if (BlackFlowSpireTeam.IsGuest) return existing;
+                if (TeamSync.IsGuest) return existing;
                 var revealed = BlackFlowSpireFog.RevealNearby(existing, saved.Engine).Count > 0;
                 revealed |= BlackFlowSpireCollectibleRules.RevealMap(existing, saved.Engine);
                 if (revealed)

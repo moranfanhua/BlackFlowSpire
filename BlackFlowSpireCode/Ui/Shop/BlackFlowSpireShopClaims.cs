@@ -22,7 +22,7 @@ namespace BlackFlowSpire.Ui.Shop;
 
 internal partial class BlackFlowSpireShopController
 {
-    private bool WaitingForClaims => BlackFlowSpireTeam.IsOnline && _inventory.Player.RunState is RunState state
+    private bool WaitingForClaims => TeamSync.IsOnline && _inventory.Player.RunState is RunState state
         && BlackFlowSpireGenerationService.TeamData(state).ShopTickets.Any(t =>
             RunManager.Instance.RunLobby?.PlayerIds.Contains(t.Player) == true);
 }
@@ -39,7 +39,7 @@ internal partial class BlackFlowSpireShopClaims(RunState state) : Node
         if (_choosing || _delay > 0) return;
         _delay = 0.25;
         if (!BlackFlowSpireRuntime.CanContinueRun || !ReferenceEquals(BlackFlowSpireRuntime.State, state)
-            || BlackFlowSpireRuntime.IsTraveling || !BlackFlowSpireTeam.Idle(state) || RunManager.Instance.IsChangingRooms
+            || BlackFlowSpireRuntime.IsTraveling || !TeamSync.Idle(state) || RunManager.Instance.IsChangingRooms
             || CombatManager.Instance.IsInProgress || NMapScreen.Instance?.IsOpen == true
             || NOverlayStack.Instance is not { ScreenCount: 0 } || NModalContainer.Instance?.OpenModal != null
             || LocalContext.GetMe(state) is not { } player) return;
@@ -93,7 +93,7 @@ internal partial class BlackFlowSpireShopClaims(RunState state) : Node
             {
                 var cards = ticket.Cards.Select(saved =>
                 {
-                    var card = CardModel.FromSerializable(BlackFlowSpireTeam.ReadShopCard(saved));
+                    var card = CardModel.FromSerializable(TeamSync.ReadShopCard(saved));
                     card.Owner = player;
                     return card;
                 }).ToList();
@@ -108,6 +108,6 @@ internal partial class BlackFlowSpireShopClaims(RunState state) : Node
     {
         if (!GodotObject.IsInstanceValid(this) || !IsInsideTree() || !BlackFlowSpireRuntime.CanContinueRun
             || !ReferenceEquals(state, BlackFlowSpireRuntime.State) || !RunManager.Instance.NetService.IsConnected) return false;
-        return await BlackFlowSpireTeam.Operate(state, BlackFlowSpireTeamAction.ClaimOffer, index, ticket: ticket.Purchase, key: key);
+        return await TeamSync.Operate(state, TeamAction.ClaimOffer, index, ticket: ticket.Purchase, key: key);
     }
 }

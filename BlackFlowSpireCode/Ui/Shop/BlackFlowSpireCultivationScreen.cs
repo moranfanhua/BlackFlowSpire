@@ -81,9 +81,9 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
         Refresh();
         try
         {
-            if (BlackFlowSpireTeam.IsOnline)
+            if (TeamSync.IsOnline)
             {
-                if (!await BlackFlowSpireTeam.Operate(state, BlackFlowSpireTeamAction.Cultivate, _quantity)) return;
+                if (!await TeamSync.Operate(state, TeamAction.Cultivate, _quantity)) return;
             }
             else await BlackFlowSpireSecretShop.Cultivate(state, _quantity);
             if (_closing || !IsInsideTree()) return;
@@ -180,7 +180,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
         Refresh();
         try
         {
-            if (BlackFlowSpireTeam.IsOnline) await BlackFlowSpireTeam.Operate(state, BlackFlowSpireTeamAction.Harvest);
+            if (TeamSync.IsOnline) await TeamSync.Operate(state, TeamAction.Harvest);
             else await BlackFlowSpireSecretShop.AcknowledgeHarvest(state);
             _busy = false;
             Close();

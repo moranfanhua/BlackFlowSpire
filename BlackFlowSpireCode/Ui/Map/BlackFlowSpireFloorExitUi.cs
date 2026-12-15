@@ -50,7 +50,7 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
         _view = new BlackFlowSpireEventView(this, OnChoice);
-        if (BlackFlowSpireTeam.IsOnline && BlackFlowSpireTeam.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
+        if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
         BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
@@ -141,7 +141,7 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
 
     private void Choose(bool accept)
     {
-        if (_ticketUse != null || _submitted || !ValidContext || !BlackFlowSpireTeam.CanTravel(state)) return;
+        if (_ticketUse != null || _submitted || !ValidContext || !TeamSync.CanTravel(state)) return;
         _submitted = true;
         _view.SetBusy(true);
         if (ReferenceEquals(NModalContainer.Instance?.OpenModal, this)) NModalContainer.Instance.Clear();

@@ -14,7 +14,7 @@ public static partial class BlackFlowSpireGenerationService
 {
     internal static bool PrepareIncident(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)
     {
-        if (BlackFlowSpireTeam.IsGuest || progress.IncidentProgress != null || !BlackFlowSpireIncidentRules.IsPending(map, progress))
+        if (TeamSync.IsGuest || progress.IncidentProgress != null || !BlackFlowSpireIncidentRules.IsPending(map, progress))
             return false;
         BlackFlowSpireRunStore.Modify(state, data => progress.IncidentProgress = BlackFlowSpireIncidentRules.Draw(map, progress, data.SeenIncidents));
         return true;
@@ -22,7 +22,7 @@ public static partial class BlackFlowSpireGenerationService
 
     internal static bool TryTriggerXiaoBajieSurprise(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)
     {
-        if (BlackFlowSpireTeam.IsGuest) return false;
+        if (TeamSync.IsGuest) return false;
         var triggered = false;
         BlackFlowSpireRunStore.Modify(state, data =>
             triggered = BlackFlowSpireIncidentRules.TryTriggerXiaoBajieSurprise(map, progress, data.SeenIncidents));

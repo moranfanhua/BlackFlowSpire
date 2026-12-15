@@ -59,7 +59,7 @@ internal static class BlackFlowSpireSecretShop
 
     public static async Task Cultivate(RunState state, int count)
     {
-        if (!ReferenceEquals(BlackFlowSpireRuntime.State, state) || !BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.IsTraveling || !BlackFlowSpireTeam.CanManage(state)
+        if (!ReferenceEquals(BlackFlowSpireRuntime.State, state) || !BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.IsTraveling || !TeamSync.CanManage(state)
             || state.CurrentRoom is not MerchantRoom || !IsCurrent(state))
             throw new InvalidOperationException("No idle secret trader is active.");
         var stock = GetStock(state);
@@ -87,7 +87,7 @@ internal static class BlackFlowSpireSecretShop
 
     public static async Task AcknowledgeHarvest(RunState state)
     {
-        if (!BlackFlowSpireTeam.CanManage(state)) return;
+        if (!TeamSync.CanManage(state)) return;
         var stock = GetStock(state);
         stock.PendingHarvest.Clear();
         BlackFlowSpireGenerationService.MarkChanged(state, BlackFlowSpireGenerationService.GetOrGenerate(state), BlackFlowSpireGenerationService.GetProgress(state));

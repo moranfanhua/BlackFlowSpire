@@ -21,7 +21,7 @@ internal sealed record ForestEventMessage(long Sequence, long Command, int Act, 
         Command == command && Act == act && Node == node && Steps == steps;
 }
 
-internal static partial class BlackFlowSpireTeam
+internal static partial class TeamSync
 {
     private static readonly RitsuLibSidecarSyncMessageDescriptor<ForestEventMessage> EventMessage = new(
         Entry.ModId, "BlackFlowSpire-event-view/v1", Encode, Decode<ForestEventMessage>, OnEventView,

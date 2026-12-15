@@ -13,10 +13,10 @@ namespace BlackFlowSpire.Runtime;
 public static partial class BlackFlowSpireRuntime
 {
     internal static Task ResolveSacrifice(SacrificeAction action) =>
-        SubmitTeamAction(BlackFlowSpireTeamAction.Sacrifice, (int)action, () => ResolveSacrificeCore((int)action, exchange: false));
+        SubmitTeamAction(TeamAction.Sacrifice, (int)action, () => ResolveSacrificeCore((int)action, exchange: false));
 
     internal static Task ExchangeSacrificeItem(int item) =>
-        SubmitTeamAction(BlackFlowSpireTeamAction.SacrificeItem, item, () => ResolveSacrificeCore(item, exchange: true));
+        SubmitTeamAction(TeamAction.SacrificeItem, item, () => ResolveSacrificeCore(item, exchange: true));
 
     internal static async Task ResolveSacrificeCore(int argument, bool exchange)
     {
@@ -31,7 +31,7 @@ public static partial class BlackFlowSpireRuntime
             IsTraveling = true;
             LastError = null;
             if (!BlackFlowSpireGenerationService.TryResolveSacrifice(state, map, progress, argument, exchange)) return;
-            await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: BlackFlowSpireTeam.IsOnline);
+            await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
             await SaveManager.Instance.SaveRun(null);
         }
         catch (Exception error)

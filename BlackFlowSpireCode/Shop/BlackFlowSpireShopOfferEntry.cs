@@ -60,7 +60,7 @@ internal sealed class BlackFlowSpireShopOfferEntry : MerchantEntry
 
     protected override async Task<(bool, int)> OnTryPurchaseInternal(MerchantInventory? inventory, bool ignoreCost)
     {
-        if (BlackFlowSpireTeam.IsGuest && !_replicated) return (false, 0);
+        if (TeamSync.IsGuest && !_replicated) return (false, 0);
         var price = ignoreCost ? 0 : Cost;
         if (!CanPay(price)) return (false, 0);
         // Buying and claiming are separate: commit payment and stock immediately.
@@ -72,7 +72,7 @@ internal sealed class BlackFlowSpireShopOfferEntry : MerchantEntry
         Persist();
         if (_replicated)
         {
-            BlackFlowSpireTeam.IssueTickets((RunState)_player.RunState, Kind);
+            TeamSync.IssueTickets((RunState)_player.RunState, Kind);
             OnMerchantInventoryUpdated();
             return (true, price);
         }

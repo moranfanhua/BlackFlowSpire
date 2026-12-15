@@ -38,7 +38,7 @@ internal sealed class BlackFlowSpireShopCollectibleEntry : MerchantEntry
         await PlayerCmd.LoseGold(price, _player, GoldLossType.Spent);
         var map = BlackFlowSpireGenerationService.GetOrGenerate(_state);
         BlackFlowSpireGenerationService.GrantCollectible(_state, map, Item);
-        await BlackFlowSpireCollectibleService.SettleGold(_state, map, replicated: BlackFlowSpireTeam.IsOnline);
+        await BlackFlowSpireCollectibleService.SettleGold(_state, map, replicated: TeamSync.IsOnline);
         return (true, price);
     }
 

@@ -56,7 +56,7 @@ public static class BlackFlowSpireNaturalService
         if (gold > 0)
         {
             await PlayerCmd.GainGold(gold, LocalContext.GetMe(state) ?? throw new InvalidOperationException("No local player."));
-            if (BlackFlowSpireTeam.InCommand(state)) BlackFlowSpireTeam.RecordGold(state, gold);
+            if (TeamSync.InCommand(state)) TeamSync.RecordGold(state, gold);
             else RunManager.Instance.RewardSynchronizer.SyncLocalObtainedGold(gold);
         }
         await FinishSale(state, part);
@@ -76,7 +76,7 @@ public static class BlackFlowSpireNaturalService
     internal static async Task PayMovementCosts(RunState state, IReadOnlyList<int>? ids, bool replicated)
     {
         if (ids == null || ids.Count == 0) return;
-        var player = BlackFlowSpireTeam.Owner(state) ?? throw new InvalidOperationException("No player owns the part cost.");
+        var player = TeamSync.Owner(state) ?? throw new InvalidOperationException("No player owns the part cost.");
         var engine = BlackFlowSpireGenerationService.GetEngine(state);
         foreach (var id in ids.Order())
         {
@@ -86,7 +86,7 @@ public static class BlackFlowSpireNaturalService
             var price = behavior.MovementPaymentOriginium * BlackFlowSpirePartService.GoldPerOriginium;
             if (price <= 0 || player.Gold < price) continue;
             await PlayerCmd.LoseGold(price, player, GoldLossType.Spent);
-            BlackFlowSpireTeam.RecordGold(state, -price);
+            TeamSync.RecordGold(state, -price);
             if (!replicated) RunManager.Instance.RewardSynchronizer.SyncLocalGoldLost(price);
             BlackFlowSpireGenerationService.ModifyEngine(state, _ => part.Adjust(behavior.MovementPaymentAppraisalGain));
         }
@@ -94,8 +94,8 @@ public static class BlackFlowSpireNaturalService
 
     private static RunState RequireState()
     {
-        if (!BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.IsTraveling || !BlackFlowSpireTeam.CanManage(BlackFlowSpireRuntime.State!)
-            || (BlackFlowSpireTeam.IsOnline && MegaCrit.Sts2.Core.Combat.CombatManager.Instance.IsInProgress))
+        if (!BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.IsTraveling || !TeamSync.CanManage(BlackFlowSpireRuntime.State!)
+            || (TeamSync.IsOnline && MegaCrit.Sts2.Core.Combat.CombatManager.Instance.IsInProgress))
             throw new InvalidOperationException("No idle forest run is active.");
         return BlackFlowSpireRuntime.State!;
     }

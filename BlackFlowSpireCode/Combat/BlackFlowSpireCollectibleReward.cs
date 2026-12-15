@@ -42,8 +42,8 @@ internal sealed class BlackFlowSpireCollectibleReward(Player player, BlackFlowSp
         var run = (RunState)Player.RunState;
         var map = BlackFlowSpireGenerationService.GetOrGenerate(run);
         BlackFlowSpireGenerationService.GrantCollectible(run, map, item);
-        await BlackFlowSpireCollectibleService.SettleGold(run, map, replicated: BlackFlowSpireTeam.IsOnline);
-        BlackFlowSpireTeam.Publish(run);
+        await BlackFlowSpireCollectibleService.SettleGold(run, map, replicated: TeamSync.IsOnline);
+        TeamSync.Publish(run);
         return true;
     }
 
@@ -58,7 +58,7 @@ internal sealed class BlackFlowSpireCollectibleReward(Player player, BlackFlowSp
     {
         if (!rewards.Any(reward => reward is RelicReward)) return;
         // Combat rewards pay into the team inventory once, through the exploration leader's reward set.
-        if (room is CombatRoom && BlackFlowSpireTeam.IsOnline && player != BlackFlowSpireTeam.Owner(run))
+        if (room is CombatRoom && TeamSync.IsOnline && player != TeamSync.Owner(run))
         {
             rewards.RemoveAll(reward => reward is RelicReward);
             return;

@@ -30,7 +30,7 @@ public static class Entry
         BlackFlowSpireRunStore.Register();
         BlackFlowSpireCollectibleReward.Register();
         BlackFlowSpirePartReward.Register();
-        BlackFlowSpireTeam.Register();
+        TeamSync.Register();
         BlackFlowSpireBattleWaves.Register();
         BlackFlowSpireNaturalCardGain.Register();
         RitsuLibFramework.RegisterHealHookListener(new BlackFlowSpireCollectibleHealing());

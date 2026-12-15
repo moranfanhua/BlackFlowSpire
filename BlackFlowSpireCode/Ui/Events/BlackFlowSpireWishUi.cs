@@ -56,7 +56,7 @@ internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScree
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
         _view = new BlackFlowSpireEventView(this, index => Submit(_actions[index]), () => Submit(WishRules.Leave));
-        if (BlackFlowSpireTeam.IsOnline && BlackFlowSpireTeam.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
+        if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
         BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
@@ -114,7 +114,7 @@ internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScree
         if (_shown == null)
         {
             var price = WishRules.RefreshPrice * BlackFlowSpirePartService.GoldPerOriginium;
-            var affordable = BlackFlowSpireTeam.Owner(state)?.Gold >= price;
+            var affordable = TeamSync.Owner(state)?.Gold >= price;
             actions.Add(WishRules.Refresh);
             options.Add(new(Text("refresh"), Text("refresh.description"), BlackFlowSpireEventView.LoadTexture("rogue_6_gold"),
                 affordable && WishRules.CanRefresh(map, progress, engine)));
@@ -125,7 +125,7 @@ internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScree
 
     private void Submit(int choice)
     {
-        if (_submitting || BlackFlowSpireRuntime.IsTraveling || !BlackFlowSpireTeam.CanTravel(state)) return;
+        if (_submitting || BlackFlowSpireRuntime.IsTraveling || !TeamSync.CanTravel(state)) return;
         _submitting = true;
         _view.SetBusy(true);
         Callable.From(() => TaskHelper.RunSafely(SubmitAsync(choice))).CallDeferred();

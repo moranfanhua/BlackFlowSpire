@@ -71,7 +71,7 @@ internal partial class BlackFlowSpirePortalScreen(RunState state, NMapScreen scr
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
         _view = new BlackFlowSpireEventView(this, Choose, () => Submit(BlackFlowSpirePortalRules.ActionLeave));
-        if (BlackFlowSpireTeam.IsOnline && BlackFlowSpireTeam.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
+        if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
         BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
@@ -203,7 +203,7 @@ internal partial class BlackFlowSpirePortalScreen(RunState state, NMapScreen scr
 
     private void Submit(int argument)
     {
-        if (_submitting || BlackFlowSpireRuntime.IsTraveling || !BlackFlowSpireTeam.CanTravel(state)) return;
+        if (_submitting || BlackFlowSpireRuntime.IsTraveling || !TeamSync.CanTravel(state)) return;
         _submitting = true;
         _view.SetBusy(true);
         TaskHelper.RunSafely(SubmitAsync(argument));
@@ -299,7 +299,7 @@ internal partial class BlackFlowSpirePortalStepZeroNotice(RunState state, NMapSc
 
     private void Confirm()
     {
-        if (_submitting || !HasValidRunContext || !BlackFlowSpireTeam.CanTravel(state)) return;
+        if (_submitting || !HasValidRunContext || !TeamSync.CanTravel(state)) return;
         _submitting = true;
         if (_confirm != null) _confirm.Disabled = true;
         TaskHelper.RunSafely(BlackFlowSpireRuntime.ConfirmPortalStepZero());

@@ -23,34 +23,34 @@ public static partial class BlackFlowSpireRuntime
 {
     internal static bool PrepareEmployStock(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)
     {
-        if (BlackFlowSpireTeam.IsGuest || !EmployRules.IsPending(map, progress)
+        if (TeamSync.IsGuest || !EmployRules.IsPending(map, progress)
             || progress.EmployStock.ContainsKey(map.PositionNodeId)) return false;
         progress.EmployStock.Add(map.PositionNodeId, new() { Candidates = DrawEmployCandidates(state, map, 0) });
         return true;
     }
 
-    internal static Task<bool> SubmitEmploy(BlackFlowSpireTeamAction action, int index, int refreshes)
+    internal static Task<bool> SubmitEmploy(TeamAction action, int index, int refreshes)
     {
         if (!CanContinueRun || IsTraveling || CombatManager.Instance.IsInProgress || State is not { CurrentRoom: MapRoom } state
             || LocalContext.GetMe(state) is not { } player) return Task.FromResult(false);
-        return BlackFlowSpireTeam.IsOnline
-            ? BlackFlowSpireTeam.Operate(state, action, index, ticket: refreshes)
+        return TeamSync.IsOnline
+            ? TeamSync.Operate(state, action, index, ticket: refreshes)
             : ResolveEmploy(state, player, action, index, refreshes);
     }
 
-    internal static async Task<bool> ResolveEmploy(RunState state, Player player, BlackFlowSpireTeamAction action,
+    internal static async Task<bool> ResolveEmploy(RunState state, Player player, TeamAction action,
         int index, long refreshes)
     {
         if (IsTraveling || state.CurrentRoom is not MapRoom || NMapScreen.Instance is not { IsOpen: true } screen) return false;
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
-        if (action == BlackFlowSpireTeamAction.EmployLeave)
+        if (action == TeamAction.EmployLeave)
         {
             if (!EmployRules.TryLeave(map, progress)) return false;
             ((BlackFlowSpireActMap)state.Map).RefreshPointTypes();
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
             if (progress.PendingTopiaOriginium > 0)
-                await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: BlackFlowSpireTeam.IsOnline);
+                await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
             await RefreshMapAfterTravel(state, map, progress, screen, focusCurrent: true);
             ActiveScreenContext.Instance.Update();
         }
@@ -60,7 +60,7 @@ public static partial class BlackFlowSpireRuntime
                 || !progress.EmployStock.TryGetValue(map.PositionNodeId, out var stock) || stock.Refreshes != refreshes
                 || !stock.Candidates.TryGetValue(player.NetId, out var slots) || slots.Length == 0) return false;
             int price;
-            if (action == BlackFlowSpireTeamAction.EmployRefresh)
+            if (action == TeamAction.EmployRefresh)
             {
                 if (EmployRules.RefreshGold(stock) is not int cost || player.Gold < cost) return false;
                 // Prepare all player lineups before applying the player's payment.
@@ -71,7 +71,7 @@ public static partial class BlackFlowSpireRuntime
             else
             {
                 var collectibles = BlackFlowSpireCollectibleService.GetInventory(state);
-                if (action != BlackFlowSpireTeamAction.EmployHire || (uint)index >= (uint)slots.Length
+                if (action != TeamAction.EmployHire || (uint)index >= (uint)slots.Length
                     || !EmployRules.CanHire(stock, slots[index], player.Gold, collectibles)) return false;
                 var slot = slots[index];
                 BlackFlowSpireGenerationService.AddEmployedCard(state, player.NetId, slot.Card);
@@ -81,8 +81,8 @@ public static partial class BlackFlowSpireRuntime
             }
             if (price > 0)
             {
-                await BlackFlowSpireTeamEconomy.SpendPersonalGold(player, price);
-                BlackFlowSpireTeam.RecordGold(state, -price, player, personal: true);
+                await TeamEconomy.SpendPersonalGold(player, price);
+                TeamSync.RecordGold(state, -price, player, personal: true);
             }
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
         }

@@ -59,7 +59,7 @@ internal partial class BlackFlowSpireRestScreen(RunState state, NMapScreen scree
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
         _view = new BlackFlowSpireEventView(this, Choose, () => Submit(null));
-        if (BlackFlowSpireTeam.IsOnline && BlackFlowSpireTeam.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
+        if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
         BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
@@ -91,7 +91,7 @@ internal partial class BlackFlowSpireRestScreen(RunState state, NMapScreen scree
         Size = inverse * area.End - Position;
     }
 
-    private BlackFlowSpireRestChoice? CurrentResult => BlackFlowSpireTeam.IsOnline
+    private BlackFlowSpireRestChoice? CurrentResult => TeamSync.IsOnline
         ? BlackFlowSpireGenerationService.GetProgress(state).RestChoice : progress.RestChoice;
 
     private void Refresh()
@@ -150,7 +150,7 @@ internal partial class BlackFlowSpireRestScreen(RunState state, NMapScreen scree
 
     private void Submit(BlackFlowSpireRestChoice? choice)
     {
-        if (_ticketUse != null || _submitting || BlackFlowSpireRuntime.IsTraveling || !BlackFlowSpireTeam.CanTravel(state)) return;
+        if (_ticketUse != null || _submitting || BlackFlowSpireRuntime.IsTraveling || !TeamSync.CanTravel(state)) return;
         _submitting = true;
         _view.SetBusy(true);
         Callable.From(() => { _ = TaskHelper.RunSafely(SubmitAsync(choice)); }).CallDeferred();

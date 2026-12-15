@@ -91,7 +91,7 @@ public static class BlackFlowSpireSpeedRuntime
     }
 
     private static decimal GoldSpeedBonus(CombatState state) =>
-        state.RunState is RunState run && BlackFlowSpireTeam.Owner(run) is { } owner
+        state.RunState is RunState run && TeamSync.Owner(run) is { } owner
             ? BlackFlowSpireCollectibleRules.GoldSpeedBonus(BlackFlowSpireCollectibleService.GetInventory(run),
                 owner.Gold / BlackFlowSpirePartService.GoldPerOriginium) : 0m;
 

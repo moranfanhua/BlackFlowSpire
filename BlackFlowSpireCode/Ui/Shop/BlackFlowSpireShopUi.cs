@@ -36,7 +36,7 @@ internal static class BlackFlowSpireShopUi
             existing.Show();
             return;
         }
-        if (BlackFlowSpireTeam.IsOnline && BlackFlowSpireRuntime.State is { } state)
+        if (TeamSync.IsOnline && BlackFlowSpireRuntime.State is { } state)
             foreach (var player in state.Players)
                 BlackFlowSpireShopInventory.Prepare(RunManager.Instance.MerchantSynchronizer.GetInventoryFor(player));
         foreach (var child in room.GetChildren().OfType<CanvasItem>()) child.Hide();
@@ -104,7 +104,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
     private static MerchantInventory DisplayInventory()
     {
         var merchant = RunManager.Instance.MerchantSynchronizer;
-        if (BlackFlowSpireTeam.IsOnline && BlackFlowSpireRuntime.State is { } state
+        if (TeamSync.IsOnline && BlackFlowSpireRuntime.State is { } state
             && BlackFlowSpireGenerationService.TeamData(state).Turn.PlayerId is { } id
             && state.Players.FirstOrDefault(p => p.NetId == id) is { } buyer)
             return merchant.GetInventoryFor(buyer);
@@ -161,18 +161,18 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         RefreshDialogue();
         RefreshLeaveConfirmation();
         var waiting = WaitingForClaims;
-        _leave.Disabled = _busy || !BlackFlowSpireTeam.CanOperate || waiting;
+        _leave.Disabled = _busy || !TeamSync.CanOperate || waiting;
         _leave.TooltipText = waiting ? BlackFlowSpireText.Get("UI.TEAM.shop_claims") : "";
-        _refresh.TooltipText = BlackFlowSpireTeam.CanOperate ? "" : BlackFlowSpireText.Get("UI.TEAM.shop");
+        _refresh.TooltipText = TeamSync.CanOperate ? "" : BlackFlowSpireText.Get("UI.TEAM.shop");
         _view.GetNode<Button>("Canvas/BuySell/SellButton").TooltipText = _refresh.TooltipText;
-        _refresh.Disabled = _busy || !BlackFlowSpireTeam.CanOperate || !_stock.CanRefresh || _inventory.Player.Gold < _stock.RefreshGold;
+        _refresh.Disabled = _busy || !TeamSync.CanOperate || !_stock.CanRefresh || _inventory.Player.Gold < _stock.RefreshGold;
         _refresh.GetNode<Label>("Price/Content/Cost").Text = BlackFlowSpireText.Get("UI.COST.amount", ("Amount", _stock.RefreshGold));
         _refresh.Modulate = _refresh.Disabled ? new Color(0.65f, 0.65f, 0.65f) : Colors.White;
         RefreshSellingControls();
         if (_stock.IsSecret && _inventory.Player.RunState is RunState state)
         {
             var garden = _view.GetNode<Button>("Canvas/GoodsViewport/Padding/Grid/Garden");
-            garden.Disabled = _busy || !BlackFlowSpireTeam.CanOperate;
+            garden.Disabled = _busy || !TeamSync.CanOperate;
             garden.GetNode<Label>("Count").Text = BlackFlowSpireSecretShop.SeedCount(state).ToString();
             garden.Visible = !_selling;
         }
@@ -201,7 +201,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
                     goods.Artwork = ResourceLoader.Load<Texture2D>(collectible.Item.IconPath);
                     break;
             }
-            goods.Button.Disabled = _busy || !entry.IsStocked || !BlackFlowSpireTeam.CanOperate;
+            goods.Button.Disabled = _busy || !entry.IsStocked || !TeamSync.CanOperate;
             goods.Button.GetNode<TextureRect>("Artwork").Texture = goods.Artwork;
             goods.Button.Call("bind_item", goods.Title, entry.IsStocked ? entry.Cost : 0, entry.IsStocked,
                 entry.EnoughGold, sale);
@@ -223,8 +223,8 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
     internal async Task<bool> RefreshGoods(bool chargeGold)
     {
         if (_busy || _disposed || !_stock.CanRefresh) return false;
-        if (chargeGold && BlackFlowSpireTeam.IsOnline)
-            return await BlackFlowSpireTeam.Operate((RunState)_inventory.Player.RunState, BlackFlowSpireTeamAction.ShopRefresh);
+        if (chargeGold && TeamSync.IsOnline)
+            return await TeamSync.Operate((RunState)_inventory.Player.RunState, TeamAction.ShopRefresh);
         var price = chargeGold ? _stock.RefreshGold : 0;
         if (_inventory.Player.Gold < price) return false;
         _busy = true;
@@ -263,20 +263,20 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
 
     private async Task Buy(GoodsBinding goods)
     {
-        if (_busy || !goods.Entry.IsStocked || !BlackFlowSpireTeam.CanOperate) return;
+        if (_busy || !goods.Entry.IsStocked || !TeamSync.CanOperate) return;
         _busy = true;
         _confirmLeave = false;
         foreach (var item in _goods) NHoverTipSet.Remove(item.Button);
         Refresh();
         try
         {
-            if (BlackFlowSpireTeam.IsOnline && _inventory.Player.RunState is RunState state)
+            if (TeamSync.IsOnline && _inventory.Player.RunState is RunState state)
             {
                 bool bought = goods.Entry switch
                 {
-                    BlackFlowSpireShopOfferEntry offer => await BlackFlowSpireTeam.Operate(state, BlackFlowSpireTeamAction.ShopOffer, (int)offer.Kind),
-                    BlackFlowSpireShopCollectibleEntry collectible => await BlackFlowSpireTeam.Operate(state, BlackFlowSpireTeamAction.ShopCollectible, collectible.Item.Number),
-                    BlackFlowSpireShopPartEntry part => await BlackFlowSpireTeam.Operate(state, BlackFlowSpireTeamAction.ShopPart,
+                    BlackFlowSpireShopOfferEntry offer => await TeamSync.Operate(state, TeamAction.ShopOffer, (int)offer.Kind),
+                    BlackFlowSpireShopCollectibleEntry collectible => await TeamSync.Operate(state, TeamAction.ShopCollectible, collectible.Item.Number),
+                    BlackFlowSpireShopPartEntry part => await TeamSync.Operate(state, TeamAction.ShopPart,
                         _stock.IsSecret ? _stock.SecretParts.ToList().IndexOf(part) : 0, key: part.Part.Id),
                     _ => false
                 };
@@ -402,7 +402,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
 
     private void RequestLeave()
     {
-        if (_busy || _leavePlayback != null || !BlackFlowSpireTeam.CanOperate || WaitingForClaims) return;
+        if (_busy || _leavePlayback != null || !TeamSync.CanOperate || WaitingForClaims) return;
         if (_confirmLeave) Leave();
         else
         {
@@ -415,14 +415,14 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
     {
         if (_busy) return;
         foreach (var goods in _goods) NHoverTipSet.Remove(goods.Button);
-        if (BlackFlowSpireTeam.IsOnline)
-            TaskHelper.RunSafely(BlackFlowSpireTeam.Operate((RunState)_inventory.Player.RunState, BlackFlowSpireTeamAction.LeaveNode));
+        if (TeamSync.IsOnline)
+            TaskHelper.RunSafely(TeamSync.Operate((RunState)_inventory.Player.RunState, TeamAction.LeaveNode));
         else NMapScreen.Instance?.Open(false);
     }
 
     private void OpenGarden()
     {
-        if (_busy || _disposed || !BlackFlowSpireTeam.CanOperate || !_stock.IsSecret || _inventory.Player.RunState is not RunState state
+        if (_busy || _disposed || !TeamSync.CanOperate || !_stock.IsSecret || _inventory.Player.RunState is not RunState state
             || MegaCrit.Sts2.Core.Nodes.Screens.Overlays.NOverlayStack.Instance is not { } overlays) return;
         foreach (var goods in _goods) NHoverTipSet.Remove(goods.Button);
         Speak(BlackFlowSpireMerchantDialogueGroup.Browse);

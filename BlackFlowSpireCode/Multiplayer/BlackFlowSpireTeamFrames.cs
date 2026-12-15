@@ -9,14 +9,14 @@ using STS2RitsuLib.Networking.Sidecar;
 namespace BlackFlowSpire.Multiplayer;
 
 internal enum ForestBoundary { Begin, CrossClearing, EnterNode, HuntBattle, CombatArrival, NextAct, FloorGenerated, Finish }
-internal sealed record BlackFlowSpireGoldChange(ulong Player, int Amount, bool Personal = false, bool Lost = false);
-internal sealed record BlackFlowSpireTeamFrame(long Command, int Index, ForestBoundary Boundary, BlackFlowSpireTeamSnapshot Snapshot,
-    BlackFlowSpireGoldChange[] Gold, BlackFlowSpireExpeditionDispatch? Dispatched, BlackFlowSpireExpeditionDispatch? Returned);
+internal sealed record GoldChange(ulong Player, int Amount, bool Personal = false, bool Lost = false);
+internal sealed record TeamFrame(long Command, int Index, ForestBoundary Boundary, TeamSnapshot Snapshot,
+    GoldChange[] Gold, BlackFlowSpireExpeditionDispatch? Dispatched, BlackFlowSpireExpeditionDispatch? Returned);
 
-internal static partial class BlackFlowSpireTeam
+internal static partial class TeamSync
 {
-    private static readonly RitsuLibSidecarSyncMessageDescriptor<BlackFlowSpireTeamFrame> FrameMessage = new(
-        Entry.ModId, "BlackFlowSpire-team-frame/v3", Encode, Decode<BlackFlowSpireTeamFrame>, OnFrame,
+    private static readonly RitsuLibSidecarSyncMessageDescriptor<TeamFrame> FrameMessage = new(
+        Entry.ModId, "BlackFlowSpire-team-frame/v3", Encode, Decode<TeamFrame>, OnFrame,
         ShouldBuffer: false, DispatchLocalOnBroadcast: false);
 
     internal static bool InCommand(RunState state) => Sessions.TryGetValue(state, out var session) && session.Active != 0 && !session.NativePurchase;
@@ -38,7 +38,7 @@ internal static partial class BlackFlowSpireTeam
     internal static void Emit(RunState state, ForestBoundary boundary)
     {
         if (!IsHost || !Sessions.TryGetValue(state, out var session) || session.Active == 0) return;
-        var frame = new BlackFlowSpireTeamFrame(session.Active, session.Sequence++, boundary, Capture(state),
+        var frame = new TeamFrame(session.Active, session.Sequence++, boundary, Capture(state),
             session.Gold.ToArray(), session.Dispatched, session.Returned);
         if (!RitsuLibSidecarSyncMessages.Broadcast(Net, FrameMessage, frame))
             throw new IOException($"Could not broadcast forest {boundary} for command {frame.Command}.");
@@ -46,7 +46,7 @@ internal static partial class BlackFlowSpireTeam
         session.Dispatched = session.Returned = null;
     }
 
-    private static Task OnFrame(RitsuLibSidecarSyncMessageContext<BlackFlowSpireTeamFrame> context)
+    private static Task OnFrame(RitsuLibSidecarSyncMessageContext<TeamFrame> context)
     {
         if (context.NetService is NetClientGameService { IsConnected: true } client && context.SenderNetId == client.HostNetId)
         {
@@ -63,7 +63,7 @@ internal static partial class BlackFlowSpireTeam
         var snapshot = frame.Snapshot;
         var valid = expected.HasValue ? frame.Boundary == expected : frame.Boundary is ForestBoundary.CrossClearing
             or ForestBoundary.EnterNode or ForestBoundary.HuntBattle or ForestBoundary.NextAct or ForestBoundary.Finish;
-        if (!valid || snapshot.Room != BlackFlowSpireRoomKey.From(state)
+        if (!valid || snapshot.Room != RoomKey.From(state)
             || snapshot.Revision <= session.Revision)
             throw new InvalidDataException($"Unexpected forest {frame.Boundary} at {snapshot.Room}, sequence {frame.Index}.");
         foreach (var change in frame.Gold)
@@ -72,7 +72,7 @@ internal static partial class BlackFlowSpireTeam
             if (change.Amount > 0) await PlayerCmd.GainGold(change.Amount, player);
             else if (change.Amount < 0)
             {
-                if (change.Personal) await BlackFlowSpireTeamEconomy.SpendPersonalGold(player, -change.Amount);
+                if (change.Personal) await TeamEconomy.SpendPersonalGold(player, -change.Amount);
                 else await PlayerCmd.LoseGold(-change.Amount, player, change.Lost ? GoldLossType.Lost : GoldLossType.Spent);
             }
         }

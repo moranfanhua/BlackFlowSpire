@@ -21,7 +21,7 @@ public static partial class BlackFlowSpireGenerationService
 
     internal static bool PreparePortal(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)
     {
-        if (BlackFlowSpireTeam.IsGuest || !BlackFlowSpirePortalRules.IsPending(map, progress)) return false;
+        if (TeamSync.IsGuest || !BlackFlowSpirePortalRules.IsPending(map, progress)) return false;
         var changed = BlackFlowSpirePortalRules.Prepare(map, progress, GetEngine(state));
         if (changed) MarkChanged(state, map, progress);
         return changed;

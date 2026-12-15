@@ -30,17 +30,17 @@ public static partial class BlackFlowSpireRuntime
 {
     internal static Task<bool> ResolveIncident(RunState state, int choice)
     {
-        if (!CanContinueRun || !ReferenceEquals(State, state) || !BlackFlowSpireTeam.CanTravel(state))
+        if (!CanContinueRun || !ReferenceEquals(State, state) || !TeamSync.CanTravel(state))
             return Task.FromResult(false);
-        return BlackFlowSpireTeam.IsOnline
-            ? BlackFlowSpireTeam.Operate(state, BlackFlowSpireTeamAction.Incident, choice) : ResolveIncidentCore(choice);
+        return TeamSync.IsOnline
+            ? TeamSync.Operate(state, TeamAction.Incident, choice) : ResolveIncidentCore(choice);
     }
 
     internal static bool CanChooseIncident(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress,
         BlackFlowSpireIncidentProgress incident, IncidentChoice choice, BlackFlowSpireNode? destination)
     {
         var data = BlackFlowSpireGenerationService.TeamData(state);
-        return BlackFlowSpireIncidentRules.CanChoose(map, incident, choice, BlackFlowSpireTeam.Owner(state)?.Gold ?? 0,
+        return BlackFlowSpireIncidentRules.CanChoose(map, incident, choice, TeamSync.Owner(state)?.Gold ?? 0,
             data.TargetLife, data.Engine, destination, progress.ActionPointsRemaining)
             && (choice.Reward.Recruit == IncidentRecruit.None
                 || state.Players.All(player => IncidentRecruitPool(state, player, choice.Reward.Recruit).Any()));
@@ -48,7 +48,7 @@ public static partial class BlackFlowSpireRuntime
 
     internal static async Task<bool> ResolveIncidentCore(int argument)
     {
-        if (IsTraveling || !CanContinueRun || BlackFlowSpireTeam.IsGuest || CombatManager.Instance.IsInProgress
+        if (IsTraveling || !CanContinueRun || TeamSync.IsGuest || CombatManager.Instance.IsInProgress
             || State is not { CurrentRoom: MapRoom } state || NMapScreen.Instance is not { IsOpen: true } screen
             || BlackFlowSpireMapUi.IsInspection(screen)) return false;
 
@@ -79,9 +79,9 @@ public static partial class BlackFlowSpireRuntime
                 if (visit) await manager.FadeOut();
                 if (choice.GoldCost > 0)
                 {
-                    var owner = BlackFlowSpireTeam.Owner(state) ?? throw new InvalidOperationException("No player owns the incident payment.");
+                    var owner = TeamSync.Owner(state) ?? throw new InvalidOperationException("No player owns the incident payment.");
                     await PlayerCmd.LoseGold(choice.GoldCost, owner, GoldLossType.Spent);
-                    BlackFlowSpireTeam.RecordGold(state, -choice.GoldCost, owner);
+                    TeamSync.RecordGold(state, -choice.GoldCost, owner);
                 }
                 travel = BlackFlowSpireGenerationService.ApplyIncidentChoice(state, map, progress, incident, choice, destination, random, recruits);
             }
@@ -95,7 +95,7 @@ public static partial class BlackFlowSpireRuntime
             }
             else
             {
-                try { await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: BlackFlowSpireTeam.IsOnline); }
+                try { await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline); }
                 finally { await SaveManager.Instance.SaveRun(null); }
             }
             return true;
@@ -104,7 +104,7 @@ public static partial class BlackFlowSpireRuntime
         {
             LastError = error.Message;
             Entry.Logger.Error($"[BlackFlowSpire] Incident choice failed: {error}");
-            if (enteringRoom && BlackFlowSpireTeam.InCommand(state)) throw;
+            if (enteringRoom && TeamSync.InCommand(state)) throw;
             return false;
         }
         finally
@@ -127,7 +127,7 @@ public static partial class BlackFlowSpireRuntime
         BlackFlowSpirePartService.PrepareMovementRewards(state, map, progress, arrival);
         BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
         var node = map.GetNode(arrival.NodeId);
-        BlackFlowSpireTeam.Emit(state, ForestBoundary.EnterNode);
+        TeamSync.Emit(state, ForestBoundary.EnterNode);
         var coord = new MapCoord(node.X, node.Y);
         Visited(state).Add(coord);
         AccessTools.PropertySetter(typeof(RunState), nameof(RunState.NextRoomId)).Invoke(state, [0]);
