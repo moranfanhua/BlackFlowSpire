@@ -165,7 +165,7 @@
 
 - 定时波次可设置 `AdvanceOnClear: true`，在达到指定轮次或提前清空战场时出现。与 `AdvanceAfterFirstDeath` 不同，后者在首次死亡的下一轮提前出场，无需清场。敌情统计开场和所有预定增援，不预估战斗中动态召唤的数量。
 
-- 实托邦 `rogue_6_weather_1` 在战斗开始时按当前等级登记独立尾波，依次为 1、1、2 只猎犬 proto。原编成和脚本波次全部结束、原生胜利条件满足后，`BlackFlowSpireBattleWaves` 才放出这批猎犬。尾波使用原生地面布局，不占用上一波的固定槽位。击败猎犬后统一结算一次。
+- 实托邦 `rogue_6_weather_1` 在战斗开始时按当前等级登记独立尾波，依次为 1、1、2 只猎犬 proto。原编成和脚本波次全部结束、原生胜利条件满足后，`BattleWaves` 才放出这批猎犬。尾波使用原生地面布局，不占用上一波的固定槽位。击败猎犬后统一结算一次。
 
 - 关卡版本可以重写 `BuildWaves(seed)`，按出场顺序返回 `BlackFlowSpireBattleWave`。开场阵容仍由 `BuildFormation` 决定。随机编成在生图时用传入的种子确定，最终波次随关卡快照保存和同步。
 - 波次默认在清空主要敌人后进入。定时增援设置 `EarliestRound` 和 `WaitForClear: false`。Boss 转阶段等事件可以配置 `Signal`，由敌人在同步的战斗逻辑里调用 `SignalBattleWave`。如果为同一波填写多个条件，需同时满足。后续波次依照声明顺序执行。
@@ -191,7 +191,7 @@
 ### 死亡增援与战场环境
 
 - 在 `AfterDeath` 中确认死亡未被阻止，再调用 `DeployOnDeath`。按出场顺序传入 `ModelDb.Monster<T>()`，每个位置生成独立实例。玩家阶段生成的单位先执行一次待机，再恢复首次意图。敌方行动中生成的单位不在 `CombatManager.ExecuteEnemyTurn` 已取得的行动名单中，无需额外待机。存活单位的主动召唤仍用 `Summon<T>()`。
-- 战场环境继承 `BlackFlowSpireBattleEnvironment`，放入 `BattleEnvironments/Definitions/`。通过 `BlackFlowSpireBattleEnvironments.Apply<T>(combat)` 按战斗和类型创建或刷新。持续时间按完整敌方回合计算，敌方行动中首次生效或刷新时不扣当轮。重复调用 `Show` 应复用已有节点，`Hide` 负责清理悬停提示和表现。
+- 战场环境继承 `BlackFlowSpireBattleEnvironment`，放入 `BattleEnvironments/Definitions/`。通过 `BattleEnvironmentRuntime.Apply<T>(combat)` 按战斗和类型创建或刷新。持续时间按完整敌方回合计算，敌方行动中首次生效或刷新时不扣当轮。重复调用 `Show` 应复用已有节点，`Hide` 负责清理悬停提示和表现。
 - `EnemyAttackMultiplier` 在尖塔 `Hook.ModifyDamageInternal` 的乘算阶段作用于敌方攻击，意图预览和实际结算共用此倍率。
 
 ### 战场装置

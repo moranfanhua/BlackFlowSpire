@@ -90,7 +90,7 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
         // The game calls this only when applying damage changed by this model. Previews only read the modifier.
         _revealed = true;
         SetMoveImmediate(wait, forceTransition: true);
-        BlackFlowSpireDisguiseVisuals.Reveal(Creature.GetCreatureNode(), this);
+        DisguiseVisuals.Reveal(Creature.GetCreatureNode(), this);
         return disguise.LeaveDisguise(this);
     }
 }

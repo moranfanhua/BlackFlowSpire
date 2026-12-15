@@ -18,7 +18,7 @@ public sealed class BloodDebtGauge : BlackFlowSpireBattleGauge
     public override int Capacity => 5;
     public override int Duration => 2;
 
-    public static BloodDebtGauge? For(ICombatState combat) => BlackFlowSpireBattleGauges.Find<BloodDebtGauge>(combat);
+    public static BloodDebtGauge? For(ICombatState combat) => BattleGaugeRuntime.Find<BloodDebtGauge>(combat);
 
     private const string Directory = "res://BlackFlowSpire/Images/BattleGauges/BloodDebt/";
     private static readonly Color Red = new("ab2a2a");

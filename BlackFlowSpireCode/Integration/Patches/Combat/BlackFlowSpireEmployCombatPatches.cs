@@ -23,7 +23,7 @@ using STS2RitsuLib.Utils.HarmonyIl;
 
 namespace BlackFlowSpire.Integration.Patches.Combat;
 
-internal static class BlackFlowSpireEmployCombatRuntime
+internal static class EmployCombatRuntime
 {
     private static readonly ConditionalWeakTable<CombatState, Dictionary<ulong, long[]>> ActiveDeployments = new();
 
@@ -85,7 +85,7 @@ internal static class BlackFlowSpireEmployCombatRuntime
             if (multiplier != 1m)
                 foreach (var (player, _, _) in playersWithCards)
                     if (HasDeployment(combat, player.Creature))
-                        BlackFlowSpireCombatHealthRuntime.ApplyEmployLife(combat, player, multiplier);
+                        CombatHealthRuntime.ApplyEmployLife(combat, player, multiplier);
         }
     }
 
@@ -133,8 +133,8 @@ internal static class BlackFlowSpireBeforeCombatPatch
         if (runState is RunState run && BlackFlowSpireGenerationService.IsEnabled(run))
             __result = HarmonyAsyncTaskBridge.After(__result, async () =>
             {
-                await BlackFlowSpireEmployCombatRuntime.DeployBeforeCombatStart(run, combatState);
-                await BlackFlowSpireCollectibleCombatStart.Apply(run, combatState);
+                await EmployCombatRuntime.DeployBeforeCombatStart(run, combatState);
+                await CollectibleCombatStart.Apply(run, combatState);
             });
     }
 }
@@ -147,7 +147,7 @@ internal static class BlackFlowSpireEmployAfterCombatPatch
         if (runState is RunState run && BlackFlowSpireGenerationService.IsEnabled(run))
             __result = HarmonyAsyncTaskBridge.After(__result, () =>
             {
-                BlackFlowSpireEmployCombatRuntime.ConsumeAfterCombatEnd(run, combatState);
+                EmployCombatRuntime.ConsumeAfterCombatEnd(run, combatState);
                 return Task.CompletedTask;
             });
     }

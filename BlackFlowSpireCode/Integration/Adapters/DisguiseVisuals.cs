@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 
 namespace BlackFlowSpire.Integration.Adapters;
 
-internal static class BlackFlowSpireDisguiseVisuals
+internal static class DisguiseVisuals
 {
     private static readonly Action<NCreature, NCreatureVisuals> SetVisuals =
         AccessTools.PropertySetter(typeof(NCreature), nameof(NCreature.Visuals)).CreateDelegate<Action<NCreature, NCreatureVisuals>>();

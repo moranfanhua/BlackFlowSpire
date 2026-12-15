@@ -92,7 +92,7 @@
 
 ### 空植体伪装
 
-[伪装目标基类](../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireDisguiseTarget.cs) 的 `CreateDisguiseVisuals` 在临时外观下挂载[伪装特效](../BlackFlowSpire/Animations/Enemies/HollowPlant/Disguise.tscn)。仅 `HollowPlant.TryCreateCreatureVisuals` 在伪装期间调用。参照 `Torappu.Battle.Entity.AddBuffEffect` 调用 `BattleController.CreateEffect`、`RemoveBuffEffect` 调用 `Effect.FinishMe` 的生命周期，`BlackFlowSpireDisguiseVisuals.Reveal` 隐藏并释放旧外观时同步移除特效。
+[伪装目标基类](../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireDisguiseTarget.cs) 的 `CreateDisguiseVisuals` 在临时外观下挂载[伪装特效](../BlackFlowSpire/Animations/Enemies/HollowPlant/Disguise.tscn)。仅 `HollowPlant.TryCreateCreatureVisuals` 在伪装期间调用。参照 `Torappu.Battle.Entity.AddBuffEffect` 调用 `BattleController.CreateEffect`、`RemoveBuffEffect` 调用 `Effect.FinishMe` 的生命周期，`DisguiseVisuals.Reveal` 隐藏并释放旧外观时同步移除特效。
 
 `enemy_shdopl_skill_01_buff` 随宿主循环，使用原七张贴图。将 `baodian_add_01` 和 `an_02` 的重叠粒子合成为流动材质与光晕，四组碎片使用原颜色曲线和 Godot CPU 粒子。材质混合、噪声运动及三维发射范围按二维画面近似。平民的 `NeutralTag` 身份标记不在此特效中。
 
@@ -107,7 +107,7 @@
 | 事件和商店 | `RoguelikeChoiceView._IntroCoroutine` 先等正文打字，再等待点击或超时，最后移动正文与选项。商店使用 `shop_switch`、`shop_batch_recycle_view_show`、`select_item_view_show` 和 `plant_tree_result`。 | [事件正文与选项](../BlackFlowSpire/Scripts/Events/BlackFlowSpireEventChoice.gd)、[事件退场](../BlackFlowSpire/Scripts/Events/BlackFlowSpireExitArtwork.gd)、[买卖切换](../BlackFlowSpireCode/Ui/Shop/BlackFlowSpireShopSaleUi.cs)、[批量出售](../BlackFlowSpireCode/Ui/Shop/BlackFlowSpireShopBatchSaleScreen.cs)、[培育结算](../BlackFlowSpireCode/Ui/Shop/BlackFlowSpireCultivationScreen.cs)。 |
 | 零件、藏品与留存券 | `RL06ScrapDetailDialog._GenerateNextAnim` 和 `_GeneratePrevAnim` 调度详情切换，`RL06WarehouseEyeView._GenerateChangeAnim` 播放超载恢复。底栏与弹窗使用 `relic_object_show`、`popup_gain_relic`、`popup_stash_ticket` 和 `rl6_stashed_ticket_use_exit_check`。 | [零件详情](../BlackFlowSpire/Scripts/Ui/BlackFlowSpireWarehouseDetail.gd)、[零件箱球体](../BlackFlowSpire/Scripts/Ui/BlackFlowSpireWarehouseEye.gd)、[藏品底栏与获得提示](../BlackFlowSpireCode/Ui/Collectibles/BlackFlowSpireCollectibleBar.cs)、[留存弹窗](../BlackFlowSpireCode/Ui/Rewards/BlackFlowSpireCardPackRarityScreen.cs)、[用券](../BlackFlowSpireCode/Ui/Rewards/BlackFlowSpireStashedTicketUi.cs)。 |
 | R-11突击动力装甲与两种汉科 | R-11 突击动力装甲使用 `enemy_1256_lyacpa`，汉科与“大总统”汉科分别使用 `enemy_2138_shdbjg` 和 `enemy_2139_shdbj2`。 | [R-11](../BlackFlowSpireCode/Enemies/Definitions/R11AssaultArmor.cs)、[汉科](../BlackFlowSpireCode/Enemies/Definitions/Hanko.cs)、[“大总统”汉科](../BlackFlowSpireCode/Enemies/Definitions/PresidentHanko.cs)。 |
-| 军用猎狗与空植体 | 军用猎狗使用 `enemy_1325_cbgpro`。空植体使用伪装对象的外观，揭露后切换为 `enemy_2133_shdopl`。 | [军用猎狗](../BlackFlowSpireCode/Enemies/Definitions/MilitaryHound.cs)、[空植体](../BlackFlowSpireCode/Enemies/Definitions/HollowPlant.cs)、[揭露时的形象切换](../BlackFlowSpireCode/Integration/Adapters/BlackFlowSpireDisguiseVisuals.cs)。 |
+| 军用猎狗与空植体 | 军用猎狗使用 `enemy_1325_cbgpro`。空植体使用伪装对象的外观，揭露后切换为 `enemy_2133_shdopl`。 | [军用猎狗](../BlackFlowSpireCode/Enemies/Definitions/MilitaryHound.cs)、[空植体](../BlackFlowSpireCode/Enemies/Definitions/HollowPlant.cs)、[揭露时的形象切换](../BlackFlowSpireCode/Integration/Adapters/DisguiseVisuals.cs)。 |
 | 炮手与炮击组长 | 炮手与炮击组长分别使用 `enemy_1024_mortar` 和 `enemy_1024_mortar_2`，对应原骨骼的 `spine/1` 和 `spine/2`。 | [炮手](../BlackFlowSpireCode/Enemies/Definitions/MortarGunner.cs)、[炮击组长](../BlackFlowSpireCode/Enemies/Definitions/MortarLeader.cs)。 |
 
 运行时从 Mod DLL 读取内嵌的敌人网格动画，从 PCK 加载贴图等 Godot 资源。界面代码也会加载《杀戮尖塔 2》原版的 UI 场景与图集。下表列出原作预制体、参考类及 Mod 内的编辑入口。

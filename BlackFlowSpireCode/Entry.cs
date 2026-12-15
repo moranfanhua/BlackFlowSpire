@@ -31,9 +31,9 @@ public static class Entry
         BlackFlowSpireCollectibleReward.Register();
         BlackFlowSpirePartReward.Register();
         TeamSync.Register();
-        BlackFlowSpireBattleWaves.Register();
-        BlackFlowSpireNaturalCardGain.Register();
-        RitsuLibFramework.RegisterHealHookListener(new BlackFlowSpireCollectibleHealing());
+        BattleWaves.Register();
+        NaturalCardGain.Register();
+        RitsuLibFramework.RegisterHealHookListener(new CollectibleHealing());
         BlackFlowSpireMusicDirector.RegisterAssets();
         ApplyHarmonyPatches(Assembly.GetExecutingAssembly());
         Logger.Info("BlackFlowSpire ready: select the mode from the Play screen.");

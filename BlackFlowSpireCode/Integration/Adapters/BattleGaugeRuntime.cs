@@ -12,7 +12,7 @@ using STS2RitsuLib.Utils.HarmonyIl;
 namespace BlackFlowSpire.Integration.Adapters;
 
 [HarmonyPatch]
-internal static class BlackFlowSpireBattleGauges
+internal static class BattleGaugeRuntime
 {
     private static readonly ConditionalWeakTable<ICombatState, List<BlackFlowSpireBattleGauge>> Battles = new();
     private static readonly Dictionary<string, Type> Types = typeof(BlackFlowSpireBattleGauge).Assembly.GetTypes()
@@ -81,6 +81,6 @@ internal static class BlackFlowSpireBattleGauges
     [HarmonyPrefix, HarmonyPatch(typeof(CombatManager), "ProcessPendingLoss")]
     private static void Defeat(CombatManager __instance, object __0)
     {
-        if (__instance.IsAboutToLose) Stop(BlackFlowSpireNativeTurnAccess.State(__0));
+        if (__instance.IsAboutToLose) Stop(NativeTurnAccess.State(__0));
     }
 }

@@ -25,7 +25,7 @@ using STS2RitsuLib.Utils.HarmonyIl;
 
 namespace BlackFlowSpire.Integration.Patches;
 
-internal static class BlackFlowSpireTopiaCombat
+internal static class TopiaCombat
 {
     private sealed class StartEffects(Creature? sandstormAlly, bool hidesAllyVisuals)
     {
@@ -53,7 +53,7 @@ internal static class BlackFlowSpireTopiaCombat
         Started.Add(combat, new(sandstormAlly, behavior.HidesAllyVisualsInCombat));
         try
         {
-            if (hounds > 0) BlackFlowSpireBattleWaves.ScheduleHoundFinale(combat, hounds);
+            if (hounds > 0) BattleWaves.ScheduleHoundFinale(combat, hounds);
             var context = new ThrowingPlayerChoiceContext();
             foreach (var ally in allies)
             {
@@ -125,10 +125,10 @@ internal static class BlackFlowSpirePractopiaCombatStartPatch
     private static void Postfix(IRunState runState, ICombatState? combatState, ref Task __result)
     {
         if (runState is not RunState run || combatState == null
-            || BlackFlowSpireTopiaCombat.ActiveMap(combatState) is not { } map) return;
+            || TopiaCombat.ActiveMap(combatState) is not { } map) return;
         var (behavior, level) = BlackFlowSpireTopiaRules.GetCurrentPractopia(map);
         if (behavior != null)
-            __result = HarmonyAsyncTaskBridge.After(__result, () => BlackFlowSpireTopiaCombat.BeginPractopia(combatState, map, run, behavior, level));
+            __result = HarmonyAsyncTaskBridge.After(__result, () => TopiaCombat.BeginPractopia(combatState, map, run, behavior, level));
     }
 }
 
@@ -138,7 +138,7 @@ internal static class BlackFlowSpirePractopiaDrawPatch
     private static void Postfix(ICombatState combatState, Player player, ref decimal __result)
     {
         if (combatState.CurrentSide == CombatSide.Player && player.PlayerCombatState is { } turn)
-            __result = BlackFlowSpireTopiaRules.HandDraw(BlackFlowSpireTopiaCombat.ActiveMap(combatState), turn.TurnNumber, __result);
+            __result = BlackFlowSpireTopiaRules.HandDraw(TopiaCombat.ActiveMap(combatState), turn.TurnNumber, __result);
     }
 }
 
@@ -147,7 +147,7 @@ internal static class BlackFlowSpirePractopiaEnergyPatch
 {
     private static void Postfix(ICombatState combatState, Player player, ref Task __result)
     {
-        if (combatState.CurrentSide != CombatSide.Player || BlackFlowSpireTopiaCombat.ActiveMap(combatState) is not { } map) return;
+        if (combatState.CurrentSide != CombatSide.Player || TopiaCombat.ActiveMap(combatState) is not { } map) return;
         var (behavior, level) = BlackFlowSpireTopiaRules.GetCurrentPractopia(map);
         if (player.PlayerCombatState is not { } turn
             || !BlackFlowSpireTopiaRules.IsPenaltyTurn(turn.TurnNumber, behavior?.GetEnergyLossIntervalTurns(level) ?? 0)) return;
@@ -163,13 +163,13 @@ internal static class BlackFlowSpirePractopiaEnergyPatch
 internal static class BlackFlowSpirePractopiaSummonVisualPatch
 {
     private static void Postfix(ICombatState combatState, Creature creature) =>
-        BlackFlowSpireTopiaCombat.HideAllyVisual(combatState, creature);
+        TopiaCombat.HideAllyVisual(combatState, creature);
 }
 
 [HarmonyPatch(typeof(Hook), nameof(Hook.AfterCombatEnd))]
 internal static class BlackFlowSpirePractopiaCombatEndPatch
 {
-    private static void Prefix(ICombatState? combatState) => BlackFlowSpireTopiaCombat.EndPractopia(combatState);
+    private static void Prefix(ICombatState? combatState) => TopiaCombat.EndPractopia(combatState);
 }
 
 [HarmonyPatch(typeof(CombatManager), "ProcessPendingLoss")]
@@ -177,14 +177,14 @@ internal static class BlackFlowSpirePractopiaDefeatPatch
 {
     private static void Prefix(CombatManager __instance, object __0)
     {
-        if (__instance.IsAboutToLose) BlackFlowSpireTopiaCombat.EndPractopia(BlackFlowSpireNativeTurnAccess.State(__0));
+        if (__instance.IsAboutToLose) TopiaCombat.EndPractopia(NativeTurnAccess.State(__0));
     }
 }
 
 [HarmonyPatch(typeof(CombatManager), nameof(CombatManager.Reset))]
 internal static class BlackFlowSpirePractopiaCombatResetPatch
 {
-    private static void Prefix(CombatManager __instance) => BlackFlowSpireTopiaCombat.EndPractopia(__instance.DebugOnlyGetState());
+    private static void Prefix(CombatManager __instance) => TopiaCombat.EndPractopia(__instance.DebugOnlyGetState());
 }
 
 [HarmonyPatch(typeof(Hook), nameof(Hook.ModifyEnergyCostInCombat))]
@@ -192,7 +192,7 @@ internal static class BlackFlowSpireTopiaSkillCostPatch
 {
     private static void Postfix(ICombatState combatState, CardModel card, decimal originalCost, ref decimal __result)
     {
-        if (originalCost >= 0m && BlackFlowSpireTopiaCombat.SkillDiscount(combatState, card) is > 0 and var discount)
+        if (originalCost >= 0m && TopiaCombat.SkillDiscount(combatState, card) is > 0 and var discount)
             __result = Math.Max(0m, __result - discount);
     }
 }
@@ -203,7 +203,7 @@ internal static class BlackFlowSpireTopiaHandCyclePatch
     private static void Postfix(ICombatState combatState, PlayerChoiceContext choiceContext, CardPlay cardPlay, ref Task __result)
     {
         if (cardPlay.Card.Type != CardType.Skill || combatState.RunState is not RunState run
-            || BlackFlowSpireTopiaCombat.ActiveMap(combatState) is not { Utopias.Count: > 0 } map
+            || TopiaCombat.ActiveMap(combatState) is not { Utopias.Count: > 0 } map
             || !BlackFlowSpireTopiaRules.CyclesHandOnSkillPlay(map)) return;
         __result = HarmonyAsyncTaskBridge.After(__result, async () =>
         {
@@ -222,7 +222,7 @@ internal static class BlackFlowSpireTopiaLifeLossPatch
 {
     private static void Postfix(ICombatState combatState, CombatSide side, ref Task __result)
     {
-        if (side != CombatSide.Player || BlackFlowSpireTopiaCombat.ActiveMap(combatState) is not { Utopias.Count: > 0 } map
+        if (side != CombatSide.Player || TopiaCombat.ActiveMap(combatState) is not { Utopias.Count: > 0 } map
             || BlackFlowSpireTopiaRules.EndTurnLifeLossFraction(map) is not (> 0m and var fraction)) return;
         __result = HarmonyAsyncTaskBridge.After(__result, async () =>
         {
@@ -275,7 +275,7 @@ internal static class BlackFlowSpireTopiaRecordLocksPatch
     private static void Postfix(IRunState runState, ICombatState? combatState)
     {
         if (runState is not RunState run || combatState == null
-            || BlackFlowSpireTopiaCombat.ActiveMap(combatState) is not { Utopias.Count: > 0 } map
+            || TopiaCombat.ActiveMap(combatState) is not { Utopias.Count: > 0 } map
             || BlackFlowSpireTopiaRules.PlayedCardLockChancePercent(map) <= 0) return;
         var progress = BlackFlowSpireGenerationService.GetProgress(run);
         // The native history also includes finishing blows and is cleared immediately after this hook.
@@ -283,7 +283,7 @@ internal static class BlackFlowSpireTopiaRecordLocksPatch
         var changed = false;
         foreach (var player in combatState.Players)
         {
-            var indexes = plays[player].Select(entry => BlackFlowSpireTopiaCombat.FindDeckIndex(player, entry.CardPlay.Card.DeckVersion));
+            var indexes = plays[player].Select(entry => TopiaCombat.FindDeckIndex(player, entry.CardPlay.Card.DeckVersion));
             var rolled = BlackFlowSpireTopiaRules.RollLockedDeckIndexes(map, progress, player.NetId, indexes);
             if (rolled.Count == 0) continue;
             var previous = progress.UtopiaLockedDeckIndexes.GetValueOrDefault(player.NetId) ?? [];
@@ -302,7 +302,7 @@ internal static class BlackFlowSpireTopiaApplyLocksPatch
     private static void Postfix(IRunState runState, ICombatState? combatState, ref Task __result)
     {
         if (runState is not RunState run || combatState == null
-            || BlackFlowSpireTopiaCombat.ActiveMap(combatState) is not { Utopias.Count: > 0 } map
+            || TopiaCombat.ActiveMap(combatState) is not { Utopias.Count: > 0 } map
             || BlackFlowSpireTopiaRules.PlayedCardLockChancePercent(map) <= 0) return;
         var locked = BlackFlowSpireGenerationService.GetProgress(run).UtopiaLockedDeckIndexes;
         if (locked.Count == 0) return;
@@ -311,7 +311,7 @@ internal static class BlackFlowSpireTopiaApplyLocksPatch
             foreach (var player in combatState.Players)
             {
                 if (!locked.TryGetValue(player.NetId, out var indexes) || player.PlayerCombatState is not { } piles) continue;
-                var cards = piles.AllCards.Where(card => indexes.Contains(BlackFlowSpireTopiaCombat.FindDeckIndex(player, card.DeckVersion))).ToArray();
+                var cards = piles.AllCards.Where(card => indexes.Contains(TopiaCombat.FindDeckIndex(player, card.DeckVersion))).ToArray();
                 await CardPileCmd.RemoveFromCombat(cards, skipVisuals: true);
             }
         });
@@ -325,10 +325,10 @@ internal static class BlackFlowSpireTopiaDeckRemovalPatch
 {
     private static void Prefix(CardPile __instance, CardModel card, out int __state) =>
         __state = __instance.Type == PileType.Deck && card.Owner is { } owner
-            ? BlackFlowSpireTopiaCombat.FindDeckIndex(owner, card) : -1;
+            ? TopiaCombat.FindDeckIndex(owner, card) : -1;
 
     private static void Postfix(CardModel card, int __state) =>
-        BlackFlowSpireTopiaCombat.UpdateLockIndexes(card, __state, removed: true);
+        TopiaCombat.UpdateLockIndexes(card, __state, removed: true);
 }
 
 [HarmonyPatch(typeof(CardPile), nameof(CardPile.AddInternal))]
@@ -336,6 +336,6 @@ internal static class BlackFlowSpireTopiaDeckInsertionPatch
 {
     private static void Postfix(CardPile __instance, CardModel card, int index)
     {
-        if (__instance.Type == PileType.Deck) BlackFlowSpireTopiaCombat.UpdateLockIndexes(card, index, removed: false);
+        if (__instance.Type == PileType.Deck) TopiaCombat.UpdateLockIndexes(card, index, removed: false);
     }
 }

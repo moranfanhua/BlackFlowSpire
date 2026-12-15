@@ -11,7 +11,7 @@ using STS2RitsuLib.Utils.HarmonyIl;
 namespace BlackFlowSpire.Integration.Adapters;
 
 [HarmonyPatch]
-internal static class BlackFlowSpireBattleEnvironments
+internal static class BattleEnvironmentRuntime
 {
     private static readonly ConditionalWeakTable<ICombatState, Dictionary<Type, BlackFlowSpireBattleEnvironment>> Battles = new();
 
@@ -71,6 +71,6 @@ internal static class BlackFlowSpireBattleEnvironments
     [HarmonyPrefix, HarmonyPatch(typeof(CombatManager), "ProcessPendingLoss")]
     private static void Defeat(CombatManager __instance, object __0)
     {
-        if (__instance.IsAboutToLose) Stop(BlackFlowSpireNativeTurnAccess.State(__0));
+        if (__instance.IsAboutToLose) Stop(NativeTurnAccess.State(__0));
     }
 }

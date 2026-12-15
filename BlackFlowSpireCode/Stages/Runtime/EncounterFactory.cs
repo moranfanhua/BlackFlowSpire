@@ -99,7 +99,7 @@ internal static class EncounterFactory
     private static void ValidateSnapshot(BlackFlowSpireStageSnapshot stage)
     {
         stage.Validate();
-        foreach (var id in stage.Gauges) BlackFlowSpireBattleGauges.Resolve(id);
+        foreach (var id in stage.Gauges) BattleGaugeRuntime.Resolve(id);
         foreach (var slot in stage.Devices) BattleDevices.BattleDeviceRegistry.Resolve(slot.Id);
     }
 
@@ -223,7 +223,7 @@ internal static class EncounterFactory
             var map = BlackFlowSpireGenerationService.GetActiveMap(run);
             var (practopia, level) = BlackFlowSpireTopiaRules.GetCurrentPractopia(map);
             if (practopia != null) multiplier *= practopia.GetEnemyLifeMultiplier(level);
-            if (map is { Utopias.Count: > 0 }) multiplier *= BlackFlowSpireTopiaCombat.EnemyStatMultiplier(run, map);
+            if (map is { Utopias.Count: > 0 }) multiplier *= TopiaCombat.EnemyStatMultiplier(run, map);
             if (multiplier != 1m)
             {
                 hp = Math.Max(1, (int)decimal.Round(hp * multiplier, 0, MidpointRounding.AwayFromZero));

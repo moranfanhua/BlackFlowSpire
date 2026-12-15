@@ -29,7 +29,7 @@ using STS2RitsuLib.Utils.HarmonyIl;
 
 namespace BlackFlowSpire.Integration.Patches.Combat;
 
-internal static class BlackFlowSpireCombatHealthRuntime
+internal static class CombatHealthRuntime
 {
     internal readonly record struct Settlement(int Damage, int Experience, int Hope, int ShieldUsed = 0);
 
@@ -301,7 +301,7 @@ internal static class BlackFlowSpireCombatHealthRuntime
 internal static class BlackFlowSpireCombatMaximumPatch
 {
     private static void Prefix(Creature __instance, ref decimal amount) =>
-        BlackFlowSpireCombatHealthRuntime.AdjustMaximum(__instance, ref amount);
+        CombatHealthRuntime.AdjustMaximum(__instance, ref amount);
 }
 
 [HarmonyPatch(typeof(CombatManager), "AfterCreatureAdded", new[] { typeof(Creature), typeof(CombatState) })]
@@ -310,7 +310,7 @@ internal static class BlackFlowSpireSummonLifePatch
     private static void Postfix(Creature creature, CombatState state, ref Task __result)
     {
         if (creature.Side == CombatSide.Player && !creature.IsPlayer && creature.Monster is not Osty)
-            __result = HarmonyAsyncTaskBridge.After(__result, () => BlackFlowSpireCombatHealthRuntime.ApplySummonLife(creature, state));
+            __result = HarmonyAsyncTaskBridge.After(__result, () => CombatHealthRuntime.ApplySummonLife(creature, state));
     }
 }
 
@@ -331,9 +331,9 @@ internal static class BlackFlowSpireOstySummonLifePatch
         // Initial summon and revival set an absolute base. Growth while alive
         // uses native GainMaxHp and goes through the ordinary maximum HP patch.
         var maximumRewrite = rewriter.ReplaceCall("Osty summon maximum", setMaximum,
-            AccessTools.Method(typeof(BlackFlowSpireCombatHealthRuntime), nameof(BlackFlowSpireCombatHealthRuntime.SetOstySummonMaximum)));
+            AccessTools.Method(typeof(CombatHealthRuntime), nameof(CombatHealthRuntime.SetOstySummonMaximum)));
         var healRewrite = rewriter.ReplaceCall("Osty summon healing", heal,
-            AccessTools.Method(typeof(BlackFlowSpireCombatHealthRuntime), nameof(BlackFlowSpireCombatHealthRuntime.HealOstyOnSummon)));
+            AccessTools.Method(typeof(CombatHealthRuntime), nameof(CombatHealthRuntime.HealOstyOnSummon)));
         return rewriter.InstructionsChecked([maximumRewrite, healRewrite]);
     }
 }
@@ -343,7 +343,7 @@ internal static class BlackFlowSpirePlayerCombatLifeSavePatch
 {
     private static void Postfix(Player __instance, SerializablePlayer __result)
     {
-        if (BlackFlowSpireCombatHealthRuntime.GetBaseMaximum(__instance.Creature) is not { } maximum) return;
+        if (CombatHealthRuntime.GetBaseMaximum(__instance.Creature) is not { } maximum) return;
         __result.MaxHp = maximum;
         __result.CurrentHp = Math.Min(__result.CurrentHp, maximum);
     }
@@ -361,7 +361,7 @@ internal static class BlackFlowSpirePlayerCombatLifeRestorePatch
     private static async Task RestoreAfterCombat(Task original, CombatState combat)
     {
         try { await original; }
-        finally { BlackFlowSpireCombatHealthRuntime.RestoreCombatLife(combat); }
+        finally { CombatHealthRuntime.RestoreCombatLife(combat); }
     }
 }
 
@@ -371,7 +371,7 @@ internal static class BlackFlowSpirePlayerCombatLifeResetPatch
     private static void Prefix(CombatManager __instance)
     {
         if (__instance.DebugOnlyGetState() is { } combat)
-            BlackFlowSpireCombatHealthRuntime.RestoreCombatLife(combat);
+            CombatHealthRuntime.RestoreCombatLife(combat);
     }
 }
 
@@ -384,7 +384,7 @@ internal static class BlackFlowSpireCombatHealthEntryPatch
         if (!isRestoringRoomStackBase && !__instance.IsPreFinished
             && runState is RunState run && BlackFlowSpireGenerationService.IsEnabled(run))
         {
-            BlackFlowSpireCombatHealthRuntime.Begin(run, __instance.CombatState);
+            CombatHealthRuntime.Begin(run, __instance.CombatState);
             __state = true;
         }
     }
@@ -399,7 +399,7 @@ internal static class BlackFlowSpireCombatHealthEntryPatch
         try { await original; }
         catch
         {
-            BlackFlowSpireCombatHealthRuntime.RestoreCombatLife(combat);
+            CombatHealthRuntime.RestoreCombatLife(combat);
             throw;
         }
     }
@@ -412,7 +412,7 @@ internal static class BlackFlowSpireCombatHpChangePatch
 
     private static void Postfix(Creature __instance, int __state)
     {
-        BlackFlowSpireCombatHealthRuntime.RecordHpChange(__instance, __state);
+        CombatHealthRuntime.RecordHpChange(__instance, __state);
         if (__state <= 0 && __instance.IsAlive && __instance.Side == CombatSide.Player
             && __instance.CombatState is CombatState combat)
             BlackFlowSpireSpeedRuntime.RefreshTopiaSpeed(combat);
@@ -427,12 +427,12 @@ internal static class BlackFlowSpireCombatHealthVictorySettlementPatch
 
     private static bool Prefix(CombatManager __instance, object __0, ref Task __result)
     {
-        var combat = BlackFlowSpireNativeTurnAccess.State(__0);
-        if (!BlackFlowSpireCombatHealthRuntime.Settle(combat, won: true))
+        var combat = NativeTurnAccess.State(__0);
+        if (!CombatHealthRuntime.Settle(combat, won: true))
         {
             // Settle on each peer before the game clears IsInProgress and allows host snapshots to apply.
             if (combat?.RunState is RunState run && run.CurrentRoom is CombatRoom room)
-                BlackFlowSpireCombatHealthRuntime.RecordCommandExperience(run, room);
+                CombatHealthRuntime.RecordCommandExperience(run, room);
             return true;
         }
 
@@ -453,7 +453,7 @@ internal static class BlackFlowSpireCombatHealthLossSettlementPatch
     private static void Postfix(CombatManager __instance)
     {
         if (__instance.IsInProgress)
-            BlackFlowSpireCombatHealthRuntime.Settle(__instance.DebugOnlyGetState(), won: false);
+            CombatHealthRuntime.Settle(__instance.DebugOnlyGetState(), won: false);
     }
 }
 
@@ -464,9 +464,9 @@ internal static class BlackFlowSpireCombatHealthDefeatPatch
     {
         __state = false;
         if (!CombatManager.Instance.IsAboutToLose) return;
-        var combat = BlackFlowSpireNativeTurnAccess.State(__0);
-        __state = BlackFlowSpireCombatHealthRuntime.IsTargetDefeat(combat);
-        BlackFlowSpireCombatHealthRuntime.RestoreCombatLife(combat);
+        var combat = NativeTurnAccess.State(__0);
+        __state = CombatHealthRuntime.IsTargetDefeat(combat);
+        CombatHealthRuntime.RestoreCombatLife(combat);
     }
 
     private static void Postfix(bool __state)

@@ -43,13 +43,13 @@ internal static class BlackFlowSpireConceptCombatEndPatch
     private static async Task SettleVictory(RunState state, CombatRoom room)
     {
         if (!BlackFlowSpireGenerationService.IsEnabled(state)) return;
-        BlackFlowSpireCombatHealthRuntime.RecordSpecialVictory(state, room);
+        CombatHealthRuntime.RecordSpecialVictory(state, room);
         await BlackFlowSpireConceptService.EndCombat(state);
         TeamSync.Publish(state);
     }
 }
 
-internal static class BlackFlowSpireNaturalCardGain
+internal static class NaturalCardGain
 {
     internal static void Register() =>
         RitsuLibFramework.SubscribeLifecycle<CardMovedBetweenPilesEvent>(OnCardMoved, replayCurrentState: false);

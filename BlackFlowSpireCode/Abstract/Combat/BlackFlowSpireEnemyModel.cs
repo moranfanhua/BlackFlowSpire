@@ -92,7 +92,7 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
     }
 
     /// <summary>Releases waves waiting for this event at the next native combat checkpoint.</summary>
-    protected void SignalBattleWave(string signal) => BlackFlowSpireBattleWaves.Signal(CombatState, signal);
+    protected void SignalBattleWave(string signal) => BattleWaves.Signal(CombatState, signal);
 
     protected internal MonsterMoveStateMachine ChangeAttackAtRound(MoveState opening, MoveState finisher, int round)
     {

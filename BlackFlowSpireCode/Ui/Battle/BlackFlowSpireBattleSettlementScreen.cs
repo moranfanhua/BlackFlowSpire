@@ -131,7 +131,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         _continue.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
         _continue.MouseDefaultCursorShape = CursorShape.Arrow;
         BlackFlowSpireLocalization.RefreshWithLocale(this, () => RefreshResult(animate: false));
-        RefreshResult(animate: !BlackFlowSpireCombatHealthRuntime.IsRestoredSettlement(room));
+        RefreshResult(animate: !CombatHealthRuntime.IsRestoredSettlement(room));
         SyncCards();
         _nativeList.ChildOrderChanged += MarkCardsChanged;
     }
@@ -163,7 +163,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         _resultPlayback = BuildResult(_result, BlackFlowSpireMapAssets.Background(run.CurrentActIndex), LocalContext.GetMe(run)?.Character,
             title, Text(kind), LocManager.Instance.Language == "zhs",
             BlackFlowSpireGenerationService.GetTargetLife(run), BlackFlowSpireGenerationService.GetCommandExperience(run),
-            BlackFlowSpireGenerationService.GetHopeStatus(run), BlackFlowSpireCombatHealthRuntime.GetSettlement(room), animate);
+            BlackFlowSpireGenerationService.GetHopeStatus(run), CombatHealthRuntime.GetSettlement(room), animate);
         _continue.Disabled = _resultPlayback != null;
         if (_resultPlayback != null)
             _resultPlayback.Finished += () =>

@@ -59,7 +59,7 @@ internal static class BlackFlowSpireStageEnemyHealthPatch
 {
     private static void Prefix(CombatState __instance, MonsterModel monster, CombatSide side)
     {
-        if (side == CombatSide.Enemy) BlackFlowSpireMonsterRules.Bind(__instance.Encounter, monster);
+        if (side == CombatSide.Enemy) MonsterRules.Bind(__instance.Encounter, monster);
     }
 
     private static void Postfix(Creature __result) => EncounterFactory.ScaleCreatedEnemy(__result);
@@ -129,7 +129,7 @@ internal static class BlackFlowSpireStageSavePatch
     {
         if (EncounterFactory.TryGetFixedSetup(__instance.Encounter, out var setup))
             __result.EncounterState[StateKey] = JsonSerializer.Serialize(setup);
-        if (__instance.IsPreFinished && BlackFlowSpireCombatHealthRuntime.GetSettlement(__instance) is { } result)
+        if (__instance.IsPreFinished && CombatHealthRuntime.GetSettlement(__instance) is { } result)
             __result.EncounterState[SettlementKey] = JsonSerializer.Serialize(result);
     }
 }
@@ -167,6 +167,6 @@ internal static class BlackFlowSpireStageRestorePatch
         if (__state != null)
             EncounterFactory.Prepare(__result.Encounter, __state.Stage != null ? runState : null, __state);
         if (__result.IsPreFinished && serializableRoom.EncounterState.TryGetValue(BlackFlowSpireStageSavePatch.SettlementKey, out var json))
-            BlackFlowSpireCombatHealthRuntime.RestoreSettlement(__result, JsonSerializer.Deserialize<BlackFlowSpireCombatHealthRuntime.Settlement>(json));
+            CombatHealthRuntime.RestoreSettlement(__result, JsonSerializer.Deserialize<CombatHealthRuntime.Settlement>(json));
     }
 }

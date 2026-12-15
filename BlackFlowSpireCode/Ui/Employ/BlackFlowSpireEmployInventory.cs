@@ -69,7 +69,7 @@ internal sealed class BlackFlowSpireEmployInventory
         var cards = new List<CardModel>(stored.Count);
         foreach (var entry in stored)
         {
-            var card = BlackFlowSpireEmployCombatRuntime.LoadCard(_state, player, entry);
+            var card = EmployCombatRuntime.LoadCard(_state, player, entry);
             if (card == null) continue;
             SaveManager.Instance.MarkCardAsSeen(card);
             cards.Add(card);

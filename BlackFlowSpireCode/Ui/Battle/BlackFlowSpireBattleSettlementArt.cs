@@ -88,7 +88,7 @@ internal static class BlackFlowSpireBattleSettlementArt
 
     internal static Tween? BuildResult(Control canvas, Texture2D background, CharacterModel? character, string title, string kind, bool chinese,
         (int Current, int Maximum, int Shield) life, int experience, BlackFlowSpireHope hope,
-        BlackFlowSpireCombatHealthRuntime.Settlement? result, bool animate)
+        CombatHealthRuntime.Settlement? result, bool animate)
     {
         var command = CommandLevel.FromExperience(experience);
         AddImage(canvas, background, 0, 0, DesignSize.X, DesignSize.Y);

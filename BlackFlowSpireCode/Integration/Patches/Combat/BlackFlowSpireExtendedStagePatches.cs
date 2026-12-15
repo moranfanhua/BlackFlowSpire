@@ -40,12 +40,12 @@ internal static class BlackFlowSpireStageNativePropertyPatch
 
     private static void Postfix(MonsterModel __instance, MethodBase __originalMethod, ref int __result)
     {
-        var rule = BlackFlowSpireMonsterRules.Find(__instance);
+        var rule = MonsterRules.Find(__instance);
         if (rule == null) return;
         var name = __originalMethod.Name[4..];
         if (rule.NativePropertyOffsets.TryGetValue(name, out var offset)) __result += offset;
         if (__instance is not Axebot || rule.InitialStockBonus == 0) return;
-        if (name == nameof(Axebot.StockAmount) && BlackFlowSpireMonsterRules.IsInitial(__instance))
+        if (name == nameof(Axebot.StockAmount) && MonsterRules.IsInitial(__instance))
             __result += rule.InitialStockBonus;
         else if (name == "RespawnCount")
             __result += rule.InitialStockBonus;
@@ -60,7 +60,7 @@ internal static class BlackFlowSpireStageChomperStatusPatch
 
     private static bool Prefix(Chomper __instance, IReadOnlyList<Creature> targets, ref Task __result)
     {
-        if (BlackFlowSpireMonsterRules.Find(__instance)?.StatusCardCountOffset is not { } offset || offset == 0) return true;
+        if (MonsterRules.Find(__instance)?.StatusCardCountOffset is not { } offset || offset == 0) return true;
         __result = Screech(__instance, targets, Math.Max(0, 3 + offset));
         return false;
     }

@@ -56,6 +56,6 @@ internal static class BlackFlowSpireBattleDevicePatches
     [HarmonyPrefix, HarmonyPatch(typeof(CombatManager), "ProcessPendingLoss")]
     private static void Defeat(CombatManager __instance, object __0)
     {
-        if (__instance.IsAboutToLose) Stop(BlackFlowSpireNativeTurnAccess.State(__0));
+        if (__instance.IsAboutToLose) Stop(NativeTurnAccess.State(__0));
     }
 }

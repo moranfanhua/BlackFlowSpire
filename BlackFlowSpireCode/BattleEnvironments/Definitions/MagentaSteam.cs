@@ -19,8 +19,8 @@ public sealed class MagentaSteam : BlackFlowSpireBattleEnvironment
     private Control? _area;
     private bool _hovered;
 
-    public static void Release(ICombatState combat) => BlackFlowSpireBattleEnvironments.Apply<MagentaSteam>(combat);
-    public static bool IsActive(ICombatState combat) => BlackFlowSpireBattleEnvironments.Find<MagentaSteam>(combat) != null;
+    public static void Release(ICombatState combat) => BattleEnvironmentRuntime.Apply<MagentaSteam>(combat);
+    public static bool IsActive(ICombatState combat) => BattleEnvironmentRuntime.Find<MagentaSteam>(combat) != null;
 
     protected override void Show()
     {

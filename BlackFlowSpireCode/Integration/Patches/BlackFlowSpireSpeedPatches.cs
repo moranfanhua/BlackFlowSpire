@@ -7,7 +7,7 @@ using STS2RitsuLib.Utils.HarmonyIl;
 
 namespace BlackFlowSpire.Integration.Patches;
 
-internal static class BlackFlowSpireNativeTurnAccess
+internal static class NativeTurnAccess
 {
     private static readonly Type TurnStateType = typeof(CombatManager).Assembly.GetType("MegaCrit.Sts2.Core.Combat.CombatTurnState", true)!;
     private static readonly MethodInfo StateGetter = AccessTools.PropertyGetter(TurnStateType, "State");
@@ -23,8 +23,8 @@ internal static class BlackFlowSpireSpeedSwitchPatch
     [HarmonyPriority(Priority.Last)]
     private static void Prefix(CombatManager __instance, object __0)
     {
-        var state = BlackFlowSpireNativeTurnAccess.State(__0);
-        if (!BlackFlowSpireSpeedRuntime.IsEnabled(state) || !__instance.IsInProgress || BlackFlowSpireNativeTurnAccess.IsCanceled(__0)) return;
+        var state = NativeTurnAccess.State(__0);
+        if (!BlackFlowSpireSpeedRuntime.IsEnabled(state) || !__instance.IsInProgress || NativeTurnAccess.IsCanceled(__0)) return;
         var extra = state.CurrentSide == CombatSide.Player && __instance.PlayersTakingExtraTurn.Count > 0;
         var next = BlackFlowSpireSpeedRuntime.NextSide(state, extra);
         // Feed the chosen branch into the original method. Its turn counters,
@@ -39,7 +39,7 @@ internal static class BlackFlowSpireSpeedStartTurnPatch
 {
     private static void Prefix(object __0)
     {
-        if (!BlackFlowSpireNativeTurnAccess.IsCanceled(__0)) BlackFlowSpireSpeedRuntime.BeforeTurnStart(BlackFlowSpireNativeTurnAccess.State(__0));
+        if (!NativeTurnAccess.IsCanceled(__0)) BlackFlowSpireSpeedRuntime.BeforeTurnStart(NativeTurnAccess.State(__0));
     }
 }
 
@@ -72,7 +72,7 @@ internal static class BlackFlowSpireSpeedEnemyActionPatch
 {
     private static void Postfix(object __0, ref Task<Func<Task>?> __result)
     {
-        var state = BlackFlowSpireNativeTurnAccess.State(__0);
+        var state = NativeTurnAccess.State(__0);
         if (BlackFlowSpireSpeedRuntime.IsEnabled(state)) __result = AfterSwitch(__result, state);
     }
 

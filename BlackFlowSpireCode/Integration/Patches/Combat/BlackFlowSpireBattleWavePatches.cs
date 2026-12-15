@@ -19,7 +19,7 @@ using MegaCrit.Sts2.Core.Nodes.Rooms;
 
 namespace BlackFlowSpire.Integration.Patches.Combat;
 
-internal static class BlackFlowSpireBattleWaves
+internal static class BattleWaves
 {
     private sealed class Progress(IReadOnlyList<BlackFlowSpireBattleWave> waves)
     {
@@ -130,7 +130,7 @@ internal static class BlackFlowSpireBattleWaves
                 {
                     bool civilian = HollowPlant.IsCivilian(enemy);
                     await CreatureCmd.Escape(enemy);
-                    if (civilian) BlackFlowSpireCombatHealthRuntime.RecordCivilianEscape(combat);
+                    if (civilian) CombatHealthRuntime.RecordCivilianEscape(combat);
                 }
                 return CanSpawn() && await manager.CheckWinCondition();
             }
@@ -208,7 +208,7 @@ internal static class BlackFlowSpireWaveDeathPatch
     private static void Prefix(ICombatState? combatState, Creature creature, bool wasRemovalPrevented)
     {
         if (!wasRemovalPrevented && creature.Side == CombatSide.Enemy && combatState != null)
-            BlackFlowSpireBattleWaves.RecordEnemyDeath(combatState);
+            BattleWaves.RecordEnemyDeath(combatState);
     }
 }
 
@@ -216,7 +216,7 @@ internal static class BlackFlowSpireWaveDeathPatch
 internal static class BlackFlowSpireBattleWaveVictoryGatePatch
 {
     private static void Postfix(ICombatState combatState, ref bool __result) =>
-        __result |= BlackFlowSpireBattleWaves.HoldsVictory(combatState, __result);
+        __result |= BattleWaves.HoldsVictory(combatState, __result);
 }
 
 [HarmonyPatch]
@@ -227,9 +227,9 @@ internal static class BlackFlowSpireBattleWaveAdvancePatch
 
     private static void Postfix(CombatManager __instance, object __0, ref Task<bool> __result)
     {
-        var combat = BlackFlowSpireNativeTurnAccess.State(__0);
-        if (BlackFlowSpireBattleWaves.NeedsCheck(combat))
-            __result = BlackFlowSpireBattleWaves.AfterWinCheck(__result, __instance, combat, BlackFlowSpireNativeTurnAccess.Token(__0));
+        var combat = NativeTurnAccess.State(__0);
+        if (BattleWaves.NeedsCheck(combat))
+            __result = BattleWaves.AfterWinCheck(__result, __instance, combat, NativeTurnAccess.Token(__0));
     }
 }
 
@@ -291,7 +291,7 @@ internal static class BlackFlowSpireBattleWaveLayoutPatch
     private static void Postfix(Creature creature)
     {
         if (!creature.IsEnemy || creature.CombatState is not { } combat
-            || !BlackFlowSpireBattleWaves.NeedsLayout(combat)) return;
+            || !BattleWaves.NeedsLayout(combat)) return;
         ArrangeAfterSummon(combat);
     }
 }

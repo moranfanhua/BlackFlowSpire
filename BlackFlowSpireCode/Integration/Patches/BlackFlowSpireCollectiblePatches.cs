@@ -38,7 +38,7 @@ internal sealed class BlackFlowSpireHandSizeModifier() : HookedSingletonModel(Ho
             : currentMaxHandSize;
 }
 
-internal sealed class BlackFlowSpireCollectibleHealing : IHealHookListener
+internal sealed class CollectibleHealing : IHealHookListener
 {
     public decimal ModifyHealMultiplicative(HealContext context, decimal amount) =>
         context.CombatState != null && context.Creature.Side == CombatSide.Player
@@ -51,7 +51,7 @@ internal static class BlackFlowSpireCollectibleKnockdownStunPatch
 {
     private static void Prefix(ICombatState? combatState, Creature creature, bool wasRemovalPrevented, out bool __state) =>
         __state = creature.IsPlayer && combatState is CombatState combat
-            && BlackFlowSpireCombatHealthRuntime.TakeKnockdown(combat, creature) && !wasRemovalPrevented;
+            && CombatHealthRuntime.TakeKnockdown(combat, creature) && !wasRemovalPrevented;
 
     private static void Postfix(IRunState runState, ICombatState? combatState, bool __state, ref Task __result)
     {
@@ -95,7 +95,7 @@ internal static class BlackFlowSpireCollectibleTurnStartPatch
                 await CreatureCmd.GainBlock(ally, ally.MaxHp * lifeFraction, ValueProp.Unpowered, null);
         }
         if (unhurtBlocks.Length > 0 && combat is CombatState state)
-            await BlackFlowSpireCombatHealthRuntime.GrantUnhurtBlock(state, unhurtBlocks);
+            await CombatHealthRuntime.GrantUnhurtBlock(state, unhurtBlocks);
         if (healingFraction == 0m && flatHealing == 0) return;
         foreach (var ally in combat.Allies.ToArray())
         {
@@ -130,7 +130,7 @@ internal static class BlackFlowSpireCollectibleXCostPatch
     {
         if (__instance.CostsX)
             __result = Math.Max(0, __result - BlackFlowSpireCollectibleCardCostPatch.Discount(____card.CombatState)
-                - BlackFlowSpireTopiaCombat.SkillDiscount(____card.CombatState, ____card));
+                - TopiaCombat.SkillDiscount(____card.CombatState, ____card));
     }
 }
 
@@ -140,7 +140,7 @@ internal static class BlackFlowSpireCollectibleXValuePatch
     private static void Prefix(ICombatState combatState, CardModel card, int amount)
     {
         if (!card.EnergyCost.CostsX) return;
-        var discount = BlackFlowSpireCollectibleCardCostPatch.Discount(combatState) + BlackFlowSpireTopiaCombat.SkillDiscount(combatState, card);
+        var discount = BlackFlowSpireCollectibleCardCostPatch.Discount(combatState) + TopiaCombat.SkillDiscount(combatState, card);
         if (discount <= 0) return;
         // For free plays after the discount, the remaining energy still caps the captured X.
         var refunded = Math.Min(discount, card.Owner.PlayerCombatState?.Energy ?? 0);
@@ -198,14 +198,14 @@ internal static class BlackFlowSpireCaninePlasmaPatch
         if (buffer == 0 && attackBonus == 0m) return;
         __result = HarmonyAsyncTaskBridge.After(__result, async () =>
         {
-            if (target.IsAlive && BlackFlowSpireCombatHealthRuntime.TryGrantCanineAttack(combat, card.Owner, target, attackBonus)
+            if (target.IsAlive && CombatHealthRuntime.TryGrantCanineAttack(combat, card.Owner, target, attackBonus)
                 && buffer > 0)
                 await PowerCmd.Apply<BufferPower>(choiceContext, target, buffer, card.Owner.Creature, card);
         });
     }
 }
 
-internal static class BlackFlowSpireCollectibleCombatStart
+internal static class CollectibleCombatStart
 {
     internal static async Task Apply(RunState run, CombatState combat)
     {

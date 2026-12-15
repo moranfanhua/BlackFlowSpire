@@ -24,7 +24,7 @@ public sealed class BlackFlowSpireDebtConsoleCmd : BlackFlowSpireConsoleCmd
         int amount = 0;
         if (args.Length > 1 || args.Length == 1 && (!int.TryParse(args[0], out amount) || amount < 0))
             return new(false, $"Usage: {CmdName} {Args}");
-        var gauge = BlackFlowSpireBattleGauges.Enable(combat, BloodDebtGauge.GaugeId);
+        var gauge = BattleGaugeRuntime.Enable(combat, BloodDebtGauge.GaugeId);
         gauge.Add(amount);
         return new(true, gauge.Active ? $"Reckoning: {gauge.Remaining}" : $"Blood Debt: {gauge.Value}/{gauge.Capacity}");
     }

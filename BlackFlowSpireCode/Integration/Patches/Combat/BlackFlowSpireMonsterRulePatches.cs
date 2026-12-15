@@ -20,7 +20,7 @@ using STS2RitsuLib.Utils.HarmonyIl;
 
 namespace BlackFlowSpire.Integration.Patches.Combat;
 
-internal static class BlackFlowSpireMonsterRules
+internal static class MonsterRules
 {
     private sealed record Binding(BlackFlowSpireMonsterRule Rule, bool Initial);
     private static readonly AttachedState<MonsterModel, Binding> Bindings = new();
@@ -108,7 +108,7 @@ internal static class BlackFlowSpireMonsterRules
 [HarmonyPatch(typeof(MonsterModel), nameof(MonsterModel.SetUpForCombat))]
 internal static class BlackFlowSpireStageMonsterMovesPatch
 {
-    private static void Postfix(MonsterModel __instance) => BlackFlowSpireMonsterRules.SetUpMoves(__instance);
+    private static void Postfix(MonsterModel __instance) => MonsterRules.SetUpMoves(__instance);
 }
 
 [HarmonyPatch(typeof(Creature), nameof(Creature.AfterAddedToRoom))]
@@ -116,10 +116,10 @@ internal static class BlackFlowSpireStageStartingPowersPatch
 {
     private static void Postfix(Creature __instance, ref Task __result)
     {
-        if (BlackFlowSpireMonsterRules.Find(__instance) is { } rule
+        if (MonsterRules.Find(__instance) is { } rule
             && (rule.StartingPowers.Count != 0 || rule.RemovedStartingPowers.Count != 0
                 || rule.StartingBlock > 0m || rule.RoomEntryMoveId != null))
-            __result = HarmonyAsyncTaskBridge.After(__result, () => BlackFlowSpireMonsterRules.ApplyStartingPowers(__instance));
+            __result = HarmonyAsyncTaskBridge.After(__result, () => MonsterRules.ApplyStartingPowers(__instance));
     }
 }
 
@@ -129,7 +129,7 @@ internal static class BlackFlowSpireStageSelfPowerAmountPatch
     private static void Prefix(PowerModel power, Creature giver, Creature? target, ref decimal amount)
     {
         if (amount > 0m && ReferenceEquals(giver, target)
-            && BlackFlowSpireMonsterRules.Find(giver) is { } rule
+            && MonsterRules.Find(giver) is { } rule
             && rule.SelfPowerAmountOffsets.TryGetValue(power.Id.ToString(), out var offset))
             amount = Math.Max(0m, amount + offset);
     }
@@ -146,7 +146,7 @@ internal static class BlackFlowSpireStageInfestedSpawnPatch
     private static bool Prefix(InfestedPower __instance, Creature target, bool wasRemovalPrevented,
         float deathAnimLength, ref Task __result)
     {
-        if (BlackFlowSpireMonsterRules.Find(__instance.Owner)?.DeathSpawnCount is not { } count) return true;
+        if (MonsterRules.Find(__instance.Owner)?.DeathSpawnCount is not { } count) return true;
         __result = Spawn(__instance, target, wasRemovalPrevented, deathAnimLength, count);
         return false;
     }
