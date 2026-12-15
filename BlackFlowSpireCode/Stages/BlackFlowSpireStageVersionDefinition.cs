@@ -23,6 +23,8 @@ public abstract class BlackFlowSpireStageVersionDefinition
     // Resolve any random choices here so the actual waves travel with the node snapshot.
     public virtual IReadOnlyList<BlackFlowSpireBattleWave> BuildWaves(ulong seed) => [];
 
+    public virtual IReadOnlyList<string> Gauges => [];
+
     public virtual IReadOnlyList<BlackFlowSpireBattleDeviceSlot> BuildDevices(ulong seed) => [];
 
     public virtual void ValidateFormation(IReadOnlyList<BlackFlowSpireEnemySlot> enemies)

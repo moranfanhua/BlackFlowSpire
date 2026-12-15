@@ -39,7 +39,9 @@ internal static class BlackFlowSpireEncounterFactory
         frozen.Waves = version.BuildWaves(seed)?.ToList()
             ?? throw new InvalidDataException("Stage code returned null reinforcement waves.");
         frozen.Devices = version.BuildDevices(seed).ToList();
+        frozen.Gauges = [.. version.Gauges];
         frozen.Validate();
+        foreach (var id in frozen.Gauges) BlackFlowSpireBattleGauges.Resolve(id);
         foreach (var slot in frozen.Devices) BattleDevices.BlackFlowSpireBattleDeviceRegistry.Resolve(slot.Id);
         frozen.Waves = frozen.Waves.Select(wave => wave.Copy()).ToList();
         ValidateWaves(encounter, frozen);

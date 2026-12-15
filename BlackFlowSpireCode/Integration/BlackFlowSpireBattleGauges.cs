@@ -1,0 +1,75 @@
+using System.Runtime.CompilerServices;
+using BlackFlowSpire.BattleGauges;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Hooks;
+using STS2RitsuLib.Utils.HarmonyIl;
+
+namespace BlackFlowSpire.Integration;
+
+[HarmonyPatch]
+internal static class BlackFlowSpireBattleGauges
+{
+    private static readonly ConditionalWeakTable<ICombatState, List<BlackFlowSpireBattleGauge>> Battles = new();
+    private static readonly Dictionary<string, Type> Types = typeof(BlackFlowSpireBattleGauge).Assembly.GetTypes()
+        .Where(type => !type.IsAbstract && type.IsSubclassOf(typeof(BlackFlowSpireBattleGauge)))
+        .ToDictionary(type => Create(type).Id, StringComparer.Ordinal);
+
+    private static BlackFlowSpireBattleGauge Create(Type type) =>
+        (BlackFlowSpireBattleGauge)Activator.CreateInstance(type)!;
+
+    internal static Type Resolve(string id) => Types.TryGetValue(id, out var type) ? type
+        : throw new InvalidDataException($"Unknown battle gauge: {id}");
+
+    internal static T? Find<T>(ICombatState combat) where T : BlackFlowSpireBattleGauge =>
+        Battles.TryGetValue(combat, out var gauges) ? gauges.OfType<T>().SingleOrDefault() : null;
+
+    internal static BlackFlowSpireBattleGauge Enable(ICombatState combat, string id)
+    {
+        var gauges = Battles.GetOrCreateValue(combat);
+        if (gauges.Find(g => g.Id == id) is { } existing) return existing;
+        var gauge = Create(Resolve(id));
+        gauges.Add(gauge);
+        gauge.Attach(gauges.Count - 1);
+        return gauge;
+    }
+
+    [HarmonyPrefix, HarmonyPatch(typeof(Hook), nameof(Hook.BeforeCombatStart))]
+    private static void Start(ICombatState? combatState)
+    {
+        if (combatState == null || !BlackFlowSpireEncounterFactory.TryGet(combatState.Encounter, out var setup)) return;
+        foreach (var id in setup.Stage!.Gauges) Enable(combatState, id);
+    }
+
+    [HarmonyPrefix, HarmonyPatch(typeof(Hook), nameof(Hook.BeforeSideTurnStart))]
+    private static void Begin(ICombatState combatState, CombatSide side)
+    {
+        if (side != CombatSide.Enemy || !Battles.TryGetValue(combatState, out var gauges)) return;
+        foreach (var gauge in gauges) gauge.BeginEnemyTurn(combatState.RoundNumber);
+    }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(Hook), nameof(Hook.AfterSideTurnEnd))]
+    private static void End(ICombatState combatState, CombatSide side, ref Task __result)
+    {
+        if (side != CombatSide.Enemy || !Battles.TryGetValue(combatState, out var gauges)) return;
+        __result = HarmonyAsyncTaskBridge.After(__result, () =>
+        {
+            foreach (var gauge in gauges) gauge.EndEnemyTurn(combatState.RoundNumber);
+            return Task.CompletedTask;
+        });
+    }
+
+    [HarmonyPrefix, HarmonyPatch(typeof(Hook), nameof(Hook.AfterCombatEnd))]
+    private static void Stop(ICombatState? combatState)
+    {
+        if (combatState == null || !Battles.TryGetValue(combatState, out var gauges)) return;
+        Battles.Remove(combatState);
+        foreach (var gauge in gauges) gauge.Detach();
+    }
+
+    [HarmonyPrefix, HarmonyPatch(typeof(CombatManager), "ProcessPendingLoss")]
+    private static void Defeat(CombatManager __instance, object __0)
+    {
+        if (__instance.IsAboutToLose) Stop(BlackFlowSpireNativeTurnAccess.State(__0));
+    }
+}
