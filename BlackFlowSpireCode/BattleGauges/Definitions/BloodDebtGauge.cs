@@ -114,6 +114,7 @@ public sealed class BloodDebtGauge : BlackFlowSpireBattleGauge
     // vgctrl_sp_warning_claw.anim has zero-slope Hermite keys at frames 0, 30 and 60.
     private void AnimateClaw(float time)
     {
+        if (!GodotObject.IsInstanceValid(_bar)) return;
         bool expanding = time >= 0.5f;
         float t = Mathf.SmoothStep(0, 1, expanding ? time * 2 - 1 : 1 - time * 2);
         var center = _bar!.Size / 2 + new Vector2(9.88f - 22.547f, 2.2f);
@@ -137,6 +138,10 @@ public sealed class BloodDebtGauge : BlackFlowSpireBattleGauge
 
     internal override void Detach()
     {
+        _progress?.Kill();
+        _pulse?.Kill();
+        _strike?.Kill();
+        _progress = _pulse = _strike = null;
         if (GodotObject.IsInstanceValid(_bar))
         {
             if (_hovered) NHoverTipSet.Remove(_bar!);
