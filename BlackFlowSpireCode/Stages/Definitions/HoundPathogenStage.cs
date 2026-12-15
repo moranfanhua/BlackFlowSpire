@@ -5,7 +5,7 @@ namespace BlackFlowSpire.Stages.Definitions;
 public sealed class HoundPathogenStage : BlackFlowSpirePairedStageDefinition
 {
     public override string Id => "HOUND_PATHOGEN";
-    public override string Region => "OVERGROWTH";
+    public override string Region => "RO6_1";
     public override BlackFlowSpireStageVersionDefinition Normal { get; } = new HoundPathogenVersion(false);
     public override BlackFlowSpireStageVersionDefinition Emergency { get; } = new HoundPathogenVersion(true);
 }

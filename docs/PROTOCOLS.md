@@ -141,7 +141,11 @@
 3. `BlackFlowSpireStageRegistry` 会自动发现当前程序集内所有非抽象关卡子类并校验家族 `Id` 与版本 `Id` 唯一性，无需手动维护列表。
 4. 外部扩展或测试程序集仍可通过 `BlackFlowSpireStageCatalog.Register(...)` 在初始化阶段显式注册额外关卡。
 
+一层的 `OVERGROWTH` 和 `UNDERDOCKS` 共用 `RO6_1` 常规池。新关卡将 `Region` 设为 `RO6_1`，可继承 `BlackFlowSpireForestStageVersion` 复用自由排布、双语键名和敌人编号规则。节点生成与刷新均按该池抽取，首领仍按原生遭遇编号匹配。
+
 ### 增援波次
+
+- 定时波次可设置 `AdvanceOnClear: true`，在达到指定轮次或提前清空战场时出现。与 `AdvanceAfterFirstDeath` 不同，后者在首次死亡的下一轮提前出场，无需清场。敌情统计开场和所有预定增援，不预估战斗中动态召唤的数量。
 
 - 实托邦 `rogue_6_weather_1` 在战斗开始时按当前等级登记独立尾波，依次为 1、1、2 只猎犬 proto。原编成和脚本波次全部结束、原生胜利条件满足后，`BlackFlowSpireBattleWaves` 才放出这批猎犬。尾波使用原生地面布局，不占用上一波的固定槽位。击败猎犬后统一结算一次。
 
