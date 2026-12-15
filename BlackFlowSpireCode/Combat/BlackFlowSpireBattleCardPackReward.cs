@@ -63,7 +63,7 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
             () => BlackFlowSpireCardPackRarityScreen.Choose(Player, TextKey, Choices, available, _opened?.Index, cardStyle, canStash: true));
         if (index == StashOption)
         {
-            if (!BlackFlowSpireStashedTicketService.TryStash(run, Player, kind, roomType, _opened)) return false;
+            if (!StashedTicketService.TryStash(run, Player, kind, roomType, _opened)) return false;
             if (_opened is { } stashed)
                 foreach (var candidate in stashed.Cards) run.RemoveCard(candidate.Card);
             _opened = null;

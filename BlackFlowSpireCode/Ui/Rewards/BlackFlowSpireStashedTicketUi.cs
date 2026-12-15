@@ -45,7 +45,7 @@ internal static class BlackFlowSpireStashedTicketUi
     internal static BlackFlowSpireStashedTicketUseView? TryShow(Control owner, RunState state, Action close)
     {
         if (!TeamSync.CanTravel(state) || LocalContext.GetMe(state) is not { } player
-            || BlackFlowSpireStashedTicketService.For(state, player.NetId).Count == 0) return null;
+            || StashedTicketService.For(state, player.NetId).Count == 0) return null;
         var view = new BlackFlowSpireStashedTicketUseView(state, player, close);
         owner.AddChild(view);
         view.DefaultFocus?.GrabFocus();
@@ -144,7 +144,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
             item.QueueFree();
         }
         _items.Clear();
-        foreach (var ticket in BlackFlowSpireStashedTicketService.For(state, player.NetId))
+        foreach (var ticket in StashedTicketService.For(state, player.NetId))
         {
             var item = BlackFlowSpireStashedTicketUi.Scene<Button>("StashedTicketUseItem");
             var index = _items.Count;
@@ -236,7 +236,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
     private async Task Confirm()
     {
         if (_busy || _selected is not { } selection || !TeamSync.CanTravel(state)) return;
-        var ticket = BlackFlowSpireStashedTicketService.For(state, player.NetId).FirstOrDefault(item => item.Id == selection.Id);
+        var ticket = StashedTicketService.For(state, player.NetId).FirstOrDefault(item => item.Id == selection.Id);
         if (ticket == null)
         {
             _selected = null;
@@ -256,7 +256,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
                 var option = await BlackFlowSpireCardPackRarityScreen.Choose(player, BlackFlowSpireCardPack.TextKey(ticket.Kind),
                     BlackFlowSpireBattleCardPackReward.Choices, pool.Select(card => card.Rarity).ToHashSet(), null, pool[0], embeddedIn: this);
                 if (!IsInsideTree() || option == null
-                    || !await BlackFlowSpireStashedTicketService.OpenForPlayer(state, player, ticket.Id, option.Value)) return;
+                    || !await StashedTicketService.OpenForPlayer(state, player, ticket.Id, option.Value)) return;
                 if (await WaitForOpenedTicket(ticket.Id) is not { } opened) return;
                 ticket = _selected = opened;
             }
@@ -280,7 +280,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         var until = Time.GetTicksMsec() + 5000;
         while (IsInsideTree() && BlackFlowSpireRuntime.CanContinueRun && Time.GetTicksMsec() < until)
         {
-            var ticket = BlackFlowSpireStashedTicketService.For(state, player.NetId).FirstOrDefault(item => item.Id == id);
+            var ticket = StashedTicketService.For(state, player.NetId).FirstOrDefault(item => item.Id == id);
             if (ticket is { OpenedOption: not null, Cards.Length: > 0 }) return ticket;
             if (!TeamSync.IsGuest || !RunManager.Instance.NetService.IsConnected) break;
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -300,7 +300,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         for (var index = 0; index < ticket.Cards.Length; index++)
         {
             var cardIndex = index;
-            var card = CardModel.FromSerializable(BlackFlowSpireStashedTicketService.ReadCard(ticket.Cards[index]));
+            var card = CardModel.FromSerializable(StashedTicketService.ReadCard(ticket.Cards[index]));
             card.Owner = player;
             SaveManager.Instance.MarkCardAsSeen(card);
             var cardNode = NCard.Create(card)!;
@@ -337,11 +337,11 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         _busy = true;
         try
         {
-            if (await BlackFlowSpireStashedTicketService.RedeemForPlayer(state, player, id, index) && IsInsideTree())
+            if (await StashedTicketService.RedeemForPlayer(state, player, id, index) && IsInsideTree())
             {
                 var until = Time.GetTicksMsec() + 5000;
                 while (TeamSync.IsGuest && RunManager.Instance.NetService.IsConnected && IsInsideTree()
-                    && BlackFlowSpireStashedTicketService.For(state, player.NetId).Any(ticket => ticket.Id == id)
+                    && StashedTicketService.For(state, player.NetId).Any(ticket => ticket.Id == id)
                     && Time.GetTicksMsec() < until)
                     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                 if (IsInsideTree()) close();

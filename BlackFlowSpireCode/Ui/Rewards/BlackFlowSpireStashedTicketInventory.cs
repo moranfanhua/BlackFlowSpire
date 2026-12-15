@@ -46,7 +46,7 @@ internal sealed class BlackFlowSpireStashedTicketInventory
     internal void Refresh()
     {
         if (LocalContext.GetMe(_state) is not { } player) return;
-        var tickets = BlackFlowSpireStashedTicketService.For(_state, player.NetId);
+        var tickets = StashedTicketService.For(_state, player.NetId);
         if (_shown.SequenceEqual(tickets)) return;
         var reveal = _shown.Length == 0 && tickets.Count > 0;
         _shown = tickets.ToArray();

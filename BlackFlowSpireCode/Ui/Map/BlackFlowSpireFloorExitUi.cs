@@ -67,7 +67,7 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
     {
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         return map.GetNode(map.PositionNodeId).Content == BlackFlowSpireNodeContent.Final
-            && BlackFlowSpireStashedTicketService.HasEventTickets(state);
+            && StashedTicketService.HasEventTickets(state);
     }
 
     private void Refresh()
@@ -78,7 +78,7 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
         var key = final ? "UI.FLOOR_EXIT.FINAL" : "UI.FLOOR_EXIT.PATH";
         var background = BlackFlowSpireEventView.LoadTexture(BlackFlowSpireFloorExitRules.Background(map, node));
         _view.SetStory(background, BlackFlowSpireText.Get(key + ".title"), BlackFlowSpireText.Get(key + ".description"));
-        _hasTickets = final && BlackFlowSpireStashedTicketService.HasEventTickets(state);
+        _hasTickets = final && StashedTicketService.HasEventTickets(state);
         List<BlackFlowSpireEventOption> options =
         [
             new(BlackFlowSpireText.Get(key + ".accept"), BlackFlowSpireText.Get(key + ".accept_description"),

@@ -259,7 +259,7 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
         for (var index = 0; index < slots.Length; index++)
         {
             var position = index;
-            var card = CardModel.FromSerializable(BlackFlowSpireStashedTicketService.ReadCard(slots[index].Card));
+            var card = CardModel.FromSerializable(StashedTicketService.ReadCard(slots[index].Card));
             card.Owner = player;
             var tile = tileScene.Instantiate<Button>();
             _grid.AddChild(tile);

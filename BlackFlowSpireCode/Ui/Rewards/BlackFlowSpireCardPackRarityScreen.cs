@@ -165,7 +165,7 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
         if (_stashDialog != null) BlackFlowSpireStashedTicketUi.Fit(_stashDialog, Size);
     }
 
-    private int StashedCount => BlackFlowSpireStashedTicketService.For((RunState)player.RunState, player.NetId).Count;
+    private int StashedCount => StashedTicketService.For((RunState)player.RunState, player.NetId).Count;
 
     private void RefreshStash()
     {

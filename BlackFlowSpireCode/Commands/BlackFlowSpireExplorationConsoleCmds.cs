@@ -22,7 +22,7 @@ public sealed class BlackFlowSpireRevealConsoleCmd : BlackFlowSpireConsoleCmd
     public override string Description => "Reveal all nodes on the current forest floor.";
 
     public override CmdResult Process(Player? issuingPlayer, string[] args) => args.Length == 0
-        ? BlackFlowSpireExplorationConsole.Apply(map =>
+        ? ExplorationConsole.Apply(map =>
         {
             var count = BlackFlowSpireFog.RevealAll(map).Count;
             return ($"Revealed {count} new nodes on this floor.", count > 0);
@@ -41,7 +41,7 @@ public sealed class BlackFlowSpireFreeMoveConsoleCmd : BlackFlowSpireConsoleCmd
         var mode = args.Length == 0 ? "on" : args[0].ToLowerInvariant();
         if (args.Length > 1 || mode is not ("on" or "off")) return new(false, $"Usage: {CmdName} {Args}");
         var enabled = mode == "on";
-        return BlackFlowSpireExplorationConsole.Apply(map =>
+        return ExplorationConsole.Apply(map =>
         {
             var changed = map.IgnoreMovementRange != enabled;
             map.IgnoreMovementRange = enabled;
@@ -50,7 +50,7 @@ public sealed class BlackFlowSpireFreeMoveConsoleCmd : BlackFlowSpireConsoleCmd
     }
 }
 
-internal static class BlackFlowSpireExplorationConsole
+internal static class ExplorationConsole
 {
     internal static CmdResult Apply(Func<BlackFlowSpireMap, (string Message, bool Changed)> change) => Apply((map, _) => change(map));
 

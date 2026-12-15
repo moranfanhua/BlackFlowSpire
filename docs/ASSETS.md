@@ -185,7 +185,7 @@
 
 卡牌招募券留存取自 `rogue_6.ab` 的 `panel_stash_ticket_button`、`stash_ticket_dialog`、`panel_stashed_ticket_window`、`stashed_ticket_item`、`stashed_ticket_title_item`、`stashed_ticket_use_view`、`stashed_ticket_use_item` 和 `panel_menu`。`RoguelikeSelectCharStashTicketButton.Render` 通过 `CheckCanStashTicket` 切换可用和满额图层，`EventOnClickStash` 打开确认，`RoguelikeStashTicketDialog.EventOnConfirmClicked` 再检查容量。库存按 `RL06MenuStashedTicketObject._Render` 和 `RL06MenuStashedTicketWindow.Render` 绑定数量及券项。用券的选中、确认和取消对应 `RoguelikeStashedTicketUseState._OnItemClicked`、`_OnConfirmUseStashedTicket`、`_OnLeaveBtnClick` 和 `_OnCancelLeaveClick`。
 
-Godot 界面沿用原图、确认区、库存列表和两列用券布局，采用 `popup_stash_ticket` 的主要淡入和位移关键帧，以及 `rl6_stashed_ticket_use_view_entry_anim` 的入场时序。弹窗背景采用原贴图图层。券面复用黑流尖塔战利品页的券图，最终候选牌由尖塔卡牌组件显示。[场景](../BlackFlowSpire/Scenes/Ui/StashedTickets/) · [战斗留存入口](../BlackFlowSpireCode/Ui/Rewards/BlackFlowSpireCardPackRarityScreen.cs) · [用券界面](../BlackFlowSpireCode/Ui/Rewards/BlackFlowSpireStashedTicketUi.cs) · [用券结算](../BlackFlowSpireCode/Runtime/BlackFlowSpireStashedTicketService.cs)
+Godot 界面沿用原图、确认区、库存列表和两列用券布局，采用 `popup_stash_ticket` 的主要淡入和位移关键帧，以及 `rl6_stashed_ticket_use_view_entry_anim` 的入场时序。弹窗背景采用原贴图图层。券面复用黑流尖塔战利品页的券图，最终候选牌由尖塔卡牌组件显示。[场景](../BlackFlowSpire/Scenes/Ui/StashedTickets/) · [战斗留存入口](../BlackFlowSpireCode/Ui/Rewards/BlackFlowSpireCardPackRarityScreen.cs) · [用券界面](../BlackFlowSpireCode/Ui/Rewards/BlackFlowSpireStashedTicketUi.cs) · [用券结算](../BlackFlowSpireCode/Runtime/StashedTicketService.cs)
 
 ## 血债账款
 

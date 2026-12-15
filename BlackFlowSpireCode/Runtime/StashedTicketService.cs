@@ -22,7 +22,7 @@ using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace BlackFlowSpire.Runtime;
 
-internal static class BlackFlowSpireStashedTicketService
+internal static class StashedTicketService
 {
     internal static IReadOnlyList<BlackFlowSpireStashedTicket> For(RunState state, ulong player) =>
         BlackFlowSpireGenerationService.TeamData(state).StashedTickets.GetValueOrDefault(player)?.Tickets ?? [];

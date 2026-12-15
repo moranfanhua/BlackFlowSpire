@@ -106,7 +106,7 @@ internal static class BlackFlowSpireNewRunPatch
     {
         if (!BlackFlowSpireRuntime.PendingNewRun) return;
         BlackFlowSpireRuntime.PendingNewRun = false;
-        BlackFlowSpireCampaignService.ConfigureNewRun(state);
+        CampaignService.ConfigureNewRun(state);
         BlackFlowSpireGenerationService.Enable(state);
         state.ExtraFields.StartedWithNeow = false;
         Entry.Logger.Info("[BlackFlowSpire] Starting BlackFlowSpire run from the Play mode screen.");

@@ -97,7 +97,7 @@ internal static partial class TeamSync
         RitsuLibFramework.SubscribeLifecycle<RunSavedDataPreparingEvent>(e =>
         {
             if (e.IsMultiplayer && BlackFlowSpireGenerationService.IsEnabled(e.RunState))
-                BlackFlowSpireCampaignService.ConfigureNewRun(e.RunState);
+                CampaignService.ConfigureNewRun(e.RunState);
         }, replayCurrentState: false);
     }
 
@@ -385,10 +385,10 @@ internal static partial class TeamSync
                     success = await ClaimTicket(state, command);
                     break;
                 case TeamAction.OpenStashedTicket:
-                    success = BlackFlowSpireStashedTicketService.Open(state, command.Actor, command.Ticket, command.Argument);
+                    success = StashedTicketService.Open(state, command.Actor, command.Ticket, command.Argument);
                     break;
                 case TeamAction.RedeemStashedTicket:
-                    success = await BlackFlowSpireStashedTicketService.Redeem(state, command.Actor, command.Ticket, command.Argument);
+                    success = await StashedTicketService.Redeem(state, command.Actor, command.Ticket, command.Argument);
                     break;
                 default:
                     session.ExecutingUtility = true;

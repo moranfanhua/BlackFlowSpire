@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace BlackFlowSpire.Runtime;
 
-internal static class BlackFlowSpireCampaignService
+internal static class CampaignService
 {
     public static void ConfigureNewRun(RunState state)
     {

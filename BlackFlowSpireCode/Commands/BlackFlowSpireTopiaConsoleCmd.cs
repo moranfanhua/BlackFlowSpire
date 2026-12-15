@@ -24,15 +24,15 @@ public sealed class BlackFlowSpireTopiaConsoleCmd : BlackFlowSpireConsoleCmd
         {
             return args switch
             {
-                [] => BlackFlowSpireExplorationConsole.Apply((map, progress) => (Describe(map, progress), false)),
+                [] => ExplorationConsole.Apply((map, progress) => (Describe(map, progress), false)),
                 ["set", var main] => SetTopia(main, null),
                 ["set", var main, var sub] => SetTopia(main, sub),
-                ["clear"] => BlackFlowSpireExplorationConsole.Apply((map, progress) =>
+                ["clear"] => ExplorationConsole.Apply((map, progress) =>
                 {
                     var changed = BlackFlowSpireTopiaRules.ClearTopia(map, progress);
                     return (Describe(map, progress), changed);
                 }),
-                ["utopia", var id] => BlackFlowSpireExplorationConsole.Apply((map, progress) =>
+                ["utopia", var id] => ExplorationConsole.Apply((map, progress) =>
                 {
                     var changed = BlackFlowSpireTopiaRules.SetUtopia(map, id == "none" ? null : id);
                     if (changed && BlackFlowSpireTopiaRules.ForcesResidentStronghold(map))
@@ -52,7 +52,7 @@ public sealed class BlackFlowSpireTopiaConsoleCmd : BlackFlowSpireConsoleCmd
         }
     }
 
-    private static CmdResult SetTopia(string main, string? sub) => BlackFlowSpireExplorationConsole.Apply((map, progress) =>
+    private static CmdResult SetTopia(string main, string? sub) => ExplorationConsole.Apply((map, progress) =>
     {
         BlackFlowSpireTopiaRules.ApplyTopia(map, main, sub);
         return (Describe(map, progress), true);

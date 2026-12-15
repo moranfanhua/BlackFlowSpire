@@ -75,7 +75,7 @@ internal partial class BlackFlowSpireRestScreen(RunState state, NMapScreen scree
         FitViewport();
         var busy = _submitting || BlackFlowSpireRuntime.IsTraveling || _ticketUse != null;
         _view.SetBusy(busy);
-        if (!busy && (_result != CurrentResult || _hasTickets != BlackFlowSpireStashedTicketService.HasEventTickets(state))) Refresh();
+        if (!busy && (_result != CurrentResult || _hasTickets != StashedTicketService.HasEventTickets(state))) Refresh();
         if (!_focused && DefaultFocusedControl is Button { Disabled: false } button)
         {
             _focused = true;
@@ -96,7 +96,7 @@ internal partial class BlackFlowSpireRestScreen(RunState state, NMapScreen scree
 
     private void Refresh()
     {
-        _hasTickets = BlackFlowSpireStashedTicketService.HasEventTickets(state);
+        _hasTickets = StashedTicketService.HasEventTickets(state);
         var result = CurrentResult;
         var description = result is { } chosen ? ChoiceKey(chosen) + ".result" : Key + "description";
         _view.SetStory(BlackFlowSpireEventView.LoadTexture("pic_rogue_6_33"),
