@@ -2,9 +2,9 @@ using Godot;
 
 namespace BlackFlowSpire.Ui.Common;
 
-internal static class BlackFlowSpireTheme
+internal static class UiTheme
 {
-    public static Font Font => BlackFlowSpireFonts.Body;
+    public static Font Font => UiFonts.Body;
 
     public static StyleBoxFlat Box(Color background, Color border, int width = 2) => new()
     {

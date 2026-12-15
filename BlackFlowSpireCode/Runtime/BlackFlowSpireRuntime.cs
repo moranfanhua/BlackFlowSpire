@@ -191,8 +191,8 @@ public static partial class BlackFlowSpireRuntime
         SetMapFlag(screen, "IsOpen", false);
         screen.Hide();
         screen.ProcessMode = Node.ProcessModeEnum.Disabled;
-        BlackFlowSpireHuntUi.DismissNotice(screen);
-        BlackFlowSpirePassageUi.DismissNotice(screen);
+        HuntUi.DismissNotice(screen);
+        PassageUi.DismissNotice(screen);
         BlackFlowSpireRestUi.Dismiss(screen);
         BlackFlowSpireSacrificeUi.Dismiss(screen);
         BlackFlowSpireWishUi.Dismiss(screen);
@@ -202,7 +202,7 @@ public static partial class BlackFlowSpireRuntime
         BlackFlowSpirePortalUi.Dismiss(screen);
         BlackFlowSpirePortalUi.DismissStepZero(screen);
         BlackFlowSpireMovementModeScreen.Dismiss(screen);
-        BlackFlowSpirePartsUi.DismissBox();
+        PartsUi.DismissBox();
         if (RunManager.Instance.IsSingleplayerOrFakeMultiplayer) CombatManager.Instance.Unpause();
         ActiveScreenContext.Instance.Update();
         screen.EmitSignal(NMapScreen.SignalName.Closed);

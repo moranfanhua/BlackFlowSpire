@@ -41,7 +41,7 @@ internal partial class BlackFlowSpireRestScreen(RunState state, NMapScreen scree
     IReadOnlyList<BlackFlowSpireRestChoice> choices) : Control, IScreenContext
 {
     private const string Key = "UI.REST.";
-    private BlackFlowSpireEventView _view = null!;
+    private EventView _view = null!;
     private BlackFlowSpireRestChoice? _result;
     private BlackFlowSpireStashedTicketUseView? _ticketUse;
     private bool _hasTickets;
@@ -58,9 +58,9 @@ internal partial class BlackFlowSpireRestScreen(RunState state, NMapScreen scree
         SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft);
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
-        _view = new BlackFlowSpireEventView(this, Choose, () => Submit(null));
+        _view = new EventView(this, Choose, () => Submit(null));
         if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
-        BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
+        ModLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
 
@@ -99,7 +99,7 @@ internal partial class BlackFlowSpireRestScreen(RunState state, NMapScreen scree
         _hasTickets = StashedTicketService.HasEventTickets(state);
         var result = CurrentResult;
         var description = result is { } chosen ? ChoiceKey(chosen) + ".result" : Key + "description";
-        _view.SetStory(BlackFlowSpireEventView.LoadTexture("pic_rogue_6_33"),
+        _view.SetStory(EventView.LoadTexture("pic_rogue_6_33"),
             BlackFlowSpireText.Get(Key + "title"), BlackFlowSpireText.Get(description));
         if (result.HasValue)
         {
@@ -111,12 +111,12 @@ internal partial class BlackFlowSpireRestScreen(RunState state, NMapScreen scree
             var options = choices.Select(choice =>
             {
                 var key = ChoiceKey(choice);
-                return new BlackFlowSpireEventOption(BlackFlowSpireText.Get(key + ".title"),
-                    BlackFlowSpireText.Get(key + ".description"), BlackFlowSpireEventView.LoadTexture(Icon(choice)));
+                return new EventOption(BlackFlowSpireText.Get(key + ".title"),
+                    BlackFlowSpireText.Get(key + ".description"), EventView.LoadTexture(Icon(choice)));
             }).ToList();
             if (_hasTickets)
                 options.Add(new(BlackFlowSpireText.Get(Key + "7.title"), BlackFlowSpireText.Get(Key + "7.description"),
-                    BlackFlowSpireEventView.LoadTexture("stashed_recruit")));
+                    EventView.LoadTexture("stashed_recruit")));
             _view.SetOptions(options);
         }
         _result = result;
@@ -130,7 +130,7 @@ internal partial class BlackFlowSpireRestScreen(RunState state, NMapScreen scree
             return;
         }
         if (index != choices.Count || !_hasTickets || _ticketUse != null) return;
-        _ticketUse = BlackFlowSpireStashedTicketUi.TryShow(this, state, CloseTicketUse);
+        _ticketUse = StashedTicketUi.TryShow(this, state, CloseTicketUse);
         if (_ticketUse == null) return;
         _view.Visible = false;
         _view.SetBusy(true);

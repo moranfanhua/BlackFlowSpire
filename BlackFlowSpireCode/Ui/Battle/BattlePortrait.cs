@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Models.Characters;
 
 namespace BlackFlowSpire.Ui.Battle;
 
-internal static class BlackFlowSpireBattlePortrait
+internal static class BattlePortrait
 {
     private const float PortraitHeight = 655;
     private static readonly Vector2 PortraitAnchor = new(300, 788);

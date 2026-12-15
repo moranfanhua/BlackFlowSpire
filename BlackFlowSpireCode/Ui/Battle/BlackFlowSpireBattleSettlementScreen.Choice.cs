@@ -3,7 +3,7 @@ using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Ui.Map;
 using Godot;
 using MegaCrit.Sts2.Core.Nodes.Rewards;
-using static BlackFlowSpire.Ui.Battle.BlackFlowSpireBattleSettlementArt;
+using static BlackFlowSpire.Ui.Battle.BattleSettlementArt;
 
 namespace BlackFlowSpire.Ui.Battle;
 
@@ -53,11 +53,11 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen
 
     private static void AddChoicePart(Control card, BlackFlowSpirePartReward part)
     {
-        Texture2D ShopImage(string name) => BlackFlowSpireMapAssets.Texture($"res://BlackFlowSpire/Images/Shop/{name}.png");
+        Texture2D ShopImage(string name) => MapAssets.Texture($"res://BlackFlowSpire/Images/Shop/{name}.png");
         var icon = new Control { Position = new(132.5f, 134), Scale = Vector2.One * (1.4f * 0.8f), MouseFilter = MouseFilterEnum.Ignore };
         card.AddChild(icon);
         AddImage(icon, ShopImage($"part-{part.Category}-ring"), -124.4f, -124.4f, 248.8f, 248.8f, true);
-        AddImage(icon, BlackFlowSpireMapAssets.Texture(part.ArtPath), -60.7f, -60.7f, 121.4f, 121.4f, true);
+        AddImage(icon, MapAssets.Texture(part.ArtPath), -60.7f, -60.7f, 121.4f, 121.4f, true);
         Vector2[] stars = [new(41.16f, 70.56f), new(55.58f, 59.64f), new(61.6f, 37.66f), new(59.36f, 13.72f), new(56.7f, -11.48f)];
         for (var index = 0; index < Math.Min(stars.Length, part.InitialUses); index++)
             AddImage(icon, ShopImage("part-use"), stars[index].X + 0.1f, -stars[index].Y - 19.7f, 28, 30.8f);

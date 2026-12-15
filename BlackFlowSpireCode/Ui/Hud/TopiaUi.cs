@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace BlackFlowSpire.Ui.Hud;
 
-internal static class BlackFlowSpireTopiaUi
+internal static class TopiaUi
 {
     private const string IconDirectory = "res://BlackFlowSpire/Images/Map/Topia/Icons/";
     private const string AreaTileDirectory = "res://BlackFlowSpire/Images/Map/Topia/AreaTiles/";
@@ -222,7 +222,7 @@ internal static class BlackFlowSpireTopiaUi
                 ? BlackFlowSpireText.Get("TOPIA.UI.transition_practopia", ("MainName", BlackFlowSpireText.Get(main.NameKey)))
                 : BlackFlowSpireText.Get("TOPIA.UI.transition_practopia_with_sub",
                     ("MainName", BlackFlowSpireText.Get(main.NameKey)), ("SubName", BlackFlowSpireText.Get(sub.NameKey)));
-            BlackFlowSpireUiSound.Play(frame, "g_ui_weather_rl6");
+            UiSound.Play(frame, "g_ui_weather_rl6");
             return transition.Call(main.IsPositive ? "play_good" : "play_bad",
                 LoadIcon(main.IconBigId) ?? (Variant)default,
                 LoadIcon(sub?.IconId) ?? (Variant)default,
@@ -234,7 +234,7 @@ internal static class BlackFlowSpireTopiaUi
         {
             var transition = ResourceLoader.Load<PackedScene>(TransitionScenePath).Instantiate<Control>();
             frame.AddChild(transition);
-            BlackFlowSpireUiSound.Play(frame, "g_ui_weather_rl6");
+            UiSound.Play(frame, "g_ui_weather_rl6");
             return transition.Call("play_treehole",
                 LoadIcon(utopia.IconId) ?? (Variant)default,
                 BlackFlowSpireText.Get("TOPIA.UI.transition_utopia", ("OuterName", BlackFlowSpireText.Get(utopia.OuterNameKey)))).As<Tween>();

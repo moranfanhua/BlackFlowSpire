@@ -18,7 +18,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class UrbanWindrunner : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1348_rllamb";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.URBAN_WINDRUNNER.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.URBAN_WINDRUNNER.name");
     public override int MinInitialHp => 22;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

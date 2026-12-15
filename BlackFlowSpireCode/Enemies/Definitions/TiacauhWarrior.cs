@@ -15,7 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class TiacauhWarrior : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1093_ccsbr";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.TIACAUH_WARRIOR.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.TIACAUH_WARRIOR.name");
     public override int MinInitialHp => 34;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

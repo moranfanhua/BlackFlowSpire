@@ -54,7 +54,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
         _view.GetNode<Button>("Canvas/Entry/Confirm").Pressed += () => TaskHelper.RunSafely(Confirm());
         _view.GetNode<Button>("Canvas/Playback/Skip").Pressed += ShowHarvest;
         _view.GetNode<Button>("Canvas/Playback/Results/Confirm").Pressed += () => TaskHelper.RunSafely(Acknowledge());
-        BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
+        ModLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
         if (SecretShop.GetStock(state).PendingHarvest.Count > 0) ShowHarvest();
     }
@@ -62,7 +62,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
     private void Refresh()
     {
         if (_closing || !IsInsideTree()) return;
-        BlackFlowSpireLocalization.BindStaticText(_view);
+        ModLocalization.BindStaticText(_view);
         _view.GetNode<Label>("Canvas/Entry/Counter/Number").Text = _quantity.ToString();
         _view.GetNode<Label>("Canvas/Entry/Stock").Text = BlackFlowSpireText.Get("UI.SECRET_SHOP.stock", ("Count", SeedCount));
         foreach (var child in _view.GetNode<Control>("Canvas/Entry/Counter").GetChildren().OfType<Button>())
@@ -92,7 +92,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
             _view.GetNode<Control>("Canvas/Playback/Growth").Call("sample", 0.0);
             _view.GetNode<Control>("Canvas/Playback/Growth").Call("start_particles");
             _started = Time.GetTicksMsec();
-            BlackFlowSpireUiSound.Play(this, "cultivation");
+            UiSound.Play(this, "cultivation");
         }
         catch (Exception error)
         {
@@ -136,7 +136,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
         var scroll = results.GetNode<ScrollContainer>("Scroll");
         var confirm = results.GetNode<Control>("Confirm/Icon");
         var origin = scroll.Position;
-        var clip = BlackFlowSpirePresentationClip.Load("shop", "plant_tree_result");
+        var clip = PresentationClip.Load("shop", "plant_tree_result");
         growth.Show();
         results.Modulate = new(1, 1, 1, 0);
         var fade = CreateTween().SetIgnoreTimeScale().SetParallel();
@@ -155,7 +155,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
     {
         var cards = _view.GetNode<HBoxContainer>("Canvas/Playback/Results/Scroll/Center/Cards");
         foreach (var child in cards.GetChildren()) { cards.RemoveChild(child); child.QueueFree(); }
-        var held = BlackFlowSpireShopSaleItem.Get(state).ToDictionary(part => part.Id);
+        var held = ShopSaleItem.Get(state).ToDictionary(part => part.Id);
         var scene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireHarvestCard.tscn");
         foreach (var id in SecretShop.GetStock(state).PendingHarvest)
         {

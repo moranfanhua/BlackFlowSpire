@@ -17,8 +17,8 @@ public sealed class FlightPower : ModPowerTemplate
     public override PowerStackType StackType => PowerStackType.Single;
     public override string CustomIconPath => "res://BlackFlowSpire/Images/Collectibles/rogue_6_relic_fight_18.png";
     public override string CustomBigIconPath => CustomIconPath;
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.FLIGHT.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.FLIGHT.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.FLIGHT.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.FLIGHT.description");
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) =>

@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Saves;
 
 namespace BlackFlowSpire.Audio;
 
-internal static class BlackFlowSpireUiSound
+internal static class UiSound
 {
     internal static AudioStreamPlayer? Play(Node owner, string sound, float pitch = 1f)
     {

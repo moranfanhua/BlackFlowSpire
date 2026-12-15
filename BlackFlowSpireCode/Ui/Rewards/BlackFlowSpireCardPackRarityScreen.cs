@@ -19,7 +19,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.CardSelection;
 using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Runs;
-using static BlackFlowSpire.Ui.Battle.BlackFlowSpireBattleSettlementArt;
+using static BlackFlowSpire.Ui.Battle.BattleSettlementArt;
 
 namespace BlackFlowSpire.Ui.Rewards;
 
@@ -128,7 +128,7 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
         _back.AnimateIn();
         if (canStash)
         {
-            _stash = BlackFlowSpireStashedTicketUi.Scene<Button>("StashTicketButton");
+            _stash = StashedTicketUi.Scene<Button>("StashTicketButton");
             _stash.Position = new(DesignSize.X - 281, DesignSize.Y - 109);
             _canvas.AddChild(_stash);
             _stash.Pressed += OpenStashDialog;
@@ -136,7 +136,7 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
             sheen.MouseFilter = MouseFilterEnum.Ignore;
             sheen.Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
             _stash.AddChild(sheen);
-            var loop = BlackFlowSpirePresentationClip.Load("stashed-ticket", "loop_ticket");
+            var loop = PresentationClip.Load("stashed-ticket", "loop_ticket");
             loop.Play(_stash, time =>
             {
                 sheen.Modulate = new(1, 1, 1, loop.Sample("fx", "m_Color.a", time));
@@ -152,7 +152,7 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
             BindStashDialog();
         }
         RefreshText();
-        BlackFlowSpireLocalization.RefreshWithLocale(this, RefreshText);
+        ModLocalization.RefreshWithLocale(this, RefreshText);
     }
 
     private void Layout()
@@ -162,7 +162,7 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
         _canvas.Position = (Size - DesignSize * factor) / 2;
         _hopeBar.Scale = Vector2.One * factor;
         _hopeBar.Position = new(Size.X - (_hopeBar.Size.X + 28) * factor, 114 * factor);
-        if (_stashDialog != null) BlackFlowSpireStashedTicketUi.Fit(_stashDialog, Size);
+        if (_stashDialog != null) StashedTicketUi.Fit(_stashDialog, Size);
     }
 
     private int StashedCount => StashedTicketService.For((RunState)player.RunState, player.NetId).Count;
@@ -172,14 +172,14 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
         if (_stash == null) return;
         var count = StashedCount;
         var full = count >= BlackFlowSpireStashedTickets.Capacity;
-        var title = BlackFlowSpireStashedTicketUi.Text("stash");
+        var title = StashedTicketUi.Text("stash");
         _stash.Disabled = full;
         _stash.GetNode<Control>("Available").Visible = !full;
         _stash.GetNode<Control>("Full").Visible = full;
         _stash.GetNode<Label>("Title").Text = title;
-        _stash.GetNode<Label>("Count").Text = full ? BlackFlowSpireStashedTicketUi.Text("full") : BlackFlowSpireStashedTicketUi.Count(count);
-        _stash.TooltipText = full ? BlackFlowSpireStashedTicketUi.Text("full") : title;
-        BlackFlowSpireStashedTicketUi.Configure(_stash, title);
+        _stash.GetNode<Label>("Count").Text = full ? StashedTicketUi.Text("full") : StashedTicketUi.Count(count);
+        _stash.TooltipText = full ? StashedTicketUi.Text("full") : title;
+        StashedTicketUi.Configure(_stash, title);
         if (!full) _stash.FocusNeighborLeft = _back.GetPath();
         _back.FocusNeighborRight = full ? _back.GetPath() : _stash.GetPath();
     }
@@ -187,13 +187,13 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
     private void OpenStashDialog()
     {
         if (_stashDialog != null || StashedCount >= BlackFlowSpireStashedTickets.Capacity) return;
-        var dialog = BlackFlowSpireStashedTicketUi.Scene<Control>("StashTicketDialog");
+        var dialog = StashedTicketUi.Scene<Control>("StashTicketDialog");
         _stashDialog = dialog;
         AddChild(dialog);
         _canvas.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Disabled;
         _canvas.MouseBehaviorRecursive = MouseBehaviorRecursiveEnum.Disabled;
         _back.Disable();
-        BlackFlowSpireStashedTicketUi.Fit(dialog, Size);
+        StashedTicketUi.Fit(dialog, Size);
         var cancel = dialog.GetNode<Button>("Cancel");
         var confirm = dialog.GetNode<Button>("Confirm");
         cancel.Pressed += CloseStashDialog;
@@ -236,7 +236,7 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
         Fade("Bird2", 0.6333, 1.3);
         Fade("Bird3", 0.3333, 1);
         Fade("Bird4", 0.8, 1.4667);
-        var clip = BlackFlowSpirePresentationClip.Load("stashed-ticket", "popup_stash_ticket");
+        var clip = PresentationClip.Load("stashed-ticket", "popup_stash_ticket");
         var figureNumbers = new[] { 1, 2, 3, 4, 5, 6 };
         var birdNumbers = new[] { 1, 2, 3, 4 };
         clip.Play(dialog, time =>
@@ -267,18 +267,18 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
     private void BindStashDialog()
     {
         if (_stashDialog is not { } dialog) return;
-        dialog.GetNode<Label>("Title").Text = BlackFlowSpireStashedTicketUi.Text("confirm_title");
-        dialog.GetNode<Label>("Tip").Text = BlackFlowSpireStashedTicketUi.Text("confirm_tip");
+        dialog.GetNode<Label>("Title").Text = StashedTicketUi.Text("confirm_title");
+        dialog.GetNode<Label>("Tip").Text = StashedTicketUi.Text("confirm_tip");
         dialog.GetNode<Label>("TicketTitle").Text = BlackFlowSpireText.Get(packKey + ".title");
         dialog.GetNode<Label>("TicketDescription").Text = BlackFlowSpireText.Get(packKey + ".description");
-        dialog.GetNode<Label>("Count").Text = BlackFlowSpireStashedTicketUi.Text("count_after",
-            ("Count", BlackFlowSpireStashedTicketUi.Count(StashedCount + 1)));
+        dialog.GetNode<Label>("Count").Text = StashedTicketUi.Text("count_after",
+            ("Count", StashedTicketUi.Count(StashedCount + 1)));
         foreach (var (path, key) in new[] { ("Cancel", "cancel"), ("Confirm", "stash") })
         {
             var button = dialog.GetNode<Button>(path);
-            var text = BlackFlowSpireStashedTicketUi.Text(key);
+            var text = StashedTicketUi.Text(key);
             button.GetNode<Label>("Text").Text = text;
-            BlackFlowSpireStashedTicketUi.Configure(button, text);
+            StashedTicketUi.Configure(button, text);
         }
     }
 
@@ -307,8 +307,8 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
             Name = $"Rarity{index}", Position = new(center - CardWidth / 2, 316), Size = new(CardWidth, CardHeight),
             PivotOffset = new(CardWidth / 2, CardHeight / 2)
         };
-        BlackFlowSpireMapAssets.ClearButtonStyle(button);
-        button.AddThemeStyleboxOverride("focus", BlackFlowSpireTheme.Box(Colors.Transparent, accent.Lightened(0.2f), 3));
+        MapAssets.ClearButtonStyle(button);
+        button.AddThemeStyleboxOverride("focus", UiTheme.Box(Colors.Transparent, accent.Lightened(0.2f), 3));
         _canvas.AddChild(button);
 
         void AddFrame(Texture2D texture, float x, float y, float width, float height)
@@ -339,7 +339,7 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
         var badgeX = (CardWidth - badgeWidth) / 2;
         Rect(button, new Color("242424"), badgeX, badgeY, badgeWidth, 30);
         Rect(button, new Color("7c4b00"), badgeX, badgeY, iconWidth, 30);
-        AddImage(button, BlackFlowSpireMapAssets.Texture(HopeIconPath), badgeX + 5, badgeY + 2, 28, 26, true);
+        AddImage(button, MapAssets.Texture(HopeIconPath), badgeX + 5, badgeY + 2, 28, 26, true);
         var cost = Label(button, "", badgeX + iconWidth, badgeY, badgeWidth - iconWidth, 30, 23, Colors.White, HorizontalAlignment.Center);
 
         void Highlight(bool enabled)

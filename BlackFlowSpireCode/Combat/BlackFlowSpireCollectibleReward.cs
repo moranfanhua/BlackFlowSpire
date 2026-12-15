@@ -24,10 +24,10 @@ internal sealed class BlackFlowSpireCollectibleReward(Player player, BlackFlowSp
     internal string EffectText => item.Description;
     public override RewardType ModRewardType => _definition.RewardType;
     public override int RewardsSetIndex => 3;
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString(item.TextKey + ".name");
+    public override LocString Description => ModLocalization.CreateLocString(item.TextKey + ".name");
     protected override string RewardIconPath => item.IconPath;
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [new HoverTip(Description, BlackFlowSpireLocalization.CreateLocString(item.TextKey + ".desc"))];
+        [new HoverTip(Description, ModLocalization.CreateLocString(item.TextKey + ".desc"))];
 
     internal static void Register() => _definition = ModRewardRegistry.Register(Entry.ModId + ":Collectible",
         (_, owner, json) => new BlackFlowSpireCollectibleReward(owner,

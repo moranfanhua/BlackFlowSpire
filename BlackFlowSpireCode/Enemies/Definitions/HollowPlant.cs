@@ -45,7 +45,7 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
     internal override string PrefabKey => ActiveDisguise?.PrefabKey ?? BodyKey;
     private const string BodyKey = "enemy_2133_shdopl";
     public override LocString Title => ActiveDisguise?.Title
-        ?? BlackFlowSpireLocalization.CreateLocString("ENEMIES.HOLLOW_PLANT.name");
+        ?? ModLocalization.CreateLocString("ENEMIES.HOLLOW_PLANT.name");
     public override int MinInitialHp => 32;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

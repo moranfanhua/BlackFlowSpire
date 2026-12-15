@@ -17,7 +17,7 @@ using MegaCrit.Sts2.Core.Rooms;
 
 namespace BlackFlowSpire.Ui.Parts;
 
-internal static class BlackFlowSpirePartsUi
+internal static class PartsUi
 {
     public static void OpenBox(RunState state, bool inspection = false)
     {
@@ -58,7 +58,7 @@ internal static class BlackFlowSpirePartsUi
     {
         if (BlackFlowSpireRuntime.IsTraveling || !TeamSync.CanOperate || NModalContainer.Instance?.OpenModal != null) return;
         if (ReferenceEquals(BlackFlowSpireRuntime.State, state) && MegaCrit.Sts2.Core.Nodes.Rooms.NMerchantRoom.Instance is { } room)
-            BlackFlowSpireShopUi.Find(room)?.SetSelling(true);
+            ShopUi.Find(room)?.SetSelling(true);
     }
     public static string Title(BlackFlowSpireProcessedPartKind kind) => BlackFlowSpireText.Get(BlackFlowSpireText.PartKey(BlackFlowSpireShopParts.IconId(kind)) + ".name");
     public static string Description(BlackFlowSpireProcessedPartKind kind)
@@ -75,7 +75,7 @@ internal static class BlackFlowSpirePartsUi
         var widget = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireActionPoints.tscn").Instantiate<Control>();
         widget.Name = "MovementMode";
         root.AddChild(widget);
-        BlackFlowSpireLocalization.BindStaticText(widget);
+        ModLocalization.BindStaticText(widget);
         widget.GetNode<Label>("%ActionPointsValue").Text = BlackFlowSpireGenerationService.GetProgress(state).ActionPointsRemaining.ToString();
         if (engine.LoadedPart is { } loaded)
         {
@@ -88,7 +88,7 @@ internal static class BlackFlowSpirePartsUi
         root.Call("bind_movement_layout", widget);
         if (!canOpen) return;
         var open = new Button { MouseDefaultCursorShape = Control.CursorShape.PointingHand };
-        BlackFlowSpireMapAssets.ClearButtonStyle(open);
+        MapAssets.ClearButtonStyle(open);
         widget.AddChild(open);
         open.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         open.TooltipText = BlackFlowSpireText.Get("UI.MOVEMENT.title");

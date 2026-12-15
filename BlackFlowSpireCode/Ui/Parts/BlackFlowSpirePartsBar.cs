@@ -21,9 +21,9 @@ namespace BlackFlowSpire.Ui.Parts;
 internal partial class BlackFlowSpirePartsBar(NGlobalUi globalUi, RunState state) : Control
 {
     private Control _view = null!;
-    private BlackFlowSpireCollectibleBar _collectibles = null!;
-    private BlackFlowSpireStashedTicketInventory _stashedTickets = null!;
-    private BlackFlowSpireEmployInventory _employCards = null!;
+    private CollectibleBar _collectibles = null!;
+    private StashedTicketInventory _stashedTickets = null!;
+    private EmployInventory _employCards = null!;
     private (long Value, int Count, int Capacity)? _shown;
     private double _refreshIn;
 
@@ -43,11 +43,11 @@ internal partial class BlackFlowSpirePartsBar(NGlobalUi globalUi, RunState state
         MouseFilter = MouseFilterEnum.Ignore;
         _view = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Ui/BlackFlowSpirePartsBar.tscn").Instantiate<Control>();
         AddChild(_view);
-        _collectibles = new BlackFlowSpireCollectibleBar(_view, ToggleCollectibles,
+        _collectibles = new CollectibleBar(_view, ToggleCollectibles,
             item => BlackFlowSpireCollectibleScreen.OpenOwnedDetail(state, item));
-        _stashedTickets = new BlackFlowSpireStashedTicketInventory(_view.GetNode<Control>("Canvas"), state,
+        _stashedTickets = new StashedTicketInventory(_view.GetNode<Control>("Canvas"), state,
             () => _collectibles.Close(immediate: true));
-        _employCards = new BlackFlowSpireEmployInventory(_view.GetNode<Control>("Canvas"), state,
+        _employCards = new EmployInventory(_view.GetNode<Control>("Canvas"), state,
             () =>
             {
                 _stashedTickets.Close();
@@ -57,12 +57,12 @@ internal partial class BlackFlowSpirePartsBar(NGlobalUi globalUi, RunState state
         {
             _stashedTickets.Close();
             _collectibles.Close(immediate: true);
-            BlackFlowSpirePartsUi.OpenBox(state);
+            PartsUi.OpenBox(state);
         };
-        BlackFlowSpireLocalization.BindStaticText(_view);
-        BlackFlowSpireLocalization.RefreshWithLocale(this, () =>
+        ModLocalization.BindStaticText(_view);
+        ModLocalization.RefreshWithLocale(this, () =>
         {
-            BlackFlowSpireLocalization.BindStaticText(_view);
+            ModLocalization.BindStaticText(_view);
             _collectibles.RefreshText();
             _stashedTickets.RefreshText();
             _employCards.RefreshText();

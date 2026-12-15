@@ -24,7 +24,7 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
 {
     private Control _view = null!;
     private readonly Dictionary<int, Button> _cards = [];
-    private BlackFlowSpireShopSaleItem[] _parts = [];
+    private ShopSaleItem[] _parts = [];
     private int? _selected;
     private bool _sortValue;
     private bool _descending;
@@ -38,7 +38,7 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
         ? Detail.GetNode<Button>("Panel/Back") : _cards.Values.FirstOrDefault() ?? Collapse;
     private Control Detail => _view.GetNode<Control>("Detail");
     private Button Collapse => _view.GetNode<Button>("Footer/Canvas/PartsBox");
-    private BlackFlowSpireShopSaleItem? Selected => _parts.FirstOrDefault(part => part.Id == _selected);
+    private ShopSaleItem? Selected => _parts.FirstOrDefault(part => part.Id == _selected);
 
     public override void _Ready()
     {
@@ -84,7 +84,7 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
         };
         Detail.GetNode<Button>("Panel/Actions/Use").Pressed += () =>
             TaskHelper.RunSafely(Apply(BlackFlowSpirePartService.UseRandomPart, closeBefore: true));
-        BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
+        ModLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
 
@@ -109,10 +109,10 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
     private void Refresh()
     {
         if (_closed || !IsInsideTree()) return;
-        BlackFlowSpireLocalization.BindStaticText(_view);
+        ModLocalization.BindStaticText(_view);
         var inventory = BlackFlowSpireGenerationService.GetEngine(state);
-        var items = BlackFlowSpireShopSaleItem.Get(state);
-        static int Category(BlackFlowSpireShopSaleItem part) => part.Category switch { "processed" => 0, "natural" => 1, _ => 2 };
+        var items = ShopSaleItem.Get(state);
+        static int Category(ShopSaleItem part) => part.Category switch { "processed" => 0, "natural" => 1, _ => 2 };
         _parts = (_sortValue ? (_descending ? items.OrderByDescending(part => part.Appraisal) : items.OrderBy(part => part.Appraisal))
             : (_descending ? items.OrderByDescending(Category) : items.OrderBy(Category))).ThenBy(part => part.Id).ToArray();
         var columns = _view.GetNode<HBoxContainer>("Canvas/Items/Padding/Columns");
@@ -137,7 +137,7 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
             }
             var card = scene.Instantiate<Button>();
             column!.AddChild(card);
-            BlackFlowSpireLocalization.BindStaticText(card);
+            ModLocalization.BindStaticText(card);
             if (index >= _parts.Length) { card.Call("bind_empty"); continue; }
             var part = _parts[index];
             card.Call("bind_part", part.Title, part.Activations.HasValue ? part.BatchDescription : part.Description, part.IconId, part.Category,

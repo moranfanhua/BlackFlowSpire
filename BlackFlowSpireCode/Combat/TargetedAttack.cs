@@ -170,8 +170,8 @@ internal sealed class TargetedAttack : MoveState
             protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner)
             {
                 if (LockedTarget is not { } target)
-                    return BlackFlowSpireLocalization.CreateLocString("UI.TARGETED_ATTACK.lost");
-                var text = BlackFlowSpireLocalization.CreateLocString(IsSplash ? "UI.TARGETED_ATTACK.splash_preview" : "UI.TARGETED_ATTACK.single");
+                    return ModLocalization.CreateLocString("UI.TARGETED_ATTACK.lost");
+                var text = ModLocalization.CreateLocString(IsSplash ? "UI.TARGETED_ATTACK.splash_preview" : "UI.TARGETED_ATTACK.single");
                 text.Add("Target", target.Name);
                 text.Add("Damage", GetTotalDamage(targets, owner));
                 return text;
@@ -265,15 +265,15 @@ internal sealed class TargetedAttack : MoveState
         protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner)
         {
             var target = Resolve(owner);
-            if (target == null) return BlackFlowSpireLocalization.CreateLocString("UI.TARGETED_ATTACK.lost");
+            if (target == null) return ModLocalization.CreateLocString("UI.TARGETED_ATTACK.lost");
             var splash = _splashDamage == null ? [] : ResolveNeighbors(owner).Select(neighbor =>
             {
-                var hit = BlackFlowSpireLocalization.CreateLocString("UI.TARGETED_ATTACK.splash_hit");
+                var hit = ModLocalization.CreateLocString("UI.TARGETED_ATTACK.splash_hit");
                 hit.Add("Target", neighbor.Name);
                 hit.Add("Damage", DamageAgainst(owner, neighbor, _splashDamage()));
                 return hit.GetFormattedText();
             }).ToArray();
-            var description = BlackFlowSpireLocalization.CreateLocString(splash.Length > 0 ? "UI.TARGETED_ATTACK.splash"
+            var description = ModLocalization.CreateLocString(splash.Length > 0 ? "UI.TARGETED_ATTACK.splash"
                 : Repeats == 1 ? "UI.TARGETED_ATTACK.single" : "UI.TARGETED_ATTACK.multi");
             description.Add("Target", target.Name);
             description.Add("Damage", DamageAgainst(owner, target, DamageCalc!()));

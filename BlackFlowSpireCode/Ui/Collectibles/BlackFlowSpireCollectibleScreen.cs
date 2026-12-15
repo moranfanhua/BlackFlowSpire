@@ -121,7 +121,7 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
         _flavor.Modulate = new Color("a9bac0");
         details.AddChild(_flavor);
 
-        BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
+        ModLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
 
@@ -130,7 +130,7 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
         var browse = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsStretchRatio = 0.8f };
         columns.AddChild(browse);
         _search = new LineEdit { ClearButtonEnabled = true };
-        _search.AddThemeFontOverride("font", BlackFlowSpireFonts.Body);
+        _search.AddThemeFontOverride("font", UiFonts.Body);
         _search.AddThemeFontSizeOverride("font_size", 17);
         browse.AddChild(_search);
         _search.TextChanged += _ => Refresh();
@@ -215,7 +215,7 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
     private static Button AddButton(Container parent, Action press)
     {
         var button = new Button { CustomMinimumSize = new(72, 32), MouseDefaultCursorShape = CursorShape.PointingHand };
-        button.AddThemeFontOverride("font", BlackFlowSpireFonts.Body);
+        button.AddThemeFontOverride("font", UiFonts.Body);
         button.AddThemeFontSizeOverride("font_size", 17);
         button.AddThemeStyleboxOverride("normal", Style("20313b"));
         button.AddThemeStyleboxOverride("hover", Style("315563"));
@@ -228,7 +228,7 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
     private static Label LabelAt(int size)
     {
         var label = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
-        label.AddThemeFontOverride("font", BlackFlowSpireFonts.Body);
+        label.AddThemeFontOverride("font", UiFonts.Body);
         label.AddThemeFontSizeOverride("font_size", size);
         return label;
     }

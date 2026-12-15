@@ -8,7 +8,7 @@ namespace BlackFlowSpire.Ui.Map;
 
 // Layout, textures and typography belong to BlackFlowSpireNodeDetails.tscn.
 // This adapter only binds live data and behavior to the named scene controls.
-internal sealed class BlackFlowSpireNodeDetailsPanel
+internal sealed class NodeDetailsPanel
 {
     private readonly Func<string, float, Control> _glyph;
     private readonly Control _icon;
@@ -37,15 +37,15 @@ internal sealed class BlackFlowSpireNodeDetailsPanel
     public Button MoveButton { get; }
     public Button EnemyIntelButton { get; }
 
-    public BlackFlowSpireNodeDetailsPanel(Control parent, Func<string, float, Control> glyph, Action move, Action enemyIntel)
+    public NodeDetailsPanel(Control parent, Func<string, float, Control> glyph, Action move, Action enemyIntel)
     {
         _glyph = glyph;
         Root = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireNodeDetails.tscn").Instantiate<Control>();
         parent.AddChild(Root);
-        BlackFlowSpireLocalization.BindStaticText(Root);
+        ModLocalization.BindStaticText(Root);
         var canvas = Root.GetNode<Control>("Canvas");
-        BlackFlowSpireHuntUi.Bind(canvas);
-        _topiaOverlay = BlackFlowSpireTopiaUi.CreateNodeDetailsOverlay(canvas);
+        HuntUi.Bind(canvas);
+        _topiaOverlay = TopiaUi.CreateNodeDetailsOverlay(canvas);
         Root.Hide();
         _icon = Root.GetNode<Control>("%NodeIcon");
         _icon.GetNode<Control>("EditorPreview").Hide();
@@ -125,7 +125,7 @@ internal sealed class BlackFlowSpireNodeDetailsPanel
         SetEffectTint(info.CanMove ? Colors.White : new Color(0.45f, 0.45f, 0.45f, 0.65f));
         foreach (var material in _effectMaterials) material.SetShaderParameter("animate", info.CanMove);
         _cost.Text = info.CanMove ? BlackFlowSpireText.Get("UI.COST.amount", ("Amount", info.Route!.ActionPointCost)) : "";
-        if (map != null && nodeId.HasValue) BlackFlowSpireTopiaUi.BindNodeDetailsOverlay(_topiaOverlay, map, nodeId.Value);
+        if (map != null && nodeId.HasValue) TopiaUi.BindNodeDetailsOverlay(_topiaOverlay, map, nodeId.Value);
         else _topiaOverlay.Call("hide_weather");
         var playEntry = !Root.Visible || nodeId != _displayedNode;
         _displayedNode = nodeId;

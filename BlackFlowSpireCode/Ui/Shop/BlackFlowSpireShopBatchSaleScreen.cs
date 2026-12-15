@@ -18,7 +18,7 @@ internal partial class BlackFlowSpireShopBatchSaleScreen(RunState state, Func<IR
     private readonly Dictionary<int, Button> _tiles = [];
     private readonly HashSet<int> _selected = [];
     private readonly List<int> _selectionOrder = [];
-    private IReadOnlyList<BlackFlowSpireShopSaleItem> _parts = [];
+    private IReadOnlyList<ShopSaleItem> _parts = [];
     private bool _busy;
     public NetScreenType ScreenType => NetScreenType.CardSelection;
     public bool UseSharedBackstop => false;
@@ -32,8 +32,8 @@ internal partial class BlackFlowSpireShopBatchSaleScreen(RunState state, Func<IR
         AddChild(_layout);
         if (SecretShop.IsCurrent(state))
             _layout.GetNode<TextureRect>("Canvas/Background").Texture = ResourceLoader.Load<Texture2D>("res://BlackFlowSpire/Images/Shop/Secret/bg_scrap_shop.png");
-        BlackFlowSpireLocalization.BindStaticText(_layout);
-        _parts = BlackFlowSpireShopSaleItem.Get(state);
+        ModLocalization.BindStaticText(_layout);
+        _parts = ShopSaleItem.Get(state);
         var scene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopGoodsTile.tscn");
         var grid = _layout.GetNode<GridContainer>("Canvas/Goods/Padding/Items");
         foreach (var part in _parts)
@@ -52,12 +52,12 @@ internal partial class BlackFlowSpireShopBatchSaleScreen(RunState state, Func<IR
         _layout.GetNode<Button>("Canvas/Panel/Cancel").Pressed += Close;
         _layout.GetNode<Button>("Canvas/Panel/Confirm").Pressed += () => TaskHelper.RunSafely(Confirm());
         RefreshSelection();
-        BlackFlowSpireLocalization.RefreshWithLocale(this, () => { BlackFlowSpireLocalization.BindStaticText(_layout); RefreshSelection(); });
+        ModLocalization.RefreshWithLocale(this, () => { ModLocalization.BindStaticText(_layout); RefreshSelection(); });
         var panel = _layout.GetNode<Control>("Canvas/Panel");
         var goods = _layout.GetNode<Control>("Canvas/Goods");
         var background = _layout.GetNode<Control>("Canvas/Background");
         var origin = panel.Position;
-        var clip = BlackFlowSpirePresentationClip.Load("shop", "shop_batch_recycle_view_show");
+        var clip = PresentationClip.Load("shop", "shop_batch_recycle_view_show");
         clip.Play(this, time =>
         {
             var alpha = clip.Sample("panel_widgets", "m_Alpha", time);
@@ -77,7 +77,7 @@ internal partial class BlackFlowSpireShopBatchSaleScreen(RunState state, Func<IR
             var part = _parts.First(part => part.Id == id);
             var row = scene.Instantiate<Control>();
             list.AddChild(row);
-            BlackFlowSpireLocalization.BindStaticText(row);
+            ModLocalization.BindStaticText(row);
             row.Call("bind_item", part.Title, part.BatchDescription, part.IconId, part.Category, part.Uses, part.MaxUses, part.Loaded, part.Gold);
             var remove = row.GetNode<Button>("Remove");
             remove.Disabled = _busy;
@@ -88,7 +88,7 @@ internal partial class BlackFlowSpireShopBatchSaleScreen(RunState state, Func<IR
                 var glow = (Control)divider.Duplicate(0);
                 glow.Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
                 row.AddChild(glow);
-                var clip = BlackFlowSpirePresentationClip.Load("shop", "select_item_view_show");
+                var clip = PresentationClip.Load("shop", "select_item_view_show");
                 clip.Play(row, time =>
                 {
                     row.Modulate = new(1, 1, 1, clip.Sample("", "m_Alpha", time));
@@ -133,14 +133,14 @@ internal partial class BlackFlowSpireShopBatchSaleScreen(RunState state, Func<IR
         else
         {
             // A completed sale is never replayed if a later native hook failed.
-            var held = BlackFlowSpireShopSaleItem.Get(state).Select(part => part.Id).ToHashSet();
+            var held = ShopSaleItem.Get(state).Select(part => part.Id).ToHashSet();
             foreach (var id in _tiles.Keys.Where(id => !held.Contains(id)).ToArray())
             {
                 _tiles[id].GetParent()?.RemoveChild(_tiles[id]);
                 _tiles[id].QueueFree();
                 _tiles.Remove(id);
             }
-            _parts = BlackFlowSpireShopSaleItem.Get(state);
+            _parts = ShopSaleItem.Get(state);
             _selected.IntersectWith(held);
             _selectionOrder.RemoveAll(id => !held.Contains(id));
             _busy = false;

@@ -12,8 +12,8 @@ namespace BlackFlowSpire.Powers;
 [RegisterPower]
 public sealed class HeterogeneousShellPower : BlackFlowSpireShellPower
 {
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.HETEROGENEOUS_SHELL.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.HETEROGENEOUS_SHELL.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.HETEROGENEOUS_SHELL.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.HETEROGENEOUS_SHELL.description");
 
     public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
     {

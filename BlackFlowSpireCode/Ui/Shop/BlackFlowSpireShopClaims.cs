@@ -97,7 +97,7 @@ internal partial class BlackFlowSpireShopClaims(RunState state) : Node
                     card.Owner = player;
                     return card;
                 }).ToList();
-                index = await BlackFlowSpireCardPackSelection.ChooseLocal(cards) ?? -1;
+                index = await CardPackSelection.ChooseLocal(cards) ?? -1;
             }
             await Submit(ticket, index, key);
         }

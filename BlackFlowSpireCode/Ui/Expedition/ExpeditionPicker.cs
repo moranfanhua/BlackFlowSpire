@@ -9,7 +9,7 @@ using static BlackFlowSpire.Ui.Expedition.BlackFlowSpireExpeditionScreen;
 
 namespace BlackFlowSpire.Ui.Expedition;
 
-internal sealed class BlackFlowSpireExpeditionPicker
+internal sealed class ExpeditionPicker
 {
     private readonly Control _view;
     private readonly Control _canvas;
@@ -23,7 +23,7 @@ internal sealed class BlackFlowSpireExpeditionPicker
 
     public Control DefaultFocus => _items.Count > 0 ? _items[0].Button : _back;
 
-    public BlackFlowSpireExpeditionPicker(Control parent, Player owner, Action back, Action<int> dispatch)
+    public ExpeditionPicker(Control parent, Player owner, Action back, Action<int> dispatch)
     {
         _teamReward = owner.RunState.Players.Count > 1;
         _view = ResourceLoader.Load<PackedScene>(SceneFolder + "BlackFlowSpireExpeditionPicker.tscn").Instantiate<Control>();

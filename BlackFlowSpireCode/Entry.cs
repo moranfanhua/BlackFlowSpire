@@ -25,7 +25,7 @@ public static class Entry
     {
         if (_initialized) return;
         Logger = RitsuLibFramework.CreateLogger(ModId);
-        BlackFlowSpireLocalization.AttachLocaleManager();
+        ModLocalization.AttachLocaleManager();
         ModTypeDiscoveryHub.RegisterModAssembly(ModId, Assembly.GetExecutingAssembly());
         RunStore.Register();
         BlackFlowSpireCollectibleReward.Register();

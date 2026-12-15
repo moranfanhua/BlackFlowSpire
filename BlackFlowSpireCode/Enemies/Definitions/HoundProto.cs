@@ -25,7 +25,7 @@ public sealed class HoundProto : BlackFlowSpireEnemyModel
     private Creature? Victim => CombatState.GetCreature(_victimId) is { IsHittable: true } target ? target : null;
 
     public override string SourceEnemyId => "enemy_2137_shsdgo";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.HOUND_PROTO.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.HOUND_PROTO.name");
     public override int MinInitialHp => 32;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;
@@ -60,8 +60,8 @@ public sealed class HoundProto : BlackFlowSpireEnemyModel
 
         protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner)
         {
-            if (hound.Victim is not { } victim) return BlackFlowSpireLocalization.CreateLocString("UI.TARGETED_ATTACK.lost");
-            var text = BlackFlowSpireLocalization.CreateLocString("ENEMIES.HOUND_PROTO.pounce");
+            if (hound.Victim is not { } victim) return ModLocalization.CreateLocString("UI.TARGETED_ATTACK.lost");
+            var text = ModLocalization.CreateLocString("ENEMIES.HOUND_PROTO.pounce");
             text.Add("Target", victim.Name);
             return text;
         }

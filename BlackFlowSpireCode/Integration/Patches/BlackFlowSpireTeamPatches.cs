@@ -36,7 +36,7 @@ internal static class BlackFlowSpireTeamLobbyPatch
             Name = ToggleName, Text = BlackFlowSpireText.Get("UI.TEAM.lobby"),
             ButtonPressed = RunStore.IsTeamLobbyEnabled(lobby)
         };
-        toggle.AddThemeFontOverride("font", BlackFlowSpireFonts.Body);
+        toggle.AddThemeFontOverride("font", UiFonts.Body);
         __instance.AddChild(toggle);
         toggle.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomLeft);
         toggle.OffsetLeft = 52;
@@ -44,7 +44,7 @@ internal static class BlackFlowSpireTeamLobbyPatch
         toggle.OffsetTop = -177;
         toggle.OffsetBottom = -133;
         toggle.Toggled += enabled => RunStore.SetTeamLobby(lobby, enabled);
-        BlackFlowSpireLocalization.RefreshWithLocale(toggle, () => toggle.Text = BlackFlowSpireText.Get("UI.TEAM.lobby"));
+        ModLocalization.RefreshWithLocale(toggle, () => toggle.Text = BlackFlowSpireText.Get("UI.TEAM.lobby"));
     }
 }
 

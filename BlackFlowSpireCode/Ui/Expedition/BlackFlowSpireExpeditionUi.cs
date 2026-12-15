@@ -67,8 +67,8 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
     internal const string AssetFolder = "res://BlackFlowSpire/Images/Events/Expedition/";
     internal const string SceneFolder = "res://BlackFlowSpire/Scenes/Events/";
     private static readonly Vector2 Design = new(1280, 720);
-    private BlackFlowSpireEventView? _eventView;
-    private BlackFlowSpireExpeditionPicker? _picker;
+    private EventView? _eventView;
+    private ExpeditionPicker? _picker;
     private Control? _returnCanvas;
     private Button? _continue;
     private BlackFlowSpireExpeditionScene _shown;
@@ -111,7 +111,7 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
             }, () => Submit(ExpeditionRules.Leave));
             if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state) { ZIndex = 1 });
         }
-        BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
+        ModLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
 
@@ -171,7 +171,7 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
     {
         if (notice != null)
         {
-            var reward = BlackFlowSpirePartsUi.Title(notice.Reward);
+            var reward = PartsUi.Title(notice.Reward);
             _returnCanvas!.GetNode<Label>("Content/Title").Text = Text("return.title");
             var description = Text("return.team", ("Part", reward));
             if (LocalContext.GetMe(state) is { } player && notice.Cards.TryGetValue(player.NetId, out var card))
@@ -204,7 +204,7 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
                 new(Text("dispatch.title"), Text(hasCards ? "dispatch.description" : "dispatch.empty"),
                     ResourceLoader.Load<Texture2D>("res://BlackFlowSpire/Images/Map/Nodes/icon_expedition.png"), hasCards),
                 new(Text(TeamSync.IsOnline ? "pass.title" : "rest.title"),
-                    Text(TeamSync.IsOnline ? "pass.description" : "rest.description"), BlackFlowSpireEventView.LoadTexture("population"))
+                    Text(TeamSync.IsOnline ? "pass.description" : "rest.description"), EventView.LoadTexture("population"))
             ]);
             _picker?.RefreshLocale();
         }

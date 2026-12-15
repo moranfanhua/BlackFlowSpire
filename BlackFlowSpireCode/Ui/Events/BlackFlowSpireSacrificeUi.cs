@@ -42,9 +42,9 @@ internal partial class BlackFlowSpireSacrificeUi(RunState state, NMapScreen scre
 internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen screen, BlackFlowSpireMap map,
     BlackFlowSpireExplorationProgress progress) : Control, IScreenContext
 {
-    private readonly List<(BlackFlowSpireEventOption Option, Action Action)> _choices = [];
-    private BlackFlowSpireEventView _eventView = null!;
-    private BlackFlowSpireSacrificePicker? _picker;
+    private readonly List<(EventOption Option, Action Action)> _choices = [];
+    private EventView _eventView = null!;
+    private SacrificePicker? _picker;
     private BlackFlowSpireSacrificeProgress? _shown;
     private bool _submitting;
     private bool _focused;
@@ -75,9 +75,9 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
         SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft);
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
-        _eventView = new BlackFlowSpireEventView(this, index => _choices[index].Action(), () => Resolve(SacrificeAction.Leave));
+        _eventView = new EventView(this, index => _choices[index].Action(), () => Resolve(SacrificeAction.Leave));
         if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state) { ZIndex = 1 });
-        BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
+        ModLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
 
@@ -139,7 +139,7 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
             BlackFlowSpireSacrificeScene.CivilizationResult => "story.civilization_result",
             _ => "story.intro"
         };
-        _eventView.SetStory(BlackFlowSpireSacrificePicker.Asset("pic_rogue_6_24"), Text("title"), Text(description));
+        _eventView.SetStory(SacrificePicker.Asset("pic_rogue_6_24"), Text("title"), Text(description));
         if (SacrificeRules.IsEnding(Scene))
         {
             _eventView.ShowResult(Text("leave.title"));
@@ -178,8 +178,8 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
 
     private void AddOption(string key, string icon, Action action, bool enabled = true) =>
         _choices.Add((new(Text(key + ".title"), Text(key + ".description"),
-            icon.StartsWith("sacrifice", StringComparison.Ordinal) ? BlackFlowSpireSacrificePicker.Asset(icon)
-                : BlackFlowSpireEventView.LoadTexture(icon), enabled), action));
+            icon.StartsWith("sacrifice", StringComparison.Ordinal) ? SacrificePicker.Asset(icon)
+                : EventView.LoadTexture(icon), enabled), action));
 
     private void OpenPicker(bool parts)
     {
@@ -221,9 +221,9 @@ internal partial class BlackFlowSpireSacrificeScreen(RunState state, NMapScreen 
 
     private static (string Name, Texture2D Icon) RewardPresentation(BlackFlowSpireSacrificeReward reward)
     {
-        if (reward.Natural is { } natural) return (BlackFlowSpirePartsUi.NaturalTitle(natural), BlackFlowSpireSacrificePicker.PartArtwork(BlackFlowSpireShopParts.IconId(natural)));
-        if (reward.Processed is { } processed) return (BlackFlowSpirePartsUi.Title(processed), BlackFlowSpireSacrificePicker.PartArtwork(BlackFlowSpireShopParts.IconId(processed)));
-        if (reward.Concept is { } concept) return (BlackFlowSpirePartsUi.ConceptTitle(concept), BlackFlowSpireSacrificePicker.PartArtwork(BlackFlowSpireShopParts.IconId(concept)));
+        if (reward.Natural is { } natural) return (PartsUi.NaturalTitle(natural), SacrificePicker.PartArtwork(BlackFlowSpireShopParts.IconId(natural)));
+        if (reward.Processed is { } processed) return (PartsUi.Title(processed), SacrificePicker.PartArtwork(BlackFlowSpireShopParts.IconId(processed)));
+        if (reward.Concept is { } concept) return (PartsUi.ConceptTitle(concept), SacrificePicker.PartArtwork(BlackFlowSpireShopParts.IconId(concept)));
         var collectible = BlackFlowSpireCollectibleCatalog.Find(reward.CollectibleId!)!;
         return (collectible.Title, ResourceLoader.Load<Texture2D>(collectible.IconPath));
     }

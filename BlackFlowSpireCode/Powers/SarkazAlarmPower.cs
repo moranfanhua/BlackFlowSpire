@@ -21,8 +21,8 @@ public sealed class SarkazAlarmPower : ModPowerTemplate
     public override PowerStackType StackType => PowerStackType.Single;
     public override string CustomIconPath => SarkazVisuals.Directory + "enemy_04.png";
     public override string CustomBigIconPath => CustomIconPath;
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.SARKAZ_ALARM.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.SARKAZ_ALARM.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.SARKAZ_ALARM.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.SARKAZ_ALARM.description");
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target,
         DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)

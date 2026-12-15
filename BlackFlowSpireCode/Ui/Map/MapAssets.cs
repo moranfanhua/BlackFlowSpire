@@ -6,11 +6,11 @@ using BlackFlowSpire.Map.Presentation;
 
 namespace BlackFlowSpire.Ui.Map;
 
-internal static class BlackFlowSpireMapAssets
+internal static class MapAssets
 {
     private static readonly Dictionary<string, Texture2D> Textures = [];
 
-    public static Font Font => BlackFlowSpireFonts.Body;
+    public static Font Font => UiFonts.Body;
 
     public static Texture2D Texture(string path)
     {

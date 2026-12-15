@@ -52,7 +52,7 @@ internal partial class BlackFlowSpirePortalUi(RunState state, NMapScreen screen)
 internal partial class BlackFlowSpirePortalScreen(RunState state, NMapScreen screen) : Control, IScreenContext
 {
     private const string Key = "UI.PORTAL.";
-    private BlackFlowSpireEventView _view = null!;
+    private EventView _view = null!;
     private readonly List<int> _actions = [];
     private BlackFlowSpirePortalStage? _stage;
     private bool _submitting;
@@ -70,9 +70,9 @@ internal partial class BlackFlowSpirePortalScreen(RunState state, NMapScreen scr
         SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft);
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
-        _view = new BlackFlowSpireEventView(this, Choose, () => Submit(BlackFlowSpirePortalRules.ActionLeave));
+        _view = new EventView(this, Choose, () => Submit(BlackFlowSpirePortalRules.ActionLeave));
         if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
-        BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
+        ModLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
 
@@ -119,7 +119,7 @@ internal partial class BlackFlowSpirePortalScreen(RunState state, NMapScreen scr
             BlackFlowSpirePortalStage.Declined => Key + "declined",
             _ => Key + "entry." + portal.FogColor
         };
-        _view.SetStory(BlackFlowSpireEventView.LoadTexture("pic_rogue_6_23"),
+        _view.SetStory(EventView.LoadTexture("pic_rogue_6_23"),
             BlackFlowSpireText.Get(Key + "title"), BlackFlowSpireText.Get(descriptionKey));
 
         _actions.Clear();
@@ -129,18 +129,18 @@ internal partial class BlackFlowSpirePortalScreen(RunState state, NMapScreen scr
         }
         else if (portal.Stage == BlackFlowSpirePortalStage.Paid)
         {
-            var options = new List<BlackFlowSpireEventOption>
+            var options = new List<EventOption>
             {
                 new(BlackFlowSpireText.Get(Key + "choice_4.title"),
                     BlackFlowSpireText.Get(Key + "choice_4.description"),
-                    BlackFlowSpireEventView.LoadTexture("zone_end"))
+                    EventView.LoadTexture("zone_end"))
             };
             _actions.Add(BlackFlowSpirePortalRules.ActionTeleport);
             _view.SetOptions(options);
         }
         else
         {
-            var options = new List<BlackFlowSpireEventOption>();
+            var options = new List<EventOption>();
             var offered = portal.OfferedPartIds
                 .Select(id => engine.Parts.FirstOrDefault(part => part.Id == id && part.RemainingUses > 0))
                 .Where(part => part != null)
@@ -154,7 +154,7 @@ internal partial class BlackFlowSpirePortalScreen(RunState state, NMapScreen scr
                 {
                     var part = offered[index];
                     var slot = index + 1;
-                    var partName = BlackFlowSpirePartsUi.Title(part.Kind);
+                    var partName = PartsUi.Title(part.Kind);
                     options.Add(new(
                         BlackFlowSpireText.Get(Key + $"choice_{slot}.title"),
                         BlackFlowSpireText.Get(Key + "pay_description", ("PartName", partName)),
@@ -167,14 +167,14 @@ internal partial class BlackFlowSpirePortalScreen(RunState state, NMapScreen scr
                 options.Add(new(
                     BlackFlowSpireText.Get(Key + "choice_5.title"),
                     BlackFlowSpireText.Get(Key + "choice_5.description"),
-                    BlackFlowSpireEventView.LoadTexture("unknown")));
+                    EventView.LoadTexture("unknown")));
                 _actions.Add(BlackFlowSpirePortalRules.ActionNoPart);
             }
 
             options.Add(new(
                 BlackFlowSpireText.Get(Key + "choice_6.title"),
                 BlackFlowSpireText.Get(Key + "choice_6.description"),
-                BlackFlowSpireEventView.LoadTexture("leave")));
+                EventView.LoadTexture("leave")));
             _actions.Add(BlackFlowSpirePortalRules.ActionDecline);
             _view.SetOptions(options);
         }
@@ -193,7 +193,7 @@ internal partial class BlackFlowSpirePortalScreen(RunState state, NMapScreen scr
         var path = $"res://BlackFlowSpire/Images/Parts/{iconId}.png";
         return ResourceLoader.Exists(path)
             ? ResourceLoader.Load<Texture2D>(path)
-            : BlackFlowSpireEventView.LoadTexture("scrap_drop");
+            : EventView.LoadTexture("scrap_drop");
     }
 
     private void Choose(int index)
@@ -271,14 +271,14 @@ internal partial class BlackFlowSpirePortalStepZeroNotice(RunState state, NMapSc
         MouseFilter = MouseFilterEnum.Stop;
         var view = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/Portal/BlackFlowSpirePortalStepZeroNotice.tscn").Instantiate<Control>();
         AddChild(view);
-        BlackFlowSpireLocalization.BindStaticText(view);
+        ModLocalization.BindStaticText(view);
         _confirm = view.GetNode<Control>("%Artwork").GetNode<Button>("%ConfirmLeavePortal");
         _confirm.Pressed += Confirm;
-        BlackFlowSpireLocalization.RefreshWithLocale(this, () =>
+        ModLocalization.RefreshWithLocale(this, () =>
         {
-            if (GodotObject.IsInstanceValid(view)) BlackFlowSpireLocalization.BindStaticText(view);
+            if (GodotObject.IsInstanceValid(view)) ModLocalization.BindStaticText(view);
         });
-        BlackFlowSpireUiSound.Play(this, "g_ui_leavetreehole_rl6");
+        UiSound.Play(this, "g_ui_leavetreehole_rl6");
         Entry.Logger.Info("[BlackFlowSpire] Portal step-zero notice opened.");
     }
 

@@ -9,7 +9,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class GuerrillaLeader : GuerrillaFighter
 {
     public override string SourceEnemyId => "enemy_1078_sotisc_2";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.GUERRILLA_LEADER.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.GUERRILLA_LEADER.name");
     public override int MinInitialHp => 44;
     protected override int Damage => 11;
     protected override int PursuitDamage => 5;

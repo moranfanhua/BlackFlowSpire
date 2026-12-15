@@ -103,7 +103,7 @@ internal sealed class ShopOfferEntry : MerchantEntry
         else
         {
             _cards ??= ShopCardPack.Draw(_player, Kind, _player.PlayerRng.Shops);
-            var card = await BlackFlowSpireCardPackSelection.ChooseCard(_cards, _player);
+            var card = await CardPackSelection.ChooseCard(_cards, _player);
             if (card != null)
             {
                 if ((await CardPileCmd.Add(card, PileType.Deck)).success)

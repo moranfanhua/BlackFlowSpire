@@ -7,6 +7,6 @@ namespace BlackFlowSpire.Powers;
 [RegisterPower]
 public sealed class BeastShellPower : BlackFlowSpireShellPower
 {
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.BEAST_SHELL.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.BEAST_SHELL.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.BEAST_SHELL.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.BEAST_SHELL.description");
 }

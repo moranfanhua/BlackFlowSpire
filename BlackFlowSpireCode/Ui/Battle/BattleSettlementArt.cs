@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace BlackFlowSpire.Ui.Battle;
 
-internal static class BlackFlowSpireBattleSettlementArt
+internal static class BattleSettlementArt
 {
     internal static readonly Vector2 DesignSize = new(1422.2222f, 800);
     internal static readonly Color Hope = new("ffda12");
@@ -19,7 +19,7 @@ internal static class BlackFlowSpireBattleSettlementArt
     internal static string Text(string key, params (string Name, object Value)[] variables) =>
         BlackFlowSpireText.Get("UI.BATTLE_SETTLEMENT." + key, variables);
 
-    internal static Texture2D Texture(string name) => BlackFlowSpireMapAssets.Texture(
+    internal static Texture2D Texture(string name) => MapAssets.Texture(
         $"res://BlackFlowSpire/Images/Ui/BattleSettlement/{name}.png");
 
     internal static TextureRect AddImage(Control parent, string name, float x, float y, float width, float height,
@@ -28,7 +28,7 @@ internal static class BlackFlowSpireBattleSettlementArt
     internal static TextureRect AddImage(Control parent, Texture2D texture, float x, float y, float width, float height,
         bool keepAspect = false)
     {
-        var image = BlackFlowSpireMapAssets.Image(texture, new(width, height));
+        var image = MapAssets.Image(texture, new(width, height));
         if (!keepAspect) image.StretchMode = TextureRect.StretchModeEnum.Scale;
         image.Position = new(x, y);
         parent.AddChild(image);
@@ -38,7 +38,7 @@ internal static class BlackFlowSpireBattleSettlementArt
     internal static Label Label(Control parent, string text, float x, float y, float width, float height, int fontSize,
         Color? color = null, HorizontalAlignment alignment = HorizontalAlignment.Left, Font? font = null)
     {
-        var label = BlackFlowSpireMapAssets.Label(text, fontSize, color ?? Colors.White);
+        var label = MapAssets.Label(text, fontSize, color ?? Colors.White);
         if (font != null) label.AddThemeFontOverride("font", font);
         label.Position = new(x, y);
         label.Size = new(width, height);
@@ -57,7 +57,7 @@ internal static class BlackFlowSpireBattleSettlementArt
             Text = description, HorizontalAlignment = HorizontalAlignment.Center, ScrollActive = false,
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
-        detail.AddThemeFontOverride("normal_font", BlackFlowSpireMapAssets.Font);
+        detail.AddThemeFontOverride("normal_font", MapAssets.Font);
         detail.AddThemeColorOverride("default_color", new("919191"));
         parent.AddChild(detail);
         for (var size = 18; size >= 1; size--)
@@ -94,7 +94,7 @@ internal static class BlackFlowSpireBattleSettlementArt
         AddImage(canvas, background, 0, 0, DesignSize.X, DesignSize.Y);
         var portrait = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
         canvas.AddChild(portrait);
-        BlackFlowSpireBattlePortrait.Add(portrait, character);
+        BattlePortrait.Add(portrait, character);
         Shade(canvas, new(425, 0), new(DesignSize.X - 425, 800), Vector2.Zero, Vector2.Right,
             [0, 0.23f, 1], [new(0, 0, 0, 0), new(0, 0, 0, 0.58f), new(0, 0, 0, 0.64f)]);
         Shade(canvas, new(0, 344), new(DesignSize.X, 456), Vector2.Zero, Vector2.Down,
@@ -108,7 +108,7 @@ internal static class BlackFlowSpireBattleSettlementArt
         Label(copy, kind, 83, 489, 491, 47, 25);
         Label(copy, title, 83, 530, 493, 35, 27);
         Control victory = chinese ? AddImage(canvas, "victory", 28, 595, 288, 72)
-            : Label(canvas, Text("victory"), 28, 586, 517, 90, 68, font: BlackFlowSpireFonts.Title);
+            : Label(canvas, Text("victory"), 28, 586, 517, 90, 68, font: UiFonts.Title);
 
         var numbers = ResourceLoader.Load<Font>("res://BlackFlowSpire/Fonts/Numbers.tres");
         var (lifeWindow, stats) = CreateReveal(canvas, 738);
@@ -195,11 +195,11 @@ internal static class BlackFlowSpireBattleSettlementArt
         var victoryX = victory.Position.X;
         burst?.Hide();
         var timeline = canvas.CreateTween().SetParallel();
-        timeline.TweenCallback(Callable.From(() => { BlackFlowSpireUiSound.Play(canvas, "b_ui_rewardappear"); })).SetDelay(healthAt);
+        timeline.TweenCallback(Callable.From(() => { UiSound.Play(canvas, "b_ui_rewardappear"); })).SetDelay(healthAt);
         if (damage.Hope > 0)
             timeline.TweenCallback(Callable.From(() =>
             {
-                BlackFlowSpireUiSound.Play(canvas, "g_ui_rewardrecieve_each");
+                UiSound.Play(canvas, "g_ui_rewardrecieve_each");
                 burst?.Show();
             })).SetDelay(hopeAt);
         void Sample(float time)
@@ -247,8 +247,8 @@ internal static class BlackFlowSpireBattleSettlementArt
         return timeline;
     }
 
-    internal static BlackFlowSpirePresentationClip Clip(string name) =>
-        BlackFlowSpirePresentationClip.Load("battle-settlement", name);
+    internal static PresentationClip Clip(string name) =>
+        PresentationClip.Load("battle-settlement", name);
 
     private static (Control Window, Control Art) CreateReveal(Control canvas, float width)
     {

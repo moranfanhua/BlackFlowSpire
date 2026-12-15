@@ -62,7 +62,7 @@ public static class BlackFlowSpireModeMenu
             buttons.AddChild(card);
             card.SetEnabled(!SaveManager.Instance.HasRunSave);
             RefreshText(title, description);
-            BlackFlowSpireLocalization.RefreshWithLocale(card, () => RefreshText(title, description));
+            ModLocalization.RefreshWithLocale(card, () => RefreshText(title, description));
 
             void Fit() => FitButtonRow(submenu, buttons, dread);
             submenu.Resized += Fit;
@@ -88,10 +88,10 @@ public static class BlackFlowSpireModeMenu
 
     private static void RefreshText(MegaLabel title, MegaRichTextLabel description)
     {
-        title.AddThemeFontOverride("font", BlackFlowSpireFonts.Title);
+        title.AddThemeFontOverride("font", UiFonts.Title);
         title.SetTextAutoSize(Title);
-        description.AddThemeFontOverride("normal_font", BlackFlowSpireFonts.Body);
-        description.AddThemeFontOverride("bold_font", BlackFlowSpireFonts.Title);
+        description.AddThemeFontOverride("normal_font", UiFonts.Body);
+        description.AddThemeFontOverride("bold_font", UiFonts.Title);
         description.Text = Description;
     }
 

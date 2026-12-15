@@ -21,8 +21,8 @@ public sealed class TauntedPower : ModPowerTemplate
     public override PowerInstanceType InstanceType => PowerInstanceType.InstancedPerApplier;
     public override string CustomIconPath => "res://BlackFlowSpire/Images/Collectibles/rogue_6_relic_fight_18.png";
     public override string CustomBigIconPath => CustomIconPath;
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.TAUNTED.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.TAUNTED.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.TAUNTED.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.TAUNTED.description");
 
     public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants) =>
         side == Owner.Side ? PowerCmd.Remove(this) : Task.CompletedTask;

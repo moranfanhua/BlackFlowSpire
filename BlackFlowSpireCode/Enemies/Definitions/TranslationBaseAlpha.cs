@@ -17,7 +17,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class TranslationBaseAlpha : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10081_mpplai";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.TRANSLATION_BASE_ALPHA.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.TRANSLATION_BASE_ALPHA.name");
     public override int MinInitialHp => 36;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

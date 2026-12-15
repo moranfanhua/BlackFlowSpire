@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Nodes.CommonUi;
 
 namespace BlackFlowSpire.Ui.Common;
 
-internal static class BlackFlowSpireBugPopup
+internal static class BugPopup
 {
     private static readonly object SyncRoot = new();
     private static readonly List<string> PendingDetails = [];

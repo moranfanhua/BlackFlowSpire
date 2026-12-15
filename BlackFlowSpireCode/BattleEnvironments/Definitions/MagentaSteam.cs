@@ -56,8 +56,8 @@ public sealed class MagentaSteam : BlackFlowSpireBattleEnvironment
     protected override void UpdatePreview()
     {
         if (!_hovered || !GodotObject.IsInstanceValid(_area)) return;
-        var title = BlackFlowSpireLocalization.CreateLocString("MAP.STAGE.STEAM.title");
-        var rules = BlackFlowSpireLocalization.CreateLocString("MAP.STAGE.STEAM.rules");
+        var title = ModLocalization.CreateLocString("MAP.STAGE.STEAM.title");
+        var rules = ModLocalization.CreateLocString("MAP.STAGE.STEAM.rules");
         rules.Add("Turns", Remaining);
         rules.Add("Bonus", (int)((EnemyAttackMultiplier - 1) * 100));
         NHoverTipSet.CreateAndShow(_area!, new HoverTip(title, rules.GetFormattedText()), HoverTipAlignment.Left);

@@ -13,7 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SarkazCenturion : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_1501_demonk";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.SARKAZ_CENTURION.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SARKAZ_CENTURION.name");
     public override int MinInitialHp => 54;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

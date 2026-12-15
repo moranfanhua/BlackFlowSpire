@@ -11,7 +11,7 @@ public sealed class MilitaryHound : BlackFlowSpireDisguiseTarget
 {
 
     public override string SourceEnemyId => "enemy_1325_cbgpro";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.MILITARY_HOUND.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.MILITARY_HOUND.name");
     public override int MinInitialHp => 24;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

@@ -44,7 +44,7 @@ public static class BlackFlowSpireMapUi
 
     private static void PlayNodeEntry(Control parent, Control glyph)
     {
-        var clip = BlackFlowSpirePresentationClip.Load("map", "grid_zone_node_container_enter_anim");
+        var clip = PresentationClip.Load("map", "grid_zone_node_container_enter_anim");
         glyph.PivotOffset = glyph.Size / 2;
         clip.Play(parent, time =>
         {
@@ -55,8 +55,8 @@ public static class BlackFlowSpireMapUi
 
     private static void PlayNodeChange(Control parent, Control glyph)
     {
-        var clip = BlackFlowSpirePresentationClip.Load("map", "rl06_node_change_effect_show");
-        var wave = BlackFlowSpireMapAssets.Focus(100, Colors.White);
+        var clip = PresentationClip.Load("map", "rl06_node_change_effect_show");
+        var wave = MapAssets.Focus(100, Colors.White);
         parent.AddChild(wave);
         glyph.PivotOffset = glyph.Size / 2;
         wave.PivotOffset = wave.Size / 2;
@@ -106,7 +106,7 @@ public static class BlackFlowSpireMapUi
         screen.AddChild(root);
         root.SetMeta("BlackFlowSpire_camera_map", cameraKey);
         root.SetMeta(InspectionMeta, inspection);
-        root.GetNode<TextureRect>("Background").Texture = BlackFlowSpireMapAssets.Background(map);
+        root.GetNode<TextureRect>("Background").Texture = MapAssets.Background(map);
 
         var field = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapViewport.tscn").Instantiate<Control>();
         root.AddChild(field);
@@ -114,7 +114,7 @@ public static class BlackFlowSpireMapUi
         var worldSize = new Vector2((map.Options.Width - 1) * spacing.X + 160, (map.Options.Height - 1) * spacing.Y + 160);
         var world = field.GetNode<Control>("RoadsAndRooms");
         world.Size = worldSize;
-        BlackFlowSpireTopiaUi.RenderAreaLayer(world, map, spacing);
+        TopiaUi.RenderAreaLayer(world, map, spacing);
 
         Vector2 Position(BlackFlowSpireNode node) => new(80 + node.X * spacing.X,
             80 + (map.Options.Height - 1 - node.Y) * spacing.Y);
@@ -145,7 +145,7 @@ public static class BlackFlowSpireMapUi
         var selectionMarker = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapSelection.tscn").Instantiate<Control>();
         world.AddChild(selectionMarker);
         var bossTitle = state.Act.BossEncounter.Title.GetFormattedText();
-        BlackFlowSpireNodeDetailsPanel? details = null;
+        NodeDetailsPanel? details = null;
         int? selectedNodeId = null;
 
         void PreviewRoute(BlackFlowSpireTravelRoute? route)
@@ -232,7 +232,7 @@ public static class BlackFlowSpireMapUi
                 Name = "Node" + node.Id, Position = Position(node) - new Vector2(80, 40), Size = new Vector2(160, 124),
                 Disabled = BlackFlowSpireRuntime.IsTraveling
             };
-            BlackFlowSpireMapAssets.ClearButtonStyle(button);
+            MapAssets.ClearButtonStyle(button);
             world.AddChild(button);
             buttons[node.Id] = button;
             var visual = new Control
@@ -241,7 +241,7 @@ public static class BlackFlowSpireMapUi
                 MouseFilter = Control.MouseFilterEnum.Ignore
             };
             button.AddChild(visual);
-            var ring = BlackFlowSpireMapAssets.Focus(view.IconKey == BlackFlowSpireNodeVisuals.EMPTY ? 58 : 104,
+            var ring = MapAssets.Focus(view.IconKey == BlackFlowSpireNodeVisuals.EMPTY ? 58 : 104,
                 new Color(0.83f, 0.92f, 0.9f, 0.26f));
             ring.Visible = enabled && !isCurrent;
             visual.AddChild(ring);
@@ -254,10 +254,10 @@ public static class BlackFlowSpireMapUi
                     PlayNodeChange(visual, glyph);
                 prior.Icons[node.Id] = view.IconKey;
             }
-            BlackFlowSpireTopiaUi.AttachNodeMarker(visual, glyph, map, node.Id);
+            TopiaUi.AttachNodeMarker(visual, glyph, map, node.Id);
             if (occupied)
             {
-                var marker = BlackFlowSpireMapAssets.NodeImage(BlackFlowSpireNodeVisuals.BATTLE_SAVAGE_BUOY, 54, details: true);
+                var marker = MapAssets.NodeImage(BlackFlowSpireNodeVisuals.BATTLE_SAVAGE_BUOY, 54, details: true);
                 marker.Position = new Vector2(43, -15);
                 visual.AddChild(marker);
             }
@@ -267,7 +267,7 @@ public static class BlackFlowSpireMapUi
             {
                 caption = captionScene.Instantiate<Control>();
                 visual.AddChild(caption);
-                caption.GetNode<Label>("Row/Name").AddThemeFontOverride("font", BlackFlowSpireMapAssets.Font);
+                caption.GetNode<Label>("Row/Name").AddThemeFontOverride("font", MapAssets.Font);
                 caption.Call("bind_caption", captionText, node.Completed && !occupied, enabled || isCurrent);
             }
             reachability.Add(node.Id, (ring, caption));
@@ -298,7 +298,7 @@ public static class BlackFlowSpireMapUi
         if (!inspection)
         {
             if (sameRegion && prior.Node != map.PositionNodeId)
-                BlackFlowSpireUiSound.Play(screen, "g_ui_markmove_rl6");
+                UiSound.Play(screen, "g_ui_markmove_rl6");
             prior.Region = cameraKey;
             prior.Node = map.PositionNodeId;
         }
@@ -319,7 +319,7 @@ public static class BlackFlowSpireMapUi
             }
         }
 
-        details = new BlackFlowSpireNodeDetailsPanel(root, (key, size) => Glyph(key, size, screen, state, details: true), MoveToSelection, () =>
+        details = new NodeDetailsPanel(root, (key, size) => Glyph(key, size, screen, state, details: true), MoveToSelection, () =>
         {
             if (!selectedNodeId.HasValue) return;
             var node = map.GetNode(selectedNodeId.Value);
@@ -332,8 +332,8 @@ public static class BlackFlowSpireMapUi
             && progress.HuntPhase == BlackFlowSpireHuntPhase.None && !progress.PortalStepZeroPending)
         {
             var action = new Button { Text = BlackFlowSpireText.Get(inspection ? "UI.ACTION.return" : "UI.ACTION.end") };
-            BlackFlowSpireMapAssets.ClearButtonStyle(action);
-            action.AddThemeFontOverride("font", BlackFlowSpireMapAssets.Font);
+            MapAssets.ClearButtonStyle(action);
+            action.AddThemeFontOverride("font", MapAssets.Font);
             action.AddThemeFontSizeOverride("font_size", 22);
             action.AddThemeColorOverride("font_color", Ink);
             action.AddThemeColorOverride("font_hover_color", new Color("b9f4ec"));
@@ -358,7 +358,7 @@ public static class BlackFlowSpireMapUi
         if (canLead && progress.HuntPhase != BlackFlowSpireHuntPhase.None)
         {
             DefaultFocus = null;
-            BlackFlowSpireHuntUi.Show(root, screen, state);
+            HuntUi.Show(root, screen, state);
         }
         else if (canLead && BlackFlowSpirePortalRules.IsStepZeroPending(map, progress))
         {
@@ -375,7 +375,7 @@ public static class BlackFlowSpireMapUi
         {
             DefaultFocus = null;
             field.Call("set_interaction_enabled", false);
-            BlackFlowSpirePassageUi.Show(root, screen, state);
+            PassageUi.Show(root, screen, state);
         }
         else if (canLead && BlackFlowSpireFloorExitRules.IsPending(map, progress))
         {
@@ -417,8 +417,8 @@ public static class BlackFlowSpireMapUi
             field.Call("set_interaction_enabled", false);
             root.AddChild(new BlackFlowSpireExpeditionUi(state, screen, map, progress) { Name = "BlackFlowSpireExpedition" });
         }
-        BlackFlowSpirePartsUi.Attach(root, state, screen, inspection, ClearSelection, PreviewMovement);
-        BlackFlowSpireTopiaUi.ShowClearBannerIfPending(root, state, map, progress);
+        PartsUi.Attach(root, state, screen, inspection, ClearSelection, PreviewMovement);
+        TopiaUi.ShowClearBannerIfPending(root, state, map, progress);
         if (TeamSync.IsOnline && !inspection)
         {
             root.AddChild(new BlackFlowSpireTeamMapStatus(state));
@@ -438,7 +438,7 @@ public static class BlackFlowSpireMapUi
             BlackFlowSpireEmployUi.Show(screen, state, map.PositionNodeId);
         }
         else BlackFlowSpireEmployUi.Dismiss(screen);
-        BlackFlowSpireLocalization.RefreshWithLocale(root, () =>
+        ModLocalization.RefreshWithLocale(root, () =>
         {
             if (!GodotObject.IsInstanceValid(root) || !root.IsInsideTree() || BlackFlowSpireRuntime.IsTraveling) return;
             Show(screen, state, inspection, selectedNodeId);
@@ -475,7 +475,7 @@ public static class BlackFlowSpireMapUi
             };
             return root;
         }
-        var icon = BlackFlowSpireMapAssets.NodeImage(key, size, details);
+        var icon = MapAssets.NodeImage(key, size, details);
         root.AddChild(icon);
         return root;
     }

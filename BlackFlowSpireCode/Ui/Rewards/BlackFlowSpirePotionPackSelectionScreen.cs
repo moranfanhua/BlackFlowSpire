@@ -73,7 +73,7 @@ internal partial class BlackFlowSpirePotionPackSelectionScreen(IReadOnlyList<Pot
                 new LocString("gameplay_ui", "CHOOSE_CARD_SKIP_BUTTON").GetFormattedText());
         }
         RefreshText();
-        BlackFlowSpireLocalization.RefreshWithLocale(this, RefreshText);
+        ModLocalization.RefreshWithLocale(this, RefreshText);
         banner.AnimateIn();
         _skip.Connect(NClickableControl.SignalName.Released, Callable.From<NButton>(_ =>
         {
@@ -85,7 +85,7 @@ internal partial class BlackFlowSpirePotionPackSelectionScreen(IReadOnlyList<Pot
         void FitRow() => row.Scale = Vector2.One * Mathf.Min(1f, (Size.X - 80) / (potions.Count * 340f));
         FitRow();
         Resized += FitRow;
-        _status = BlackFlowSpireTheme.Label("", 22);
+        _status = UiTheme.Label("", 22);
         _status.Position = new Vector2(-480, 205);
         _status.Size = new Vector2(960, 40);
         _status.HorizontalAlignment = HorizontalAlignment.Center;
@@ -111,12 +111,12 @@ internal partial class BlackFlowSpirePotionPackSelectionScreen(IReadOnlyList<Pot
             image.Size = new Vector2(180, 180);
             image.Image.MouseFilter = MouseFilterEnum.Ignore;
             image.Outline.MouseFilter = MouseFilterEnum.Ignore;
-            var title = BlackFlowSpireTheme.Label(potion.Title.GetFormattedText(), 26);
+            var title = UiTheme.Label(potion.Title.GetFormattedText(), 26);
             title.Position = new Vector2(0, 255);
             title.Size = new Vector2(280, 60);
             title.HorizontalAlignment = HorizontalAlignment.Center;
             title.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-            title.AddThemeFontOverride("font", BlackFlowSpireFonts.Title);
+            title.AddThemeFontOverride("font", UiFonts.Title);
             title.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0, 0.6f));
             title.AddThemeConstantOverride("outline_size", 6);
             button.AddChild(title);

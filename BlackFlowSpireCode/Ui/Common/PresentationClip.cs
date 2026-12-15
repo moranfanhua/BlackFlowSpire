@@ -4,15 +4,15 @@ using Godot;
 namespace BlackFlowSpire.Ui.Common;
 
 // Samples the scalar channels and tangents exported from the Unity clips.
-internal sealed class BlackFlowSpirePresentationClip
+internal sealed class PresentationClip
 {
     private readonly record struct Key(double Time, float Value, float Incoming, float Outgoing);
     private static readonly Dictionary<string, JsonDocument> Sources = new();
-    private static readonly Dictionary<(string Source, string Clip), BlackFlowSpirePresentationClip> Clips = new();
+    private static readonly Dictionary<(string Source, string Clip), PresentationClip> Clips = new();
     private readonly Dictionary<(string Path, string Property), Key[]> _tracks;
     internal double Length { get; }
 
-    private BlackFlowSpirePresentationClip(JsonElement clip)
+    private PresentationClip(JsonElement clip)
     {
         Length = clip.GetProperty("last_key_time").GetDouble();
         _tracks = clip.GetProperty("tracks").EnumerateArray().ToDictionary(
@@ -22,7 +22,7 @@ internal sealed class BlackFlowSpirePresentationClip
                     Scalar(key.GetProperty("inSlope")), Scalar(key.GetProperty("outSlope")))).ToArray());
     }
 
-    internal static BlackFlowSpirePresentationClip Load(string source, string name)
+    internal static PresentationClip Load(string source, string name)
     {
         if (Clips.TryGetValue((source, name), out var clip)) return clip;
         if (!Sources.TryGetValue(source, out var document))
@@ -30,7 +30,7 @@ internal sealed class BlackFlowSpirePresentationClip
             document = JsonDocument.Parse(Godot.FileAccess.GetFileAsString($"res://BlackFlowSpire/Data/Presentation/{source}.json"));
             Sources.Add(source, document);
         }
-        clip = new BlackFlowSpirePresentationClip(document.RootElement.GetProperty(name));
+        clip = new PresentationClip(document.RootElement.GetProperty(name));
         Clips.Add((source, name), clip);
         return clip;
     }

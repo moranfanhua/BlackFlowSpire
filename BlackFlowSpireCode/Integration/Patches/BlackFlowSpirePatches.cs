@@ -27,7 +27,7 @@ internal static class BlackFlowSpireLocalizationReadyPatch
 {
     private static void Postfix()
     {
-        BlackFlowSpireLocalization.AttachLocaleManager();
+        ModLocalization.AttachLocaleManager();
         Entry.Logger.Info("[BlackFlowSpire] Native localization ready; locale refresh subscribed.");
     }
 }
@@ -64,7 +64,7 @@ internal static class BlackFlowSpireFixedEncounterPatch
         }
         catch (InvalidDataException ex)
         {
-            BlackFlowSpireBugPopup.Report($"CreateRoom ({roomType}): {ex.Message}");
+            BugPopup.Report($"CreateRoom ({roomType}): {ex.Message}");
             throw;
         }
     }
@@ -73,7 +73,7 @@ internal static class BlackFlowSpireFixedEncounterPatch
 [HarmonyPatch(typeof(NMainMenu), nameof(NMainMenu._Ready))]
 internal static class BlackFlowSpireBugPopupFlushPatch
 {
-    private static void Postfix() => Callable.From(BlackFlowSpireBugPopup.FlushPending).CallDeferred();
+    private static void Postfix() => Callable.From(BugPopup.FlushPending).CallDeferred();
 }
 
 [HarmonyPatch(typeof(NMainMenu), "SingleplayerButtonPressed")]
@@ -218,7 +218,7 @@ internal static class BlackFlowSpireRestorePositionPatch
         }
         catch (InvalidDataException ex)
         {
-            BlackFlowSpireBugPopup.Report($"EnterMapCoordInternal ({coord}): {ex.Message}");
+            BugPopup.Report($"EnterMapCoordInternal ({coord}): {ex.Message}");
             __result = Task.CompletedTask;
             return false;
         }

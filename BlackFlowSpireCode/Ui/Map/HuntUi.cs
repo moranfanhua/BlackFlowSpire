@@ -16,7 +16,7 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace BlackFlowSpire.Ui.Map;
 
-internal static class BlackFlowSpireHuntUi
+internal static class HuntUi
 {
     public static void Show(Control parent, NMapScreen screen, RunState state) =>
         parent.AddChild(new BlackFlowSpireHuntLayer(state, screen) { Name = "BlackFlowSpireHuntLayer" });
@@ -30,7 +30,7 @@ internal static class BlackFlowSpireHuntUi
     internal static void Bind(Control root)
     {
         // Each scene keeps its body/title/number font bindings when localized.
-        BlackFlowSpireLocalization.BindStaticText(root);
+        ModLocalization.BindStaticText(root);
     }
 }
 
@@ -57,8 +57,8 @@ internal partial class BlackFlowSpireHuntLayer(RunState state, NMapScreen screen
                 details.GetNode<Label>("Canvas/Title").SetMeta("loc_key", stage.TitleKey);
                 details.GetNode<Label>("Canvas/Description").SetMeta("loc_key", stage.DescriptionKey);
             }
-            BlackFlowSpireHuntUi.Bind(details);
-            BlackFlowSpireLocalization.RefreshWithLocale(details, () => BlackFlowSpireHuntUi.Bind(details));
+            HuntUi.Bind(details);
+            ModLocalization.RefreshWithLocale(details, () => HuntUi.Bind(details));
             var start = details.GetNode<Button>("%StartHuntBattle");
             start.Disabled = BlackFlowSpireGenerationService.GetEngine(state).IsOverloaded;
             start.Pressed += () => TaskHelper.RunSafely(BlackFlowSpireRuntime.StartHunt());
@@ -105,15 +105,15 @@ internal partial class BlackFlowSpireHuntNotice(RunState state, NMapScreen scree
         MouseFilter = MouseFilterEnum.Stop;
         var view = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/Hunt/BlackFlowSpireHuntNotice.tscn").Instantiate<Control>();
         AddChild(view);
-        BlackFlowSpireHuntUi.Bind(view);
+        HuntUi.Bind(view);
         _confirm = view.GetNode<Control>("%Artwork").GetNode<Button>("%ConfirmHunt");
         _confirm.Pressed += Confirm;
-        BlackFlowSpireLocalization.RefreshWithLocale(this, () =>
+        ModLocalization.RefreshWithLocale(this, () =>
         {
-            if (GodotObject.IsInstanceValid(view)) BlackFlowSpireHuntUi.Bind(view);
+            if (GodotObject.IsInstanceValid(view)) HuntUi.Bind(view);
         });
         Entry.Logger.Info("[BlackFlowSpire] Hunt notice opened; playing the imported entry curves.");
-        BlackFlowSpireUiSound.Play(this, "g_ui_popup_hunt_rl6");
+        UiSound.Play(this, "g_ui_popup_hunt_rl6");
     }
 
     public override void _Process(double delta)

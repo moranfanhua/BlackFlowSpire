@@ -8,7 +8,7 @@ using static BlackFlowSpire.Ui.Events.BlackFlowSpireSacrificeScreen;
 
 namespace BlackFlowSpire.Ui.Events;
 
-internal sealed class BlackFlowSpireSacrificePicker
+internal sealed class SacrificePicker
 {
     private const string SceneFolder = "res://BlackFlowSpire/Scenes/Events/";
     private const string ImageFolder = "res://BlackFlowSpire/Images/Events/Sacrifice/";
@@ -32,7 +32,7 @@ internal sealed class BlackFlowSpireSacrificePicker
 
     public Control DefaultFocus => _judgeBack ?? (_items.Length > 0 ? _items[0] : _back);
 
-    public BlackFlowSpireSacrificePicker(Control parent, IReadOnlyList<SacrificeOffer> offers, bool parts,
+    public SacrificePicker(Control parent, IReadOnlyList<SacrificeOffer> offers, bool parts,
         Action back, Action<int> confirm)
     {
         _parts = parts;
@@ -205,9 +205,9 @@ internal sealed class BlackFlowSpireSacrificePicker
     private static string DescriptionOf(SacrificeOffer offer) => offer.Kind switch
     {
         SacrificeKind.Collectible => offer.Collectible!.Description,
-        SacrificeKind.Natural => BlackFlowSpirePartsUi.NaturalDescription((BlackFlowSpireNaturalPartKind)offer.SortId),
-        SacrificeKind.Processed => BlackFlowSpirePartsUi.Description((BlackFlowSpireProcessedPartKind)offer.SortId),
-        SacrificeKind.Concept => BlackFlowSpirePartsUi.ConceptDescription((BlackFlowSpireConceptPartKind)offer.SortId),
+        SacrificeKind.Natural => PartsUi.NaturalDescription((BlackFlowSpireNaturalPartKind)offer.SortId),
+        SacrificeKind.Processed => PartsUi.Description((BlackFlowSpireProcessedPartKind)offer.SortId),
+        SacrificeKind.Concept => PartsUi.ConceptDescription((BlackFlowSpireConceptPartKind)offer.SortId),
         _ => throw new ArgumentOutOfRangeException(nameof(offer))
     };
 

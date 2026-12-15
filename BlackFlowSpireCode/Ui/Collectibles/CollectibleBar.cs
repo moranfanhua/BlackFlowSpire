@@ -5,7 +5,7 @@ using Godot;
 
 namespace BlackFlowSpire.Ui.Collectibles;
 
-internal sealed class BlackFlowSpireCollectibleBar
+internal sealed class CollectibleBar
 {
     private const int Columns = 3;
     private const int ShortRows = 3;
@@ -43,7 +43,7 @@ internal sealed class BlackFlowSpireCollectibleBar
 
     public bool IsOpen { get; private set; }
 
-    public BlackFlowSpireCollectibleBar(Control view, Action toggle, Action<BlackFlowSpireCollectible> inspect)
+    public CollectibleBar(Control view, Action toggle, Action<BlackFlowSpireCollectible> inspect)
     {
         _view = view;
         _inspect = inspect;
@@ -83,22 +83,22 @@ internal sealed class BlackFlowSpireCollectibleBar
         _toggle.MouseDefaultCursorShape = hasItems ? Control.CursorShape.PointingHand : Control.CursorShape.Arrow;
 
         ClearChildren(_icons);
-        var slot = BlackFlowSpireMapAssets.Texture("res://BlackFlowSpire/Images/Ui/Collectibles/slot.png");
+        var slot = MapAssets.Texture("res://BlackFlowSpire/Images/Ui/Collectibles/slot.png");
         var size = new Vector2(54, 54);
         var spacing = _icons.GetThemeConstant("separation");
         var capacity = (int)((_previews.Size.X - _icons.Position.X + spacing) / (size.X + spacing));
         foreach (var item in _items.Take(capacity))
         {
-            var icon = BlackFlowSpireMapAssets.Image(slot, size);
+            var icon = MapAssets.Image(slot, size);
             icon.CustomMinimumSize = size;
             _icons.AddChild(icon);
-            icon.AddChild(BlackFlowSpireMapAssets.Image(BlackFlowSpireMapAssets.Texture(item.IconPath), size));
+            icon.AddChild(MapAssets.Image(MapAssets.Texture(item.IconPath), size));
             if (!initial && newItems.Contains(item.Id))
             {
-                var highlight = BlackFlowSpireMapAssets.Image(slot, size);
+                var highlight = MapAssets.Image(slot, size);
                 highlight.Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
                 icon.AddChild(highlight);
-                var pulse = BlackFlowSpirePresentationClip.Load("relic", "relic_object_new_relic");
+                var pulse = PresentationClip.Load("relic", "relic_object_new_relic");
                 pulse.Play(icon, time =>
                 {
                     highlight.Position = new(0, 23 - pulse.Sample("image_icon_shadow_yellow", "m_AnchoredPosition.y", time));
@@ -109,7 +109,7 @@ internal sealed class BlackFlowSpireCollectibleBar
         _previews.Visible = hasItems;
         if (opening && hasItems)
         {
-            var clip = BlackFlowSpirePresentationClip.Load("relic", "relic_object_show");
+            var clip = PresentationClip.Load("relic", "relic_object_show");
             var origin = _entry.Position;
             clip.Play(_entry, time =>
             {
@@ -144,20 +144,20 @@ internal sealed class BlackFlowSpireCollectibleBar
         var style = new StyleBoxFlat { BgColor = new Color("192329f2") };
         style.SetCornerRadiusAll(10);
         notice.AddThemeStyleboxOverride("panel", style);
-        var icon = BlackFlowSpireMapAssets.Image(BlackFlowSpireMapAssets.Texture(item.IconPath), new Vector2(70, 70));
+        var icon = MapAssets.Image(MapAssets.Texture(item.IconPath), new Vector2(70, 70));
         icon.Position = new(12, 15);
         notice.AddChild(icon);
         var title = new Label { Text = item.Title, Position = new(96, 12), Size = new(256, 32),
             TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis };
-        title.AddThemeFontOverride("font", BlackFlowSpireFonts.Title);
+        title.AddThemeFontOverride("font", UiFonts.Title);
         title.AddThemeFontSizeOverride("font_size", 22);
         notice.AddChild(title);
         var description = new RichTextLabel { Text = item.Description, Position = new(96, 44), Size = new(256, 47),
             ScrollActive = false };
-        description.AddThemeFontOverride("normal_font", BlackFlowSpireFonts.Body);
+        description.AddThemeFontOverride("normal_font", UiFonts.Body);
         notice.AddChild(description);
         var origin = notice.Position;
-        var clip = BlackFlowSpirePresentationClip.Load("relic", next ? "popup_gain_relic_next" : "popup_gain_relic");
+        var clip = PresentationClip.Load("relic", next ? "popup_gain_relic_next" : "popup_gain_relic");
         const string content = "panel_content/group_content";
         clip.Play(notice, time =>
         {
@@ -242,7 +242,7 @@ internal sealed class BlackFlowSpireCollectibleBar
         foreach (var item in _items)
         {
             var card = (Button)_cardTemplate.Duplicate(0);
-            card.GetNode<TextureRect>("Icon").Texture = BlackFlowSpireMapAssets.Texture(item.IconPath);
+            card.GetNode<TextureRect>("Icon").Texture = MapAssets.Texture(item.IconPath);
             card.GetNode<Label>("Title").Text = item.Title;
             card.GetNode<Label>("Effect").Text = item.Description;
             card.Pressed += () => { if (IsOpen) _inspect(item); };

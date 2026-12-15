@@ -129,7 +129,7 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
         _scene.Connect("leave_transition_finished", Callable.From<bool>(OnLeaveTransitionFinished));
         _message = PickDialogue("enter", 8);
         BindLocale();
-        BlackFlowSpireLocalization.RefreshWithLocale(this, BindLocale);
+        ModLocalization.RefreshWithLocale(this, BindLocale);
     }
 
     public override void _Process(double delta)

@@ -34,7 +34,7 @@ internal partial class BlackFlowSpireFloorExitUi(RunState state, NMapScreen scre
 
 internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen screen) : Control, IScreenContext
 {
-    private BlackFlowSpireEventView _view = null!;
+    private EventView _view = null!;
     private BlackFlowSpireStashedTicketUseView? _ticketUse;
     private bool _hasTickets;
     private bool _submitted;
@@ -49,9 +49,9 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
         SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft);
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
-        _view = new BlackFlowSpireEventView(this, OnChoice);
+        _view = new EventView(this, OnChoice);
         if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
-        BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
+        ModLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
 
@@ -76,19 +76,19 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
         var node = map.GetNode(map.PositionNodeId);
         var final = node.Content == BlackFlowSpireNodeContent.Final;
         var key = final ? "UI.FLOOR_EXIT.FINAL" : "UI.FLOOR_EXIT.PATH";
-        var background = BlackFlowSpireEventView.LoadTexture(BlackFlowSpireFloorExitRules.Background(map, node));
+        var background = EventView.LoadTexture(BlackFlowSpireFloorExitRules.Background(map, node));
         _view.SetStory(background, BlackFlowSpireText.Get(key + ".title"), BlackFlowSpireText.Get(key + ".description"));
         _hasTickets = final && StashedTicketService.HasEventTickets(state);
-        List<BlackFlowSpireEventOption> options =
+        List<EventOption> options =
         [
             new(BlackFlowSpireText.Get(key + ".accept"), BlackFlowSpireText.Get(key + ".accept_description"),
-                BlackFlowSpireEventView.LoadTexture(final ? "zone_end" : "scrap_drop"))
+                EventView.LoadTexture(final ? "zone_end" : "scrap_drop"))
         ];
         if (_hasTickets)
             options.Add(new(BlackFlowSpireText.Get(key + ".ticket"), BlackFlowSpireText.Get(key + ".ticket_description"),
-                BlackFlowSpireEventView.LoadTexture("stashed_recruit")));
+                EventView.LoadTexture("stashed_recruit")));
         options.Add(new(BlackFlowSpireText.Get(key + ".leave"), BlackFlowSpireText.Get(key + ".leave_description"),
-            BlackFlowSpireEventView.LoadTexture("leave")));
+            EventView.LoadTexture("leave")));
         _view.SetOptions(options);
     }
 
@@ -121,7 +121,7 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
             return;
         }
         if (_ticketUse != null || _submitted || !ValidContext) return;
-        _ticketUse = BlackFlowSpireStashedTicketUi.TryShow(this, state, CloseTicketUse);
+        _ticketUse = StashedTicketUi.TryShow(this, state, CloseTicketUse);
         if (_ticketUse == null) return;
         _view.Visible = false;
         _view.SetBusy(true);

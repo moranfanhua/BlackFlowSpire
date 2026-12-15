@@ -41,7 +41,7 @@ internal sealed partial class BlackFlowSpireWishUi(RunState state, NMapScreen sc
 internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScreen screen, BlackFlowSpireMap map,
     BlackFlowSpireExplorationProgress progress) : Control, IScreenContext
 {
-    private BlackFlowSpireEventView _view = null!;
+    private EventView _view = null!;
     private BlackFlowSpireWishProgress? _shown;
     private int[] _actions = [];
     private bool _submitting;
@@ -55,9 +55,9 @@ internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScree
     {
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
-        _view = new BlackFlowSpireEventView(this, index => Submit(_actions[index]), () => Submit(WishRules.Leave));
+        _view = new EventView(this, index => Submit(_actions[index]), () => Submit(WishRules.Leave));
         if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
-        BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
+        ModLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
     }
 
@@ -93,7 +93,7 @@ internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScree
         _shown = progress.Wish;
         _focused = false;
         _view.ResetSelection();
-        var background = BlackFlowSpireEventView.LoadTexture("pic_rogue_6_25");
+        var background = EventView.LoadTexture("pic_rogue_6_25");
         var engine = BlackFlowSpireGenerationService.GetEngine(state);
         var claimed = _shown?.ClaimedId;
         var offers = claimed == null ? WishRules.Offers(map, engine, _shown?.Refreshed == true) : [];
@@ -108,7 +108,7 @@ internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScree
         }
 
         _view.SetStory(background, Text("title"), Text(_shown?.Refreshed == true ? "refreshed" : "intro"));
-        var options = offers.Select((item, index) => new BlackFlowSpireEventOption(Text($"barrel.{index}"),
+        var options = offers.Select((item, index) => new EventOption(Text($"barrel.{index}"),
             $"{item.Title}\n{item.Description}", ResourceLoader.Load<Texture2D>(item.IconPath))).ToList();
         var actions = offers.Select(item => item.Number).ToList();
         if (_shown == null)
@@ -116,7 +116,7 @@ internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScree
             var price = WishRules.RefreshPrice * BlackFlowSpirePartService.GoldPerOriginium;
             var affordable = TeamSync.Owner(state)?.Gold >= price;
             actions.Add(WishRules.Refresh);
-            options.Add(new(Text("refresh"), Text("refresh.description"), BlackFlowSpireEventView.LoadTexture("rogue_6_gold"),
+            options.Add(new(Text("refresh"), Text("refresh.description"), EventView.LoadTexture("rogue_6_gold"),
                 affordable && WishRules.CanRefresh(map, progress, engine)));
         }
         _actions = actions.ToArray();

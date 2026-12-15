@@ -14,8 +14,8 @@ public sealed class HoundBlindPower : ModPowerTemplate
     public override PowerStackType StackType => PowerStackType.Counter;
     public override string CustomIconPath => "res://BlackFlowSpire/Images/Collectibles/rogue_6_relic_fight_29.png";
     public override string CustomBigIconPath => CustomIconPath;
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.HOUND_BLIND.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.HOUND_BLIND.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.HOUND_BLIND.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.HOUND_BLIND.description");
 
     // HitCountVar also calls ModifyAttackHitCount during previews. Only roll for executing attacks.
     private readonly HashSet<AttackCommand> _pending = [];

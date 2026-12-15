@@ -103,7 +103,7 @@ public sealed class BloodDebtGauge : BlackFlowSpireBattleGauge
             }
             if (Active && !_casting)
             {
-                BlackFlowSpireUiSound.Play(_bar, "e_skill_gunctrl_u", 0.8f + Random.Shared.NextSingle() * 0.4f);
+                UiSound.Play(_bar, "e_skill_gunctrl_u", 0.8f + Random.Shared.NextSingle() * 0.4f);
                 _strike = _bar.CreateTween();
                 _strike.TweenMethod(Callable.From<float>(AnimateClaw), 0f, 1f, 1);
             }
@@ -129,8 +129,8 @@ public sealed class BloodDebtGauge : BlackFlowSpireBattleGauge
 
     private void ShowDetails()
     {
-        var title = BlackFlowSpireLocalization.CreateLocString(Active ? "MAP.STAGE.DEBT.active" : "MAP.STAGE.DEBT.title");
-        var description = BlackFlowSpireLocalization.CreateLocString(Active ? "MAP.STAGE.DEBT.countdown" : "MAP.STAGE.DEBT.progress");
+        var title = ModLocalization.CreateLocString(Active ? "MAP.STAGE.DEBT.active" : "MAP.STAGE.DEBT.title");
+        var description = ModLocalization.CreateLocString(Active ? "MAP.STAGE.DEBT.countdown" : "MAP.STAGE.DEBT.progress");
         description.Add("Amount", Active ? Remaining : Value);
         description.Add("Capacity", Capacity);
         description.Add("Duration", Duration);

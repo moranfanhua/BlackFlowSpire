@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace BlackFlowSpire.Ui.Rewards;
 
-internal sealed class BlackFlowSpireStashedTicketInventory
+internal sealed class StashedTicketInventory
 {
     private readonly RunState _state;
     private readonly Button _button;
@@ -17,15 +17,15 @@ internal sealed class BlackFlowSpireStashedTicketInventory
 
     internal bool IsOpen => _panel.Visible;
 
-    internal BlackFlowSpireStashedTicketInventory(Control canvas, RunState state, Action onOpen)
+    internal StashedTicketInventory(Control canvas, RunState state, Action onOpen)
     {
         _state = state;
-        _panel = BlackFlowSpireStashedTicketUi.Scene<Control>("StashedTicketInventory");
+        _panel = StashedTicketUi.Scene<Control>("StashedTicketInventory");
         _panel.Position = new(473, -382);
         _panel.Hide();
         canvas.AddChild(_panel);
         _tickets = _panel.GetNode<Control>("Tickets");
-        _button = BlackFlowSpireStashedTicketUi.Scene<Button>("StashedTicketInventoryButton");
+        _button = StashedTicketUi.Scene<Button>("StashedTicketInventoryButton");
         _button.Position = new(969, 9);
         canvas.AddChild(_button);
         _button.Pressed += () =>
@@ -53,7 +53,7 @@ internal sealed class BlackFlowSpireStashedTicketInventory
         RefreshText();
         if (reveal)
         {
-            var clip = BlackFlowSpirePresentationClip.Load("stashed-ticket", "stashed_ticket_object_show");
+            var clip = PresentationClip.Load("stashed-ticket", "stashed_ticket_object_show");
             var origin = _button.Position;
             var finalY = clip.Sample("panel_content", "m_AnchoredPosition.y", clip.Length);
             clip.Play(_button, time =>
@@ -66,13 +66,13 @@ internal sealed class BlackFlowSpireStashedTicketInventory
 
     internal void RefreshText()
     {
-        var title = BlackFlowSpireStashedTicketUi.Text("inventory");
-        BlackFlowSpireStashedTicketUi.Configure(_button, title);
+        var title = StashedTicketUi.Text("inventory");
+        StashedTicketUi.Configure(_button, title);
         _button.TooltipText = title;
         _button.GetNode<Label>("Count").Text = _shown.Length.ToString();
         _panel.GetNode<Label>("Title").Text = title;
-        _panel.GetNode<Label>("Count").Text = BlackFlowSpireStashedTicketUi.Count(_shown.Length);
-        _panel.GetNode<Label>("Description").Text = BlackFlowSpireStashedTicketUi.Text("inventory_hint");
+        _panel.GetNode<Label>("Count").Text = StashedTicketUi.Count(_shown.Length);
+        _panel.GetNode<Label>("Description").Text = StashedTicketUi.Text("inventory_hint");
         var height = 100 + _shown.Length * 94;
         _panel.Position = new(_panel.Position.X, -height);
         _panel.Size = new(_panel.Size.X, height);
@@ -84,10 +84,10 @@ internal sealed class BlackFlowSpireStashedTicketInventory
         }
         for (var index = 0; index < _shown.Length; index++)
         {
-            var item = BlackFlowSpireStashedTicketUi.Scene<Control>("StashedTicketInventoryItem");
+            var item = StashedTicketUi.Scene<Control>("StashedTicketInventoryItem");
             item.Position = new(0, index * 94);
             _tickets.AddChild(item);
-            BlackFlowSpireStashedTicketUi.BindTicket(item, _shown[index]);
+            StashedTicketUi.BindTicket(item, _shown[index]);
         }
     }
 

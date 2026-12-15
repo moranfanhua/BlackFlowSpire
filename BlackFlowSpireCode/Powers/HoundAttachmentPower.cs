@@ -91,6 +91,6 @@ public sealed class HoundAttachmentPower : ModPowerTemplate
     public override PowerStackType StackType => PowerStackType.Counter;
     public override string CustomIconPath => "res://BlackFlowSpire/Images/Collectibles/rogue_6_relic_fight_30.png";
     public override string CustomBigIconPath => CustomIconPath;
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.HOUND_ATTACHMENT.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.HOUND_ATTACHMENT.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.HOUND_ATTACHMENT.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.HOUND_ATTACHMENT.description");
 }

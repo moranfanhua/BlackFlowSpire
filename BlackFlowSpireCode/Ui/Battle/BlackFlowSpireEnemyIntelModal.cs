@@ -87,7 +87,7 @@ internal partial class BlackFlowSpireEnemyIntelModal : Control, IScreenContext
             var monster = ModelDb.GetById<MonsterModel>(ModelId.Deserialize(group.Key));
             var button = new Button { Text = BlackFlowSpireText.Get("UI.ENEMY_INTEL.row", ("Name", monster.Title.GetFormattedText()), ("Count", group.Count())), CustomMinimumSize = new(270, 68) };
             rows.Add((button, monster, group.Count()));
-            button.AddThemeFontOverride("font", BlackFlowSpireMapAssets.Font);
+            button.AddThemeFontOverride("font", MapAssets.Font);
             button.AddThemeFontSizeOverride("font_size", 23);
             var style = new StyleBoxFlat { BgColor = new Color("172e38"), BorderColor = new Color("759caa"),
                 BorderWidthLeft = 1, BorderWidthTop = 1, BorderWidthRight = 1, BorderWidthBottom = 1,
@@ -126,7 +126,7 @@ internal partial class BlackFlowSpireEnemyIntelModal : Control, IScreenContext
             button.FocusEntered += Select;
             if (group == groups[0]) Select();
         }
-        BlackFlowSpireLocalization.RefreshWithLocale(this, () =>
+        ModLocalization.RefreshWithLocale(this, () =>
         {
             _popup.SetText(BlackFlowSpireText.Get("UI.ENEMY_INTEL.title"), "");
             _popup.NoButton.SetText(BlackFlowSpireText.Get("UI.CLOSE"));
@@ -141,7 +141,7 @@ internal partial class BlackFlowSpireEnemyIntelModal : Control, IScreenContext
 
     private Label AddLabel(string text, Vector2 position, Vector2 size, int fontSize, bool centered = false)
     {
-        var label = BlackFlowSpireMapAssets.Label(text, fontSize, new Color("f5e5be"));
+        var label = MapAssets.Label(text, fontSize, new Color("f5e5be"));
         label.Position = position;
         label.Size = size;
         label.AutowrapMode = TextServer.AutowrapMode.WordSmart;

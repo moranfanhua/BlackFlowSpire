@@ -84,7 +84,7 @@ internal partial class BlackFlowSpireMovementModeScreen(RunState state, NMapScre
         foreach (var part in inventory.Parts.Where(part => part.RemainingUses > 0))
         {
             var definition = BlackFlowSpireProcessedParts.Get(part.Kind);
-            AddMode(part.Id, BlackFlowSpirePartsUi.Title(part.Kind), BlackFlowSpirePartsUi.Description(part.Kind), BlackFlowSpireShopParts.IconId(part.Kind),
+            AddMode(part.Id, PartsUi.Title(part.Kind), PartsUi.Description(part.Kind), BlackFlowSpireShopParts.IconId(part.Kind),
                 part.RemainingUses, definition.Uses);
         }
         if (!_rows.ContainsKey(_selected)) _selected = Walk;

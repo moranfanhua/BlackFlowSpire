@@ -2,14 +2,14 @@ using Godot;
 
 namespace BlackFlowSpire.Ui.Events;
 
-internal readonly record struct BlackFlowSpireEventOption(string Title, string Description, Texture2D Icon, bool Enabled = true);
+internal readonly record struct EventOption(string Title, string Description, Texture2D Icon, bool Enabled = true);
 
-internal sealed class BlackFlowSpireEventView
+internal sealed class EventView
 {
     private const string ScenePath = "res://BlackFlowSpire/Scenes/Events/BlackFlowSpireEventChoice.tscn";
     private readonly Control _view;
 
-    public BlackFlowSpireEventView(Control parent, Action<int> confirm, Action? leave = null)
+    public EventView(Control parent, Action<int> confirm, Action? leave = null)
     {
         _view = ResourceLoader.Load<PackedScene>(ScenePath).Instantiate<Control>();
         parent.AddChild(_view);
@@ -24,7 +24,7 @@ internal sealed class BlackFlowSpireEventView
     public void SetStory(Texture2D background, string title, string description) =>
         _view.Call("bind_story", background, title, description);
 
-    public void SetOptions(IReadOnlyList<BlackFlowSpireEventOption> options)
+    public void SetOptions(IReadOnlyList<EventOption> options)
     {
         _view.Call("configure_choices", options.Count);
         for (var index = 0; index < options.Count; index++)

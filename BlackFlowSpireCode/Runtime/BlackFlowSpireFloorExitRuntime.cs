@@ -89,7 +89,7 @@ public static partial class BlackFlowSpireRuntime
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
         if (!BlackFlowSpireHuntRules.ConfirmNotice(progress)) return;
         BlackFlowSpireGenerationService.MarkChanged(state, BlackFlowSpireGenerationService.GetOrGenerate(state), progress);
-        BlackFlowSpireHuntUi.DismissNotice(screen);
+        HuntUi.DismissNotice(screen);
         BlackFlowSpireMapUi.Show(screen, state, false);
         ActiveScreenContext.Instance.Update();
         await SaveManager.Instance.SaveRun(null);

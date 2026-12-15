@@ -23,7 +23,7 @@ internal partial class BlackFlowSpireZoneEntryUi : CanvasLayer
     private bool _closing;
 
     public static void TryShow(int actIndex, bool playTransitionSound = false) =>
-        TryShowFloor(BlackFlowSpireMapAssets.RegionNumber(actIndex), actIndex, null, playTransitionSound);
+        TryShowFloor(MapAssets.RegionNumber(actIndex), actIndex, null, playTransitionSound);
 
     public static void TryShowPortal(BlackFlowSpireMap portalMap, bool playTransitionSound = false) =>
         TryShowFloor(0, portalMap.ActIndex, portalMap, playTransitionSound);
@@ -47,7 +47,7 @@ internal partial class BlackFlowSpireZoneEntryUi : CanvasLayer
                 ? BlackFlowSpireGenerationService.GetOrGenerate(state)
                 : null);
             overlay.ShowOver(run, floor, map);
-            if (playTransitionSound) BlackFlowSpireUiSound.Play(overlay, "g_ui_crostage_rl6");
+            if (playTransitionSound) UiSound.Play(overlay, "g_ui_crostage_rl6");
             Entry.Logger.Info($"[BlackFlowSpire] Zone entry: floor={floor}");
         }
         catch (Exception error)
@@ -96,7 +96,7 @@ internal partial class BlackFlowSpireZoneEntryUi : CanvasLayer
         _player = _art.GetNode<AnimationPlayer>("AnimationPlayer");
         _player.Play("enter");
         _player.Advance(0);
-        var entry = BlackFlowSpirePresentationClip.Load("zone-transition", "rl6_main_trans_enter");
+        var entry = PresentationClip.Load("zone-transition", "rl6_main_trans_enter");
         var timeline = CreateTween().SetIgnoreTimeScale();
         timeline.TweenMethod(Callable.From<float>(time => SampleEntry(entry, time)), 0f, (float)entry.Length, entry.Length);
         // The shared RL06 entry runs with the area artwork. The weather sequence
@@ -104,14 +104,14 @@ internal partial class BlackFlowSpireZoneEntryUi : CanvasLayer
         timeline.TweenCallback(Callable.From(() =>
         {
             _wipe.Hide();
-            var weather = BlackFlowSpireTopiaUi.PlayZoneEntryTransition(_frame, map);
+            var weather = TopiaUi.PlayZoneEntryTransition(_frame, map);
             if (weather != null) weather.Finished += () => EndEntry(waitForArtwork: true);
             else EndEntry(waitForArtwork: true);
         }));
         SampleEntry(entry, 0);
     }
 
-    private void SampleEntry(BlackFlowSpirePresentationClip clip, float time)
+    private void SampleEntry(PresentationClip clip, float time)
     {
         _art.PivotOffset = _art.Size / 2;
         _art.Scale = Vector2.One * clip.Sample("group_bg/image_bg", "m_ScaleCurves", time);
@@ -145,7 +145,7 @@ internal partial class BlackFlowSpireZoneEntryUi : CanvasLayer
     {
         if (_closing) return;
         _closing = true;
-        var clip = BlackFlowSpirePresentationClip.Load("zone-transition", "rl6_main_trans_exit");
+        var clip = PresentationClip.Load("zone-transition", "rl6_main_trans_exit");
         var exit = CreateTween().SetIgnoreTimeScale();
         exit.TweenMethod(Callable.From<float>(time =>
         {

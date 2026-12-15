@@ -39,7 +39,7 @@ internal sealed partial class BlackFlowSpireIncidentUi(RunState state, NMapScree
 
 internal sealed partial class BlackFlowSpireIncidentScreen(RunState state, NMapScreen screen, int nodeId) : Control, IScreenContext
 {
-    private BlackFlowSpireEventView _view = null!;
+    private EventView _view = null!;
     private BlackFlowSpireIncidentProgress? _shown;
     private IncidentChoice[] _choices = [];
     private int _firstEnabled = -1;
@@ -64,9 +64,9 @@ internal sealed partial class BlackFlowSpireIncidentScreen(RunState state, NMapS
     {
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
-        _view = new BlackFlowSpireEventView(this, index => Submit(_choices[index].Id), () => Submit(BlackFlowSpireIncidentRules.Leave));
+        _view = new EventView(this, index => Submit(_choices[index].Id), () => Submit(BlackFlowSpireIncidentRules.Leave));
         if (TeamSync.IsOnline) AddChild(new BlackFlowSpireTeamMapStatus(state));
-        BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
+        ModLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
         _view.SetBusy(IsBusy);
     }
@@ -127,7 +127,7 @@ internal sealed partial class BlackFlowSpireIncidentScreen(RunState state, NMapS
             return;
         }
 
-        var options = _choices.Select(choice => new BlackFlowSpireEventOption(Text($"{key}.choice.{choice.Id}.title"),
+        var options = _choices.Select(choice => new EventOption(Text($"{key}.choice.{choice.Id}.title"),
             Text($"{key}.choice.{choice.Id}.description"), ChoiceIcon(choice),
             BlackFlowSpireRuntime.CanChooseIncident(state, map, progress, incident, choice, destination))).ToArray();
         _firstEnabled = Array.FindIndex(options, option => option.Enabled);
@@ -137,7 +137,7 @@ internal sealed partial class BlackFlowSpireIncidentScreen(RunState state, NMapS
     private static Texture2D ChoiceIcon(IncidentChoice choice) =>
         choice.Icon == "unknown" && BlackFlowSpireCollectibleCatalog.Find(choice.Reward.FixedCollectible) is { } collectible
             ? ResourceLoader.Load<Texture2D>(collectible.IconPath)
-            : BlackFlowSpireEventView.LoadTexture(choice.Icon);
+            : EventView.LoadTexture(choice.Icon);
 
     private void Submit(int choice)
     {

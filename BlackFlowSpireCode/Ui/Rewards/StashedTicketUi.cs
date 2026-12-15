@@ -19,11 +19,11 @@ using MegaCrit.Sts2.Core.Nodes.Cards.Holders;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
-using static BlackFlowSpire.Ui.Battle.BlackFlowSpireBattleSettlementArt;
+using static BlackFlowSpire.Ui.Battle.BattleSettlementArt;
 
 namespace BlackFlowSpire.Ui.Rewards;
 
-internal static class BlackFlowSpireStashedTicketUi
+internal static class StashedTicketUi
 {
     internal static readonly Vector2 CanvasSize = new(1280, 720);
 
@@ -65,8 +65,8 @@ internal static class BlackFlowSpireStashedTicketUi
 
     internal static void Configure(Button button, string title)
     {
-        BlackFlowSpireMapAssets.ClearButtonStyle(button);
-        button.AddThemeStyleboxOverride("focus", BlackFlowSpireTheme.Box(Colors.Transparent, new Color("bdb491"), 2));
+        MapAssets.ClearButtonStyle(button);
+        button.AddThemeStyleboxOverride("focus", UiTheme.Box(Colors.Transparent, new Color("bdb491"), 2));
         button.AccessibilityName = title;
     }
 }
@@ -95,7 +95,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
     {
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         MouseFilter = MouseFilterEnum.Stop;
-        _canvas = BlackFlowSpireStashedTicketUi.Scene<Control>("StashedTicketUse");
+        _canvas = StashedTicketUi.Scene<Control>("StashedTicketUse");
         AddChild(_canvas);
         _tickets = _canvas.GetNode<Control>("Tickets");
         _confirm = _canvas.GetNode<Button>("Confirm");
@@ -110,11 +110,11 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         Resized += Layout;
         Layout();
         RefreshItems();
-        BlackFlowSpireLocalization.RefreshWithLocale(this, RefreshText);
+        ModLocalization.RefreshWithLocale(this, RefreshText);
         PlayEntry();
     }
 
-    private void Layout() => BlackFlowSpireStashedTicketUi.Fit(_canvas, Size);
+    private void Layout() => StashedTicketUi.Fit(_canvas, Size);
 
     private void PlayEntry()
     {
@@ -146,7 +146,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         _items.Clear();
         foreach (var ticket in StashedTicketService.For(state, player.NetId))
         {
-            var item = BlackFlowSpireStashedTicketUi.Scene<Button>("StashedTicketUseItem");
+            var item = StashedTicketUi.Scene<Button>("StashedTicketUseItem");
             var index = _items.Count;
             item.Position = new(index % 2 * 455, index / 2 * 180);
             _tickets.AddChild(item);
@@ -164,16 +164,16 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
 
     private void RefreshText()
     {
-        _canvas.GetNode<Label>("Title").Text = BlackFlowSpireStashedTicketUi.Text("use_title");
-        _canvas.GetNode<Label>("Description").Text = BlackFlowSpireStashedTicketUi.Text("use_description");
-        _canvas.GetNode<Label>("EmptyText").Text = BlackFlowSpireStashedTicketUi.Text("empty");
-        var confirm = BlackFlowSpireStashedTicketUi.Text("use");
+        _canvas.GetNode<Label>("Title").Text = StashedTicketUi.Text("use_title");
+        _canvas.GetNode<Label>("Description").Text = StashedTicketUi.Text("use_description");
+        _canvas.GetNode<Label>("EmptyText").Text = StashedTicketUi.Text("empty");
+        var confirm = StashedTicketUi.Text("use");
         _confirm.GetNode<Label>("Text").Text = confirm;
-        BlackFlowSpireStashedTicketUi.Configure(_confirm, confirm);
+        StashedTicketUi.Configure(_confirm, confirm);
         foreach (var (ticket, item) in _items)
         {
-            BlackFlowSpireStashedTicketUi.BindTicket(item, ticket);
-            BlackFlowSpireStashedTicketUi.Configure(item, item.GetNode<Label>("Title").Text);
+            StashedTicketUi.BindTicket(item, ticket);
+            StashedTicketUi.Configure(item, item.GetNode<Label>("Title").Text);
         }
         RefreshState();
     }
@@ -187,11 +187,11 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         _confirm.GetNode<TextureRect>("Available").Visible = !_confirm.Disabled;
         _confirm.GetNode<TextureRect>("Unavailable").Visible = _confirm.Disabled;
         _leave.Disabled = _busy;
-        var leave = BlackFlowSpireStashedTicketUi.Text(_confirmLeave ? "leave_confirm" : "leave");
-        _leave.GetNode<Label>("Text").Text = BlackFlowSpireStashedTicketUi.Text("leave");
-        _leaveCheckText.Text = BlackFlowSpireStashedTicketUi.Text("leave_confirm");
+        var leave = StashedTicketUi.Text(_confirmLeave ? "leave_confirm" : "leave");
+        _leave.GetNode<Label>("Text").Text = StashedTicketUi.Text("leave");
+        _leaveCheckText.Text = StashedTicketUi.Text("leave_confirm");
         if (_shownLeaveCheck != _confirmLeave) PlayLeaveCheck();
-        BlackFlowSpireStashedTicketUi.Configure(_leave, leave);
+        StashedTicketUi.Configure(_leave, leave);
         foreach (var (ticket, item) in _items)
         {
             item.Disabled = _busy || _confirmLeave;
@@ -203,7 +203,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
     {
         _shownLeaveCheck = _confirmLeave;
         _leavePlayback?.Kill();
-        var clip = BlackFlowSpirePresentationClip.Load("stashed-ticket", "rl6_stashed_ticket_use_exit_check");
+        var clip = PresentationClip.Load("stashed-ticket", "rl6_stashed_ticket_use_exit_check");
         var normal = _leave.GetNode<Control>("Normal");
         var confirmation = _leave.GetNode<Control>("Confirmation");
         var text = _leave.GetNode<Control>("Text");
@@ -290,7 +290,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
 
     private void BuildCardPicker(BlackFlowSpireStashedTicket ticket)
     {
-        var layer = new Control { Size = BlackFlowSpireStashedTicketUi.CanvasSize, MouseFilter = MouseFilterEnum.Stop };
+        var layer = new Control { Size = StashedTicketUi.CanvasSize, MouseFilter = MouseFilterEnum.Stop };
         _canvas.AddChild(layer);
         _cardPicker = layer;
         Rect(layer, new Color("141b1cee"), 0, 0, 1280, 720);
@@ -313,7 +313,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
             cardNode.UpdateVisuals(PileType.None, CardPreviewMode.Normal);
             holders.Add(holder);
         }
-        var back = new Button { Text = BlackFlowSpireStashedTicketUi.Text("back"), Position = new(525, 601), Size = new(230, 52) };
+        var back = new Button { Text = StashedTicketUi.Text("back"), Position = new(525, 601), Size = new(230, 52) };
         layer.AddChild(back);
         back.Pressed += CloseCardPicker;
         _tickets.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Disabled;

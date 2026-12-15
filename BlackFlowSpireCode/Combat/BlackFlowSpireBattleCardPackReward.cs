@@ -33,9 +33,9 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
     public override int RewardsSetIndex => 5;
     public override bool IsPopulated => true;
     private string TextKey => ShopCardPack.TextKey(kind);
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString(TextKey + ".title");
+    public override LocString Description => ModLocalization.CreateLocString(TextKey + ".title");
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [new HoverTip(Description, BlackFlowSpireLocalization.CreateLocString(TextKey + ".description"))];
+        [new HoverTip(Description, ModLocalization.CreateLocString(TextKey + ".description"))];
 
     public static BlackFlowSpireBattleCardPackReward? Draw(Player player, RoomType roomType)
     {
@@ -59,7 +59,7 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
     protected override async Task<bool> OnSelect()
     {
         var run = (RunState)Player.RunState;
-        var (choiceId, index) = await BlackFlowSpireCardPackSelection.ChooseIndex(Player,
+        var (choiceId, index) = await CardPackSelection.ChooseIndex(Player,
             () => BlackFlowSpireCardPackRarityScreen.Choose(Player, TextKey, Choices, available, _opened?.Index, cardStyle, canStash: true));
         if (index == StashOption)
         {
@@ -88,7 +88,7 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
                 if (!_opened.HasValue) BlackFlowSpireGenerationService.RefundHope(run, Player.NetId, cost);
             }
         }
-        var selected = await BlackFlowSpireCardPackSelection.ChooseCard(cards, Player);
+        var selected = await CardPackSelection.ChooseCard(cards, Player);
         if (selected == null) return false;
         var result = await CardPileCmd.Add(selected, PileType.Deck);
         if (!result.success) return false;

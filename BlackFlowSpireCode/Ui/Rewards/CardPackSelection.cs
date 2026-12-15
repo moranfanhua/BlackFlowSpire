@@ -16,7 +16,7 @@ using MegaCrit.Sts2.Core.Saves;
 
 namespace BlackFlowSpire.Ui.Rewards;
 
-internal static class BlackFlowSpireCardPackSelection
+internal static class CardPackSelection
 {
     public static async Task<CardModel?> ChooseCard(IReadOnlyList<CardCreationResult> options, Player player)
     {
@@ -39,7 +39,7 @@ internal static class BlackFlowSpireCardPackSelection
         void RefreshText() => screen.GetNode<MegaLabel>("SkipButton/Label").SetTextAutoSize(
             new LocString("gameplay_ui", "CHOOSE_CARD_SKIP_BUTTON").GetFormattedText());
         RefreshText();
-        BlackFlowSpireLocalization.RefreshWithLocale(screen, RefreshText);
+        ModLocalization.RefreshWithLocale(screen, RefreshText);
         var selected = (await screen.CardsSelected()).FirstOrDefault();
         return selected == null ? null : cards.ToList().IndexOf(selected);
     }

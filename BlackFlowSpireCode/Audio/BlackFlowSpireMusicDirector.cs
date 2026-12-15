@@ -201,10 +201,10 @@ internal partial class BlackFlowSpireMusicDirector(NRunMusicController owner, Ru
         if (NMapScreen.Instance is { IsOpen: true } mapScreen && BlackFlowSpireEmployUi.IsShowing(mapScreen))
             return "special_trader";
         if (NMapScreen.Instance is not { IsOpen: true } && NMerchantRoom.Instance is { } merchant
-            && BlackFlowSpireShopUi.Find(merchant) is { } shop && shop.IsVisibleInTree())
+            && ShopUi.Find(merchant) is { } shop && shop.IsVisibleInTree())
             return shop.IsSecret ? "special_trader" : "trader";
         if (BlackFlowSpireGenerationService.IsInPortal(state)) return "map_secret";
-        return BlackFlowSpireMapAssets.RegionNumber(state.CurrentActIndex) <= 2 ? "map_low" : "map_high";
+        return MapAssets.RegionNumber(state.CurrentActIndex) <= 2 ? "map_low" : "map_high";
     }
 
     private static void Release(ref AudioMusicHandle? handle)

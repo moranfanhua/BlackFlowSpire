@@ -15,7 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class FamilyCleaner : BlackFlowSpireEnemyModel, IBattleGaugeIntent
 {
     public override string SourceEnemyId => "enemy_1283_sgkill";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.FAMILY_CLEANER.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.FAMILY_CLEANER.name");
     public override int MinInitialHp => 38;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

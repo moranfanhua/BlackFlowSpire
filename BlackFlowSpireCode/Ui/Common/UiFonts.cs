@@ -3,7 +3,7 @@ using Godot;
 namespace BlackFlowSpire.Ui.Common;
 
 // Shared with the editable scenes; fonts are bundled in the Mod's resource pack.
-internal static class BlackFlowSpireFonts
+internal static class UiFonts
 {
     private static Font? _body;
     private static Font? _title;

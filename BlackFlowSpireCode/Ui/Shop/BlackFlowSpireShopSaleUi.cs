@@ -18,7 +18,7 @@ internal partial class BlackFlowSpireShopController
     private bool _selling;
     private Tween? _switchPlayback;
     private int _pendingNaturalRefreshes;
-    private readonly List<(BlackFlowSpireShopSaleItem Item, Button Button)> _saleGoods = [];
+    private readonly List<(ShopSaleItem Item, Button Button)> _saleGoods = [];
 
     public void SetSelling(bool selling)
     {
@@ -36,7 +36,7 @@ internal partial class BlackFlowSpireShopController
         BindCurrentGoods();
         viewport.ScrollVertical = 0;
         Refresh();
-        var clip = BlackFlowSpirePresentationClip.Load("shop", "shop_switch");
+        var clip = PresentationClip.Load("shop", "shop_switch");
         var buyX = clip.Sample("part_slide", "m_AnchoredPosition.x", clip.Length);
         var sellX = clip.Sample("part_slide", "m_AnchoredPosition.x", 0);
         viewport.MouseBehaviorRecursive = MouseBehaviorRecursiveEnum.Disabled;
@@ -94,7 +94,7 @@ internal partial class BlackFlowSpireShopController
         if (_inventory.Player.RunState is not RunState state) return;
         var grid = _view.GetNode<GridContainer>("Canvas/GoodsViewport/Padding/Grid");
         var scene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopGoodsTile.tscn");
-        foreach (var part in BlackFlowSpireShopSaleItem.Get(state))
+        foreach (var part in ShopSaleItem.Get(state))
         {
             var button = scene.Instantiate<Button>();
             grid.AddChild(button);
@@ -116,11 +116,11 @@ internal partial class BlackFlowSpireShopController
         }
     }
 
-    internal static void ShowSaleTip(Button button, BlackFlowSpireShopSaleItem part)
+    internal static void ShowSaleTip(Button button, ShopSaleItem part)
     {
         NHoverTipSet.Remove(button);
         NHoverTipSet.CreateAndShow(button,
-                new HoverTip(BlackFlowSpireLocalization.CreateLocString(BlackFlowSpireText.PartKey(part.IconId) + ".name"), part.Description))
+                new HoverTip(ModLocalization.CreateLocString(BlackFlowSpireText.PartKey(part.IconId) + ".name"), part.Description))
             ?.SetAlignment(button, HoverTip.GetHoverTipAlignment(button));
     }
 
@@ -165,7 +165,7 @@ internal partial class BlackFlowSpireShopController
     {
         if (_busy || _disposed || _inventory.Player.RunState is not RunState state) return false;
         var selected = ids.Distinct().Order().ToArray();
-        var held = BlackFlowSpireShopSaleItem.Get(state).Select(part => part.Id).ToHashSet();
+        var held = ShopSaleItem.Get(state).Select(part => part.Id).ToHashSet();
         if (selected.Length == 0 || selected.Any(id => !held.Contains(id))) return false;
         _busy = true;
         Refresh();

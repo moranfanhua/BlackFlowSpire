@@ -115,7 +115,7 @@ internal static class EmployCombatRuntime
 
     private static async Task<List<CardModel>> ChooseCards(Player player, List<CardModel> cards)
     {
-        var prompt = BlackFlowSpireLocalization.CreateLocString("UI.EMPLOY.deploy_prompt");
+        var prompt = ModLocalization.CreateLocString("UI.EMPLOY.deploy_prompt");
         var prefs = new CardSelectorPrefs(prompt, minCount: 0, maxCount: cards.Count)
         {
             RequireManualConfirmation = true

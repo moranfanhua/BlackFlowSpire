@@ -23,7 +23,7 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace BlackFlowSpire.Ui.Shop;
 
-internal static class BlackFlowSpireShopUi
+internal static class ShopUi
 {
     private const string ControllerName = "BlackFlowSpireShop";
     public static BlackFlowSpireShopController? Find(NMerchantRoom room) => room.GetNodeOrNull<BlackFlowSpireShopController>(ControllerName);
@@ -94,7 +94,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
             _view.GetNode<Button>("Canvas/GoodsViewport/Padding/Grid/Garden").Pressed += OpenGarden;
         BindGoods();
         _inventory.Player.GoldChanged += Refresh;
-        BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
+        ModLocalization.RefreshWithLocale(this, Refresh);
         Speak(ShopDialogueGroup.Browse);
         Refresh();
         if (_stock.IsSecret && _inventory.Player.RunState is RunState state && SecretShop.GetStock(state).PendingHarvest.Count > 0)
@@ -157,7 +157,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
             _stock.ReadSharedStock();
             BindCurrentGoods();
         }
-        BlackFlowSpireLocalization.BindStaticText(_view);
+        ModLocalization.BindStaticText(_view);
         RefreshDialogue();
         RefreshLeaveConfirmation();
         var waiting = WaitingForClaims;
@@ -326,12 +326,12 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         NHoverTipSet? tip = goods.Entry switch
         {
             ShopPartEntry part => NHoverTipSet.CreateAndShow(goods.Button,
-                new HoverTip(BlackFlowSpireLocalization.CreateLocString(part.NameKey), part.Description)),
+                new HoverTip(ModLocalization.CreateLocString(part.NameKey), part.Description)),
             ShopOfferEntry offer => NHoverTipSet.CreateAndShow(goods.Button,
-                new HoverTip(BlackFlowSpireLocalization.CreateLocString(offer.TextKey + ".title"),
-                    BlackFlowSpireLocalization.CreateLocString(offer.TextKey + ".description"))),
+                new HoverTip(ModLocalization.CreateLocString(offer.TextKey + ".title"),
+                    ModLocalization.CreateLocString(offer.TextKey + ".description"))),
             ShopCollectibleEntry collectible => NHoverTipSet.CreateAndShow(goods.Button,
-                new HoverTip(BlackFlowSpireLocalization.CreateLocString(collectible.Item.TextKey + ".name"), collectible.Item.Description)),
+                new HoverTip(ModLocalization.CreateLocString(collectible.Item.TextKey + ".name"), collectible.Item.Description)),
             _ => null
         };
         tip?.SetAlignment(goods.Button, HoverTip.GetHoverTipAlignment(goods.Button));

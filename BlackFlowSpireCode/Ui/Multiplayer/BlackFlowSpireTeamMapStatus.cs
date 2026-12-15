@@ -24,7 +24,7 @@ internal partial class BlackFlowSpireTeamMapStatus(RunState state, bool observin
         OffsetBottom = 28;
         HorizontalAlignment = HorizontalAlignment.Center;
         MouseFilter = MouseFilterEnum.Ignore;
-        AddThemeFontOverride("font", BlackFlowSpireFonts.Body);
+        AddThemeFontOverride("font", UiFonts.Body);
         AddThemeFontSizeOverride("font_size", 22);
         AddThemeConstantOverride("outline_size", 5);
         AddThemeColorOverride("font_outline_color", Colors.Black);
@@ -32,7 +32,7 @@ internal partial class BlackFlowSpireTeamMapStatus(RunState state, bool observin
         {
             void ShowObserverLabel() => Text = BlackFlowSpireText.Get("UI.TEAM.observing", ("Player", OperatorName()));
             ShowObserverLabel();
-            BlackFlowSpireLocalization.RefreshWithLocale(this, ShowObserverLabel);
+            ModLocalization.RefreshWithLocale(this, ShowObserverLabel);
             SetProcess(false);
         }
     }

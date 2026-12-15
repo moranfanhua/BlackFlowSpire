@@ -11,7 +11,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class UrsusCivilian : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_3001_upeopl";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.URSUS_CIVILIAN.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.URSUS_CIVILIAN.name");
     public override int MinInitialHp => 18;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

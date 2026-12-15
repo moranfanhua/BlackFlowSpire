@@ -16,7 +16,7 @@ internal static class BlackFlowSpireShopReadyPatch
 {
     private static void Postfix(NMerchantRoom __instance)
     {
-        if (BlackFlowSpireRuntime.IsActive) BlackFlowSpireShopUi.Attach(__instance);
+        if (BlackFlowSpireRuntime.IsActive) ShopUi.Attach(__instance);
     }
 }
 
@@ -35,7 +35,7 @@ internal static class BlackFlowSpireShopOpenPatch
     private static bool Prefix(NMerchantRoom __instance)
     {
         if (!BlackFlowSpireRuntime.IsActive) return true;
-        BlackFlowSpireShopUi.Attach(__instance);
+        ShopUi.Attach(__instance);
         return false;
     }
 }
@@ -47,7 +47,7 @@ internal static class BlackFlowSpireShopNativeInventoryOpenPatch
     {
         if (!BlackFlowSpireRuntime.IsActive || NMerchantRoom.Instance is not { } room
             || !ReferenceEquals(room.Inventory, __instance)) return true;
-        BlackFlowSpireShopUi.Attach(room);
+        ShopUi.Attach(room);
         return false;
     }
 }
@@ -57,7 +57,7 @@ internal static class BlackFlowSpireShopFocusPatch
 {
     private static bool Prefix(NMerchantRoom __instance, ref Control __result)
     {
-        if (!BlackFlowSpireRuntime.IsActive || BlackFlowSpireShopUi.Find(__instance) is not { } shop || !shop.IsNodeReady()) return true;
+        if (!BlackFlowSpireRuntime.IsActive || ShopUi.Find(__instance) is not { } shop || !shop.IsNodeReady()) return true;
         __result = shop.DefaultFocus;
         return false;
     }

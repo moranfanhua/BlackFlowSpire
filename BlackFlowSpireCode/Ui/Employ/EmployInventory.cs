@@ -14,17 +14,17 @@ using MegaCrit.Sts2.Core.Saves;
 
 namespace BlackFlowSpire.Ui.Employ;
 
-internal sealed class BlackFlowSpireEmployInventory
+internal sealed class EmployInventory
 {
     private const string IconPath = "res://BlackFlowSpire/Images/Map/Nodes/icon_employ.png";
     private readonly RunState _state;
     private readonly Button _button;
     private long[] _shownIds = [];
 
-    internal BlackFlowSpireEmployInventory(Control canvas, RunState state, Action onOpen)
+    internal EmployInventory(Control canvas, RunState state, Action onOpen)
     {
         _state = state;
-        _button = BlackFlowSpireStashedTicketUi.Scene<Button>("StashedTicketInventoryButton");
+        _button = StashedTicketUi.Scene<Button>("StashedTicketInventoryButton");
         _button.Name = "EmployInventoryButton";
         _button.Position = new(1061, 9);
         if (_button.GetNodeOrNull<TextureRect>("Icon") is { } icon
@@ -53,7 +53,7 @@ internal sealed class BlackFlowSpireEmployInventory
     {
         var count = _shownIds.Length;
         var title = BlackFlowSpireText.Get("UI.EMPLOY.inventory");
-        BlackFlowSpireStashedTicketUi.Configure(_button, title);
+        StashedTicketUi.Configure(_button, title);
         _button.TooltipText = count > 0 ? title : BlackFlowSpireText.Get("UI.EMPLOY.inventory_empty");
         _button.Disabled = count == 0;
         _button.Modulate = count > 0 ? Colors.White : new Color(0.65f, 0.65f, 0.65f, 0.85f);
@@ -76,7 +76,7 @@ internal sealed class BlackFlowSpireEmployInventory
         }
         if (cards.Count == 0) return;
 
-        var prompt = BlackFlowSpireLocalization.CreateLocString("UI.EMPLOY.inventory_prompt");
+        var prompt = ModLocalization.CreateLocString("UI.EMPLOY.inventory_prompt");
         var prefs = new CardSelectorPrefs(prompt, minCount: 0, maxCount: 0)
         {
             RequireManualConfirmation = true

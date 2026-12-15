@@ -14,7 +14,7 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace BlackFlowSpire.Ui.Map;
 
-internal static class BlackFlowSpirePassageUi
+internal static class PassageUi
 {
     public static void Show(Control parent, NMapScreen screen, RunState state) =>
         parent.AddChild(new BlackFlowSpirePassageLayer(state, screen) { Name = "BlackFlowSpirePassageLayer" });
@@ -66,10 +66,10 @@ internal partial class BlackFlowSpirePassageNotice(RunState state, NMapScreen sc
         MouseFilter = MouseFilterEnum.Stop;
         _popup = ResourceLoader.Load<PackedScene>("res://scenes/ui/vertical_popup.tscn").Instantiate<NVerticalPopup>();
         AddChild(_popup);
-        _popup.InitYesButton(BlackFlowSpireLocalization.CreateLocString("UI.PASSAGE.travel"), _ => Choose(true));
-        _popup.InitNoButton(BlackFlowSpireLocalization.CreateLocString("UI.PASSAGE.stay"), _ => Choose(false));
+        _popup.InitYesButton(ModLocalization.CreateLocString("UI.PASSAGE.travel"), _ => Choose(true));
+        _popup.InitNoButton(ModLocalization.CreateLocString("UI.PASSAGE.stay"), _ => Choose(false));
         RefreshText();
-        BlackFlowSpireLocalization.RefreshWithLocale(this, RefreshText);
+        ModLocalization.RefreshWithLocale(this, RefreshText);
     }
 
     private void RefreshText()

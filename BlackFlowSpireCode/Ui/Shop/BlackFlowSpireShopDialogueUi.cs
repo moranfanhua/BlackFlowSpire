@@ -44,7 +44,7 @@ internal partial class BlackFlowSpireShopController
         Speak(group, goods);
     }
 
-    private void BrowseSalePart(Button button, BlackFlowSpireShopSaleItem part)
+    private void BrowseSalePart(Button button, ShopSaleItem part)
     {
         if (_busy || _disposed) return;
         Speak(ShopDialogueGroup.SaleSelection, button);

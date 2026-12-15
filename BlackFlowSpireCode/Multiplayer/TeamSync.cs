@@ -439,7 +439,7 @@ internal static partial class TeamSync
                 else if (command.Action is TeamAction.ShopOffer or TeamAction.ClaimOffer)
                     RefreshViews(state);
                 else if (state.CurrentRoom is MerchantRoom && NMerchantRoom.Instance is { } shop)
-                    BlackFlowSpireShopUi.Find(shop)?.RefreshSharedStock();
+                    ShopUi.Find(shop)?.RefreshSharedStock();
                 if (IsGuest && NMapScreen.Instance is { IsOpen: true } map && !BlackFlowSpireMapUi.IsInspection(map)) ReportReady(state, true);
             }
         }
@@ -504,9 +504,9 @@ internal static partial class TeamSync
 
     internal static void RefreshViews(RunState state)
     {
-        BlackFlowSpirePartsUi.RefreshSharedBox();
+        PartsUi.RefreshSharedBox();
         BlackFlowSpireCollectibleScreen.RefreshShared();
-        if (NMerchantRoom.Instance is { } room) BlackFlowSpireShopUi.Find(room)?.RefreshSharedStock();
+        if (NMerchantRoom.Instance is { } room) ShopUi.Find(room)?.RefreshSharedStock();
         if (NMapScreen.Instance is { IsOpen: true } screen)
             BlackFlowSpireMapUi.Show(screen, state, BlackFlowSpireMapUi.IsInspection(screen));
     }

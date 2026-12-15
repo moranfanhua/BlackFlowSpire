@@ -11,7 +11,7 @@ public class MortarGunner : BlackFlowSpireDisguiseTarget
 {
 
     public override string SourceEnemyId => "enemy_1024_mortar";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.MORTAR_GUNNER.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.MORTAR_GUNNER.name");
     public override int MinInitialHp => 38;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

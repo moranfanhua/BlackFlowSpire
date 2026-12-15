@@ -19,8 +19,8 @@ public sealed class BlackFlowSpireOtherBondPower : ModPowerTemplate
 {
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("POWERS.OTHER_BOND.title");
-    public override LocString Description => BlackFlowSpireLocalization.CreateLocString("POWERS.OTHER_BOND.description");
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.OTHER_BOND.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.OTHER_BOND.description");
     public override string? CustomIconPath => BlackFlowSpireCollectibleCatalog.Find(123)?.IconPath;
     public override string? CustomBigIconPath => CustomIconPath;
 

@@ -14,7 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class HotSpringTroublemaker : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1344_ddlamb";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.HOT_SPRING_TROUBLEMAKER.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.HOT_SPRING_TROUBLEMAKER.name");
     public override int MinInitialHp => 24;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

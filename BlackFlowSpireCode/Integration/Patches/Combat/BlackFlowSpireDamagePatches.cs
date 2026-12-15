@@ -23,7 +23,7 @@ internal static class BlackFlowSpireDamageMultiplierPatch
         var instructions = source.ToList();
         if (!MatchesExpectedSignature(original))
         {
-            BlackFlowSpireBugPopup.Report("Hook.ModifyDamageInternal signature changed.");
+            BugPopup.Report("Hook.ModifyDamageInternal signature changed.");
             return instructions;
         }
         var hasFlag = AccessTools.Method(typeof(Enum), nameof(Enum.HasFlag));
@@ -36,7 +36,7 @@ internal static class BlackFlowSpireDamageMultiplierPatch
         if (!capCheck.IsValid || instructions.Count < 2
             || !instructions[0].IsLdarg(4) || instructions[1].opcode != OpCodes.Stloc_0)
         {
-            BlackFlowSpireBugPopup.Report("Could not locate the damage multiplier phase in Hook.ModifyDamageInternal.");
+            BugPopup.Report("Could not locate the damage multiplier phase in Hook.ModifyDamageInternal.");
             return instructions;
         }
 

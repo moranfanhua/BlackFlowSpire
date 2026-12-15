@@ -15,7 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class GuerrillaFighter : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1078_sotisc";
-    public override LocString Title => BlackFlowSpireLocalization.CreateLocString("ENEMIES.GUERRILLA_FIGHTER.name");
+    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.GUERRILLA_FIGHTER.name");
     public override int MinInitialHp => 32;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;

@@ -31,9 +31,9 @@ internal sealed class ShopPartEntry : MerchantEntry
     public int PaidRefreshCount => _stock.PaidRefreshCount;
     public string NameKey => BlackFlowSpireText.PartKey(Part.Id) + ".name";
     public string Title => BlackFlowSpireText.Get(NameKey);
-    public string Description => Part.Processed is { } processed ? BlackFlowSpirePartsUi.Description(processed)
-        : Part.Natural is { } natural ? BlackFlowSpirePartsUi.NaturalDescription(natural)
-        : BlackFlowSpirePartsUi.ConceptDescription(Part.Concept!.Value);
+    public string Description => Part.Processed is { } processed ? PartsUi.Description(processed)
+        : Part.Natural is { } natural ? PartsUi.NaturalDescription(natural)
+        : PartsUi.ConceptDescription(Part.Concept!.Value);
     public string ArtworkPath => $"res://BlackFlowSpire/Images/Parts/{Part.Id}.png";
 
     public static ShopPartEntry? Create(MerchantInventory inventory)

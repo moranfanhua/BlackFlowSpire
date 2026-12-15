@@ -166,7 +166,7 @@ internal static partial class TeamSync
             case TeamAction.Discard:
             case TeamAction.SellParts:
                 int[] ids = cmd.Action == TeamAction.Discard ? [cmd.Argument] : cmd.Items ?? [];
-                var held = BlackFlowSpireShopSaleItem.Get(state).Select(p => p.Id).ToHashSet();
+                var held = ShopSaleItem.Get(state).Select(p => p.Id).ToHashSet();
                 if (ids.Length == 0 || ids.Any(id => !held.Contains(id))) return false;
                 if (cmd.Action == TeamAction.Discard)
                 {

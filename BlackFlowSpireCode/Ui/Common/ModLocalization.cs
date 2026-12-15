@@ -6,7 +6,7 @@ using STS2RitsuLib.Utils;
 
 namespace BlackFlowSpire.Ui.Common;
 
-internal static class BlackFlowSpireLocalization
+internal static class ModLocalization
 {
     private static readonly Dictionary<string, string> TableIds = BlackFlowSpireText.CatalogNames
         .ToDictionary(name => name, name => I18NLocTableBridge.GetTableId(Entry.ModId, name));
@@ -47,7 +47,7 @@ internal static class BlackFlowSpireLocalization
             foreach (var (name, tableId) in TableIds)
             {
                 var catalog = new I18N(tableId, resourceFolders: [BlackFlowSpireText.ResourcePrefix + name],
-                    resourceAssembly: typeof(BlackFlowSpireLocalization).Assembly);
+                    resourceAssembly: typeof(ModLocalization).Assembly);
                 catalogs.Add(catalog);
                 if (!I18NLocTableBridge.TryRegister(Entry.ModId, catalog, name))
                     throw new InvalidOperationException("Localization table is already registered: " + tableId);

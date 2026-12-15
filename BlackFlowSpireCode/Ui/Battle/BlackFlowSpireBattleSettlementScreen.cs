@@ -24,7 +24,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
-using static BlackFlowSpire.Ui.Battle.BlackFlowSpireBattleSettlementArt;
+using static BlackFlowSpire.Ui.Battle.BattleSettlementArt;
 
 namespace BlackFlowSpire.Ui.Battle;
 
@@ -130,7 +130,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         _continue = ActionButton(_canvas, "", 0, 0, DesignSize.X, DesignSize.Y, OpenLoot);
         _continue.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
         _continue.MouseDefaultCursorShape = CursorShape.Arrow;
-        BlackFlowSpireLocalization.RefreshWithLocale(this, () => RefreshResult(animate: false));
+        ModLocalization.RefreshWithLocale(this, () => RefreshResult(animate: false));
         RefreshResult(animate: !CombatHealthRuntime.IsRestoredSettlement(room));
         SyncCards();
         _nativeList.ChildOrderChanged += MarkCardsChanged;
@@ -160,7 +160,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         };
         var title = EncounterFactory.TryGet(room.Encounter, out var setup)
             ? BlackFlowSpireText.Get(setup.Stage!.TitleKey) : room.Encounter.Title.GetFormattedText();
-        _resultPlayback = BuildResult(_result, BlackFlowSpireMapAssets.Background(run.CurrentActIndex), LocalContext.GetMe(run)?.Character,
+        _resultPlayback = BuildResult(_result, MapAssets.Background(run.CurrentActIndex), LocalContext.GetMe(run)?.Character,
             title, Text(kind), LocManager.Instance.Language == "zhs",
             BlackFlowSpireGenerationService.GetTargetLife(run), BlackFlowSpireGenerationService.GetCommandExperience(run),
             BlackFlowSpireGenerationService.GetHopeStatus(run), CombatHealthRuntime.GetSettlement(room), animate);
@@ -225,7 +225,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
             _discardLoot.AccessibilityName = Text("leave");
         }
         RefreshText();
-        BlackFlowSpireLocalization.RefreshWithLocale(_confirm, RefreshText);
+        ModLocalization.RefreshWithLocale(_confirm, RefreshText);
     }
 
     private void ScrollLoot(InputEvent input)
@@ -388,7 +388,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         Action action, Color? tint = null)
     {
         var button = new Button { Position = new(x, y), Size = new(width, height) };
-        BlackFlowSpireMapAssets.ClearButtonStyle(button);
+        MapAssets.ClearButtonStyle(button);
         var focus = new StyleBoxFlat { BgColor = new(0, 0, 0, 0), BorderColor = new(0.8f, 1, 0.99f, 0.8f) };
         focus.SetBorderWidthAll(1);
         focus.SetCornerRadiusAll(22);
@@ -411,7 +411,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         if (_cardsChanged) SyncCards();
         _continue.Hide();
         _loot.Show();
-        BlackFlowSpireUiSound.Play(_loot, "b_ui_rewardappear");
+        UiSound.Play(_loot, "b_ui_rewardappear");
         if (_cards.Count > 0)
         {
             var clip = Clip("showCard");

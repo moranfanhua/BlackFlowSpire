@@ -91,16 +91,16 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
         _goldFontSize = _gold.GetThemeFontSize("font_size");
         _topiaIconSlot = _view.GetNode<Control>("Canvas/WeatherIconSlot");
         _topiaHotspot = _view.GetNode<Button>("Canvas/WeatherHotspot");
-        _topiaWindow = BlackFlowSpireTopiaUi.CreateHudWindow(_view);
+        _topiaWindow = TopiaUi.CreateHudWindow(_view);
         _topiaHotspot.Pressed += () => _topiaWindow.Call("toggle_window");
         void RefreshText()
         {
-            BlackFlowSpireLocalization.BindStaticText(_view);
+            ModLocalization.BindStaticText(_view);
             collectibles.TooltipText = BlackFlowSpireText.Get("UI.COLLECTIBLES.title");
             _shownTopiaKey = null;
         }
         RefreshText();
-        BlackFlowSpireLocalization.RefreshWithLocale(this, RefreshText);
+        ModLocalization.RefreshWithLocale(this, RefreshText);
         Refresh();
     }
 
@@ -145,13 +145,13 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
     private void RefreshValues()
     {
         var map = BlackFlowSpireGenerationService.GetOrGenerate(_state);
-        var region = map.IsPortal ? 0 : BlackFlowSpireMapAssets.RegionNumber(_state.CurrentActIndex);
+        var region = map.IsPortal ? 0 : MapAssets.RegionNumber(_state.CurrentActIndex);
         var (life, maxLife, shield) = BlackFlowSpireGenerationService.GetTargetLife(_state);
         var hope = BlackFlowSpireGenerationService.GetHopeStatus(_state);
         var experience = BlackFlowSpireGenerationService.GetCommandExperience(_state);
         var gold = LocalContext.GetMe(_state)?.Gold ?? 0;
         if (_shown?.Region != region)
-            _floorTitle.Texture = BlackFlowSpireMapAssets.Texture($"res://BlackFlowSpire/Images/Ui/TopBar/zone-{region}.png");
+            _floorTitle.Texture = MapAssets.Texture($"res://BlackFlowSpire/Images/Ui/TopBar/zone-{region}.png");
         if (_shown?.Life != life) _targetLife.Text = life.ToString();
         if (_shown?.MaxLife != maxLife) _maxTargetLife.Text = $"/{maxLife}";
         if (_shown?.Shield != shield)
@@ -174,7 +174,7 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
         var topiaKey = $"{map.ActIndex}|{map.IsPortal}|{map.Topia?.PractopiaId}|{map.Topia?.SubPractopiaId}|{map.Topia?.Cleared}|{map.Topia?.TopiaStep}|{string.Join(',', map.Utopias)}";
         if (_shownTopiaKey != topiaKey)
         {
-            BlackFlowSpireTopiaUi.BindTopBarAndWindow(_topiaIconSlot, _topiaHotspot, _topiaWindow, map);
+            TopiaUi.BindTopBarAndWindow(_topiaIconSlot, _topiaHotspot, _topiaWindow, map);
             _shownTopiaKey = topiaKey;
         }
         _shown = (region, life, maxLife, shield, hope, experience, gold);
