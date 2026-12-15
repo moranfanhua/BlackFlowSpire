@@ -31,12 +31,7 @@ public sealed class WaterSage : BlackFlowSpireEnemyModel
         var bolt = SingleTargetAttack("WATER_BOLT_MOVE", () => 7, presentation: AnimateWater);
         var prayer = new MoveState("PRAYER_MOVE", _ => CreatureCmd.GainBlock(Creature, 8, ValueProp.Unpowered, null),
             new DefendIntent());
-        var surge = new MoveState("SURGE_MOVE", _ =>
-        {
-            var attack = DamageCmd.Attack(9).FromMonster(this);
-            AnimateWater(attack);
-            return attack.Execute(null);
-        }, new SingleAttackIntent(9));
+        var surge = AllTargetAttack("SURGE_MOVE", 9, AnimateWater);
         bolt.FollowUpState = prayer;
         prayer.FollowUpState = surge;
         surge.FollowUpState = bolt;

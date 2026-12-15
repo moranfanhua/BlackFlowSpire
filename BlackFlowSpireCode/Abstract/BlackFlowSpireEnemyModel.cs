@@ -2,6 +2,7 @@ using BlackFlowSpire.Combat;
 using BlackFlowSpire.Integration;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
@@ -38,6 +39,15 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
         var results = command.Results.SelectMany(hit => hit).ToArray();
         return results.Length > 0 && results.All(hit => hit.WasFullyBlocked);
     }
+
+    /// <summary>Uses the native all-player attack so every eligible ally is included at execution.</summary>
+    protected internal MoveState AllTargetAttack(string moveId, int damage, Action<AttackCommand> presentation) =>
+        new(moveId, _ =>
+        {
+            var attack = DamageCmd.Attack(damage).FromMonster(this);
+            presentation(attack);
+            return attack.Execute(null);
+        }, new SingleAttackIntent(damage));
 
     /// <summary>Locks up to count distinct targets for a single simultaneous attack.</summary>
     protected internal MoveState MultiTargetAttack(string moveId, Func<decimal> damage, int count,
