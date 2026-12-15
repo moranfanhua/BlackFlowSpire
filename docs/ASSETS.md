@@ -92,7 +92,7 @@
 
 ### 空植体伪装
 
-[伪装目标基类](../BlackFlowSpireCode/Abstract/BlackFlowSpireDisguiseTarget.cs) 的 `CreateDisguiseVisuals` 在临时外观下挂载[伪装特效](../BlackFlowSpire/Animations/Enemies/HollowPlant/Disguise.tscn)。仅 `HollowPlant.TryCreateCreatureVisuals` 在伪装期间调用。参照 `Torappu.Battle.Entity.AddBuffEffect` 调用 `BattleController.CreateEffect`、`RemoveBuffEffect` 调用 `Effect.FinishMe` 的生命周期，`BlackFlowSpireDisguiseVisuals.Reveal` 隐藏并释放旧外观时同步移除特效。
+[伪装目标基类](../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireDisguiseTarget.cs) 的 `CreateDisguiseVisuals` 在临时外观下挂载[伪装特效](../BlackFlowSpire/Animations/Enemies/HollowPlant/Disguise.tscn)。仅 `HollowPlant.TryCreateCreatureVisuals` 在伪装期间调用。参照 `Torappu.Battle.Entity.AddBuffEffect` 调用 `BattleController.CreateEffect`、`RemoveBuffEffect` 调用 `Effect.FinishMe` 的生命周期，`BlackFlowSpireDisguiseVisuals.Reveal` 隐藏并释放旧外观时同步移除特效。
 
 `enemy_shdopl_skill_01_buff` 随宿主循环，使用原七张贴图。将 `baodian_add_01` 和 `an_02` 的重叠粒子合成为流动材质与光晕，四组碎片使用原颜色曲线和 Godot CPU 粒子。材质混合、噪声运动及三维发射范围按二维画面近似。平民的 `NeutralTag` 身份标记不在此特效中。
 
