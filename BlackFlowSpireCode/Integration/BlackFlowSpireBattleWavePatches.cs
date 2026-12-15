@@ -250,13 +250,48 @@ internal static class BlackFlowSpireBattleWaveLayoutPatch
     private static readonly Action<NCombatRoom, List<NCreature>, float> PositionEnemies = AccessTools.Method(
         typeof(NCombatRoom), "PositionEnemies").CreateDelegate<Action<NCombatRoom, List<NCreature>, float>>();
 
+    internal static void ArrangeAfterSummon(ICombatState combat)
+    {
+        if (NCombatRoom.Instance is not { } room || combat.Encounter is not { } encounter) return;
+        var enemies = LivingEnemies(room);
+        if (enemies.Count == 0) return;
+
+        // PositionEnemies uses 960 camera units, a 150-unit inset and a minimum gap of 5.
+        // Split wide formations before the native routine would push the last creature off screen.
+        float scale = encounter.GetCameraScaling();
+        float width = 960f / scale - 150f;
+        List<List<NCreature>> rows = [[]];
+        float occupied = 0;
+        foreach (var enemy in enemies)
+        {
+            float size = enemy.Visuals.Bounds.Size.X;
+            if (occupied > 0 && occupied + size > width)
+            {
+                rows.Add([]);
+                occupied = 0;
+            }
+            rows[^1].Add(enemy);
+            occupied += size + 5f;
+        }
+
+        float spacing = 360f / Math.Max(1, rows.Count - 1);
+        for (int i = 0; i < rows.Count; i++)
+        {
+            PositionEnemies(room, rows[i], scale);
+            foreach (var node in rows[i]) node.Position += Vector2.Up * (i * spacing);
+        }
+        room.UpdateCreatureNavigation();
+    }
+
+    private static List<NCreature> LivingEnemies(NCombatRoom room) =>
+        room.CreatureNodes.Where(node => node.Entity.IsEnemy && node.Entity.IsAlive)
+            .OrderBy(node => node.Entity.CombatId).ToList();
+
     private static void Postfix(NCombatRoom __instance, Creature creature)
     {
         if (!creature.IsEnemy || creature.CombatState is not { Encounter: { } encounter } combat
             || !BlackFlowSpireBattleWaves.NeedsLayout(combat)) return;
-        var enemies = __instance.CreatureNodes.Where(node => node.Entity.IsEnemy && node.Entity.IsAlive)
-            .OrderBy(node => node.Entity.CombatId).ToList();
-        PositionEnemies(__instance, enemies, encounter.GetCameraScaling());
+        PositionEnemies(__instance, LivingEnemies(__instance), encounter.GetCameraScaling());
         __instance.UpdateCreatureNavigation();
     }
 }

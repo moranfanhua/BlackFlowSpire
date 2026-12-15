@@ -60,6 +60,14 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
         Action<AttackCommand>? presentation = null) =>
         new BlackFlowSpireTargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, presentation, splashDamage);
 
+    /// <summary>Summons without a fixed encounter slot and arranges the live enemy formation.</summary>
+    protected async Task Summon<T>() where T : BlackFlowSpireEnemyModel
+    {
+        if (!Creature.IsAlive) return;
+        await CreatureCmd.Add<T>(CombatState);
+        BlackFlowSpireBattleWaveLayoutPatch.ArrangeAfterSummon(CombatState);
+    }
+
     /// <summary>Releases waves waiting for this event at the next native combat checkpoint.</summary>
     protected void SignalBattleWave(string signal) => BlackFlowSpireBattleWaves.Signal(CombatState, signal);
 
