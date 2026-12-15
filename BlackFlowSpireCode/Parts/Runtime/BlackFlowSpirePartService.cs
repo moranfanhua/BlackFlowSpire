@@ -1,3 +1,4 @@
+using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Multiplayer;
@@ -14,7 +15,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Parts.Runtime;
 
 // Acquisition systems can call Grant; this service does not invent drop tables.
 public static class BlackFlowSpirePartService

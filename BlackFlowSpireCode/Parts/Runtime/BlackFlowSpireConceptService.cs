@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Generation;
@@ -12,7 +13,7 @@ using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Parts.Runtime;
 
 public static class BlackFlowSpireConceptService
 {

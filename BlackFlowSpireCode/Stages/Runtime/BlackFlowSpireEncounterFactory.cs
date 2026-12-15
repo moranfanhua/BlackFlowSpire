@@ -1,6 +1,8 @@
 using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Enemies.Definitions;
+using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Stages;
@@ -13,7 +15,7 @@ using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib.Utils;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Stages.Runtime;
 
 // Keep the native concrete type: several encounters cast themselves in monster
 // scripts or provide special slots/scenes. Only the new mutable instance is tagged.

@@ -1,7 +1,7 @@
 using BlackFlowSpire.Collectibles;
-using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Parts.Runtime;
 using MegaCrit.Sts2.Core.Runs;
 
 namespace BlackFlowSpire.Persistence;

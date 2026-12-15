@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Encounters;
 using MegaCrit.Sts2.Core.Models.Monsters;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Stages.Runtime;
 
 internal static class BlackFlowSpireResidentEncounterService
 {

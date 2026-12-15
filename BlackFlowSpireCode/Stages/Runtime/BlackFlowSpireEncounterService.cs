@@ -5,7 +5,7 @@ using BlackFlowSpire.Topia;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Stages.Runtime;
 
 internal static class BlackFlowSpireEncounterService
 {

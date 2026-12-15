@@ -1,4 +1,4 @@
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;

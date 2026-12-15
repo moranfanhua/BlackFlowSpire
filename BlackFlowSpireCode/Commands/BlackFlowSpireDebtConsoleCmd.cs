@@ -1,6 +1,7 @@
 using BlackFlowSpire.Abstract.Commands;
 using BlackFlowSpire.BattleGauges.Definitions;
 using BlackFlowSpire.Integration;
+using BlackFlowSpire.Stages.Runtime;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.DevConsole;
 using MegaCrit.Sts2.Core.DevConsole.ConsoleCommands;

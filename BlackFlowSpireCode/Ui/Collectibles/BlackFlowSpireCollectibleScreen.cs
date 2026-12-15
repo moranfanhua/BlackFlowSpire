@@ -1,5 +1,5 @@
+using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Collectibles;
-using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Runtime;
 using Godot;

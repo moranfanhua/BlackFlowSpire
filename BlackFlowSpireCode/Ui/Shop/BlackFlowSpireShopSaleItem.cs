@@ -1,6 +1,6 @@
-using BlackFlowSpire.Integration;
-using BlackFlowSpire.Parts;
 using BlackFlowSpire.Map.Presentation;
+using BlackFlowSpire.Parts.Runtime;
+using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
 using Godot;
 using MegaCrit.Sts2.Core.Runs;

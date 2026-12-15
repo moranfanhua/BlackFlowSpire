@@ -1,6 +1,6 @@
 using BlackFlowSpire.Abstract.Combat;
-using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Generation;
+using BlackFlowSpire.Stages.Runtime;
 using BlackFlowSpire.Ui;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;

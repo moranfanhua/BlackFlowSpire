@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Stages.Runtime;
 using BlackFlowSpire.Stages;
 using Godot;
 using HarmonyLib;
