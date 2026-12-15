@@ -23,7 +23,13 @@
 - **联机与存档**：`Multiplayer/` 处理队伍命令、消息和快照。`Persistence/BlackFlowSpireRunStore.cs` 管理 RitsuLib 存档槽，`BlackFlowSpireGenerationService` 的分部文件按业务职责组织。
 - **引擎对接与界面**：`Integration/Patches/` 存放 Harmony 补丁，`Integration/Adapters/` 对接原版对象，`Ui/` 按界面功能组织 Godot 控制器。玩法规则尽量放在纯 C# 领域层。
 
-目录调整保留了现有命名空间。顶层 `Runtime/`、`Multiplayer/` 和各玩法域的运行时服务沿用 `BlackFlowSpire.Integration`。
+#### 命名空间与目录
+
+以 `BlackFlowSpire` 为根命名空间，按 `BlackFlowSpireCode/` 下的相对目录逐级追加名称。分部类的所有文件放在同一目录。
+
+- `Abstract/Parts/` 的基类属于 `BlackFlowSpire.Abstract.Parts`。在 `Parts/Definitions/Natural/` 新建天然零件时，声明 `namespace BlackFlowSpire.Parts.Definitions.Natural;`，并用 `using BlackFlowSpire.Abstract.Parts;` 引入基类。
+- 顶层 `Runtime/` 使用 `BlackFlowSpire.Runtime`，零件运行时服务使用 `BlackFlowSpire.Parts.Runtime`。联机同步使用 `BlackFlowSpire.Multiplayer`。
+- 界面、适配器和补丁也按目录引用，如 `BlackFlowSpire.Ui.Shop`、`BlackFlowSpire.Integration.Adapters`、`BlackFlowSpire.Integration.Patches.Combat`。
 
 ### 0.2 反射注册与确定性规则
 
@@ -44,7 +50,7 @@
 
 ### 新增或修改藏品步骤
 
-1. 在 `BlackFlowSpireCode/Collectibles/Definitions/` 新建或编辑 `Collectible<NNN>.cs`（继承 `BlackFlowSpireCollectibleBehavior`，命名空间 `BlackFlowSpire.Collectibles`）。
+1. 在 `BlackFlowSpireCode/Collectibles/Definitions/` 新建或编辑 `Collectible<NNN>.cs`（继承 `BlackFlowSpireCollectibleBehavior`，命名空间 `BlackFlowSpire.Collectibles.Definitions`）。
 2. 实现必填属性 `public override int Number => <编号>;`，并按需重写虚属性/虚方法：
    - **获取与升级**：`SupportsGradedUpgrades`、`IsSpecialSource`、`CanAcquire(...)`、`OnAcquired(...)`（可使用基类辅助方法 `GradeAmount(owned, basic, alpha, beta, gamma)` 处理分档数值）。
    - **手牌/能量/机制**：`GetHandSizeBonus`、`GetFirstTurnEnergy`、`GetFirstTurnDrawPenalty`、`GetMaxEnergyBonus`、`GetEnergyCostDiscount`、`ShufflesCardCosts`、`GetOtherBondStacks`、`GetDeploymentBuffer`、`AllyTargetCardBonus`、`StunsOnKnockdown`。
@@ -117,7 +123,7 @@
 
 ### 新增事件步骤
 
-1. 在 `BlackFlowSpireCode/Incidents/Definitions/` 新建 `<Name>Incident.cs`（继承 `BlackFlowSpireIncidentBehavior`，命名空间 `BlackFlowSpire.Incidents`）。
+1. 在 `BlackFlowSpireCode/Incidents/Definitions/` 新建 `<Name>Incident.cs`（继承 `BlackFlowSpireIncidentBehavior`，命名空间 `BlackFlowSpire.Incidents.Definitions`）。
 2. 指定必填属性：
    - `Id`：全局唯一事件 ID（与本地化表对应）。
    - `Order`：全局唯一整数顺序号（**不要修改已有事件的 `Order`**，以免破坏确定性种子抽选回归）。
