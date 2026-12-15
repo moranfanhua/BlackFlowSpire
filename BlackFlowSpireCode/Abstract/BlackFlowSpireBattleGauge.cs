@@ -1,5 +1,10 @@
 namespace BlackFlowSpire.BattleGauges;
 
+public interface IBattleGaugeIntent
+{
+    string GaugeId { get; }
+}
+
 /// <summary>One shared meter per combat. A full meter starts a timed phase.</summary>
 public abstract class BlackFlowSpireBattleGauge
 {
@@ -7,6 +12,7 @@ public abstract class BlackFlowSpireBattleGauge
     public abstract string SourceDeviceId { get; }
     public abstract int Capacity { get; }
     public abstract int Duration { get; }
+    internal event Action? PhaseChanged;
     public int Value { get; private set; }
     public int Remaining { get; private set; }
     public bool Active => Remaining > 0;
@@ -24,6 +30,7 @@ public abstract class BlackFlowSpireBattleGauge
         }
         else Value += amount;
         OnChanged();
+        if (Active) PhaseChanged?.Invoke();
     }
 
     // Only spend a turn that began with the phase already active.
@@ -38,6 +45,7 @@ public abstract class BlackFlowSpireBattleGauge
         _endedRound = round;
         Remaining--;
         OnChanged();
+        if (!Active) PhaseChanged?.Invoke();
     }
 
     protected virtual void OnChanged() { }

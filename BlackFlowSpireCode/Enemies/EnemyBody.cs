@@ -98,7 +98,7 @@ internal partial class EnemyBody : Node2D
         }
         if (!_motion.Clips.TryGetValue(_formPrefix + trigger, out var clip) &&
             !_motion.Clips.TryGetValue(trigger, out clip)) return;
-        if (trigger == "Die")
+        if (trigger == "Die" || trigger.StartsWith("Die_", StringComparison.Ordinal))
         {
             _dying = true;
             Show();

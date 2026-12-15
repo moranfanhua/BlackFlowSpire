@@ -1,5 +1,7 @@
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Commands.Builders;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 
 namespace BlackFlowSpire.Enemies;
@@ -47,6 +49,25 @@ internal static class EnemyVisuals
             Vector2.Up * (Math.Max(body.HeadHeight, -bounds.Position.Y) + 40) + offset;
     }
 
+    internal static void Attack(AttackCommand attack, string directory, int frame, string hit, string? cast = null)
+    {
+        attack.WithAttackerAnim("Attack", frame / 30f).WithHitVfxNode(target =>
+        {
+            if (target.GetCreatureNode() is not { } node || target.GetVfxContainer() is not { } layer) return null;
+            return EnemyVisuals.CreateEffect(directory + hit + ".tscn", layer.GetGlobalTransform().AffineInverse() * node.VfxSpawnPosition);
+        });
+        if (cast == null) return;
+        attack.AfterAttackerAnim(() =>
+        {
+            if (attack.Attacker is { } owner && owner.GetCreatureNode() is { } node && owner.GetVfxContainer() is { } layer)
+            {
+                var origin = layer.GetGlobalTransform().AffineInverse() * node.Visuals.GlobalPosition;
+                layer.AddChild(EnemyVisuals.CreateEffect(directory + cast + ".tscn", origin));
+            }
+            return Task.CompletedTask;
+        });
+    }
+
     internal static Node2D CreateEffect(string scenePath, Vector2 position)
     {
         var effect = GD.Load<PackedScene>(scenePath).Instantiate<Node2D>();
@@ -75,8 +96,14 @@ internal static class EnemyVisuals
     {
         private static void Prefix(NCreature __instance)
         {
-            if (__instance.Visuals?.Body is EnemyBody body && !__instance.IsPlayingDeathAnimation)
-                body.Play("Die");
+            if (__instance.Visuals?.Body is not EnemyBody body || __instance.IsPlayingDeathAnimation) return;
+            var model = __instance.Entity.Monster as BlackFlowSpireEnemyModel;
+            body.Play(model?.DeathAnimation ?? "Die");
+            if (model?.DeathEffect is { } path && __instance.Entity.GetVfxContainer() is { } layer)
+            {
+                var origin = layer.GetGlobalTransform().AffineInverse() * __instance.Visuals.GlobalPosition;
+                layer.AddChild(CreateEffect(path, origin));
+            }
         }
     }
 }

@@ -16,6 +16,24 @@ public sealed class BattleGaugeTests
     }
 
     [Fact]
+    public void IntentRefreshOnlyFiresWhenThePhaseChanges()
+    {
+        var meter = new Meter();
+        var phases = new List<bool>();
+        meter.PhaseChanged += () => phases.Add(meter.Active);
+        meter.Add(4);
+        Assert.Empty(phases);
+        meter.Add(1);
+        meter.Add(1);
+        meter.BeginEnemyTurn(1);
+        meter.EndEnemyTurn(1);
+        Assert.Equal(new[] { true }, phases);
+        meter.BeginEnemyTurn(2);
+        meter.EndEnemyTurn(2);
+        Assert.Equal(new[] { true, false }, phases);
+    }
+
+    [Fact]
     public void PartialEnemyTurnDoesNotConsumeDuration()
     {
         var meter = new Meter();

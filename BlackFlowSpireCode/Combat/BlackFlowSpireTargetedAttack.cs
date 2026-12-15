@@ -34,16 +34,20 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
     internal BlackFlowSpireTargetedAttack(BlackFlowSpireEnemyModel monster, string id, Func<decimal> damage,
         BlackFlowSpireEnemyTargetRule rule, int hits, Action<AttackCommand>? presentation, Func<decimal>? splashDamage = null,
         Func<uint?>? fixedTarget = null, int targetCount = 1, Func<decimal>? pursuit = null,
-        params AbstractIntent[] additionalIntents)
-        : this(id, new TargetedIntent(monster, id, damage, rule, hits, presentation, splashDamage, fixedTarget, targetCount, pursuit), additionalIntents)
+        Action? afterSequence = null, params AbstractIntent[] additionalIntents)
+        : this(id, new TargetedIntent(monster, id, damage, rule, hits, presentation, splashDamage, fixedTarget, targetCount, pursuit), afterSequence, additionalIntents)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(hits);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(targetCount);
         if (!Enum.IsDefined(rule)) throw new ArgumentOutOfRangeException(nameof(rule));
     }
 
-    private BlackFlowSpireTargetedAttack(string id, TargetedIntent intent, AbstractIntent[] additionalIntents)
-        : base(id, intent.Execute, [intent, .. additionalIntents]) => _intent = intent;
+    private BlackFlowSpireTargetedAttack(string id, TargetedIntent intent, Action? afterSequence, AbstractIntent[] additionalIntents)
+        : base(id, async targets =>
+        {
+            await intent.Execute(targets);
+            afterSequence?.Invoke();
+        }, [intent, .. additionalIntents]) => _intent = intent;
 
     // Forced moves enter here before the native intent refresh. The initial move is also prepared after RollMove.
     public override void OnEnterState() => Prepare();

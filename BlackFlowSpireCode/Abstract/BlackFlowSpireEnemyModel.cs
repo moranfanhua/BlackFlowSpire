@@ -17,6 +17,8 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
     public abstract string SourceEnemyId { get; }
 
     internal virtual bool RetreatWhenAlone => false;
+    internal virtual string? DeathEffect => null;
+    internal virtual string DeathAnimation => "Die";
     internal virtual string PrefabKey => SourceEnemyId;
     protected override string VisualsPath => EnemyBody.AtlasPath(PrefabKey);
     protected override NCreatureVisuals TryCreateCreatureVisuals() => EnemyVisuals.Create(PrefabKey);
@@ -30,9 +32,9 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
 
     /// <summary>A second, separately powered strike against the same locked target. Zero disables it.</summary>
     protected internal MoveState PursuitAttack(string moveId, Func<decimal> damage, Func<decimal> pursuit,
-        Action<AttackCommand>? presentation = null) =>
+        Action<AttackCommand>? presentation = null, Action? afterSequence = null) =>
         new BlackFlowSpireTargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1,
-            presentation, pursuit: pursuit);
+            presentation, pursuit: pursuit, afterSequence: afterSequence);
 
     protected static bool FullyBlocked(AttackCommand command)
     {
@@ -61,11 +63,17 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
         new BlackFlowSpireTargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, presentation, splashDamage);
 
     /// <summary>Summons without a fixed encounter slot and arranges the live enemy formation.</summary>
-    protected async Task Summon<T>() where T : BlackFlowSpireEnemyModel
+    protected Task Summon<T>() where T : BlackFlowSpireEnemyModel =>
+        Creature.IsAlive ? Deploy<T>(1) : Task.CompletedTask;
+
+    // Death triggers can deploy a whole group before the native victory check.
+    protected async Task Deploy<T>(int count) where T : BlackFlowSpireEnemyModel
     {
-        if (!Creature.IsAlive) return;
-        await CreatureCmd.Add<T>(CombatState);
-        BlackFlowSpireBattleWaveLayoutPatch.ArrangeAfterSummon(CombatState);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(count);
+        var combat = CombatState;
+        for (int i = 0; i < count; i++)
+            await CreatureCmd.Add<T>(combat);
+        BlackFlowSpireBattleWaveLayoutPatch.ArrangeAfterSummon(combat);
     }
 
     /// <summary>Releases waves waiting for this event at the next native combat checkpoint.</summary>

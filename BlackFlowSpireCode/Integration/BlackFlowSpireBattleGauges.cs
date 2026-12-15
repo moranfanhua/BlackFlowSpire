@@ -2,7 +2,9 @@ using System.Runtime.CompilerServices;
 using BlackFlowSpire.BattleGauges;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using STS2RitsuLib.Utils.HarmonyIl;
 
 namespace BlackFlowSpire.Integration;
@@ -30,6 +32,13 @@ internal static class BlackFlowSpireBattleGauges
         if (gauges.Find(g => g.Id == id) is { } existing) return existing;
         var gauge = Create(Resolve(id));
         gauges.Add(gauge);
+        gauge.PhaseChanged += () =>
+        {
+            foreach (var enemy in combat.Enemies)
+                if (enemy.IsAlive && enemy.Monster is IBattleGaugeIntent listener &&
+                    listener.GaugeId == id && enemy.GetCreatureNode() is { } node)
+                    TaskHelper.RunSafely(node.RefreshIntents());
+        };
         gauge.Attach(gauges.Count - 1);
         return gauge;
     }
