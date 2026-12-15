@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace BlackFlowSpire.Integration;
 
@@ -46,6 +47,7 @@ internal static class BlackFlowSpireDamageMultiplierPatch
             new CodeInstruction(OpCodes.Ldarg_2),
             new CodeInstruction(OpCodes.Ldarg_3),
             new CodeInstruction(OpCodes.Ldloc_0),
+            CodeInstruction.LoadArgument(5),
             CodeInstruction.LoadArgument(8),
             CodeInstruction.Call(typeof(BlackFlowSpireDamageMultiplierPatch), nameof(Apply)),
             new CodeInstruction(OpCodes.Stloc_0)).InstructionEnumeration();
@@ -64,13 +66,14 @@ internal static class BlackFlowSpireDamageMultiplierPatch
             && parameters[3].ParameterType == typeof(Creature)
             && parameters[3].Name == "dealer"
             && parameters[4].ParameterType == typeof(decimal)
+            && parameters[5].ParameterType == typeof(ValueProp)
             && parameters[8].ParameterType == typeof(ModifyDamageHookType)
             && locals is { Count: > 0 }
             && locals[0].LocalType == typeof(decimal);
     }
 
     private static decimal Apply(IRunState runState, ICombatState? combatState, Creature? target, Creature? dealer,
-        decimal damage, ModifyDamageHookType phases)
+        decimal damage, ValueProp props, ModifyDamageHookType phases)
     {
         if ((phases & ModifyDamageHookType.Multiplicative) == 0 || combatState == null
             || runState is not RunState run || !BlackFlowSpireGenerationService.IsEnabled(run)) return damage;
@@ -79,6 +82,8 @@ internal static class BlackFlowSpireDamageMultiplierPatch
         if (target is { Side: CombatSide.Player } && practopia != null)
             damage *= practopia.GetAllyDamageTakenMultiplier(level);
         if (dealer == null) return damage;
+        if (dealer.Side == CombatSide.Enemy && props.IsPoweredAttack())
+            damage *= BlackFlowSpireBattleEnvironments.EnemyAttackMultiplier(combatState);
         var collectibles = BlackFlowSpireCollectibleService.GetInventory(run);
         var allyAttack = BlackFlowSpireCollectibleRules.AllyAttack(collectibles);
         var allyDefense = BlackFlowSpireCollectibleRules.AllyDefense(collectibles);

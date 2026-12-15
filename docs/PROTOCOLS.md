@@ -165,6 +165,12 @@
 - 将 Power 及其抽象类放在 `BlackFlowSpireCode/Powers/`。可伪装单位通过 `EnterDisguise(actor)` 初始化实际作战单位的能力，`LeaveDisguise(actor)` 在揭露时移除。待命能力继承 `BlackFlowSpireStandbyPower`，指定唤醒后的招式 ID。调用 `Wake()` 会立刻切换意图，直接移除待命则不会唤醒。
 - 仅作支援的敌人可覆盖 `RetreatWhenAlone`。其他战斗单位清空且没有后续关卡增援时，支援单位自动撤走，不消耗目标生命。
 
+### 死亡增援与战场环境
+
+- 在 `AfterDeath` 中确认死亡未被阻止，再调用 `DeployOnDeath`。按出场顺序传入 `ModelDb.Monster<T>()`，每个位置生成独立实例。玩家阶段生成的单位先执行一次待机，再恢复首次意图。敌方行动中生成的单位不在 `CombatManager.ExecuteEnemyTurn` 已取得的行动名单中，无需额外待机。存活单位的主动召唤仍用 `Summon<T>()`。
+- 战场环境继承 `BlackFlowSpireBattleEnvironment`，放入 `BattleEnvironments/Definitions/`。通过 `BlackFlowSpireBattleEnvironments.Apply<T>(combat)` 按战斗和类型创建或刷新。持续时间按完整敌方回合计算，敌方行动中首次生效或刷新时不扣当轮。重复调用 `Show` 应复用已有节点，`Hide` 负责清理悬停提示和表现。
+- `EnemyAttackMultiplier` 在尖塔 `Hook.ModifyDamageInternal` 的乘算阶段作用于敌方攻击，意图预览和实际结算共用此倍率。
+
 ### 战场共享计量条
 
 在 `BattleGauges/Definitions/` 下继承 `BlackFlowSpireBattleGauge`，提供唯一 ID、来源、容量、持续回合和显示逻辑。框架反射注册定义，按战斗隔离实例。视图只负责表现，未创建视图时数值仍正常结算。

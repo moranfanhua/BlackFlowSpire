@@ -53,6 +53,7 @@ public sealed class FamilyCar : BlackFlowSpireEnemyModel
         _unloaded = true;
         // Die_2 emits OnAttack at frame 20. Finish deploying before the last enemy is removed.
         await Cmd.CustomScaledWait(20f / 30f, 20f / 30f);
-        await Deploy<FamilySoldier>(3);
+        var soldier = ModelDb.Monster<FamilySoldier>();
+        await DeployOnDeath(soldier, soldier, soldier);
     }
 }

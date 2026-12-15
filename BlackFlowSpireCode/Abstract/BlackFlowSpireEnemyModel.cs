@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using STS2RitsuLib.Scaffolding.Content;
@@ -64,15 +65,28 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
 
     /// <summary>Summons without a fixed encounter slot and arranges the live enemy formation.</summary>
     protected Task Summon<T>() where T : BlackFlowSpireEnemyModel =>
-        Creature.IsAlive ? Deploy<T>(1) : Task.CompletedTask;
+        Creature.IsAlive ? Deploy(false, ModelDb.Monster<T>()) : Task.CompletedTask;
 
-    // Death triggers can deploy a whole group before the native victory check.
-    protected async Task Deploy<T>(int count) where T : BlackFlowSpireEnemyModel
+    protected Task DeployOnDeath(params MonsterModel[] reinforcements) =>
+        Deploy(CombatState.CurrentSide == CombatSide.Player, reinforcements);
+
+    private async Task Deploy(bool waitThisTurn, params MonsterModel[] reinforcements)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(count);
         var combat = CombatState;
-        for (int i = 0; i < count; i++)
-            await CreatureCmd.Add<T>(combat);
+        foreach (var model in reinforcements)
+        {
+            var unit = await CreatureCmd.Add(model.ToMutable(), combat);
+            // ExecuteEnemyTurn snapshots its roster. Only player-side spawns would join it immediately.
+            if (waitThisTurn && unit.IsAlive && unit.Monster is { } monster)
+            {
+                var arrival = new MoveState("ARRIVAL_MOVE", _ => Task.CompletedTask, new SleepIntent())
+                {
+                    FollowUpState = monster.NextMove,
+                    MustPerformOnceBeforeTransitioning = true
+                };
+                monster.SetMoveImmediate(arrival, forceTransition: true);
+            }
+        }
         BlackFlowSpireBattleWaveLayoutPatch.ArrangeAfterSummon(combat);
     }
 
