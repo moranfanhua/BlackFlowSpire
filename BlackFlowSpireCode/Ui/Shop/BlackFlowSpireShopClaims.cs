@@ -20,13 +20,6 @@ using MegaCrit.Sts2.Core.Saves;
 
 namespace BlackFlowSpire.Ui.Shop;
 
-internal partial class BlackFlowSpireShopController
-{
-    private bool WaitingForClaims => TeamSync.IsOnline && _inventory.Player.RunState is RunState state
-        && BlackFlowSpireGenerationService.TeamData(state).ShopTickets.Any(t =>
-            RunManager.Instance.RunLobby?.PlayerIds.Contains(t.Player) == true);
-}
-
 // A player's entitlement survives leaving the shop or reconnecting. Present it at the next
 // available room UI, outside the native action queue so the potion belt remains usable.
 internal partial class BlackFlowSpireShopClaims(RunState state) : Node
