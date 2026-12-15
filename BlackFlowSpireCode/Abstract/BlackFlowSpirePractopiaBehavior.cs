@@ -9,7 +9,7 @@ public abstract class BlackFlowSpirePractopiaBehavior : BlackFlowSpireTopiaBehav
     public virtual bool IsPositive => false;
     public virtual decimal GetEnemyAttackMultiplier(int level) => 1m;
     public virtual decimal GetEnemyLifeMultiplier(int level) => 1m;
-    public virtual int GetExtraHoundProtoPlaceholderCount(int level) => 0;
+    public virtual int GetExtraHoundProtoCount(int level) => 0;
     public virtual decimal GetSandstormAttackPenalty(int level, bool isSinglePlayer) => 0m;
     public virtual int GetDrawPenaltyIntervalTurns(int level) => 0;
     public virtual decimal GetAllyDamageTakenMultiplier(int level) => 1m;

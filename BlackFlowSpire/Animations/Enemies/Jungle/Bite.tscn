@@ -1,0 +1,61 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/trail_09.png" id="trail_09"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/trail_08.png" id="trail_08"]
+
+[sub_resource type="Gradient" id="Color_baoci"]
+offsets = PackedFloat32Array(0, 0.2078, 0.2096, 0.2522, 0.2629, 0.325, 0.4353, 0.5735, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0.97, 0.9605, 0.9617, 1, 0.2528, 0.0167, 0.04695, 1, 0.2233, 0.01425, 0.04072, 1, 0.05098, 0, 0.004404, 0.7851, 0.05098, 0, 0.004404, 0.4039, 0.05098, 0, 0.004404, 0.2745, 0.05098, 0, 0.004404, 0)
+
+[sub_resource type="Curve" id="Size_baoci"]
+max_value = 3.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 1.3783), 0.0, 0.0, 0, 0, Vector2(0.25, 2.4614), 0.0, 0.0, 0, 0, Vector2(0.375, 2.5512), 0.0, 0.0, 0, 0, Vector2(0.5, 2.6409), 0.0, 0.0, 0, 0, Vector2(0.625, 2.7307), 0.0, 0.0, 0, 0, Vector2(0.75, 2.8205), 0.0, 0.0, 0, 0, Vector2(0.875, 2.9102), 0.0, 0.0, 0, 0, Vector2(1.0, 3), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_suduxian"]
+offsets = PackedFloat32Array(0, 0.1677, 0.222, 0.7235, 1)
+colors = PackedColorArray(0.1985, 0.06595, 0, 0, 0.1985, 0.06595, 0, 1, 0.1985, 0.06595, 0, 1, 0.07173, 0.007199, 0, 1, 0.07173, 0.007199, 0, 0)
+
+[sub_resource type="Curve" id="Size_suduxian"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.28999), 0.0, 0.0, 0, 0, Vector2(0.125, 0.84985), 0.0, 0.0, 0, 0, Vector2(0.25, 0.93151), 0.0, 0.0, 0, 0, Vector2(0.375, 0.83793), 0.0, 0.0, 0, 0, Vector2(0.5, 0.74434), 0.0, 0.0, 0, 0, Vector2(0.625, 0.65075), 0.0, 0.0, 0, 0, Vector2(0.75, 0.55717), 0.0, 0.0, 0, 0, Vector2(0.875, 0.46358), 0.0, 0.0, 0, 0, Vector2(1.0, 0.36999), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Bite" type="Node2D"]
+
+[node name="baoci" type="CPUParticles2D" parent="."]
+position = Vector2(17.82, 4.14)
+amount = 4
+lifetime = 0.1
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("trail_09")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_baoci")
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.14063
+scale_amount_max = 0.14063
+color_ramp = SubResource("Color_baoci")
+
+[node name="suduxian" type="CPUParticles2D" parent="."]
+position = Vector2(20.88, -0.9)
+amount = 12
+lifetime = 1
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("trail_08")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_suduxian")
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.35156
+scale_amount_max = 0.35156
+color_ramp = SubResource("Color_suduxian")

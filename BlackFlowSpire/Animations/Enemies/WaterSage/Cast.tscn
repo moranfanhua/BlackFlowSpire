@@ -1,0 +1,119 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/WaterSage/star_02.png" id="star_02"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/WaterSage/cbsisy_02.png" id="cbsisy_02"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/WaterSage/water_45_2.png" id="water_45_2"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/WaterSage/water_75.png" id="water_75"]
+
+[sub_resource type="Gradient" id="baoshan"]
+offsets = PackedFloat32Array(0, 0.095125, 0.21297, 0.22475, 0.58502, 1)
+colors = PackedColorArray(0.6902, 0.78039, 0.84314, 0, 0.61595, 0.71497, 0.80092, 0.29588, 0.52396, 0.63392, 0.74862, 0.29588, 0.51477, 0.62582, 0.7434, 0.28754, 0.51477, 0.62582, 0.7434, 0.032489, 0.51477, 0.62582, 0.7434, 0)
+
+[sub_resource type="Curve" id="Size_baoshan"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.35898), 0.0, 0.0, 0, 0, Vector2(0.125, 0.52759), 0.0, 0.0, 0, 0, Vector2(0.25, 0.6962), 0.0, 0.0, 0, 0, Vector2(0.375, 0.83747), 0.0, 0.0, 0, 0, Vector2(0.5, 0.86998), 0.0, 0.0, 0, 0, Vector2(0.625, 0.90248), 0.0, 0.0, 0, 0, Vector2(0.75, 0.93499), 0.0, 0.0, 0, 0, Vector2(0.875, 0.96749), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="baoshan_02"]
+offsets = PackedFloat32Array(0, 0.10883, 0.15412, 0.54412, 1)
+colors = PackedColorArray(0.48848, 0.61753, 0.68087, 0, 0.32592, 0.45456, 0.55731, 0.4265, 0.25828, 0.38674, 0.50588, 0.39589, 0.46926, 0.57511, 0.64671, 0.13231, 0.71587, 0.7953, 0.81132, 0)
+
+[sub_resource type="Curve" id="Size_baoshan_02"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.68253), 0.0, 0.0, 0, 0, Vector2(0.125, 0.77758), 0.0, 0.0, 0, 0, Vector2(0.25, 0.84958), 0.0, 0.0, 0, 0, Vector2(0.375, 0.90215), 0.0, 0.0, 0, 0, Vector2(0.5, 0.93889), 0.0, 0.0, 0, 0, Vector2(0.625, 0.96344), 0.0, 0.0, 0, 0, Vector2(0.75, 0.97939), 0.0, 0.0, 0, 0, Vector2(0.875, 0.99037), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="shuihua"]
+offsets = PackedFloat32Array(0, 0.3409, 0.68939, 1)
+colors = PackedColorArray(0.59608, 0.82116, 1, 0.78431, 0.59608, 0.82116, 1, 0.78431, 0.59608, 0.82116, 1, 0.015379, 0.59608, 0.82116, 1, 0)
+
+[sub_resource type="Curve" id="Size_shuihua"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.42328), 0.0, 0.0, 0, 0, Vector2(0.125, 0.92892), 0.0, 0.0, 0, 0, Vector2(0.25, 0.93908), 0.0, 0.0, 0, 0, Vector2(0.375, 0.94923), 0.0, 0.0, 0, 0, Vector2(0.5, 0.95938), 0.0, 0.0, 0, 0, Vector2(0.625, 0.96954), 0.0, 0.0, 0, 0, Vector2(0.75, 0.97969), 0.0, 0.0, 0, 0, Vector2(0.875, 0.98985), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="shuidi"]
+offsets = PackedFloat32Array(0, 0.079973, 0.23821, 0.78657, 1)
+colors = PackedColorArray(0.80377, 0.80377, 0.80377, 0.098039, 0.80377, 0.80377, 0.80377, 0.49712, 0.80377, 0.80377, 0.80377, 0.49104, 0.80377, 0.80377, 0.80377, 0.04902, 0.80377, 0.80377, 0.80377, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Sheet_shuidi"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Size_shuidi"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.125, 0.46248), 0.0, 0.0, 0, 0, Vector2(0.25, 0.42497), 0.0, 0.0, 0, 0, Vector2(0.375, 0.38745), 0.0, 0.0, 0, 0, Vector2(0.5, 0.34993), 0.0, 0.0, 0, 0, Vector2(0.625, 0.28158), 0.0, 0.0, 0, 0, Vector2(0.75, 0.17068), 0.0, 0.0, 0, 0, Vector2(0.875, 0.059781), 0.0, 0.0, 0, 0, Vector2(1.0, 0), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Cast" type="Node2D"]
+
+[node name="baoshan" type="CPUParticles2D" parent="."]
+position = Vector2(-70.2, -107.8)
+amount = 1
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_baoshan")
+scale_amount_min = 1.125
+scale_amount_max = 1.125
+color_ramp = SubResource("baoshan")
+
+[node name="baoshan_02" type="CPUParticles2D" parent="."]
+position = Vector2(-68.31, -108.9)
+amount = 1
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("cbsisy_02")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_baoshan_02")
+scale_amount_min = 0.84375
+scale_amount_max = 0.84375
+color_ramp = SubResource("baoshan_02")
+
+[node name="shuihua" type="CPUParticles2D" parent="."]
+position = Vector2(-71.1, -108.5)
+amount = 2
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("water_45_2")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_shuihua")
+direction = Vector2(0, -1)
+spread = 160.0
+initial_velocity_min = 54
+initial_velocity_max = 180
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.21094
+scale_amount_max = 0.21094
+color_ramp = SubResource("shuihua")
+
+[node name="shuidi" type="CPUParticles2D" parent="."]
+material = SubResource("Sheet_shuidi")
+position = Vector2(-71.17, -108.4)
+amount = 5
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("water_75")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_shuidi")
+anim_offset_max = 1.0
+direction = Vector2(0, -1)
+spread = 160.0
+initial_velocity_min = 270
+initial_velocity_max = 900
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.70312
+scale_amount_max = 0.70312
+color_ramp = SubResource("shuidi")

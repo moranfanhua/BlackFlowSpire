@@ -1,0 +1,71 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HeterogeneousSlug/trail_75_C.png" id="trail_75_C"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HeterogeneousSlug/star_56_1.png" id="star_56_1"]
+
+[sub_resource type="Gradient" id="line_01"]
+offsets = PackedFloat32Array(0, 0.061769, 0.32354, 0.52647, 1)
+colors = PackedColorArray(0.39434, 0.25414, 0.23437, 0.5, 0.39434, 0.25414, 0.23437, 0.5, 0.28627, 0, 0.081499, 0.5, 0, 0, -1.3878e-17, 0.5, 0, 0, 0, 0.5)
+
+[sub_resource type="Curve" id="Size_line_01"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.125, 0.89825), 0.0, 0.0, 0, 0, Vector2(0.25, 0.91278), 0.0, 0.0, 0, 0, Vector2(0.375, 0.92732), 0.0, 0.0, 0, 0, Vector2(0.5, 0.94186), 0.0, 0.0, 0, 0, Vector2(0.625, 0.95639), 0.0, 0.0, 0, 0, Vector2(0.75, 0.97093), 0.0, 0.0, 0, 0, Vector2(0.875, 0.98546), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="spark"]
+offsets = PackedFloat32Array(0, 0.45058, 1)
+colors = PackedColorArray(0.25849, 0.10876, 0.11996, 0.5, 0.082017, 0, 0.084906, 0.5, 0.075781, 0, 0.1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="Sheet_spark"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Size_spark"]
+max_value = 1.0
+_data = [Vector2(0.0, 1), 0.0, 0.0, 0, 0, Vector2(0.125, 0.76648), 0.0, 0.0, 0, 0, Vector2(0.25, 0.56561), 0.0, 0.0, 0, 0, Vector2(0.375, 0.39693), 0.0, 0.0, 0, 0, Vector2(0.5, 0.25996), 0.0, 0.0, 0, 0, Vector2(0.625, 0.15425), 0.0, 0.0, 0, 0, Vector2(0.75, 0.079314), 0.0, 0.0, 0, 0, Vector2(0.875, 0.034697), 0.0, 0.0, 0, 0, Vector2(1.0, 0.019928), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Attack" type="Node2D"]
+
+[node name="line_01" type="CPUParticles2D" parent="."]
+position = Vector2(-57.06, -54.54)
+amount = 3
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("trail_75_C")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_line_01")
+direction = Vector2(0, -1)
+spread = 160.0
+initial_velocity_min = 5.4
+initial_velocity_max = 18
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.5625
+scale_amount_max = 0.5625
+color_ramp = SubResource("line_01")
+
+[node name="spark" type="CPUParticles2D" parent="."]
+material = SubResource("Sheet_spark")
+position = Vector2(-57.06, -54.54)
+amount = 10
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_56_1")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_spark")
+anim_offset_max = 1.0
+direction = Vector2(0, -1)
+spread = 160.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.70312
+scale_amount_max = 0.70312
+color_ramp = SubResource("spark")

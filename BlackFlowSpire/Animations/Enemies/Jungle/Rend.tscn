@@ -1,0 +1,131 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/trail_08.png" id="trail_08"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/star_02.png" id="star_02"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/star_05.png" id="star_05"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/trail_71.png" id="trail_71"]
+
+[sub_resource type="Gradient" id="Color_suduxian"]
+offsets = PackedFloat32Array(0, 0.04706, 0.09706, 0.1088, 0.1882, 0.4471, 0.6147, 0.7647, 1)
+colors = PackedColorArray(0.4853, 0.3369, 0.07137, 0, 0.4853, 0.3369, 0.07137, 0, 0.4853, 0.3369, 0.07137, 1, 0.4853, 0.3369, 0.07137, 1, 0.4853, 0.02855, 0.02855, 1, 0.2622, 0.01122, 0.01122, 1, 0.1178, 3.367e-18, 3.367e-18, 1, 0.1178, 0, 0, 1, 0.1178, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_suduxian"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.0042381), 0.0, 0.0, 0, 0, Vector2(0.125, 0.42396), 0.0, 0.0, 0, 0, Vector2(0.25, 0.55096), 0.0, 0.0, 0, 0, Vector2(0.375, 0.50286), 0.0, 0.0, 0, 0, Vector2(0.5, 0.45476), 0.0, 0.0, 0, 0, Vector2(0.625, 0.40041), 0.0, 0.0, 0, 0, Vector2(0.75, 0.33756), 0.0, 0.0, 0, 0, Vector2(0.875, 0.27471), 0.0, 0.0, 0, 0, Vector2(1.0, 0.21186), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_andi"]
+offsets = PackedFloat32Array(0, 0.2853, 1)
+colors = PackedColorArray(0.238, 0, 0, 0, 0.238, 0, 0, 0.397, 0.238, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_andi"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.62301), 0.0, 0.0, 0, 0, Vector2(0.25, 0.8746), 0.0, 0.0, 0, 0, Vector2(0.375, 0.8955), 0.0, 0.0, 0, 0, Vector2(0.5, 0.9164), 0.0, 0.0, 0, 0, Vector2(0.625, 0.9373), 0.0, 0.0, 0, 0, Vector2(0.75, 0.9582), 0.0, 0.0, 0, 0, Vector2(0.875, 0.9791), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_baoshan"]
+offsets = PackedFloat32Array(0, 0.15, 0.1941, 0.4618, 1)
+colors = PackedColorArray(1, 1, 1, 0.503, 1, 0.2273, 0.2273, 0.503, 1, 0, 0, 0.4396, 1, 0, 0, 0.05523, 1, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_baoshan"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.35898), 0.0, 0.0, 0, 0, Vector2(0.125, 0.52759), 0.0, 0.0, 0, 0, Vector2(0.25, 0.6962), 0.0, 0.0, 0, 0, Vector2(0.375, 0.83747), 0.0, 0.0, 0, 0, Vector2(0.5, 0.86998), 0.0, 0.0, 0, 0, Vector2(0.625, 0.90248), 0.0, 0.0, 0, 0, Vector2(0.75, 0.93499), 0.0, 0.0, 0, 0, Vector2(0.875, 0.96749), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_baodian"]
+offsets = PackedFloat32Array(0, 0.04706, 0.09706, 0.1294, 0.2353, 0.2735, 0.3706, 0.4971, 0.6382, 1)
+colors = PackedColorArray(0.4779, 0.4779, 0.4779, 0, 0.4779, 0.4779, 0.4779, 0.4848, 0.4779, 0.4779, 0.4779, 1, 0.4779, 0.4779, 0.4779, 1, 0.4779, 0, 0, 1, 0.3955, 0.001089, 0, 1, 0.1863, 0.003854, 0, 0.7275, 0.1398, 0.002033, 0, 0.3725, 0.08786, 0, 0, 0.268, 0.08786, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_baodian"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.40473), 0.0, 0.0, 0, 0, Vector2(0.25, 0.80946), 0.0, 0.0, 0, 0, Vector2(0.375, 0.86311), 0.0, 0.0, 0, 0, Vector2(0.5, 0.89049), 0.0, 0.0, 0, 0, Vector2(0.625, 0.91787), 0.0, 0.0, 0, 0, Vector2(0.75, 0.94525), 0.0, 0.0, 0, 0, Vector2(0.875, 0.97262), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_baoci"]
+offsets = PackedFloat32Array(0, 0.1118, 0.1882, 0.2206, 0.3824, 0.5794, 0.8206, 1)
+colors = PackedColorArray(0.5441, 0.3529, 0.148, 0.566, 0.5441, 0.3529, 0.148, 0.566, 0.5441, 0.1049, 0.04401, 0.566, 0.5441, 0, 0, 0.5478, 0.3081, 0, 0, 0.457, 0.2397, 0, 0, 0.3463, 0.156, 0, 0, 0.1477, 0.156, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_baoci"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.58207), 0.0, 0.0, 0, 0, Vector2(0.25, 0.93082), 0.0, 0.0, 0, 0, Vector2(0.375, 0.68547), 0.0, 0.0, 0, 0, Vector2(0.5, 0.44012), 0.0, 0.0, 0, 0, Vector2(0.625, 0.22503), 0.0, 0.0, 0, 0, Vector2(0.75, 0.15002), 0.0, 0.0, 0, 0, Vector2(0.875, 0.07501), 0.0, 0.0, 0, 0, Vector2(1.0, 0), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Rend" type="Node2D"]
+
+[node name="suduxian" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 5
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("trail_08")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_suduxian")
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.70312
+scale_amount_max = 0.70312
+color_ramp = SubResource("Color_suduxian")
+
+[node name="andi" type="CPUParticles2D" parent="."]
+position = Vector2(-0, 0)
+amount = 1
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_andi")
+scale_amount_min = 0.98437
+scale_amount_max = 0.98437
+color_ramp = SubResource("Color_andi")
+
+[node name="baoshan" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.12
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_baoshan")
+scale_amount_min = 1.4062
+scale_amount_max = 1.4062
+color_ramp = SubResource("Color_baoshan")
+
+[node name="baodian" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_05")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_baodian")
+scale_amount_min = 1.4062
+scale_amount_max = 1.4062
+color_ramp = SubResource("Color_baodian")
+
+[node name="baoci" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 4
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("trail_71")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_baoci")
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.17578
+scale_amount_max = 0.17578
+color_ramp = SubResource("Color_baoci")

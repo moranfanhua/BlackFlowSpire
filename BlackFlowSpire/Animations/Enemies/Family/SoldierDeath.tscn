@@ -1,0 +1,73 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Family/smoke_25.png" id="smoke_25"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Family/star_56.png" id="star_56"]
+
+[sub_resource type="Gradient" id="Color_Layer1"]
+offsets = PackedFloat32Array(0, 0.4559, 0.7853, 1)
+colors = PackedColorArray(0.09656, 0.09118, 0.06532, 0, 0.05629, 0.05203, 0.03728, 0.428, 0.02719, 0.02374, 0.01701, 0.428, 0.008218, 0.005306, 0.003802, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Sheet_Layer1"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 8
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Color_Layer2"]
+offsets = PackedFloat32Array(0, 0.1206, 0.4912, 1)
+colors = PackedColorArray(0.05882, 0.02312, 0, 0, 0.05882, 0.02312, 0, 0.447, 0.05882, 0.02312, 0, 0.447, 0.05882, 0.02312, 0, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Sheet_Layer2"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Size_Layer2"]
+max_value = 1.0
+_data = [Vector2(0.0, 1), 0.0, 0.0, 0, 0, Vector2(0.125, 0.72344), 0.0, 0.0, 0, 0, Vector2(0.25, 0.43026), 0.0, 0.0, 0, 0, Vector2(0.375, 0.53303), 0.0, 0.0, 0, 0, Vector2(0.5, 0.69186), 0.0, 0.0, 0, 0, Vector2(0.625, 0.532), 0.0, 0.0, 0, 0, Vector2(0.75, 0.28791), 0.0, 0.0, 0, 0, Vector2(0.875, 0.42547), 0.0, 0.0, 0, 0, Vector2(1.0, 0), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="SoldierDeath" type="Node2D"]
+
+[node name="Layer1" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 4
+lifetime = 1.1
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("smoke_25")
+gravity = Vector2(0, 0)
+material = SubResource("Sheet_Layer1")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 4.2188
+scale_amount_max = 4.2188
+color_ramp = SubResource("Color_Layer1")
+
+[node name="Layer2" type="CPUParticles2D" parent="."]
+position = Vector2(-33.66, 25.2)
+amount = 3
+lifetime = 1.4
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_56")
+gravity = Vector2(0, 0)
+material = SubResource("Sheet_Layer2")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+scale_amount_curve = SubResource("Size_Layer2")
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.28125
+scale_amount_max = 0.28125
+color_ramp = SubResource("Color_Layer2")

@@ -1,0 +1,130 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HollowPlant/flow_185_1.png" id="flow_185_1"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HollowPlant/mask_09.png" id="mask_09"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HollowPlant/mask_26.png" id="mask_26"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HollowPlant/mask_30.png" id="mask_30"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HollowPlant/star_02.png" id="star_02"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HollowPlant/star_54.png" id="star_54"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HollowPlant/star_56.png" id="star_56"]
+[ext_resource type="Shader" path="res://BlackFlowSpire/Animations/Enemies/HollowPlant/Disguise.gdshader" id="Disguise"]
+
+[sub_resource type="ShaderMaterial" id="Flow"]
+shader = ExtResource("Disguise")
+shader_parameter/distortion = ExtResource("mask_26")
+shader_parameter/mask_tex = ExtResource("mask_30")
+
+[sub_resource type="CanvasItemMaterial" id="StarFrames"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="lizi"]
+offsets = PackedFloat32Array(0, 0.18529, 0.92941, 1)
+colors = PackedColorArray(1, 0.71495, 0.67059, 0, 1, 0.70673, 0.70805, 0.61961, 1, 0.67372, 0.85847, 0.53237, 1, 0.67059, 0.87274, 0)
+
+[sub_resource type="Gradient" id="lizi_an"]
+offsets = PackedFloat32Array(0, 0.18529, 0.21765, 0.79706, 0.92941, 1)
+colors = PackedColorArray(0.95472, 0.56579, 0.52419, 0, 0.95472, 0.56579, 0.52419, 0.5451, 0.95472, 0.56579, 0.52419, 0.54176, 0.35193, 0.20857, 0.19323, 0.482, 0.35193, 0.20857, 0.19323, 0.46835, 0.35193, 0.20857, 0.19323, 0)
+
+[sub_resource type="Gradient" id="xiaolizi"]
+offsets = PackedFloat32Array(0, 0.23824, 0.28235, 0.29412, 0.32647, 0.49706, 0.55, 0.57942, 0.61176, 0.65, 0.6853, 1)
+colors = PackedColorArray(0.061246, 0.02876, 0.023875, 0, 0.083362, 0.039145, 0.032497, 0.08259, 0.23137, 0.10865, 0.090196, 0.097882, 0.18963, 0.089048, 0.073924, 0.10196, 0.074856, 0.035151, 0.029181, 0.10196, 0.067375, 0.031638, 0.026265, 0.10196, 0.065054, 0.030548, 0.02536, 0, 0.063764, 0.029943, 0.024857, 0.048562, 0.061739, 0.028991, 0.024068, 0.10196, 0.059344, 0.027867, 0.023134, 0, 0.057134, 0.026829, 0.022273, 0.083423, 0.037428, 0.017576, 0.014591, 0)
+
+[sub_resource type="Gradient" id="xiaolizi_2"]
+offsets = PackedFloat32Array(0, 0.23824, 0.28235, 0.29412, 0.32647, 0.49706, 0.55, 0.57942, 0.61176, 0.65, 0.6853, 1)
+colors = PackedColorArray(0.061246, 0.02876, 0.023875, 0, 0.083362, 0.039145, 0.032497, 0.08259, 0.23137, 0.10865, 0.090196, 0.097882, 0.18963, 0.089048, 0.073924, 0.10196, 0.074856, 0.035151, 0.029181, 0.10196, 0.067375, 0.031638, 0.026265, 0.10196, 0.065054, 0.030548, 0.02536, 0, 0.063764, 0.029943, 0.024857, 0.048562, 0.061739, 0.028991, 0.024068, 0.10196, 0.059344, 0.027867, 0.023134, 0, 0.057134, 0.026829, 0.022273, 0.083423, 0.037428, 0.017576, 0.014591, 0)
+
+[node name="HollowDisguise" type="Node2D"]
+
+[node name="baodian_add_01" type="Sprite2D" parent="."]
+material = SubResource("Flow")
+texture_repeat = 2
+position = Vector2(0, -45)
+scale = Vector2(1.40625, 0.9703125)
+texture = ExtResource("flow_185_1")
+
+[node name="an_02" type="Sprite2D" parent="."]
+modulate = Color(0.493, 0.411, 0.364, 0.053)
+position = Vector2(7, -54)
+scale = Vector2(1.49, 1.49)
+texture = ExtResource("star_02")
+
+[node name="lizi" type="CPUParticles2D" parent="."]
+material = SubResource("StarFrames")
+position = Vector2(30.6, -50.4)
+amount = 2
+lifetime = 1
+preprocess = 1
+randomness = 0.55
+lifetime_randomness = 0.1
+local_coords = true
+texture = ExtResource("star_56")
+emission_shape = 1
+emission_sphere_radius = 20
+direction = Vector2(-1, -0.2)
+spread = 90.0
+initial_velocity_min = 36.0
+initial_velocity_max = 144
+anim_offset_max = 1.0
+gravity = Vector2(0, 0)
+scale_amount_min = 0.0703125
+scale_amount_max = 0.28125
+color_ramp = SubResource("lizi")
+
+[node name="lizi_an" type="CPUParticles2D" parent="."]
+material = SubResource("StarFrames")
+position = Vector2(34, -52)
+amount = 5
+lifetime = 1.5
+preprocess = 1.5
+randomness = 0.55
+lifetime_randomness = 0.333
+local_coords = true
+texture = ExtResource("star_54")
+emission_shape = 1
+emission_sphere_radius = 13
+direction = Vector2(-1, -0.2)
+spread = 90.0
+initial_velocity_min = 36.0
+initial_velocity_max = 149
+anim_offset_max = 1.0
+gravity = Vector2(0, 0)
+scale_amount_min = 0.0703125
+scale_amount_max = 0.28125
+color_ramp = SubResource("lizi_an")
+
+[node name="xiaolizi" type="CPUParticles2D" parent="."]
+scale = Vector2(1, 2.5)
+position = Vector2(5.6, -47)
+amount = 3
+lifetime = 0.6
+preprocess = 0.6
+randomness = 0.55
+lifetime_randomness = 0.417
+local_coords = true
+texture = ExtResource("mask_09")
+emission_shape = 3
+emission_rect_extents = Vector2(74, 22)
+gravity = Vector2(0, 0)
+scale_amount_min = 0.0703125
+scale_amount_max = 0.21875
+color_ramp = SubResource("xiaolizi")
+
+[node name="xiaolizi_2" type="CPUParticles2D" parent="."]
+scale = Vector2(1, 0.35)
+position = Vector2(5.6, -47)
+amount = 3
+lifetime = 0.6
+preprocess = 0.6
+randomness = 0.55
+lifetime_randomness = 0.417
+local_coords = true
+texture = ExtResource("mask_09")
+emission_shape = 3
+emission_rect_extents = Vector2(74, 157)
+gravity = Vector2(0, 0)
+scale_amount_min = 0.0703125
+scale_amount_max = 0.703125
+color_ramp = SubResource("xiaolizi_2")

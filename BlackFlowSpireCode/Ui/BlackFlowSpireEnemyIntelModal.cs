@@ -56,7 +56,16 @@ internal partial class BlackFlowSpireEnemyIntelModal : Control, IScreenContext
         _popup.NoButton.Position = new Vector2(400, 625);
         _popup.NoButton.Size = new Vector2(180, 72);
 
-        var summary = AddLabel(BlackFlowSpireText.Get("UI.ENEMY_INTEL.summary", ("Encounter", ModelDb.GetById<EncounterModel>(ModelId.Deserialize(_setup.EncounterId)).Title.GetFormattedText()), ("Count", _setup.Enemies.Count)),
+        var roster = _setup.Enemies.Concat(_setup.Stage?.Waves.SelectMany(wave => wave.Enemies) ?? []).ToArray();
+        string Summary()
+        {
+            var name = _setup.Stage is { UsesCustomFormation: true } stage
+                ? BlackFlowSpireText.Get(stage.TitleKey)
+                : ModelDb.GetById<EncounterModel>(ModelId.Deserialize(_setup.EncounterId)).Title.GetFormattedText();
+            return BlackFlowSpireText.Get("UI.ENEMY_INTEL.summary", ("Encounter", name), ("Count", roster.Length));
+        }
+
+        var summary = AddLabel(Summary(),
             new(65, 127), new(850, 40), 24, true);
         var list = new ScrollContainer { Position = new(65, 190), Size = new(290, 405),
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
@@ -68,7 +77,7 @@ internal partial class BlackFlowSpireEnemyIntelModal : Control, IScreenContext
         var preview = new Control { Position = new(385, 195), Size = new(510, 340), MouseFilter = MouseFilterEnum.Ignore };
         _popup.AddChild(preview);
         var title = AddLabel("", new(380, 550), new(520, 44), 28, true);
-        var groups = _setup.Enemies.GroupBy(enemy => enemy.MonsterId).ToArray();
+        var groups = roster.GroupBy(enemy => enemy.MonsterId).ToArray();
         string? selectedMonsterId = null;
         var rows = new List<(Button Button, MonsterModel Monster, int Count)>();
         foreach (var group in groups)
@@ -119,7 +128,7 @@ internal partial class BlackFlowSpireEnemyIntelModal : Control, IScreenContext
         {
             _popup.SetText(BlackFlowSpireText.Get("UI.ENEMY_INTEL.title"), "");
             _popup.NoButton.SetText(BlackFlowSpireText.Get("UI.CLOSE"));
-            summary.Text = BlackFlowSpireText.Get("UI.ENEMY_INTEL.summary", ("Encounter", ModelDb.GetById<EncounterModel>(ModelId.Deserialize(_setup.EncounterId)).Title.GetFormattedText()), ("Count", _setup.Enemies.Count));
+            summary.Text = Summary();
             foreach (var row in rows)
             {
                 row.Button.Text = BlackFlowSpireText.Get("UI.ENEMY_INTEL.row", ("Name", row.Monster.Title.GetFormattedText()), ("Count", row.Count));

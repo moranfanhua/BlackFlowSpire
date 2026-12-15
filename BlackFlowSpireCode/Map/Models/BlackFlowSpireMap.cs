@@ -74,7 +74,9 @@ public sealed class BlackFlowSpireCombatSetup
     public BlackFlowSpireStageSnapshot? Stage { get; set; }
 }
 
-public sealed record BlackFlowSpireEnemySlot(string MonsterId, string? Slot);
+public sealed record BlackFlowSpireEnemySlot(string MonsterId, string? Slot,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    string? DisguiseMonsterId = null);
 
 // Occupation is an overlay: Kind, Content and Details on the underlying node remain intact.
 public sealed class BlackFlowSpireRoamingResident
@@ -94,6 +96,8 @@ public sealed class BlackFlowSpireMap
     public int ActIndex { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool IsPortal { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BlackFlowSpireCombatSetup? HuntSetup { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? PortalZoneId { get; set; }
     public BlackFlowSpireGenerationOptions Options { get; set; } = new();

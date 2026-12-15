@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/trail_08.png" id="trail_08"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/star_02.png" id="star_02"]
+
+[sub_resource type="Gradient" id="Color_suduxina"]
+offsets = PackedFloat32Array(0, 0.3091, 0.35, 0.3695, 0.5027, 0.6294, 0.7912, 1)
+colors = PackedColorArray(0.4113, 0.1544, 0.1544, 0.353, 0.4113, 0.1544, 0.1544, 0.353, 0.3448, 0.07749, 0.07018, 0.353, 0.3132, 0.04093, 0.03014, 0.3512, 0.1019, 0.004452, 0, 0.339, 0.1019, 0.004452, 0, 0.3274, 0.1019, 0.004452, 0, 0.1581, 0.1019, 0.004452, 0, 0)
+
+[sub_resource type="Curve" id="Size_suduxina"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.7), 0.0, 0.0, 0, 0, Vector2(0.125, 0.66), 0.0, 0.0, 0, 0, Vector2(0.25, 0.61915), 0.0, 0.0, 0, 0, Vector2(0.375, 0.57588), 0.0, 0.0, 0, 0, Vector2(0.5, 0.5326), 0.0, 0.0, 0, 0, Vector2(0.625, 0.48933), 0.0, 0.0, 0, 0, Vector2(0.75, 0.44605), 0.0, 0.0, 0, 0, Vector2(0.875, 0.40278), 0.0, 0.0, 0, 0, Vector2(1.0, 0.3595), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_bao"]
+offsets = PackedFloat32Array(0, 0.1243, 0.2294, 0.2824, 0.6765, 1)
+colors = PackedColorArray(1, 1, 1, 0.5059, 1, 1, 1, 0.5059, 1, 1, 1, 0.5059, 1, 1, 1, 0.4711, 0.3434, 0.1675, 0.07192, 0.2124, 0.2604, 0.003439, 0.03063, 0)
+
+[sub_resource type="Curve" id="Size_bao"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.19797), 0.0, 0.0, 0, 0, Vector2(0.125, 0.3717), 0.0, 0.0, 0, 0, Vector2(0.25, 0.54543), 0.0, 0.0, 0, 0, Vector2(0.375, 0.71916), 0.0, 0.0, 0, 0, Vector2(0.5, 0.7904), 0.0, 0.0, 0, 0, Vector2(0.625, 0.8428), 0.0, 0.0, 0, 0, Vector2(0.75, 0.8952), 0.0, 0.0, 0, 0, Vector2(0.875, 0.9476), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Claw" type="Node2D"]
+
+[node name="suduxina" type="CPUParticles2D" parent="."]
+position = Vector2(-111.2, -3.96)
+amount = 20
+lifetime = 0.72
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("trail_08")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_suduxina")
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.5625
+scale_amount_max = 0.5625
+color_ramp = SubResource("Color_suduxina")
+
+[node name="bao" type="CPUParticles2D" parent="."]
+position = Vector2(-141.3, -18.9)
+amount = 1
+lifetime = 0.15
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_bao")
+scale_amount_min = 2.8125
+scale_amount_max = 2.8125
+color_ramp = SubResource("Color_bao")

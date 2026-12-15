@@ -1,0 +1,104 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HeterogeneousSlug/star_02.png" id="star_02"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HeterogeneousSlug/flipbook_36_1.png" id="flipbook_36_1"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/HeterogeneousSlug/smoke_25.png" id="smoke_25"]
+
+[sub_resource type="Gradient" id="bom"]
+offsets = PackedFloat32Array(0, 0.19413, 0.38236, 1)
+colors = PackedColorArray(0.63774, 0.53305, 0.53305, 0, 0.52785, 0.45124, 0.48816, 0.528, 0.4213, 0.37192, 0.44463, 0.31059, 0.071683, 0.11163, 0.3018, 0)
+
+[sub_resource type="Curve" id="Size_bom"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.50714), 0.0, 0.0, 0, 0, Vector2(0.125, 0.6289), 0.0, 0.0, 0, 0, Vector2(0.25, 0.73195), 0.0, 0.0, 0, 0, Vector2(0.375, 0.81704), 0.0, 0.0, 0, 0, Vector2(0.5, 0.88495), 0.0, 0.0, 0, 0, Vector2(0.625, 0.93643), 0.0, 0.0, 0, 0, Vector2(0.75, 0.97226), 0.0, 0.0, 0, 0, Vector2(0.875, 0.99319), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="stou"]
+offsets = PackedFloat32Array(0, 0.088243, 0.13765, 0.26177, 0.82058, 1)
+colors = PackedColorArray(0.25711, 0.3543, 0.64423, 0, 0.25711, 0.3543, 0.64423, 1, 0.25711, 0.3543, 0.64423, 1, 0.24872, 0.32309, 0.5893, 1, 0.25711, 0.3543, 0.64423, 1, 0.25711, 0.3543, 0.64423, 1)
+
+[sub_resource type="CanvasItemMaterial" id="Sheet_stou"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Size_stou"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.52703), 0.0, 0.0, 0, 0, Vector2(0.25, 0.98834), 0.0, 0.0, 0, 0, Vector2(0.375, 0.87468), 0.0, 0.0, 0, 0, Vector2(0.5, 0.76102), 0.0, 0.0, 0, 0, Vector2(0.625, 0.64736), 0.0, 0.0, 0, 0, Vector2(0.75, 0.5337), 0.0, 0.0, 0, 0, Vector2(0.875, 0.42005), 0.0, 0.0, 0, 0, Vector2(1.0, 0.30639), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="smoke"]
+offsets = PackedFloat32Array(0, 0.067643, 0.15, 0.33823, 0.40882, 1)
+colors = PackedColorArray(0.28368, 0.33706, 0.38971, 0, 0.28368, 0.33706, 0.38971, 0.37647, 0.28368, 0.33706, 0.38971, 0.31177, 0.084953, 0.10094, 0.1167, 0.16388, 0.01043, 0.012392, 0.014327, 0.1464, 0.01043, 0.012392, 0.014327, 2.0898e-17)
+
+[sub_resource type="CanvasItemMaterial" id="Sheet_smoke"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 8
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Size_smoke"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.89596), 0.0, 0.0, 0, 0, Vector2(0.125, 0.90897), 0.0, 0.0, 0, 0, Vector2(0.25, 0.92197), 0.0, 0.0, 0, 0, Vector2(0.375, 0.93498), 0.0, 0.0, 0, 0, Vector2(0.5, 0.94798), 0.0, 0.0, 0, 0, Vector2(0.625, 0.96099), 0.0, 0.0, 0, 0, Vector2(0.75, 0.97399), 0.0, 0.0, 0, 0, Vector2(0.875, 0.987), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Break" type="Node2D"]
+
+[node name="bom" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.13
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_bom")
+scale_amount_min = 1.8984
+scale_amount_max = 1.8984
+color_ramp = SubResource("bom")
+
+[node name="stou" type="CPUParticles2D" parent="."]
+material = SubResource("Sheet_stou")
+position = Vector2(-0, -0)
+amount = 10
+lifetime = 1
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("flipbook_36_1")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_stou")
+anim_offset_max = 1.0
+direction = Vector2(0, -1)
+spread = 160.0
+initial_velocity_min = 54
+initial_velocity_max = 180
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.98437
+scale_amount_max = 0.98437
+color_ramp = SubResource("stou")
+
+[node name="smoke" type="CPUParticles2D" parent="."]
+material = SubResource("Sheet_smoke")
+position = Vector2(-0, -41.4)
+amount = 8
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("smoke_25")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_smoke")
+anim_speed_max = 1.0
+anim_speed_min = 1.0
+direction = Vector2(0, -1)
+spread = 160.0
+initial_velocity_min = 8.1
+initial_velocity_max = 27
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 3.375
+scale_amount_max = 3.375
+color_ramp = SubResource("smoke")

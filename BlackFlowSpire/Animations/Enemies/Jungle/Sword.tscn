@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/star_02.png" id="star_02"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/star_05.png" id="star_05"]
+
+[sub_resource type="Gradient" id="Color_andi"]
+offsets = PackedFloat32Array(0, 0.2853, 1)
+colors = PackedColorArray(0.238, 0, 0, 0, 0.238, 0, 0, 0.397, 0.238, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_andi"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.62301), 0.0, 0.0, 0, 0, Vector2(0.25, 0.8746), 0.0, 0.0, 0, 0, Vector2(0.375, 0.8955), 0.0, 0.0, 0, 0, Vector2(0.5, 0.9164), 0.0, 0.0, 0, 0, Vector2(0.625, 0.9373), 0.0, 0.0, 0, 0, Vector2(0.75, 0.9582), 0.0, 0.0, 0, 0, Vector2(0.875, 0.9791), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_baodian"]
+offsets = PackedFloat32Array(0, 0.04706, 0.09706, 0.1294, 0.2353, 0.2735, 0.3706, 0.4971, 0.6382, 1)
+colors = PackedColorArray(0.5, 0.5, 0.5, 0, 0.5, 0.5, 0.5, 0.2773, 0.5, 0.5, 0.5, 0.572, 0.5, 0.5, 0.5, 0.572, 0.5, 0, 0, 0.572, 0.4138, 0.001139, 0, 0.572, 0.1949, 0.004031, 0, 0.4162, 0.1462, 0.002127, 0, 0.2131, 0.09191, 0, 0, 0.1533, 0.09191, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_baodian"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.40473), 0.0, 0.0, 0, 0, Vector2(0.25, 0.80946), 0.0, 0.0, 0, 0, Vector2(0.375, 0.86311), 0.0, 0.0, 0, 0, Vector2(0.5, 0.89049), 0.0, 0.0, 0, 0, Vector2(0.625, 0.91787), 0.0, 0.0, 0, 0, Vector2(0.75, 0.94525), 0.0, 0.0, 0, 0, Vector2(0.875, 0.97262), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Sword" type="Node2D"]
+
+[node name="andi" type="CPUParticles2D" parent="."]
+position = Vector2(-0, 0)
+amount = 1
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_andi")
+scale_amount_min = 0.98437
+scale_amount_max = 0.98437
+color_ramp = SubResource("Color_andi")
+
+[node name="baodian" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_05")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_baodian")
+scale_amount_min = 1.125
+scale_amount_max = 1.125
+color_ramp = SubResource("Color_baodian")

@@ -74,7 +74,5 @@
   "BLACK_FLOW_SPIRE.MAP.EMPLOY.type": "Recruitment",
   "BLACK_FLOW_SPIRE.MAP.EMPLOY.title": "Emergency Support",
   "BLACK_FLOW_SPIRE.MAP.EMPLOY.description": "Recruit up to three emergency cards from eight upgraded class cards. Recruits are stored separately.",
-  "BLACK_FLOW_SPIRE.MAP.HUNT.type": "Combat Ops",
-  "BLACK_FLOW_SPIRE.MAP.HUNT.title": "No Way Out",
-  "BLACK_FLOW_SPIRE.MAP.HUNT.description": "It is hard to tell which is worse: the hounds, or the strange beast before you. One thing is certain: you do not want to become like them."
+  "BLACK_FLOW_SPIRE.MAP.HUNT.type": "Combat Ops"
 }

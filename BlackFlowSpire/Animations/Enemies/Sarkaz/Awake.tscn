@@ -1,0 +1,73 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/enemy_04.png" id="enemy_04"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/star_54.png" id="star_54"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Sarkaz/enemy_05.png" id="enemy_05"]
+
+[sub_resource type="Gradient" id="kuo"]
+offsets = PackedFloat32Array(0, 0.17353, 1)
+colors = PackedColorArray(0.69118, 0, 0, 0.503, 0.69118, 0, 0, 0.29423, 0.69118, 0, 0, 0.10455)
+
+[sub_resource type="Curve" id="Size_kuo"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.22728), 0.0, 0.0, 0, 0, Vector2(0.25, 0.45456), 0.0, 0.0, 0, 0, Vector2(0.375, 0.65666), 0.0, 0.0, 0, 0, Vector2(0.5, 0.72533), 0.0, 0.0, 0, 0, Vector2(0.625, 0.794), 0.0, 0.0, 0, 0, Vector2(0.75, 0.86266), 0.0, 0.0, 0, 0, Vector2(0.875, 0.93133), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="lizi"]
+offsets = PackedFloat32Array(0, 0.42058, 1)
+colors = PackedColorArray(0.69118, 0, 0, 0, 0.69118, 0, 0, 1, 0.69118, 0, 0, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Sheet_lizi"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Size_lizi"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.22728), 0.0, 0.0, 0, 0, Vector2(0.25, 0.45456), 0.0, 0.0, 0, 0, Vector2(0.375, 0.65666), 0.0, 0.0, 0, 0, Vector2(0.5, 0.72533), 0.0, 0.0, 0, 0, Vector2(0.625, 0.794), 0.0, 0.0, 0, 0, Vector2(0.75, 0.86266), 0.0, 0.0, 0, 0, Vector2(0.875, 0.93133), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Awake" type="Node2D"]
+
+[node name="kuo" type="CPUParticles2D" parent="."]
+position = Vector2(1.98, -25.38)
+amount = 1
+lifetime = 1
+one_shot = false
+explosiveness = 1.0
+texture = ExtResource("enemy_04")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_kuo")
+scale_amount_min = 0.70312
+scale_amount_max = 0.70312
+color_ramp = SubResource("kuo")
+
+[node name="lizi" type="CPUParticles2D" parent="."]
+material = SubResource("Sheet_lizi")
+position = Vector2(-0, -25.02)
+amount = 7
+lifetime = 1
+one_shot = false
+explosiveness = 1.0
+texture = ExtResource("star_54")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_lizi")
+anim_offset_max = 1.0
+scale_amount_min = 0.21094
+scale_amount_max = 0.21094
+color_ramp = SubResource("lizi")
+
+[node name="enemy_04" type="Sprite2D" parent="."]
+texture = ExtResource("enemy_04")
+position = Vector2(0, -25)
+scale = Vector2(0.375, 0.375)
+modulate = Color(1, 0.2, 0.12, 0.95)
+
+[node name="enemy_05" type="Sprite2D" parent="."]
+texture = ExtResource("enemy_05")
+position = Vector2(0, -25)
+scale = Vector2(0.75, 0.75)
+modulate = Color(1, 0.45, 0.14, 0.95)

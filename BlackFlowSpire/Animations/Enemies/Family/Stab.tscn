@@ -1,0 +1,193 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Family/star_02.png" id="star_02"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Family/smoke_47_2.png" id="smoke_47_2"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Family/flipbook_140.png" id="flipbook_140"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Family/star_29.png" id="star_29"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Family/star_03.png" id="star_03"]
+
+[sub_resource type="Gradient" id="Color_Layer1"]
+offsets = PackedFloat32Array(0, 0.1324, 0.1637, 0.2398, 1)
+colors = PackedColorArray(0.5809, 0.5597, 0.504, 0, 0.1113, 0.1073, 0.09661, 0.49, 0, 0, 0, 0.4395, 0, 0, 0, 0.3171, 0, 0, 0, 0)
+
+[sub_resource type="Gradient" id="Color_Layer2"]
+offsets = PackedFloat32Array(0, 0.08772, 0.2836, 0.5556, 0.9971, 1)
+colors = PackedColorArray(1, 0.8195, 0.3456, 0, 0.8249, 0.6077, 0.2387, 0.3073, 0.4338, 0.1346, 0, 0.1981, 0.4338, 0.1346, 0, 0.04644, 0.4338, 0.1346, 0, 0, 0.4338, 0.1346, 0, 0)
+
+[sub_resource type="Curve" id="Size_Layer2"]
+max_value = 1.0
+_data = [Vector2(0.0, 0.52579), 0.0, 0.0, 0, 0, Vector2(0.125, 0.67607), 0.0, 0.0, 0, 0, Vector2(0.25, 0.79077), 0.0, 0.0, 0, 0, Vector2(0.375, 0.87467), 0.0, 0.0, 0, 0, Vector2(0.5, 0.93257), 0.0, 0.0, 0, 0, Vector2(0.625, 0.96926), 0.0, 0.0, 0, 0, Vector2(0.75, 0.98953), 0.0, 0.0, 0, 0, Vector2(0.875, 0.99818), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_Layer3"]
+offsets = PackedFloat32Array(0, 0.07311, 0.155, 0.2515, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.7426, 0.653, 0.557, 0.2755, 0.4018, 0.3533, 0.3013, 0.584, 0, 0, 0, 0.5173, 0, 0, 0, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Sheet_Layer3"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Size_Layer3"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.88506), 0.0, 0.0, 0, 0, Vector2(0.25, 0.90148), 0.0, 0.0, 0, 0, Vector2(0.375, 0.9179), 0.0, 0.0, 0, 0, Vector2(0.5, 0.93432), 0.0, 0.0, 0, 0, Vector2(0.625, 0.95074), 0.0, 0.0, 0, 0, Vector2(0.75, 0.96716), 0.0, 0.0, 0, 0, Vector2(0.875, 0.98358), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_Layer4"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.8309, 0.5831, 0.3177, 1, 0.8309, 0.5831, 0.3177, 0)
+
+[sub_resource type="Gradient" id="Color_Layer5"]
+offsets = PackedFloat32Array(0, 0.1618, 0.1971, 0.2412, 0.3206, 0.3559, 0.6, 0.6265, 0.7677, 0.9353, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.6707, 0.1883, 0.1964, 0.1985, 0.817, 0.1883, 0.1964, 0.1985, 1, 0.1883, 0.1964, 0.1985, 0.8954, 0, -2.204e-17, 0, 0.8488, 0, 0, 0, 0.5271, 0.1883, 0.1964, 0.1985, 0.4922, 0.1883, 0.1964, 0.1985, 0.3062, -2.204e-17, -2.204e-17, 0, 0.08526, 0, 0, 0, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Sheet_Layer5"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Size_Layer5"]
+max_value = 2.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.42715), 0.0, 0.0, 0, 0, Vector2(0.25, 0.74712), 0.0, 0.0, 0, 0, Vector2(0.375, 0.95831), 0.0, 0.0, 0, 0, Vector2(0.5, 1.0446), 0.0, 0.0, 0, 0, Vector2(0.625, 0.97423), 0.0, 0.0, 0, 0, Vector2(0.75, 0.76251), 0.0, 0.0, 0, 0, Vector2(0.875, 0.42722), 0.0, 0.0, 0, 0, Vector2(1.0, 0), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_Layer6"]
+offsets = PackedFloat32Array(0, 0.1559, 1)
+colors = PackedColorArray(0.5, 0.4592, 0.3713, 0, 0.5, 0.4592, 0.3713, 1, 0.5, 0.4592, 0.3713, 0)
+
+[sub_resource type="Curve" id="Size_Layer6"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.27681), 0.0, 0.0, 0, 0, Vector2(0.25, 0.55361), 0.0, 0.0, 0, 0, Vector2(0.375, 0.81752), 0.0, 0.0, 0, 0, Vector2(0.5, 0.85401), 0.0, 0.0, 0, 0, Vector2(0.625, 0.89051), 0.0, 0.0, 0, 0, Vector2(0.75, 0.92701), 0.0, 0.0, 0, 0, Vector2(0.875, 0.9635), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_Layer7"]
+offsets = PackedFloat32Array(0, 0.2177, 0.4503, 0.65, 1)
+colors = PackedColorArray(1, 0.8998, 0.7206, 0, 0.5166, 0.4649, 0.3723, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_Layer7"]
+max_value = 2.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.71002), 0.0, 0.0, 0, 0, Vector2(0.25, 1.0018), 0.0, 0.0, 0, 0, Vector2(0.375, 0.95096), 0.0, 0.0, 0, 0, Vector2(0.5, 0.82208), 0.0, 0.0, 0, 0, Vector2(0.625, 0.63885), 0.0, 0.0, 0, 0, Vector2(0.75, 0.42496), 0.0, 0.0, 0, 0, Vector2(0.875, 0.20411), 0.0, 0.0, 0, 0, Vector2(1.0, 0), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Stab" type="Node2D"]
+
+[node name="Layer1" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_min = 2.1094
+scale_amount_max = 2.1094
+color_ramp = SubResource("Color_Layer1")
+
+[node name="Layer2" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 1
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_Layer2")
+scale_amount_min = 1.4062
+scale_amount_max = 1.4062
+color_ramp = SubResource("Color_Layer2")
+
+[node name="Layer3" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 6
+lifetime = 1
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("smoke_47_2")
+gravity = Vector2(0, 0)
+material = SubResource("Sheet_Layer3")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+scale_amount_curve = SubResource("Size_Layer3")
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.70312
+scale_amount_max = 0.70312
+color_ramp = SubResource("Color_Layer3")
+
+[node name="Layer4" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 8
+lifetime = 0.9
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.049219
+scale_amount_max = 0.049219
+color_ramp = SubResource("Color_Layer4")
+
+[node name="Layer5" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 15
+lifetime = 1.3
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("flipbook_140")
+gravity = Vector2(0, 0)
+material = SubResource("Sheet_Layer5")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+scale_amount_curve = SubResource("Size_Layer5")
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.16875
+scale_amount_max = 0.16875
+color_ramp = SubResource("Color_Layer5")
+
+[node name="Layer6" type="CPUParticles2D" parent="."]
+position = Vector2(-0, 0)
+amount = 1
+lifetime = 0.13
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_29")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_Layer6")
+scale_amount_min = 1.0547
+scale_amount_max = 1.0547
+color_ramp = SubResource("Color_Layer6")
+
+[node name="Layer7" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 8
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_03")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_Layer7")
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.21094
+scale_amount_max = 0.21094
+color_ramp = SubResource("Color_Layer7")

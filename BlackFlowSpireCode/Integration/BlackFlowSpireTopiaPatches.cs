@@ -39,7 +39,8 @@ internal static class BlackFlowSpireTopiaCombat
     {
         var fraction = behavior.GetCombatStartAllyLifeLossFraction(level);
         var sandstorm = behavior.GetSandstormAttackPenalty(level, run.Players.Count == 1);
-        if (Started.TryGetValue(combat, out _) || (fraction == 0m && sandstorm == 0m && !behavior.HidesAllyVisualsInCombat)) return;
+        var hounds = behavior.GetExtraHoundProtoCount(level);
+        if (Started.TryGetValue(combat, out _) || (hounds == 0 && fraction == 0m && sandstorm == 0m && !behavior.HidesAllyVisualsInCombat)) return;
         var allies = combat.Allies.ToArray();
         var sandstormAlly = sandstorm > 0m
             ? BlackFlowSpireTopiaRules.ChooseSandstormAlly(map, BlackFlowSpireGenerationService.GetProgress(run).StepsTaken, allies)
@@ -47,6 +48,7 @@ internal static class BlackFlowSpireTopiaCombat
         Started.Add(combat, new(sandstormAlly, behavior.HidesAllyVisualsInCombat));
         try
         {
+            if (hounds > 0) BlackFlowSpireBattleWaves.ScheduleHoundFinale(combat, hounds);
             var context = new ThrowingPlayerChoiceContext();
             foreach (var ally in allies)
             {

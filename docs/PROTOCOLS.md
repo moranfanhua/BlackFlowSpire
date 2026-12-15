@@ -141,6 +141,79 @@
 3. `BlackFlowSpireStageRegistry` 会自动发现当前程序集内所有非抽象关卡子类并校验家族 `Id` 与版本 `Id` 唯一性，无需手动维护列表。
 4. 外部扩展或测试程序集仍可通过 `BlackFlowSpireStageCatalog.Register(...)` 在初始化阶段显式注册额外关卡。
 
+一层的 `OVERGROWTH` 和 `UNDERDOCKS` 共用 `RO6_1` 常规池。新关卡将 `Region` 设为 `RO6_1`，可继承 `BlackFlowSpireForestStageVersion` 复用自由排布、双语键名和敌人编号规则。节点生成与刷新均按该池抽取，首领仍按原生遭遇编号匹配。
+
+关卡中文正文直接使用解包 `cn_roguelike_topic_table.json` 中 `details.rogue_6.stages[关卡ID].description`。紧急版同样读取对应正文，`eliteDesc` 是独立字段。保留数据中的换行转义与颜色标记，由 `BlackFlowSpireText.Get` 转成可显示的纯文本。
+
+### 追猎关卡
+
+- 每关继承 `BlackFlowSpireHuntStageDefinition`，定义一个 `Hunt` 版本。追猎复用普通战斗房间，使用 `Special = Hunt` 识别结算和奖励。追猎定义不参与普通、紧急和首领抽取。
+- 主地图生成时，`BlackFlowSpireStageAssignments.BuildHunt` 用独立种子从本层 `RO6_{ActIndex + 1}` 追猎池按编号排序后抽取一关。楼层由投放表决定，不能从原关卡编号推断。未接入的楼层保留占位战斗和通用追猎提示。`BlackFlowSpireEncounterService.Populate` 将编成、增援和共享计量条保存到 `map.HuntSetup`。详情、敌情、进战和读档共用这份快照。传送门地图不抽取追猎。
+- `level_rogue6_c-1`、`level_rogue6_c-1-b`、`level_rogue6_c-1-c` 分别对应 `BloodNightStage`、`WoolGameStage`、`NoEscapeStage`。血债由关卡启用，蒸汽与死亡增援由敌人触发。实托邦猎犬仍在关卡清空后独立出场。
+
+### 增援波次
+
+- 定时波次可设置 `AdvanceOnClear: true`，在达到指定轮次或提前清空战场时出现。与 `AdvanceAfterFirstDeath` 不同，后者在首次死亡的下一轮提前出场，无需清场。敌情统计开场和所有预定增援，不预估战斗中动态召唤的数量。
+
+- 实托邦 `rogue_6_weather_1` 在战斗开始时按当前等级登记独立尾波，依次为 1、1、2 只猎犬 proto。原编成和脚本波次全部结束、原生胜利条件满足后，`BlackFlowSpireBattleWaves` 才放出这批猎犬。尾波使用原生地面布局，不占用上一波的固定槽位。击败猎犬后统一结算一次。
+
+- 关卡版本可以重写 `BuildWaves(seed)`，按出场顺序返回 `BlackFlowSpireBattleWave`。开场阵容仍由 `BuildFormation` 决定。随机编成在生图时用传入的种子确定，最终波次随关卡快照保存和同步。
+- 波次默认在清空主要敌人后进入。定时增援设置 `EarliestRound` 和 `WaitForClear: false`。Boss 转阶段等事件可以配置 `Signal`，由敌人在同步的战斗逻辑里调用 `SignalBattleWave`。如果为同一波填写多个条件，需同时满足。后续波次依照声明顺序执行。
+- 通用布局的增援槽位填写 `null`，尖塔复用原生排布。专用布局可以写明遭遇槽位，或填写 `null` 让系统按槽位表顺序找空位。当前没有足够的空位时，整波等待下一次战斗检查。
+
+### 敌人定义（`Enemies`）
+
+- 在 `BlackFlowSpireCode/Enemies/Definitions/` 为每种敌人建立一个具体类，继承 [`BlackFlowSpireEnemyModel`](../BlackFlowSpireCode/Abstract/BlackFlowSpireEnemyModel.cs)，提供公开无参构造并标注 `[RegisterMonster]`。RitsuLib 在启动时自动注册到尖塔 `ModelDb`。
+- `SourceEnemyId` 记录黑流树海敌人表的原始 ID。关卡编成使用 `ModelDb.GetId<TMonster>()` 取得尖塔模型 ID。
+- 子类实现 `MinInitialHp`、`MaxInitialHp` 和 `GenerateMoveStateMachine()`。尖塔会在预加载时构建行动状态机来读取意图，构建时应允许战斗尚未开始。关卡负责出场时机和本关数值覆盖。
+- 敌人外观默认使用 `SourceEnemyId` 作为 `PrefabKey`。需要切换外观时，可像 [HollowPlant](../BlackFlowSpireCode/Enemies/Definitions/HollowPlant.cs) 一样重写 `PrefabKey`。[基类](../BlackFlowSpireCode/Abstract/BlackFlowSpireEnemyModel.cs) 通过 `EnemyBody.AtlasPath(PrefabKey)` 定位图集，调用 `EnemyVisuals.Create(PrefabKey)` 创建战斗节点，由 `EnemyBody` 播放网格动画。资源格式见[敌人战斗外观](ASSETS.md#敌人战斗外观)。
+- 单目标招式通过 `SingleTargetAttack(moveId, damage, rule, hits)` 创建 `MoveState`。规则可以锁定随机或当前生命最低的玩家，也可以允许召唤物成为目标。显示意图时绑定的目标会用于所有攻击段数，目标失效时这次攻击落空。联机随机以战斗种子和双方共用的 `CombatId` 为依据。
+- `AdjacentSplashAttack(moveId, damage, splashDamage)` 会在生成意图时锁定一名随机玩家，以及队伍席位中紧邻左右两席的可受击玩家。队伍席位顺序由联机共同的玩家列表决定。主目标失效时整发落空，邻位空缺或失效时跳过该侧。
+- 所有空植体共用 `HollowPlant`。开场和增援调用 `HollowPlant.DisguisedAs<MortarGunner>(slot)`，将目标写入 `DisguiseMonsterId`。不同原始 ID 只作为关卡别名，按本关 `summon.enemy_key` 指定目标，缺少目标时报错。若本关随机选择伪装对象，在 `BuildFormation` 或 `BuildWaves` 中用关卡种子确定目标并写入快照。
+- 可供伪装的敌人继承 `BlackFlowSpireDisguiseTarget`，用 `BuildDisguiseMoves(actor)` 为传入的作战单位构建每场战斗独立的行动和意图。行动中的攻击、锁定和状态都归到 `actor`。空植体使用所选目标的外观，并在第一次即将损失生命时吸收该次伤害和切换到本体待机。
+
+- `PursuitAttack(moveId, damage, pursuit)` 对同一锁定目标追加一次独立攻击。追击基础伤害为零时不显示也不执行，主攻落空或目标失效时不另选目标。力量分别作用于主攻和追击。
+- `FullyBlocked(command)` 仅在有伤害结算且每段都被完全格挡时成立。`FlightPower` 提供 50% 攻击减伤，由施加方控制起降。`BlackFlowSpireShellPower` 统一带壳单位的减伤、嘲讽与清理，具体反击行为由子类实现。
+- `MultiTargetAttack(moveId, damage, count)` 在意图生成时锁定最多 count 个不同的存活玩家。每名玩家独立显示实线箭头和伤害，同一条攻击命令结算所有目标。失效的目标留空，不重选。
+- 将 Power 及其抽象类放在 `BlackFlowSpireCode/Powers/`。可伪装单位通过 `EnterDisguise(actor)` 初始化实际作战单位的能力，`LeaveDisguise(actor)` 在揭露时移除。待命能力继承 `BlackFlowSpireStandbyPower`，指定唤醒后的招式 ID。调用 `Wake()` 会立刻切换意图，直接移除待命则不会唤醒。
+- 仅作支援的敌人可覆盖 `RetreatWhenAlone`。其他战斗单位清空且没有后续关卡增援时，支援单位自动撤走，不消耗目标生命。
+
+### 死亡增援与战场环境
+
+- 在 `AfterDeath` 中确认死亡未被阻止，再调用 `DeployOnDeath`。按出场顺序传入 `ModelDb.Monster<T>()`，每个位置生成独立实例。玩家阶段生成的单位先执行一次待机，再恢复首次意图。敌方行动中生成的单位不在 `CombatManager.ExecuteEnemyTurn` 已取得的行动名单中，无需额外待机。存活单位的主动召唤仍用 `Summon<T>()`。
+- 战场环境继承 `BlackFlowSpireBattleEnvironment`，放入 `BattleEnvironments/Definitions/`。通过 `BlackFlowSpireBattleEnvironments.Apply<T>(combat)` 按战斗和类型创建或刷新。持续时间按完整敌方回合计算，敌方行动中首次生效或刷新时不扣当轮。重复调用 `Show` 应复用已有节点，`Hide` 负责清理悬停提示和表现。
+- `EnemyAttackMultiplier` 在尖塔 `Hook.ModifyDamageInternal` 的乘算阶段作用于敌方攻击，意图预览和实际结算共用此倍率。
+
+### 战场装置
+
+在 `BattleDevices/Definitions/` 下为每种装置实现一个 `BlackFlowSpireBattleDevice` 子类，提供无参构造函数和唯一的 `Id`。关卡版本的 `BuildDevices(seed)` 返回有序槽位，关卡生成时将参数冻结到快照的 `Devices` 中。生成和读档时均检查装置与计量条 ID 是否已注册。
+
+槽位的 `X`、`Y` 为战斗场景归一化坐标，取值范围为 [0, 1]。`FirstRound` 从 1 起算，`Interval` 至少为 1，`Damage` 不能为负。
+
+`Hook.BeforeCombatStart` 为每个槽位单独创建实例。敌方回合结束时，`Hook.AfterSideTurnEnd` 按槽位顺序调用 `Activate`，同轮不会重复发动。`BuildVisual` 和 `UpdatePreview` 只负责表现，无场景时也必须能结算。装置不占敌方站位，不参与胜负判定。战斗结束或失败时释放节点。
+
+### 战场共享计量条
+
+在 `BattleGauges/Definitions/` 下继承 `BlackFlowSpireBattleGauge`，提供唯一 ID、来源、容量、持续回合和显示逻辑。框架反射注册定义，按战斗隔离实例。视图只负责表现，未创建视图时数值仍正常结算。
+
+关卡版本通过 `public override IReadOnlyList<string> Gauges => ["BLOOD_DEBT"];` 启用血债。生成节点时将 ID 写入战斗快照。敌人通过 `BloodDebtGauge.For(CombatState)?.Add(1)` 增加血债，通过 `BloodDebtGauge.For(CombatState)?.Active == true` 判断清算。未启用时保持原行动。该机制不自动为全体敌人添加能力。
+
+血债达到 5 时清零，清算期间暂停累计。只消耗开始时已处于清算的敌方回合，两个完整敌方回合后恢复累计。单人黑流战斗中可输入 `blackflowspire_debt` 启用调试，依次输入 `blackflowspire_debt 3` 和 `blackflowspire_debt 2` 检查橙色预警与清算演出。调试只作用于当场战斗。
+
+### 元素损伤与爆发
+
+[元素损伤基类](../BlackFlowSpireCode/Powers/BlackFlowSpireElementalInjuryPower.cs)采用两个 Power。继承 `BlackFlowSpireElementalInjuryPower` 的计数器分别累计，继承 `BlackFlowSpireElementalBurstPower` 的爆发效果负责共享冷却。两个具体类都标注 `[RegisterPower]`。在伤害结算处传入当前选择上下文、实际目标和非负整数损伤量。例如一次造成 250 点狂躁损伤可调用
+
+```csharp
+await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, target, 250, attacker);
+```
+
+- 单位默认阈值为 1000，首领房的主敌人为 2000。特殊阈值可覆写 `Threshold`。既支持首次直接爆发，也支持叠层后达到阈值。不同来源共用同一个目标的同种计数器。
+- 对照原作 `EPController.OnElementBreak`、`_CreateBrokenBuff`、`_StartEPRecovery` 和 `OnTick`。达到阈值时由 `StartBurst` 施加爆发 Power，随后清空所有元素，包括溢出部分。冷却期间不再累计，结束后各元素从零开始。原版规则见 [PRTS 元素](https://prts.wiki/w/元素)。
+- 爆发层数表示剩余自身回合。`TickBurst` 在持有者回合结束时执行，然后基类扣除一层。需要即时伤害的元素可在爆发 Power 的 `AfterApplied` 处理。损伤是减益，爆发作为增益登记，避免神器重复抵消。
+- [狂躁](../BlackFlowSpireCode/Powers/RampageInjuryPower.cs)将 15 秒换算为 3 个自身回合，未修改团队攻速。玩家个人能量上限提高 1，回合末基础伤害为 2，每张攻击牌提高 1，跨回合保留，上限 12。多段与同一次出牌的重复打出只计一次。怪物自身每段攻击加 2，回合末基础伤害依次为 7、16、25。双方反噬均使用无来源的 `Unblockable | Unpowered`，仍走尖塔伤害钩子。
+- 测试可用 `power BLACK_FLOW_SPIRE_POWER_RAMPAGE_INJURY_POWER 1000 0` 给战斗列表第 0 个单位施加 1000 点损伤。末位为单位索引。
+
 ---
 
 ## 6. 联机、UI 与验证清单

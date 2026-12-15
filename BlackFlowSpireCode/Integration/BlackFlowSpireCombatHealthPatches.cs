@@ -50,6 +50,11 @@ internal static class BlackFlowSpireCombatHealthRuntime
     }
 
     private static readonly ConditionalWeakTable<CombatState, Battle> Battles = new();
+    internal static void RecordCivilianEscape(CombatState combat)
+    {
+        if (Battles.TryGetValue(combat, out var battle) && !battle.Settled) battle.Health.RecordCivilianEscape();
+    }
+
     private static readonly AttachedState<CombatRoom, Settlement?> RestoredResults = new();
     private sealed record TrackedLife(CombatState Combat, BlackFlowSpirePlayerCombatLife Life);
     private static readonly ConditionalWeakTable<Creature, TrackedLife> CreatureLives = new();

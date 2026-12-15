@@ -1,5 +1,101 @@
 # 素材来源与编辑入口
 
+## 敌人战斗外观
+
+按本机 `artifacts/unpacked/arknights-enemies/enemy-spine-links.json` 的 `spine_folder` 查找骨骼。迫击炮两种变体分别取 `enemy_1024_mortar/spine/1` 与 `spine/2`。关卡中的 `enemy_2133_shdopl_b` 引用 `enemy_2133_shdopl` 本体。
+
+按预制体 `Graphic._animations` 和 `SpineAnimator.PlayAnimationInternal`、`PlayAnimation` 选择动作。朝向参照 `SingleSpineAnimator._UpdateDirection`，受击参照 `SpineAnimator.OnTakeDamage` 的 0.3 秒红色闪烁。[纹理与动画](../BlackFlowSpire/Animations/Enemies)来自 Spine 3.8 骨骼、图集和贴图。合并独立透明通道，按每秒 30 帧记录骨骼求解后的顶点、UV、颜色及三角形绘制顺序，压缩为内嵌在 DLL 中的 `.mesh.gz`。
+
+[EnemyBody](../BlackFlowSpireCode/Enemies/EnemyBody.cs) 播放网格动画。[EnemyVisuals](../BlackFlowSpireCode/Enemies/EnemyVisuals.cs) 经 RitsuLib 的 `TryCreateCreatureVisuals` 创建战斗节点，由 `NCreature.SetAnimationTrigger` 和 `StartDeathAnim` 驱动。每 Unity 单位映射为 180 像素，以脚底为原点，水平翻转至面向玩家。选择框取待机范围，特效中心取 HitPoint，意图放在 HeadPoint 与模型上沿中较高者的上方。[敌人定义](../BlackFlowSpireCode/Enemies/Definitions) 绑定以下动作。
+
+| 预制体 | 待机 | 攻击及 OnAttack 帧（从 0 起） | 死亡 |
+| --- | --- | --- | --- |
+| `enemy_10126_rkbomb` | A_Idle / B_Idle | A_Attack / B_Attack 16，Trans 切换形态 | A_Die / B_Die |
+| `enemy_1108_uterer` | Idle | Attack 12，啃咬连续播放两次 | Die |
+| `enemy_1024_mortar`、`enemy_1024_mortar_2` | Idle_1 | Attack 16 | Die |
+| `enemy_1034_laxe` | Idle | Attack 28 | Die |
+| `enemy_1073_dscout` | Idle → Skill_Idle | Skill_Begin 12 发出警报，无普攻 | Die |
+| `enemy_1075_dmgswd` | Idle | Attack 19，斩击和剑气共用 | Die |
+| `enemy_1501_demonk` | Idle | Attack 34，两个目标共用一次攻击 | Die |
+| `enemy_1085_sotiwz_3` | Idle | 复用 `enemy_1085_sotiwz/spine/3`，无 Attack，未启用 Rage | Die |
+| `enemy_3001_upeopl` | Idle | 乌萨斯平民仅作伪装，破伪装后切换为空植体 | Die |
+| `enemy_1256_lyacpa` | Idle | Attack 25、Attack_2 25 | Die_2 |
+| `enemy_1325_cbgpro` | Idle | Attack 14 | Die |
+| `enemy_2133_shdopl` | Idle | 显形时 Born 对应 Start，随后等待 | Die |
+| `enemy_2134_shrshep` | Idle | Attack 12，水弹与水涌共用 | Die |
+| `enemy_2137_shsdgo` | Idle | Attack 20，扑附 Skill_Begin → Skill_Loop → Skill_End | Die |
+| `enemy_2138_shdbjg`、`enemy_2139_shdbj2` | Idle | Attack 10、16，Combat 16 | Die |
+
+猎犬 proto 使用 `enemies/enemy_2137_shsdgo/prefab.json` 和同目录 `spine/1`。原骨骼 Attack 在第 20 帧触发 OnAttack。原版 Skill_Loop 的 300 帧本体均为空。[HoundProto.Pounce](../BlackFlowSpireCode/Enemies/Definitions/HoundProto.cs) 在扑附和连咬期间隐藏犬身，保留原地红眼、选中框、意图与血条。脱落或连咬结束播放 Skill_End。
+
+扑附使用 `enemy_shsdgo_skill_01_trap_loop` 和 `enemy_shsdgo_skill_01_trap_loop_hit`。后者由 `Skills/Jump/Channeling._castTargetEffects` 引用。反编译的 `Torappu.Battle.Abilities.ChannelingEffectEmitter.OnCastOnTarget` 调用 `BattleController.CreateEffect`，`OnAttackFinished`、`OnTick` 经停止和清理逻辑调用 `Effect.FinishMe`。回合制中由 [HoundAttachmentPower.AttachVisual 和 AfterRemoved](../BlackFlowSpireCode/Powers/HoundAttachmentPower.cs) 管理每次扑附的独立实例。TrapLoop 保留在猎犬站位，TrapLoopHit 跟随目标的 VfxSpawnPosition。移除扑附状态时同时清理两处特效。
+
+[HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
+
+### 毛绒游戏的敌人与洋红蒸汽
+
+- 温泉“淘气包”、风情街“操盘手”、城市“风行者”分别使用 `enemy_1344_ddlamb`、`enemy_1345_tplamb`、`enemy_1348_rllamb` 的 `spine/1` 骨骼及分离透明通道贴图。按 30 fps 烘焙到 `Animations/Enemies/`，攻击事件分别位于第 10、16、20 帧。命中和死亡表现位于 `Enemies/Wool/`。风行者的 `Talents/Dye` 下两组 Boom 引用对应 [UrbanWindrunner](../BlackFlowSpireCode/Enemies/Definitions/UrbanWindrunner.cs) 死亡时生成的两个单位。
+- `level_rogue6_c-1-b` 的 `env_007_act27side` 和 `act27sisde_enemy_global_buff` 对应蒸汽机制。反编译索引可定位到 `Act27SideBattleManager._InitPredefinedSteam` 和 `ToggleTileSideType`，没有方法体。按 `mapeff_v042_vapour` 的 `OnPink`、`OnEnd`、`pink_birth_01` 和 `pink_loop` 资源，在 [MagentaSteam](../BlackFlowSpireCode/BattleEnvironments/Definitions/MagentaSteam.cs) 中用 Godot 粒子与着色器重建，复用 `smoke_63`、`flow_69`、`flow_71_3`。原版地格范围改为敌方区域，持续时间和伤害倍率按回合制设计。
+
+### 血夜回魂的家族敌人
+
+三者使用各自战斗预制体关联的 `spine/1`，合并独立透明通道，以 30 帧每秒采样。攻击时点取自 Spine 的 `OnAttack` 事件。[Family](../BlackFlowSpire/Animations/Enemies/Family) 保留解包特效贴图，使用 Godot 粒子近似还原起手、命中和死亡效果。血债由关卡启用，敌人不会自行创建横条。
+
+- [家族士兵](../BlackFlowSpireCode/Enemies/Definitions/FamilySoldier.cs) 使用 `enemy_1277_sgman`，第 17 帧挥刀，命中与死亡效果对应 `enemy_sgman_attack_hit_01`、`enemy_sgman_die_01`。将 `DeathRattle.sp` 换算为 1 点血债，死亡被阻止时不增加。
+- [家族灭迹人](../BlackFlowSpireCode/Enemies/Definitions/FamilyCleaner.cs) 使用 `enemy_1283_sgkill`，第 12 帧刺杀，起手和命中使用 `enemy_sgkill_attack_01_start`、`enemy_sgkill_attack_01_hit`。第一动隐匿并降低模型不透明度，第二动刺杀，清算时向同一目标追击，整次行动结束后解除隐匿。尖塔 `AttackCommand.Execute` 只按存活过滤候选者，[BlackFlowSpireAttackTargetsPatch](../BlackFlowSpireCode/Combat/BlackFlowSpireTargetedAttack.cs) 在 `GetPossibleTargets` 中同步检查黑流敌人的可命中状态。
+- [家族专用轿车](../BlackFlowSpireCode/Enemies/Definitions/FamilyCar.cs) 使用 `enemy_1281_sgcar`，冲撞第 19 帧命中。冲撞与死亡表现对应 `enemy_sgcar_attack`、`enemy_sgcar_hit` 和 `enemy_sgcar_die_1/2`。按预制体的 `Die → Die_2` 动作替换和 `DeathRattle.attack@cnt`，曾被完全格挡的轿车死亡时在第 20 帧卸下 3 名士兵。尖塔 `CreatureCmd.Kill` 在移除敌人之前执行 `Hook.AfterDeath`，此时完成增援，避免提前判胜。
+
+### 内测版自助出餐终端、迷茫的修理小助手与转译基底·α
+
+三者均使用战斗预制体关联的 `spine/1` 图集与网格，按 30 帧每秒采样到 [Enemies](../BlackFlowSpire/Animations/Enemies)。以下帧号来自 Spine 事件，回合节奏与数值为尖塔化设计。
+
+- [内测版自助出餐终端](../BlackFlowSpireCode/Enemies/Definitions/MealTerminal.cs) 对应 `enemy_10077_mpbarr`。原版数据库技能 `Spawn` 的 `enemy_key` 指向 `enemy_10073_mpcar`。在 `Skill` 第 27 帧调用尖塔 `CreatureCmd.Add<RepairAssistant>`，每次召唤一台，不检查在场数和累计次数。随后自护 8，再在 `Attack` 第 20 帧发动群攻 6，循环执行。
+- [迷茫的修理小助手](../BlackFlowSpireCode/Enemies/Definitions/RepairAssistant.cs) 对应 `enemy_10073_mpcar`。首动寻路，次动修复缺失生命最多的存活终端 6 点，同值按战斗 ID 排序。没有终端则自护 4。修复和冲撞使用 `Attack` 第 14 帧，冲撞 6 在 `AfterAttack` 中报废，完全格挡也会报废。
+- [转译基底·α](../BlackFlowSpireCode/Enemies/Definitions/TranslationBaseAlpha.cs) 对应 `enemy_10081_mpplai`。按预制体 `ChangeToB/C/D` 选取 `A_Die_B/C/D` 切换动画。初始形态没有独立死亡动作，使用 `A_Die_C`。在 `AfterDamageReceived` 分开累计实际造成生命损失的攻击与非攻击段数，先达到 4 段的一类立即决定形态。B 形态连击 4×2，D 形态群攻 7，均在攻击第 20 帧命中。两动观察后到第三动仍未变形则进入 C 形态，自护 10，之后每动撞击 9。C 没有独立攻击动画，撞击播放一次 `C_Move`。
+
+### 提亚卡乌、雷遁忍者、游击队与异质裂兽
+
+下表的 ID 省略 `enemy_` 前缀。各自的战斗预制体关联到 [Enemies](../BlackFlowSpire/Animations/Enemies) 下同名的图集和网格。以 30 帧每秒采样 Spine 动作，攻击帧取自 `Attack` 的事件。[JungleVisuals.Attack](../BlackFlowSpireCode/Enemies/JungleVisuals.cs) 将起手特效放在施放者脚下，命中特效放在目标受击点。[Jungle](../BlackFlowSpire/Animations/Enemies/Jungle) 内的场景使用解包贴图和粒子参数，在 Godot 中近似还原原版效果。
+
+| 预制体 ID | 实现 | 攻击帧 | 原特效 |
+| --- | --- | --- | --- |
+| `1093_ccsbr` | [提亚卡乌战士](../BlackFlowSpireCode/Enemies/Definitions/TiacauhWarrior.cs) | 24 | `enemy_ccsbr_attack_01_hit` |
+| `1095_ccripr` | [提亚卡乌好战者](../BlackFlowSpireCode/Enemies/Definitions/TiacauhBrave.cs) | 10 | `enemy_ccripr_attack_01_start`、`hit` |
+| `10113_ymgung` | [雷遁忍者](../BlackFlowSpireCode/Enemies/Definitions/LightningNinja.cs) | 14 | 空中动作取自 `Jump` |
+| `1078_sotisc`、`1078_sotisc_2` | [游击队战士](../BlackFlowSpireCode/Enemies/Definitions/GuerrillaFighter.cs)、[组长](../BlackFlowSpireCode/Enemies/Definitions/GuerrillaLeader.cs) | 12 | `common_enemy_hit_01` |
+| `1082_soticn` | [游击队迫击炮兵](../BlackFlowSpireCode/Enemies/Definitions/GuerrillaMortar.cs) | 16 | `mortar_attack_01_start`、`hit` |
+| `10127_rkmbst` | [异质裂兽](../BlackFlowSpireCode/Enemies/Definitions/HeterogeneousBeast.cs) | 24 | `enemy_rkmbst_attack_start_01`、`hit_01` |
+
+提亚卡乌战士沿 `spine/1` 的 SkeletonData 跨包引用解析骨骼与图集。雷遁忍者将 `Jump` 第 0–13 帧作为起跳，第 14–18 帧往返播放作为空中待机，第 14–59 帧用于落地，在原动作第 53 帧落地命中。[EnemyVisuals.SetAnchorOffset](../BlackFlowSpireCode/Enemies/EnemyVisuals.cs) 按空中脚底高度调整锚点，复用尖塔 `NCreature.UpdateBounds(Node)` 同步选中框、准星与意图。血条仍遵循尖塔布局，固定在地面。
+
+完全格挡后的动作、力量追击和装填规则均为回合制适配。异质裂兽通过 `BreakShell` 播放 `Trans` 并切换到 `B_` 动作组，破壳条件留给矿工机制。外壳复用 [BlackFlowSpireShellPower](../BlackFlowSpireCode/Powers/BlackFlowSpireShellPower.cs) 的减伤与嘲讽，反伤仅属于异质源石虫。
+
+### 萨卡兹哨兵、魔剑士和百夫长
+
+三名敌人均使用对应预制体的 Spine 数据和 `OnAttack` 事件。[动作与特效入口](../BlackFlowSpireCode/Enemies/SarkazVisuals.cs) 通过 `AttackCommand.AfterAttackerAnim` 和 `WithHitVfxNode` 分别播放出手与命中特效。[粒子与贴图](../BlackFlowSpire/Animations/Enemies/Sarkaz) 从本地 `battle/prefabs/effects` 的 dscout、dmgswd、demonk 包提取，选择原版图层和颜色、尺寸曲线，用 Godot 二维粒子近似。未接入原版声音。
+
+- [哨兵](../BlackFlowSpireCode/Enemies/Definitions/SarkazSentinel.cs) 的 `Mode/Normal/Skill/Awake` 触发警报，使用 `dscout_skill_01_range`。[警报](../BlackFlowSpireCode/Powers/SarkazAlarmPower.cs) 在尖塔 `AfterDamageReceived` 检查实际生命损失和存活状态。每名哨兵仅触发一次，原版攻防加成换算为全体敌人 2 力量和 6 格挡。
+- [魔剑士](../BlackFlowSpireCode/Enemies/Definitions/SarkazMagicSwordsman.cs) 的 `Mode/Sleep` 和 `Mode/Normal` 下 `Talent/Revive` 分别指定 `dscout_skill_01_buff` 和 `dscout_skill_01_buff_02`。[待命](../BlackFlowSpireCode/Powers/SarkazStandbyPower.cs) 绑定实际作战单位，真身和空植体分别唤醒。攻击使用 `dmgswd_attack_01_start_02` 和 `dmgswd_attack_01_hit`。
+- [百夫长](../BlackFlowSpireCode/Enemies/Definitions/SarkazCenturion.cs) 使用 `demonk_attack_01_start`、`demonk_attack_01_hit`。横扫锁定至多两名不同玩家，防御斩击只锁定一人。两套招式都可供空植体使用。
+
+### 乌萨斯裂兽与异质源石虫
+
+[乌萨斯裂兽](../BlackFlowSpireCode/Enemies/Definitions/UrsusBeast.cs) 使用 `enemy_1108_uterer/spine/1`，合并独立透明通道。[异质源石虫](../BlackFlowSpireCode/Enemies/Definitions/HeterogeneousSlug.cs) 使用 `enemy_10126_rkbomb/spine/1`。按预制体 `Modes/Default/Body/Combat` 与 `Modes/M1/Body/Combat` 的攻击动作、`M1Start` 的 Trans 配置，A 组作为默认动作，B 组保留前缀。[EnemyBody.SetForm](../BlackFlowSpireCode/Enemies/EnemyBody.cs) 切换动作前缀，转换结束返回新形态待机，死亡停在对应形态末帧。两形态共用初始选取框。保留 `BreakShell` 供后续机制调用，玩家攻击不会破壳。
+
+[粒子场景](../BlackFlowSpire/Animations/Enemies/HeterogeneousSlug) 取自 `enemy_rkbomb_attack_start_01`、`attack_hit_01`、`hit_03`、`birth_01`，分别用于起手、命中、反击与形态转换。原贴图、颜色与尺寸曲线通过 Godot 二维粒子近似播放。[外壳](../BlackFlowSpireCode/Powers/HeterogeneousShellPower.cs) 沿用 Shield.damage_resistance 的 50% 攻击减伤，反击在 `AfterAttack` 按整次攻击结算，使用可格挡的 2 点非攻击伤害。[嘲讽](../BlackFlowSpireCode/Powers/TauntedPower.cs) 按来源分实例，通过尖塔 `CardModel.IsValidTarget` 限制受影响玩家的单体攻击牌。每只带壳虫每轮独立判定 20%，多来源同时生效时任选一个有效来源。
+
+### 颂水贤者
+
+[WaterSage](../BlackFlowSpireCode/Enemies/Definitions/WaterSage.cs) 使用 `enemy_2134_shrshep/spine/1` 的骨骼、图集与贴图。`AnimateWater` 在原版 Attack 的第 12 帧经 `AttackCommand.AfterAttackerAnim` 发射水弹，`WithHitVfxNode` 在每个目标处播放命中特效。[水弹资源](../BlackFlowSpire/Animations/Enemies/WaterSage) 来自 `enemy_shrshep_attack_01_start/trail/hit`，选取原版闪光、水滴、溅射等图层与颜色、尺寸曲线，用二维粒子和直线飞行近似原版材质与轨迹。
+
+回合制改编由 `GenerateMoveStateMachine` 和 `AfterAttack` 实现。水弹 7 → 祷告 8 格挡 → 水涌群攻 9。攻击对每个损失生命的目标施加 350 狂躁损伤。每轮首次受攻击整组结算后获得 1 层原生缓冲，格挡也可触发。未使用传送动作或特效。
+
+### 空植体伪装
+
+[伪装目标基类](../BlackFlowSpireCode/Abstract/BlackFlowSpireDisguiseTarget.cs) 的 `CreateDisguiseVisuals` 在临时外观下挂载[伪装特效](../BlackFlowSpire/Animations/Enemies/HollowPlant/Disguise.tscn)。仅 `HollowPlant.TryCreateCreatureVisuals` 在伪装期间调用。参照 `Torappu.Battle.Entity.AddBuffEffect` 调用 `BattleController.CreateEffect`、`RemoveBuffEffect` 调用 `Effect.FinishMe` 的生命周期，`BlackFlowSpireDisguiseVisuals.Reveal` 隐藏并释放旧外观时同步移除特效。
+
+`enemy_shdopl_skill_01_buff` 随宿主循环，使用原七张贴图。将 `baodian_add_01` 和 `an_02` 的重叠粒子合成为流动材质与光晕，四组碎片使用原颜色曲线和 Godot CPU 粒子。材质混合、噪声运动及三维发射范围按二维画面近似。平民的 `NeutralTag` 身份标记不在此特效中。
+
 ## 动画与音效
 
 | 界面 | 原资源与运行入口 | Mod 实现 |
@@ -10,8 +106,11 @@
 | 地图与追猎 | `grid_zone_node_container_enter_anim`、`rl06_node_change_effect_show`、`grid_zone_path_finding_grow_anim`、`entry_node_detail_*`。移标音效来自 `RL06DungeonZoneNodeAspectBuilder.CustomRenderAspect`，追猎与离开奇境提示音来自 `RL06ResUtil.ShowStepZeroDialog`。 | [地图曲线](../BlackFlowSpire/Data/Presentation/map.json)、[节点触发](../BlackFlowSpireCode/Ui/BlackFlowSpireMapUi.cs)、[寻路高亮](../BlackFlowSpire/Scripts/Map/BlackFlowSpireMapRoad.gd)、[提示窗](../BlackFlowSpireCode/Ui/BlackFlowSpireHuntUi.cs)。`panel_leave_hole` 的四条箭头填充在[奇境画面](../BlackFlowSpire/Scripts/Map/BlackFlowSpirePortalStepZeroArtwork.gd)中播放。 |
 | 事件和商店 | `RoguelikeChoiceView._IntroCoroutine` 先等正文打字，再等待点击或超时，最后移动正文与选项。商店使用 `shop_switch`、`shop_batch_recycle_view_show`、`select_item_view_show` 和 `plant_tree_result`。 | [事件正文与选项](../BlackFlowSpire/Scripts/Events/BlackFlowSpireEventChoice.gd)、[事件退场](../BlackFlowSpire/Scripts/Events/BlackFlowSpireExitArtwork.gd)、[买卖切换](../BlackFlowSpireCode/Ui/BlackFlowSpireShopSaleUi.cs)、[批量出售](../BlackFlowSpireCode/Ui/BlackFlowSpireShopBatchSaleScreen.cs)、[培育结算](../BlackFlowSpireCode/Ui/BlackFlowSpireCultivationScreen.cs)。 |
 | 零件、藏品与留存券 | `RL06ScrapDetailDialog._GenerateNextAnim` 和 `_GeneratePrevAnim` 调度详情切换，`RL06WarehouseEyeView._GenerateChangeAnim` 播放超载恢复。底栏与弹窗使用 `relic_object_show`、`popup_gain_relic`、`popup_stash_ticket` 和 `rl6_stashed_ticket_use_exit_check`。 | [零件详情](../BlackFlowSpire/Scripts/Ui/BlackFlowSpireWarehouseDetail.gd)、[零件箱球体](../BlackFlowSpire/Scripts/Ui/BlackFlowSpireWarehouseEye.gd)、[藏品底栏与获得提示](../BlackFlowSpireCode/Ui/BlackFlowSpireCollectibleBar.cs)、[留存弹窗](../BlackFlowSpireCode/Ui/BlackFlowSpireCardPackRarityScreen.cs)、[用券](../BlackFlowSpireCode/Ui/BlackFlowSpireStashedTicketUi.cs)。 |
+| R-11突击动力装甲与两种汉科 | R-11 突击动力装甲使用 `enemy_1256_lyacpa`，汉科与“大总统”汉科分别使用 `enemy_2138_shdbjg` 和 `enemy_2139_shdbj2`。 | [R-11](../BlackFlowSpireCode/Enemies/Definitions/R11AssaultArmor.cs)、[汉科](../BlackFlowSpireCode/Enemies/Definitions/Hanko.cs)、[“大总统”汉科](../BlackFlowSpireCode/Enemies/Definitions/PresidentHanko.cs)。 |
+| 军用猎狗与空植体 | 军用猎狗使用 `enemy_1325_cbgpro`。空植体使用伪装对象的外观，揭露后切换为 `enemy_2133_shdopl`。 | [军用猎狗](../BlackFlowSpireCode/Enemies/Definitions/MilitaryHound.cs)、[空植体](../BlackFlowSpireCode/Enemies/Definitions/HollowPlant.cs)、[揭露时的形象切换](../BlackFlowSpireCode/Integration/BlackFlowSpireDisguiseVisuals.cs)。 |
+| 炮手与炮击组长 | 炮手与炮击组长分别使用 `enemy_1024_mortar` 和 `enemy_1024_mortar_2`，对应原骨骼的 `spine/1` 和 `spine/2`。 | [炮手](../BlackFlowSpireCode/Enemies/Definitions/MortarGunner.cs)、[炮击组长](../BlackFlowSpireCode/Enemies/Definitions/MortarLeader.cs)。 |
 
-Mod 自带素材在游戏运行时只使用 `BlackFlowSpire/` 中随 PCK 打包的资源（界面代码同时也会加载《杀戮尖塔 2》原版的 UI 场景与图集）；下表记录各界面与素材对应的原作预制体/类参考及 Mod 内的编辑入口。
+运行时从 Mod DLL 读取内嵌的敌人网格动画，从 PCK 加载贴图等 Godot 资源。界面代码也会加载《杀戮尖塔 2》原版的 UI 场景与图集。下表列出原作预制体、参考类及 Mod 内的编辑入口。
 
 | 用途 | 原始资料 | Mod 中的入口 |
 | --- | --- | --- |
@@ -87,3 +186,25 @@ Mod 自带素材在游戏运行时只使用 `BlackFlowSpire/` 中随 PCK 打包�
 卡牌招募券留存取自 `rogue_6.ab` 的 `panel_stash_ticket_button`、`stash_ticket_dialog`、`panel_stashed_ticket_window`、`stashed_ticket_item`、`stashed_ticket_title_item`、`stashed_ticket_use_view`、`stashed_ticket_use_item` 和 `panel_menu`。`RoguelikeSelectCharStashTicketButton.Render` 通过 `CheckCanStashTicket` 切换可用和满额图层，`EventOnClickStash` 打开确认，`RoguelikeStashTicketDialog.EventOnConfirmClicked` 再检查容量。库存按 `RL06MenuStashedTicketObject._Render` 和 `RL06MenuStashedTicketWindow.Render` 绑定数量及券项。用券的选中、确认和取消对应 `RoguelikeStashedTicketUseState._OnItemClicked`、`_OnConfirmUseStashedTicket`、`_OnLeaveBtnClick` 和 `_OnCancelLeaveClick`。
 
 Godot 界面沿用原图、确认区、库存列表和两列用券布局，采用 `popup_stash_ticket` 的主要淡入和位移关键帧，以及 `rl6_stashed_ticket_use_view_entry_anim` 的入场时序。弹窗背景采用原贴图图层。券面复用黑流尖塔战利品页的券图，最终候选牌由尖塔卡牌组件显示。[场景](../BlackFlowSpire/Scenes/Ui/StashedTickets/) · [战斗留存入口](../BlackFlowSpireCode/Ui/BlackFlowSpireCardPackRarityScreen.cs) · [用券界面](../BlackFlowSpireCode/Ui/BlackFlowSpireStashedTicketUi.cs) · [用券结算](../BlackFlowSpireCode/Integration/BlackFlowSpireStashedTicketService.cs)
+
+## 血债账款
+
+黑流树海 `level_rogue6_c-1`、`c-3`、`c-6` 和 `t-12` 在预置单位中引用 `trap_092_vgctrl`。控制器本身不需要战场模型。横条由 [BloodDebtGauge](../BlackFlowSpireCode/BattleGauges/Definitions/BloodDebtGauge.cs) 挂在尖塔 `NCombatUi` 顶部，位置适配尖塔 HUD，具体数值通过 `NHoverTipSet` 显示。
+
+- `battle/[pack]common/prefabs/ui/enemygiantbossinfo/vgctrl/` 的 `vgctrl_sp_slider`、`vgctrl_sp_cast_slider`、`vgctrl_sp_warning` 分别提供累计条、施放条与预警布局。[图集导出](../BlackFlowSpire/Images/BattleGauges/BloodDebt) 沿预制体的 Sprite 引用提取底框、白色填充、九宫格辉光及爪痕。辉光实际引用 `sprite_bar_glow`。
+- IL2CPP 的 `UIEnemyGiantBossInfoPanel._UpdateInternal`、`_SetSkillCastingInternal` 切换蓄力和施放进度。`UIGiantEnemySpWarning.SetSpSliderStageWarningTweenByProgress` 与 `SetSpSliderWarningTween` 控制半条预警和施放爪痕。原始预制体在 60% 切橙，施放时切红。尖塔版按回合推进，进度过渡为 0.2 秒。
+- `AnimateClaw` 按 `vgctrl_sp_warning_claw.anim` 的 60 Hz 曲线重建。第 0、30、60 帧分别对应收拢前、爪痕显现、外层消退，尺寸、透明度和位移使用零切线插值。
+- 原版 `sktok_vgctrl` 的事件 `battle.ON_ABILITY_START.sktok_vgctrl` 指向 [e_skill_gunctrl_u.wav](../BlackFlowSpire/Audio/e_skill_gunctrl_u.wav)。按音频表使用 0.8 至 1.2 倍随机音高，清算开始时播放一次。
+
+## 源石祭坛
+
+「猎犬病原」普通和紧急共用 level_rogue6_1-1 的预置装置 trap_011_ore#1。原版资源来自 pkgrps/btl_pfb_tokens_0 的 trap_011_ore.prefab。Graphic/Mesh/S_curse_device 的 MeshFilter 指向 polySurface979，MeshRenderer 使用 MT_curse_device 的 TX_curse_device。解包后保留网格及 UV，以 OBJ 和原纹理导入 [Altar.tscn](../BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/Altar.tscn)，用正交相机渲染。
+
+反编译 Torappu.Battle.MeshAnimator.PlayAnimationInternal 通过 GetAnimationData 取配置后调用 PlayAnimation。该预制体的待机、出生与死亡片段引用 trap_006 系列，曲线指向本模型没有的 antidr_master 骨骼，故使用静态网格。
+祭坛的 _startEffect 引用 icer_birth_01_start，CommonAbilies/Effect 引用 curse_buff_02_start，技能 sktok_ore 的 _castEffects 引用单次播放的 curse_buff_01_start。依次对应 [Born](../BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/Born.tscn)、[Aura](../BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/Aura.tscn) 和 [Pulse](../BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/Pulse.tscn)。Torappu.Battle.Abilities.UberEffectEmitter.OnCastStart 遍历施法效果。按 Unity 的粒子发射数、延时、生命期、尺寸与颜色曲线以及动画片段采样至 Godot。二维投影、拖尾、随机轨迹与材质溶解为近似实现。技能 _preDelay 与闪光、烟尘和火星的延时同为 0.6 秒。
+
+Torappu.Battle.AbilityStandard.DoEmitAudioSignalForSpellOn 通过 Ability.get_signalId 取信号，调用 BattleController.PlayAudioAtPos。cn_audio_data 的 battle.ON_ABILITY_ON.sktok_ore 指向 Ambience/a_bat/a_bat_volcano。原包 ambience.84265c.ab 中的 AudioClip 解码为单声道 44100 Hz WAV，音高范围 0.8 至 1.2。尖塔内沿用玩家主音量和音效音量。
+
+[OriginiumAltar](../BlackFlowSpireCode/BattleDevices/Definitions/OriginiumAltar.cs) 在敌方轮末用 CreatureCmd.Damage 结算无施加者的可格挡伤害。普通偶数轮、紧急奇数轮。术师按预制体 Mode/Rage 的 Idle_2 切换姿态，吸收脉冲后下次群攻从 11 提升到 14，重复吸收不叠加。回合间隔、伤害和强化数值为尖塔化设定。
+
+祭坛详情复用尖塔 NHoverTipSet.CreateAndShow 与 Remove。OriginiumAltar.BuildVisual 在模型范围内添加鼠标悬停区域，ShowDetails 使用本地化 HoverTip。鼠标离开即移除，停留时 UpdatePreview 根据下一轮的脉冲间隔刷新。NHoverTipSet.CreateAndRegister 注册的退出回调负责战斗节点释放时的清理。

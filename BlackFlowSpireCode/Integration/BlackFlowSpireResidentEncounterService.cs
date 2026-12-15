@@ -17,7 +17,7 @@ internal static class BlackFlowSpireResidentEncounterService
     }
 
     internal static BlackFlowSpireCombatSetup CreateHunt(BlackFlowSpireMap map) =>
-        CreateHoppers(map, "hunt-combat/v1", BlackFlowSpireSpecialEncounter.Hunt, 2);
+        map.HuntSetup ?? CreateHoppers(map, "hunt-combat/v1", BlackFlowSpireSpecialEncounter.Hunt, 2);
 
     private static BlackFlowSpireCombatSetup CreateHoppers(BlackFlowSpireMap map, string salt, BlackFlowSpireSpecialEncounter special, int count)
     {

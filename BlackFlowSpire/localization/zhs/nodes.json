@@ -74,7 +74,5 @@
   "BLACK_FLOW_SPIRE.MAP.EMPLOY.type": "招募节点",
   "BLACK_FLOW_SPIRE.MAP.EMPLOY.title": "应急助力",
   "BLACK_FLOW_SPIRE.MAP.EMPLOY.description": "从八张已升级的职业牌中招募应急牌，每处最多雇佣三张。应急牌单独保存。",
-  "BLACK_FLOW_SPIRE.MAP.HUNT.type": "作战",
-  "BLACK_FLOW_SPIRE.MAP.HUNT.title": "在劫难逃",
-  "BLACK_FLOW_SPIRE.MAP.HUNT.description": "一时无法判断是猎犬可怕，还是眼前的异质裂兽更胜一筹。唯一能确定的是，你还不想变异。"
+  "BLACK_FLOW_SPIRE.MAP.HUNT.type": "作战"
 }

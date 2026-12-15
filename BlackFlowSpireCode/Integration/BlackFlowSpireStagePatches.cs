@@ -90,8 +90,7 @@ internal static class BlackFlowSpireStageMonsterAssetsPatch
     private static void Postfix(EncounterModel __instance, ref IEnumerable<MonsterModel> __result)
     {
         if (!BlackFlowSpireEncounterFactory.TryGet(__instance, out var setup) || !setup.Stage!.UsesCustomFormation) return;
-        __result = __result.Concat(setup.Enemies.Select(enemy =>
-                ModelDb.GetById<MonsterModel>(ModelId.Deserialize(enemy.MonsterId))))
+        __result = __result.Concat(setup.Enemies.SelectMany(BlackFlowSpireEncounterFactory.FormationAssetModels))
             .DistinctBy(monster => monster.Id).ToArray();
     }
 }
@@ -147,7 +146,8 @@ internal static class BlackFlowSpireStageRestorePatch
             throw new InvalidDataException("Saved stage and room identity differ.");
         if (__state.Special is BlackFlowSpireSpecialEncounter.Hunt or BlackFlowSpireSpecialEncounter.Resident)
         {
-            if (__state.Stage != null || serializableRoom.RoomType != RoomType.Monster)
+            if (__state.Stage != null) BlackFlowSpireHuntStageDefinition.ValidateSetup(__state);
+            if (serializableRoom.RoomType != RoomType.Monster)
                 throw new InvalidDataException("Saved special encounter and room type differ.");
             return;
         }
