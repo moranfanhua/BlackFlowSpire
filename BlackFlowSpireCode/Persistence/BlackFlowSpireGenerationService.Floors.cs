@@ -19,7 +19,7 @@ public static partial class BlackFlowSpireGenerationService
 
         var count = BlackFlowSpireCollectibleRules.ChessboxRecruits(engine.Collectibles, floor);
         var recruits = count > 0 && !BlackFlowSpireTeam.IsGuest ? BlackFlowSpireRuntime.DrawChessboxRecruits(state, count) : [];
-        _slot!.Modify(state, data =>
+        BlackFlowSpireRunStore.Modify(state, data =>
         {
             if (data.Engine.LastFloorIndex == floor) return;
             data.Engine.EnterFloor(floor);
@@ -28,9 +28,9 @@ public static partial class BlackFlowSpireGenerationService
         });
     }
 
-    public static BlackFlowSpireFloorTransition? GetFloorTransition(RunState state) => _slot!.Get(state).PendingFloorTransition;
+    public static BlackFlowSpireFloorTransition? GetFloorTransition(RunState state) => BlackFlowSpireRunStore.Get(state).PendingFloorTransition;
     public static void SetFloorTransition(RunState state, BlackFlowSpireFloorTransition? transition) =>
-        _slot!.Modify(state, data => data.PendingFloorTransition = transition);
+        BlackFlowSpireRunStore.Modify(state, data => data.PendingFloorTransition = transition);
 
     internal static void ApplyFloorTransition(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress,
         bool reentering = false)
@@ -38,7 +38,7 @@ public static partial class BlackFlowSpireGenerationService
         if (GetFloorTransition(state) is not { } transition
             || map.ActIndex != transition.SourceActIndex + (reentering ? 0 : 1)) return;
         var actionPoints = checked(map.Options.InitialActionPoints + (reentering ? 0 : transition.ActionPointBonus));
-        _slot!.Modify(state, data =>
+        BlackFlowSpireRunStore.Modify(state, data =>
         {
             if (data.PendingFloorTransition != transition) return;
             GrantTeamHope(state, data, transition.Hope);
@@ -58,7 +58,7 @@ public static partial class BlackFlowSpireGenerationService
             : null;
         var loss = transit.GoldLoss(owner?.Gold ?? 0, BlackFlowSpirePartService.GoldPerOriginium);
         var goldCommand = Task.CompletedTask;
-        _slot!.Modify(state, data =>
+        BlackFlowSpireRunStore.Modify(state, data =>
         {
             // The native command updates gold and its history synchronously.
             if (loss > 0) goldCommand = PlayerCmd.LoseGold(loss, owner!);
@@ -72,10 +72,10 @@ public static partial class BlackFlowSpireGenerationService
 
     internal static void QueueTopiaGold(RunState state)
     {
-        var saved = _slot!.Get(state);
+        var saved = BlackFlowSpireRunStore.Get(state);
         if (!saved.Progress.Values.Any(progress => progress.PendingTopiaOriginium > 0)
             && !(saved.ActivePortal?.Progress.PendingTopiaOriginium > 0)) return;
-        _slot.Modify(state, data =>
+        BlackFlowSpireRunStore.Modify(state, data =>
         {
             foreach (var progress in data.Progress.Values.Where(progress => progress.PendingTopiaOriginium > 0))
                 BlackFlowSpireTopiaRules.QueueCompletionGold(progress, data.Engine.Collectibles, BlackFlowSpirePartService.GoldPerOriginium);

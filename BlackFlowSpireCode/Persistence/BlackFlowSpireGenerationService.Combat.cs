@@ -11,7 +11,7 @@ namespace BlackFlowSpire.Persistence;
 
 public static partial class BlackFlowSpireGenerationService
 {
-    public static BlackFlowSpireDamageMultipliers GetDamageMultipliers(RunState state) => _slot!.Get(state).DamageMultipliers;
+    public static BlackFlowSpireDamageMultipliers GetDamageMultipliers(RunState state) => BlackFlowSpireRunStore.Get(state).DamageMultipliers;
 
     public static void SetDamageMultipliers(RunState state, BlackFlowSpireDamageMultipliers multipliers, bool replicated = false)
     {
@@ -27,17 +27,17 @@ public static partial class BlackFlowSpireGenerationService
     internal static void RestoreDamageMultipliers(RunState state, BlackFlowSpireDamageMultipliers multipliers)
     {
         ArgumentNullException.ThrowIfNull(multipliers);
-        _slot!.Modify(state, data => data.DamageMultipliers = multipliers);
+        BlackFlowSpireRunStore.Modify(state, data => data.DamageMultipliers = multipliers);
     }
 
     public static decimal GetPlayerLifeMultiplier(RunState state, ulong playerId) =>
-        _slot!.Get(state).PlayerLifeMultipliers.GetValueOrDefault(playerId, 1m);
+        BlackFlowSpireRunStore.Get(state).PlayerLifeMultipliers.GetValueOrDefault(playerId, 1m);
 
     public static void SetPlayerLifeMultiplier(RunState state, ulong playerId, decimal multiplier)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(multiplier);
         if (!IsEnabled(state) || BlackFlowSpireTeam.IsGuest) return;
-        _slot!.Modify(state, data =>
+        BlackFlowSpireRunStore.Modify(state, data =>
         {
             if (multiplier == 1m) data.PlayerLifeMultipliers.Remove(playerId);
             else data.PlayerLifeMultipliers[playerId] = multiplier;
@@ -47,7 +47,7 @@ public static partial class BlackFlowSpireGenerationService
 
     internal static (int Current, int Maximum, int Shield) GetTargetLife(RunState state)
     {
-        var data = _slot!.Get(state);
+        var data = BlackFlowSpireRunStore.Get(state);
         return (data.TargetLife, data.MaxTargetLife, data.TargetShield);
     }
 
@@ -57,7 +57,7 @@ public static partial class BlackFlowSpireGenerationService
         ArgumentOutOfRangeException.ThrowIfNegative(lifeRestored);
         if (!IsEnabled(state) || BlackFlowSpireTeam.IsGuest) return;
 
-        _slot!.Modify(state, data => IncreaseTargetLife(data, maxLifeGain, lifeRestored));
+        BlackFlowSpireRunStore.Modify(state, data => IncreaseTargetLife(data, maxLifeGain, lifeRestored));
         BlackFlowSpireTeam.Publish(state);
     }
 
@@ -72,12 +72,12 @@ public static partial class BlackFlowSpireGenerationService
     {
         ArgumentOutOfRangeException.ThrowIfNegative(amount);
         if (amount == 0 || !IsEnabled(state) || (!replicated && BlackFlowSpireTeam.IsGuest)) return;
-        _slot!.Modify(state, data => data.TargetShield = checked(data.TargetShield + amount));
+        BlackFlowSpireRunStore.Modify(state, data => data.TargetShield = checked(data.TargetShield + amount));
         if (!replicated) BlackFlowSpireTeam.Publish(state);
     }
 
     internal static int SettleCombatHealth(RunState state, BlackFlowSpireCombatHealth health, long teamMaxHp) =>
-        _slot!.Modify(state, data =>
+        BlackFlowSpireRunStore.Modify(state, data =>
         {
             var loveGrassCount = data.Engine.NaturalParts.Count(part => part.Kind == BlackFlowSpireNaturalPartKind.LoveGrass);
             var (lifeLost, shieldUsed) = health.GetLosses(teamMaxHp, data.TargetLife, data.TargetShield, loveGrassCount);
@@ -88,7 +88,7 @@ public static partial class BlackFlowSpireGenerationService
 
     internal static void RecordSpecialVictory(RunState state, BlackFlowSpireSpecialEncounter kind)
     {
-        _slot!.Modify(state, data =>
+        BlackFlowSpireRunStore.Modify(state, data =>
         {
             if (kind == BlackFlowSpireSpecialEncounter.Hunt
                 && (!data.Progress.TryGetValue(state.CurrentActIndex, out var progress) || !BlackFlowSpireHuntRules.WinBattle(progress))) return;

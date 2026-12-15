@@ -10,11 +10,11 @@ namespace BlackFlowSpire.Persistence;
 public static partial class BlackFlowSpireGenerationService
 {
     internal static bool IsInPortal(RunState? state) =>
-        state != null && _slot != null && _slot.TryGet(state, out var data) && data.Enabled
+        state != null && BlackFlowSpireRunStore.GetEnabled(state) is { } data
         && data.ActivePortal is { } portal && portal.SourceActIndex == state.CurrentActIndex;
 
     internal static BlackFlowSpirePortalSession? GetActivePortal(RunState? state) =>
-        state != null && _slot != null && _slot.TryGet(state, out var data) && data.Enabled
+        state != null && BlackFlowSpireRunStore.GetEnabled(state) is { } data
         && data.ActivePortal is { } portal && portal.SourceActIndex == state.CurrentActIndex
             ? portal : null;
 
@@ -34,7 +34,7 @@ public static partial class BlackFlowSpireGenerationService
         BlackFlowSpireNaturalRules.NodesRevealed(engine,
             session.Map.Nodes.Count(node => node.Revealed && node.Kind != BlackFlowSpireNodeKind.Empty));
         BlackFlowSpireCollectibleRules.RevealMap(session.Map, engine);
-        _slot!.Modify(state, data =>
+        BlackFlowSpireRunStore.Modify(state, data =>
         {
             data.Maps[state.CurrentActIndex] = mainMap;
             data.Progress[state.CurrentActIndex] = mainProgress;
@@ -45,12 +45,12 @@ public static partial class BlackFlowSpireGenerationService
     internal static (BlackFlowSpireMap MainMap, BlackFlowSpireExplorationProgress MainProgress, int SourceNodeId)? ExitPortal(RunState state)
     {
         var act = state.CurrentActIndex;
-        var data = _slot!.Get(state);
+        var data = BlackFlowSpireRunStore.Get(state);
         if (data.ActivePortal is not { } portal || portal.SourceActIndex != act) return null;
         var sourceNodeId = portal.SourceNodeId;
         var mainMap = data.Maps[act];
         var mainProgress = data.Progress[act];
-        _slot.Modify(state, saved => saved.ActivePortal = null);
+        BlackFlowSpireRunStore.Modify(state, saved => saved.ActivePortal = null);
         return (mainMap, mainProgress, sourceNodeId);
     }
 }

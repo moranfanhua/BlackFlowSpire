@@ -31,7 +31,7 @@ internal static class BlackFlowSpireTeamLobbyPatch
         var toggle = new CheckButton
         {
             Name = ToggleName, Text = BlackFlowSpireText.Get("UI.TEAM.lobby"),
-            ButtonPressed = BlackFlowSpireGenerationService.IsTeamLobbyEnabled(lobby)
+            ButtonPressed = BlackFlowSpireRunStore.IsTeamLobbyEnabled(lobby)
         };
         toggle.AddThemeFontOverride("font", BlackFlowSpireFonts.Body);
         __instance.AddChild(toggle);
@@ -40,7 +40,7 @@ internal static class BlackFlowSpireTeamLobbyPatch
         toggle.OffsetRight = 360;
         toggle.OffsetTop = -177;
         toggle.OffsetBottom = -133;
-        toggle.Toggled += enabled => BlackFlowSpireGenerationService.SetTeamLobby(lobby, enabled);
+        toggle.Toggled += enabled => BlackFlowSpireRunStore.SetTeamLobby(lobby, enabled);
         BlackFlowSpireLocalization.RefreshWithLocale(toggle, () => toggle.Text = BlackFlowSpireText.Get("UI.TEAM.lobby"));
     }
 }

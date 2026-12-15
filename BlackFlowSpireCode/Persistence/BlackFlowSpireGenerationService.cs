@@ -6,56 +6,45 @@ using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Integration;
 using MegaCrit.Sts2.Core.Runs;
-using STS2RitsuLib;
-using STS2RitsuLib.RunData;
 
 namespace BlackFlowSpire.Persistence;
 
 public static partial class BlackFlowSpireGenerationService
 {
-    private static RunSavedData<BlackFlowSpireRunData>? _slot;
-
-    internal static void Register()
-    {
-        _slot ??= RitsuLibFramework.GetRunSavedDataStore(Entry.ModId)
-            .Register<BlackFlowSpireRunData>(Entry.ModId + "_maps_v1");
-    }
-
-    public static bool IsEnabled(RunState? state) => state != null && _slot != null
-        && _slot.TryGet(state, out var data) && data.Enabled;
+    public static bool IsEnabled(RunState? state) => BlackFlowSpireRunStore.GetEnabled(state) != null;
 
     internal static BlackFlowSpireMap? GetActiveMap(RunState? state)
     {
-        if (state == null || _slot == null || !_slot.TryGet(state, out var data) || !data.Enabled) return null;
+        if (state == null || BlackFlowSpireRunStore.GetEnabled(state) is not { } data) return null;
         return data.ActivePortal is { } portal && portal.SourceActIndex == state.CurrentActIndex
             ? portal.Map
             : data.Maps.GetValueOrDefault(state.CurrentActIndex);
     }
 
-    public static void Enable(RunState state) => _slot!.Modify(state, data => data.Enabled = true);
+    public static void Enable(RunState state) => BlackFlowSpireRunStore.Modify(state, data => data.Enabled = true);
 
-    public static BlackFlowSpireEngineInventory GetEngine(RunState state) => _slot!.Get(state).Engine;
+    public static BlackFlowSpireEngineInventory GetEngine(RunState state) => BlackFlowSpireRunStore.Get(state).Engine;
 
     public static void ModifyEngine(RunState state, Action<BlackFlowSpireEngineInventory> update) =>
-        _slot!.Modify(state, data => update(data.Engine));
+        BlackFlowSpireRunStore.Modify(state, data => update(data.Engine));
 
     public static BlackFlowSpireExplorationProgress GetProgress(RunState state)
     {
         var map = GetOrGenerate(state);
-        var data = _slot!.Get(state);
+        var data = BlackFlowSpireRunStore.Get(state);
         if (data.ActivePortal is { } portal && portal.SourceActIndex == state.CurrentActIndex)
             return portal.Progress;
         if (!data.Progress.TryGetValue(state.CurrentActIndex, out var progress))
         {
             progress = BlackFlowSpireTravelRules.CreateProgress(map);
-            _slot.Modify(state, saved => saved.Progress[state.CurrentActIndex] = progress);
+            BlackFlowSpireRunStore.Modify(state, saved => saved.Progress[state.CurrentActIndex] = progress);
         }
         return progress;
     }
 
     public static void MarkChanged(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)
     {
-        _slot!.Modify(state, data =>
+        BlackFlowSpireRunStore.Modify(state, data =>
         {
             if (map.IsPortal && data.ActivePortal is { } portal && portal.SourceActIndex == state.CurrentActIndex)
             {
@@ -70,8 +59,7 @@ public static partial class BlackFlowSpireGenerationService
 
     public static BlackFlowSpireMap GetOrGenerate(RunState runState, BlackFlowSpireGenerationOptions? options = null)
     {
-        var slot = _slot ?? throw new InvalidOperationException("BlackFlowSpire has not initialized its run-data slot.");
-        if (slot.TryGet(runState, out var saved))
+        if (BlackFlowSpireRunStore.TryGet(runState, out var saved))
         {
             if (saved.SchemaVersion != BlackFlowSpireRunData.CurrentSchemaVersion)
                 throw new InvalidDataException("Unsupported BlackFlowSpire run-data version.");
@@ -82,7 +70,7 @@ public static partial class BlackFlowSpireGenerationService
                 var portalRevealed = BlackFlowSpireFog.RevealNearby(portal.Map, saved.Engine).Count > 0;
                 portalRevealed |= BlackFlowSpireCollectibleRules.RevealMap(portal.Map, saved.Engine);
                 if (portalRevealed)
-                    slot.Modify(runState, data =>
+                    BlackFlowSpireRunStore.Modify(runState, data =>
                     {
                         if (data.ActivePortal != null) data.ActivePortal.Map = portal.Map;
                     });
@@ -95,25 +83,25 @@ public static partial class BlackFlowSpireGenerationService
                 var revealed = BlackFlowSpireFog.RevealNearby(existing, saved.Engine).Count > 0;
                 revealed |= BlackFlowSpireCollectibleRules.RevealMap(existing, saved.Engine);
                 if (revealed)
-                    slot.Modify(runState, data => data.Maps[runState.CurrentActIndex] = existing);
+                    BlackFlowSpireRunStore.Modify(runState, data => data.Maps[runState.CurrentActIndex] = existing);
                 return existing;
             }
         }
-        var reentries = slot.Get(runState).ReminiscenceReentries.GetValueOrDefault(runState.CurrentActIndex);
+        var reentries = BlackFlowSpireRunStore.Get(runState).ReminiscenceReentries.GetValueOrDefault(runState.CurrentActIndex);
         var map = GenerateFloor(runState, options, reentries);
-        slot.Modify(runState, data => data.Maps.Add(runState.CurrentActIndex, map));
+        BlackFlowSpireRunStore.Modify(runState, data => data.Maps.Add(runState.CurrentActIndex, map));
         return map;
     }
 
     internal static void RegenerateForReminiscence(RunState state)
     {
         var act = state.CurrentActIndex;
-        var reentries = checked(_slot!.Get(state).ReminiscenceReentries.GetValueOrDefault(act) + 1);
+        var reentries = checked(BlackFlowSpireRunStore.Get(state).ReminiscenceReentries.GetValueOrDefault(act) + 1);
         var map = GenerateFloor(state, options: null, reentries);
         var progress = BlackFlowSpireTravelRules.CreateProgress(map);
         // Native run history keeps earlier visits so only the new map's indexes start fresh.
         progress.HistoryStartIndex = state.MapPointHistory.ElementAtOrDefault(act)?.Count ?? 0;
-        _slot.Modify(state, data =>
+        BlackFlowSpireRunStore.Modify(state, data =>
         {
             data.Engine.Collectibles.ReminiscenceUsed = true;
             data.ReminiscenceReentries[act] = reentries;

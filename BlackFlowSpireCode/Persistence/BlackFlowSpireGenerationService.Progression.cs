@@ -14,12 +14,12 @@ public static partial class BlackFlowSpireGenerationService
 
     internal static BlackFlowSpireHope GetHopeStatus(RunState state) => GetHopeStatus(state, LocalPlayerId(state));
 
-    internal static BlackFlowSpireHope GetHopeStatus(RunState state, ulong playerId) => _slot!.Get(state).GetHope(playerId);
+    internal static BlackFlowSpireHope GetHopeStatus(RunState state, ulong playerId) => BlackFlowSpireRunStore.Get(state).GetHope(playerId);
 
-    internal static int GetCommandExperience(RunState state) => _slot!.Get(state).CommandExperience;
+    internal static int GetCommandExperience(RunState state) => BlackFlowSpireRunStore.Get(state).CommandExperience;
 
     internal static int GetHandSizeBonus(RunState state) =>
-        _slot != null && _slot.TryGet(state, out var data) && data.Enabled
+        BlackFlowSpireRunStore.GetEnabled(state) is { } data
             ? Math.Min(10, data.RestHandSizeBonus + BlackFlowSpireCommandLevel.FromExperience(data.CommandExperience).HandSizeBonus
                 + BlackFlowSpireCollectibleRules.HandSizeBonus(data.Engine.Collectibles))
             : 0;
@@ -33,7 +33,7 @@ public static partial class BlackFlowSpireGenerationService
         if (!IsEnabled(state) || (!replicated && BlackFlowSpireTeam.IsGuest)) return false;
         if (delta == 0) return true;
         var changed = false;
-        _slot!.Modify(state, data => changed = data.TryChangeHope(playerId, delta));
+        BlackFlowSpireRunStore.Modify(state, data => changed = data.TryChangeHope(playerId, delta));
         if (changed && !replicated) BlackFlowSpireTeam.Publish(state);
         return changed;
     }
@@ -41,7 +41,7 @@ public static partial class BlackFlowSpireGenerationService
     internal static void RefundHope(RunState state, ulong playerId, int amount)
     {
         if (amount == 0 || BlackFlowSpireTeam.IsGuest) return;
-        _slot!.Modify(state, data => data.RefundHope(playerId, amount));
+        BlackFlowSpireRunStore.Modify(state, data => data.RefundHope(playerId, amount));
         BlackFlowSpireTeam.Publish(state);
     }
 
@@ -49,7 +49,7 @@ public static partial class BlackFlowSpireGenerationService
     {
         if (amount <= 0) return default;
         (int Experience, int Hope) reward = default;
-        _slot!.Modify(state, data =>
+        BlackFlowSpireRunStore.Modify(state, data =>
         {
             var previous = Math.Clamp(data.CommandExperience, 0, BlackFlowSpireCommandLevel.MaximumExperience);
             var next = previous + Math.Min(amount, BlackFlowSpireCommandLevel.MaximumExperience - previous);
