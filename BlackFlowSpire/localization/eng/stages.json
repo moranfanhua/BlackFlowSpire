@@ -1,4 +1,8 @@
 {
+  "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.title": "Blood Debt",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.active": "Reckoning",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.progress": "Enemies share [gold]{Amount}/{Capacity}[/gold] Blood Debt. When full, the meter resets and Reckoning begins for [red]{Duration}[/red] enemy turns.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.countdown": "[red]{Amount}[/red] enemy turns remaining. Blood Debt cannot increase during Reckoning.",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NIBBITS.title": "Lunch for One",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NIBBITS.description": "The nibbit has eaten a hollow through the roots and now sniffs the air beyond it. Lunch is not over. The next course has simply arrived on its own.",
   "BLACK_FLOW_SPIRE.MAP.STAGE.SLIMES.title": "A Failed Cleanup",

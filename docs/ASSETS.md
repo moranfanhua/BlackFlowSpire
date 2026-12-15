@@ -174,6 +174,15 @@ Mod 自带素材在游戏运行时只使用 `BlackFlowSpire/` 中随 PCK 打包�
 
 Godot 界面沿用原图、确认区、库存列表和两列用券布局，采用 `popup_stash_ticket` 的主要淡入和位移关键帧，以及 `rl6_stashed_ticket_use_view_entry_anim` 的入场时序。弹窗背景采用原贴图图层。券面复用黑流尖塔战利品页的券图，最终候选牌由尖塔卡牌组件显示。[场景](../BlackFlowSpire/Scenes/Ui/StashedTickets/) · [战斗留存入口](../BlackFlowSpireCode/Ui/BlackFlowSpireCardPackRarityScreen.cs) · [用券界面](../BlackFlowSpireCode/Ui/BlackFlowSpireStashedTicketUi.cs) · [用券结算](../BlackFlowSpireCode/Integration/BlackFlowSpireStashedTicketService.cs)
 
+## 血债账款
+
+黑流树海 `level_rogue6_c-1`、`c-3`、`c-6` 和 `t-12` 在预置单位中引用 `trap_092_vgctrl`。控制器本身不需要战场模型。横条由 [BloodDebtGauge](../BlackFlowSpireCode/BattleGauges/Definitions/BloodDebtGauge.cs) 挂在尖塔 `NCombatUi` 顶部，位置适配尖塔 HUD，具体数值通过 `NHoverTipSet` 显示。
+
+- `battle/[pack]common/prefabs/ui/enemygiantbossinfo/vgctrl/` 的 `vgctrl_sp_slider`、`vgctrl_sp_cast_slider`、`vgctrl_sp_warning` 分别提供累计条、施放条与预警布局。[图集导出](../BlackFlowSpire/Images/BattleGauges/BloodDebt) 沿预制体的 Sprite 引用提取底框、白色填充、九宫格辉光及爪痕。辉光实际引用 `sprite_bar_glow`。
+- IL2CPP 的 `UIEnemyGiantBossInfoPanel._UpdateInternal`、`_SetSkillCastingInternal` 切换蓄力和施放进度。`UIGiantEnemySpWarning.SetSpSliderStageWarningTweenByProgress` 与 `SetSpSliderWarningTween` 控制半条预警和施放爪痕。原始预制体在 60% 切橙，施放时切红。尖塔版按回合推进，进度过渡为 0.2 秒。
+- `AnimateClaw` 按 `vgctrl_sp_warning_claw.anim` 的 60 Hz 曲线重建。第 0、30、60 帧分别对应收拢前、爪痕显现、外层消退，尺寸、透明度和位移使用零切线插值。
+- 原版 `sktok_vgctrl` 的事件 `battle.ON_ABILITY_START.sktok_vgctrl` 指向 [e_skill_gunctrl_u.wav](../BlackFlowSpire/Audio/e_skill_gunctrl_u.wav)。按音频表使用 0.8 至 1.2 倍随机音高，清算开始时播放一次。
+
 ## 源石祭坛
 
 「猎犬病原」普通和紧急共用 level_rogue6_1-1 的预置装置 trap_011_ore#1。原版资源来自 pkgrps/btl_pfb_tokens_0 的 trap_011_ore.prefab。Graphic/Mesh/S_curse_device 的 MeshFilter 指向 polySurface979，MeshRenderer 使用 MT_curse_device 的 TX_curse_device。解包后保留网格及 UV，以 OBJ 和原纹理导入 [Altar.tscn](../BlackFlowSpire/Animations/BattleDevices/OriginiumAltar/Altar.tscn)，用正交相机渲染。

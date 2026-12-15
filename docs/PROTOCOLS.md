@@ -165,6 +165,14 @@
 - 将 Power 及其抽象类放在 `BlackFlowSpireCode/Powers/`。可伪装单位通过 `EnterDisguise(actor)` 初始化实际作战单位的能力，`LeaveDisguise(actor)` 在揭露时移除。待命能力继承 `BlackFlowSpireStandbyPower`，指定唤醒后的招式 ID。调用 `Wake()` 会立刻切换意图，直接移除待命则不会唤醒。
 - 仅作支援的敌人可覆盖 `RetreatWhenAlone`。其他战斗单位清空且没有后续关卡增援时，支援单位自动撤走，不消耗目标生命。
 
+### 战场共享计量条
+
+在 `BattleGauges/Definitions/` 下继承 `BlackFlowSpireBattleGauge`，提供唯一 ID、来源、容量、持续回合和显示逻辑。框架反射注册定义，按战斗隔离实例。视图只负责表现，未创建视图时数值仍正常结算。
+
+关卡版本通过 `public override IReadOnlyList<string> Gauges => ["BLOOD_DEBT"];` 启用血债。生成节点时将 ID 写入战斗快照。敌人通过 `BloodDebtGauge.For(CombatState)?.Add(1)` 增加血债，通过 `BloodDebtGauge.For(CombatState)?.Active == true` 判断清算。未启用时保持原行动。该机制不自动为全体敌人添加能力。
+
+血债达到 5 时清零，清算期间暂停累计。只消耗开始时已处于清算的敌方回合，两个完整敌方回合后恢复累计。单人黑流战斗中可输入 `blackflowspire_debt` 启用调试，依次输入 `blackflowspire_debt 3` 和 `blackflowspire_debt 2` 检查橙色预警与清算演出。调试只作用于当场战斗。
+
 ### 元素损伤与爆发
 
 [元素损伤基类](../BlackFlowSpireCode/Powers/BlackFlowSpireElementalInjuryPower.cs)采用两个 Power。继承 `BlackFlowSpireElementalInjuryPower` 的计数器分别累计，继承 `BlackFlowSpireElementalBurstPower` 的爆发效果负责共享冷却。两个具体类都标注 `[RegisterPower]`。在伤害结算处传入当前选择上下文、实际目标和非负整数损伤量。例如一次造成 250 点狂躁损伤可调用

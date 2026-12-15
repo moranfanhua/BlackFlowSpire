@@ -1,4 +1,8 @@
 {
+  "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.title": "血债账款",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.active": "清算时刻",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.progress": "敌方共享血债 [gold]{Amount}/{Capacity}[/gold]。累满后清空，进入持续 [red]{Duration}[/red] 个敌方回合的清算时刻。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.countdown": "剩余 [red]{Amount}[/red] 个敌方回合。清算期间暂停累计血债。",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NIBBITS.title": "独享午餐",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NIBBITS.description": "小啃兽把树根啃得只剩一个洞，又认真地嗅了嗅洞外的空气。午餐还没有结束，只是下一道菜恰好自己走了过来。",
   "BLACK_FLOW_SPIRE.MAP.STAGE.SLIMES.title": "清扫未遂",
