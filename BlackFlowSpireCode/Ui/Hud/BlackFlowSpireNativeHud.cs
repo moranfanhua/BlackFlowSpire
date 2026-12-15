@@ -162,7 +162,7 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
         if (_shown?.Hope != hope) _hopeBar.Call("set_hope", hope.Balance, hope.Maximum, _shown.HasValue);
         if (_shown?.Experience != experience)
         {
-            var command = BlackFlowSpireCommandLevel.FromExperience(experience);
+            var command = CommandLevel.FromExperience(experience);
             var hasNextLevel = command.ExperienceToNext > 0;
             _level.Text = command.Level.ToString();
             _experience.Text = hasNextLevel ? command.Experience.ToString() : "";

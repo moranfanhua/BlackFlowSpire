@@ -20,7 +20,7 @@ public static partial class BlackFlowSpireGenerationService
 
     internal static int GetHandSizeBonus(RunState state) =>
         BlackFlowSpireRunStore.GetEnabled(state) is { } data
-            ? Math.Min(10, data.RestHandSizeBonus + BlackFlowSpireCommandLevel.FromExperience(data.CommandExperience).HandSizeBonus
+            ? Math.Min(10, data.RestHandSizeBonus + CommandLevel.FromExperience(data.CommandExperience).HandSizeBonus
                 + BlackFlowSpireCollectibleRules.HandSizeBonus(data.Engine.Collectibles))
             : 0;
 
@@ -51,11 +51,11 @@ public static partial class BlackFlowSpireGenerationService
         (int Experience, int Hope) reward = default;
         BlackFlowSpireRunStore.Modify(state, data =>
         {
-            var previous = Math.Clamp(data.CommandExperience, 0, BlackFlowSpireCommandLevel.MaximumExperience);
-            var next = previous + Math.Min(amount, BlackFlowSpireCommandLevel.MaximumExperience - previous);
+            var previous = Math.Clamp(data.CommandExperience, 0, CommandLevel.MaximumExperience);
+            var next = previous + Math.Min(amount, CommandLevel.MaximumExperience - previous);
             if (previous == next) return;
-            var earned = BlackFlowSpireCommandLevel.FromExperience(next).HopeEarned
-                - BlackFlowSpireCommandLevel.FromExperience(previous).HopeEarned;
+            var earned = CommandLevel.FromExperience(next).HopeEarned
+                - CommandLevel.FromExperience(previous).HopeEarned;
             GrantTeamHope(state, data, earned);
             data.CommandExperience = next;
             reward = (next - previous, earned);

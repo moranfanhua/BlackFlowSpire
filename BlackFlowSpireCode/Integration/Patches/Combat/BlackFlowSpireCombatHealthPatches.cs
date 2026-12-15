@@ -35,7 +35,7 @@ internal static class BlackFlowSpireCombatHealthRuntime
 
     private sealed class Battle(decimal playerAttack, decimal allyLife, BlackFlowSpireCollectibleInventory collectibles)
     {
-        public BlackFlowSpireCombatHealth Health { get; } = new();
+        public CombatHealth Health { get; } = new();
         public decimal PlayerAttack { get; } = playerAttack;
         public decimal AllyLife { get; } = allyLife;
         public HashSet<Creature> AdjustedCreatures { get; } = [];
@@ -59,7 +59,7 @@ internal static class BlackFlowSpireCombatHealthRuntime
     }
 
     private static readonly AttachedState<CombatRoom, Settlement?> RestoredResults = new();
-    private sealed record TrackedLife(CombatState Combat, BlackFlowSpirePlayerCombatLife Life);
+    private sealed record TrackedLife(CombatState Combat, PlayerCombatLife Life);
     private static readonly ConditionalWeakTable<Creature, TrackedLife> CreatureLives = new();
 
     public static void Begin(RunState run, CombatState combat)
@@ -86,7 +86,7 @@ internal static class BlackFlowSpireCombatHealthRuntime
                 var multiplier = BlackFlowSpireGenerationService.GetPlayerLifeMultiplier(run, player.NetId);
                 if (multiplier != 1m || lifeMultiplier != 1m)
                 {
-                    var life = new BlackFlowSpirePlayerCombatLife(creature.MaxHp, multiplier, lifeMultiplier);
+                    var life = new PlayerCombatLife(creature.MaxHp, multiplier, lifeMultiplier);
                     creature.SetMaxHpInternal(life.CombatMaximum);
                     TrackLife(creature, combat, battle, life);
                 }
@@ -107,7 +107,7 @@ internal static class BlackFlowSpireCombatHealthRuntime
         var oldMaximum = creature.MaxHp;
         var life = CreatureLives.TryGetValue(creature, out var tracked)
             ? tracked.Life.Multiply(multiplier)
-            : new BlackFlowSpirePlayerCombatLife(oldMaximum, multiplier);
+            : new PlayerCombatLife(oldMaximum, multiplier);
         CreatureLives.Remove(creature);
         creature.SetMaxHpInternal(life.CombatMaximum);
         TrackLife(creature, combat, battle, life);
@@ -133,7 +133,7 @@ internal static class BlackFlowSpireCombatHealthRuntime
         if (!Battles.TryGetValue(combat, out var battle) || battle.LifeRestored || battle.AllyLife == 1m
             || CreatureLives.TryGetValue(creature, out _)) return;
 
-        var life = new BlackFlowSpirePlayerCombatLife(creature.MaxHp, battle.AllyLife);
+        var life = new PlayerCombatLife(creature.MaxHp, battle.AllyLife);
         var wasAlive = creature.IsAlive;
         creature.SetMaxHpInternal(life.CombatMaximum);
         TrackLife(creature, combat, battle, life);
@@ -145,7 +145,7 @@ internal static class BlackFlowSpireCombatHealthRuntime
         if (osty.CombatState is not CombatState combat || !Battles.TryGetValue(combat, out var battle)
             || battle.LifeRestored || battle.AllyLife == 1m) return await CreatureCmd.SetMaxHp(osty, amount);
 
-        var life = new BlackFlowSpirePlayerCombatLife((int)Math.Clamp(amount, 0m, BlackFlowSpirePlayerCombatLife.MaxSupportedLife), battle.AllyLife);
+        var life = new PlayerCombatLife((int)Math.Clamp(amount, 0m, PlayerCombatLife.MaxSupportedLife), battle.AllyLife);
         CreatureLives.Remove(osty);
         var change = await CreatureCmd.SetMaxHp(osty, life.CombatMaximum);
         if (!battle.LifeRestored) TrackLife(osty, combat, battle, life);
@@ -155,7 +155,7 @@ internal static class BlackFlowSpireCombatHealthRuntime
     internal static Task HealOstyOnSummon(Creature osty, decimal amount, bool playAnim) =>
         CreatureCmd.Heal(osty, CreatureLives.TryGetValue(osty, out _) ? osty.MaxHp : amount, playAnim);
 
-    private static void TrackLife(Creature creature, CombatState combat, Battle battle, BlackFlowSpirePlayerCombatLife life)
+    private static void TrackLife(Creature creature, CombatState combat, Battle battle, PlayerCombatLife life)
     {
         CreatureLives.Add(creature, new(combat, life));
         battle.AdjustedCreatures.Add(creature);

@@ -42,7 +42,7 @@
 三者使用各自战斗预制体关联的 `spine/1`，合并独立透明通道，以 30 帧每秒采样。攻击时点取自 Spine 的 `OnAttack` 事件。[Family](../BlackFlowSpire/Animations/Enemies/Family) 保留解包特效贴图，使用 Godot 粒子近似还原起手、命中和死亡效果。血债由关卡启用，敌人不会自行创建横条。
 
 - [家族士兵](../BlackFlowSpireCode/Enemies/Definitions/FamilySoldier.cs) 使用 `enemy_1277_sgman`，第 17 帧挥刀，命中与死亡效果对应 `enemy_sgman_attack_hit_01`、`enemy_sgman_die_01`。将 `DeathRattle.sp` 换算为 1 点血债，死亡被阻止时不增加。
-- [家族灭迹人](../BlackFlowSpireCode/Enemies/Definitions/FamilyCleaner.cs) 使用 `enemy_1283_sgkill`，第 12 帧刺杀，起手和命中使用 `enemy_sgkill_attack_01_start`、`enemy_sgkill_attack_01_hit`。第一动隐匿并降低模型不透明度，第二动刺杀，清算时向同一目标追击，整次行动结束后解除隐匿。尖塔 `AttackCommand.Execute` 只按存活过滤候选者，[BlackFlowSpireAttackTargetsPatch](../BlackFlowSpireCode/Combat/BlackFlowSpireTargetedAttack.cs) 在 `GetPossibleTargets` 中同步检查黑流敌人的可命中状态。
+- [家族灭迹人](../BlackFlowSpireCode/Enemies/Definitions/FamilyCleaner.cs) 使用 `enemy_1283_sgkill`，第 12 帧刺杀，起手和命中使用 `enemy_sgkill_attack_01_start`、`enemy_sgkill_attack_01_hit`。第一动隐匿并降低模型不透明度，第二动刺杀，清算时向同一目标追击，整次行动结束后解除隐匿。尖塔 `AttackCommand.Execute` 只按存活过滤候选者，[BlackFlowSpireAttackTargetsPatch](../BlackFlowSpireCode/Combat/TargetedAttack.cs) 在 `GetPossibleTargets` 中同步检查黑流敌人的可命中状态。
 - [家族专用轿车](../BlackFlowSpireCode/Enemies/Definitions/FamilyCar.cs) 使用 `enemy_1281_sgcar`，冲撞第 19 帧命中。冲撞与死亡表现对应 `enemy_sgcar_attack`、`enemy_sgcar_hit` 和 `enemy_sgcar_die_1/2`。按预制体的 `Die → Die_2` 动作替换和 `DeathRattle.attack@cnt`，曾被完全格挡的轿车死亡时在第 20 帧卸下 3 名士兵。尖塔 `CreatureCmd.Kill` 在移除敌人之前执行 `Hook.AfterDeath`，此时完成增援，避免提前判胜。
 
 ### 内测版自助出餐终端、迷茫的修理小助手与转译基底·α

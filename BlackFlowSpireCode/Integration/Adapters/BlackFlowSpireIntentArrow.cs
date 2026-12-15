@@ -22,7 +22,7 @@ internal static class BlackFlowSpireIntentPatch
         for (var i = 0; i < move.Intents.Count; i++)
             Bind(container.GetChild<NIntent>(i), move.Intents[i] as ILockedIntent, i);
 
-        if (move is not BlackFlowSpireTargetedAttack attack) return;
+        if (move is not TargetedAttack attack) return;
         foreach (var preview in attack.ExtraPreviews())
         {
             var index = container.GetChildCount();

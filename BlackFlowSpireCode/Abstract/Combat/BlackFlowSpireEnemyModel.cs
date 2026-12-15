@@ -30,12 +30,12 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
     protected internal MoveState SingleTargetAttack(string moveId, Func<decimal> damage,
         BlackFlowSpireEnemyTargetRule rule = BlackFlowSpireEnemyTargetRule.RandomPlayer, int hits = 1,
         Action<AttackCommand>? presentation = null, params AbstractIntent[] additionalIntents) =>
-        new BlackFlowSpireTargetedAttack(this, moveId, damage, rule, hits, presentation, additionalIntents: additionalIntents);
+        new TargetedAttack(this, moveId, damage, rule, hits, presentation, additionalIntents: additionalIntents);
 
     /// <summary>A second, separately powered strike against the same locked target. Zero disables it.</summary>
     protected internal MoveState PursuitAttack(string moveId, Func<decimal> damage, Func<decimal> pursuit,
         Action<AttackCommand>? presentation = null, Action? afterSequence = null) =>
-        new BlackFlowSpireTargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1,
+        new TargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1,
             presentation, pursuit: pursuit, afterSequence: afterSequence);
 
     protected static bool FullyBlocked(AttackCommand command)
@@ -56,13 +56,13 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
     /// <summary>Locks up to count distinct targets for a single simultaneous attack.</summary>
     protected internal MoveState MultiTargetAttack(string moveId, Func<decimal> damage, int count,
         Action<AttackCommand>? presentation = null) =>
-        new BlackFlowSpireTargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1,
+        new TargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1,
             presentation, targetCount: count);
 
     /// <summary>Locks a player and the occupied team seats immediately next to them.</summary>
     protected internal MoveState AdjacentSplashAttack(string moveId, Func<decimal> damage, Func<decimal> splashDamage,
         Action<AttackCommand>? presentation = null) =>
-        new BlackFlowSpireTargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, presentation, splashDamage);
+        new TargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, presentation, splashDamage);
 
     /// <summary>Summons without a fixed encounter slot and arranges the live enemy formation.</summary>
     protected Task Summon<T>() where T : BlackFlowSpireEnemyModel =>

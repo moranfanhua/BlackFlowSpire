@@ -1,6 +1,6 @@
 namespace BlackFlowSpire.Combat;
 
-internal sealed class BlackFlowSpireCombatHealth
+internal sealed class CombatHealth
 {
     public const int InitialTargetLife = 10;
     private long _teamHpLost;

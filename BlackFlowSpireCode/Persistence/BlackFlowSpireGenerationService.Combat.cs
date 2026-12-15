@@ -76,7 +76,7 @@ public static partial class BlackFlowSpireGenerationService
         if (!replicated) BlackFlowSpireTeam.Publish(state);
     }
 
-    internal static int SettleCombatHealth(RunState state, BlackFlowSpireCombatHealth health, long teamMaxHp) =>
+    internal static int SettleCombatHealth(RunState state, CombatHealth health, long teamMaxHp) =>
         BlackFlowSpireRunStore.Modify(state, data =>
         {
             var loveGrassCount = data.Engine.NaturalParts.Count(part => part.Kind == BlackFlowSpireNaturalPartKind.LoveGrass);

@@ -1,12 +1,12 @@
 namespace BlackFlowSpire.Combat;
 
-internal sealed class BlackFlowSpirePlayerCombatLife(int baseMaximum, decimal multiplier, decimal collectibleMultiplier = 1m)
+internal sealed class PlayerCombatLife(int baseMaximum, decimal multiplier, decimal collectibleMultiplier = 1m)
 {
     internal const int MaxSupportedLife = 999_999_999;
 
     public int BaseMaximum { get; private set; } = baseMaximum;
 
-    internal BlackFlowSpirePlayerCombatLife Multiply(decimal factor) =>
+    internal PlayerCombatLife Multiply(decimal factor) =>
         new(BaseMaximum, multiplier * factor, collectibleMultiplier);
 
     public int CombatMaximum

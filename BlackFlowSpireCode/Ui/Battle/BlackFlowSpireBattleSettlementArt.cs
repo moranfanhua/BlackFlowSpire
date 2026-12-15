@@ -90,7 +90,7 @@ internal static class BlackFlowSpireBattleSettlementArt
         (int Current, int Maximum, int Shield) life, int experience, BlackFlowSpireHope hope,
         BlackFlowSpireCombatHealthRuntime.Settlement? result, bool animate)
     {
-        var command = BlackFlowSpireCommandLevel.FromExperience(experience);
+        var command = CommandLevel.FromExperience(experience);
         AddImage(canvas, background, 0, 0, DesignSize.X, DesignSize.Y);
         var portrait = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
         canvas.AddChild(portrait);
@@ -230,7 +230,7 @@ internal static class BlackFlowSpireBattleSettlementArt
             var xpProgress = Mathf.Clamp((time - afterHealth) / deltaDuration, 0, 1);
             commandWindow.Size = new(738 * xpProgress, DesignSize.Y);
             var shownExperience = experience - Mathf.RoundToInt(damage.Experience * (1 - xpProgress));
-            var shownCommand = BlackFlowSpireCommandLevel.FromExperience(shownExperience);
+            var shownCommand = CommandLevel.FromExperience(shownExperience);
             level.Text = shownCommand.Level.ToString();
             experienceValue.Text = shownCommand.ExperienceToNext > 0
                 ? $"{shownCommand.Experience}/{shownCommand.ExperienceToNext}" : Text("level_max");

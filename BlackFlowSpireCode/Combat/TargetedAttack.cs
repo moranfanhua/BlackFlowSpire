@@ -27,11 +27,11 @@ internal interface ILockedIntent
     bool IsExtraPreview => false;
 }
 
-internal sealed class BlackFlowSpireTargetedAttack : MoveState
+internal sealed class TargetedAttack : MoveState
 {
     private readonly TargetedIntent _intent;
 
-    internal BlackFlowSpireTargetedAttack(BlackFlowSpireEnemyModel monster, string id, Func<decimal> damage,
+    internal TargetedAttack(BlackFlowSpireEnemyModel monster, string id, Func<decimal> damage,
         BlackFlowSpireEnemyTargetRule rule, int hits, Action<AttackCommand>? presentation, Func<decimal>? splashDamage = null,
         Func<uint?>? fixedTarget = null, int targetCount = 1, Func<decimal>? pursuit = null,
         Action? afterSequence = null, params AbstractIntent[] additionalIntents)
@@ -42,7 +42,7 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
         if (!Enum.IsDefined(rule)) throw new ArgumentOutOfRangeException(nameof(rule));
     }
 
-    private BlackFlowSpireTargetedAttack(string id, TargetedIntent intent, Action? afterSequence, AbstractIntent[] additionalIntents)
+    private TargetedAttack(string id, TargetedIntent intent, Action? afterSequence, AbstractIntent[] additionalIntents)
         : base(id, async targets =>
         {
             await intent.Execute(targets);
@@ -119,15 +119,15 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
             // Combat IDs are assigned by the replicated combat state, independent of local visual order.
             var stream = FormattableString.Invariant($"enemy-target/{attackerId}/{_moveId}/{_lockNumber++}");
             var random = new StableRandom(FormattableString.Invariant($"{seed}"), combat.RunState.CurrentActIndex, stream);
-            var candidates = BlackFlowSpireEnemyTargeting.IncludesSummons(_rule) ? combat.Allies : combat.PlayerCreatures;
+            var candidates = EnemyTargeting.IncludesSummons(_rule) ? combat.Allies : combat.PlayerCreatures;
             if (_targetCount > 1)
             {
-                _lockedGroup = BlackFlowSpireEnemyTargeting.SelectDistinct(candidates
+                _lockedGroup = EnemyTargeting.SelectDistinct(candidates
                     .Where(c => c.IsHittable && c.CombatId.HasValue).Select(c => c.CombatId!.Value), _targetCount, random);
                 if (_lockedGroup.Length > 0) _lockedId = _lockedGroup[0];
                 return;
             }
-            _lockedId = BlackFlowSpireEnemyTargeting.Select(candidates.Where(candidate => candidate.IsHittable)
+            _lockedId = EnemyTargeting.Select(candidates.Where(candidate => candidate.IsHittable)
                 .Concat(combat.Enemies.Where(HollowPlant.IsCivilian)).Where(candidate => candidate.CombatId.HasValue)
                 .Select(candidate => (candidate.CombatId!.Value, candidate.CurrentHp)), _rule, random);
 
@@ -137,7 +137,7 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
                 ? combat.RunState.Players.Select(player => player.Creature)
                 : combat.PlayerCreatures.OrderBy(player => player.CombatId);
             var seatIds = seats.Select(player => player.CombatState == combat && player.IsHittable ? player.CombatId : null).ToArray();
-            _lockedNeighbors = BlackFlowSpireEnemyTargeting.AdjacentPlayerSeats(seatIds, targetId);
+            _lockedNeighbors = EnemyTargeting.AdjacentPlayerSeats(seatIds, targetId);
         }
 
         private Creature? Resolve(Creature owner) => Resolve(owner, _lockedId);
@@ -315,7 +315,7 @@ internal static class BlackFlowSpirePrepareTargetedMovePatch
 {
     private static void Postfix(MonsterModel __instance)
     {
-        if (__instance.NextMove is BlackFlowSpireTargetedAttack move) move.Prepare();
+        if (__instance.NextMove is TargetedAttack move) move.Prepare();
     }
 }
 

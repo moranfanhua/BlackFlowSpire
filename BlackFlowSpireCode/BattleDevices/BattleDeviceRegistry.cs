@@ -2,7 +2,7 @@ using BlackFlowSpire.Abstract.Combat;
 
 namespace BlackFlowSpire.BattleDevices;
 
-internal static class BlackFlowSpireBattleDeviceRegistry
+internal static class BattleDeviceRegistry
 {
     private static readonly Dictionary<string, Type> Types = typeof(BlackFlowSpireBattleDevice).Assembly.GetTypes()
         .Where(t => !t.IsAbstract && t.IsSubclassOf(typeof(BlackFlowSpireBattleDevice)))

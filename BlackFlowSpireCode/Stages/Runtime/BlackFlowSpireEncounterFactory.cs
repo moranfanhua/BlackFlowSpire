@@ -100,7 +100,7 @@ internal static class BlackFlowSpireEncounterFactory
     {
         stage.Validate();
         foreach (var id in stage.Gauges) BlackFlowSpireBattleGauges.Resolve(id);
-        foreach (var slot in stage.Devices) BattleDevices.BlackFlowSpireBattleDeviceRegistry.Resolve(slot.Id);
+        foreach (var slot in stage.Devices) BattleDevices.BattleDeviceRegistry.Resolve(slot.Id);
     }
 
     private static void ValidateWaves(EncounterModel encounter, BlackFlowSpireStageSnapshot stage)

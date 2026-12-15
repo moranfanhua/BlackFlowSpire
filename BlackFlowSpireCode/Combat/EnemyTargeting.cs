@@ -10,7 +10,7 @@ public enum BlackFlowSpireEnemyTargetRule
     LowestHealthAlly
 }
 
-internal static class BlackFlowSpireEnemyTargeting
+internal static class EnemyTargeting
 {
     internal static bool IncludesSummons(BlackFlowSpireEnemyTargetRule rule) =>
         rule is BlackFlowSpireEnemyTargetRule.RandomAlly or BlackFlowSpireEnemyTargetRule.LowestHealthAlly;

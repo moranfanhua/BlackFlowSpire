@@ -18,8 +18,8 @@ public sealed partial class BlackFlowSpireRunData
     public Dictionary<ulong, BlackFlowSpireStashedTickets> StashedTickets { get; set; } = [];
     public Dictionary<ulong, BlackFlowSpireEmployedCards> EmployedCards { get; set; } = [];
     public long TeamCommandId { get; set; }
-    public int TargetLife { get; set; } = BlackFlowSpireCombatHealth.InitialTargetLife;
-    public int MaxTargetLife { get; set; } = BlackFlowSpireCombatHealth.InitialTargetLife;
+    public int TargetLife { get; set; } = CombatHealth.InitialTargetLife;
+    public int MaxTargetLife { get; set; } = CombatHealth.InitialTargetLife;
     public int TargetShield { get; set; }
     public int CommandExperience { get; set; }
     public int RestHandSizeBonus { get; set; }

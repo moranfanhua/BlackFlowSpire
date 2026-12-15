@@ -23,7 +23,7 @@ internal static class BlackFlowSpireBattleDevicePatches
         __result = HarmonyAsyncTaskBridge.After(__result, () =>
         {
             if (Active.TryGetValue(combatState, out _)) return Task.CompletedTask;
-            var devices = slots.Select(slot => BlackFlowSpireBattleDeviceRegistry.Create(slot.Id)).ToArray();
+            var devices = slots.Select(slot => BattleDeviceRegistry.Create(slot.Id)).ToArray();
             Active.Add(combatState, devices);
             for (var i = 0; i < devices.Length; i++)
                 devices[i].Start(slots[i], NCombatRoom.Instance?.SceneContainer, combatState.RoundNumber);

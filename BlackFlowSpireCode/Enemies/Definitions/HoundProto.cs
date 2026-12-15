@@ -38,10 +38,10 @@ public sealed class HoundProto : BlackFlowSpireEnemyModel
             AnimateBite(attack);
         });
         var pounce = new MoveState("POUNCE_MOVE", Pounce, new PounceIntent(this));
-        var flurry = new BlackFlowSpireTargetedAttack(this, Flurry, () => 3,
+        var flurry = new TargetedAttack(this, Flurry, () => 3,
             BlackFlowSpireEnemyTargetRule.RandomPlayer, 3, attack =>
                 attack.WithAttackerAnim(null, 0).WithHitFx("vfx/vfx_attack_slash"), fixedTarget: () => _victimId);
-        var interrupted = new BlackFlowSpireTargetedAttack(this, Interrupted, () => 4,
+        var interrupted = new TargetedAttack(this, Interrupted, () => 4,
             BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, AnimateBite, fixedTarget: () => _victimId);
         var bite = SingleTargetAttack(Bite, () => 6, presentation: AnimateBite);
         bite.FollowUpState = bite;
