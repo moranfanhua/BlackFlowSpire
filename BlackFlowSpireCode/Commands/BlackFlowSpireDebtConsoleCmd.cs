@@ -19,7 +19,7 @@ public sealed class BlackFlowSpireDebtConsoleCmd : BlackFlowSpireConsoleCmd
     {
         if (!CombatManager.Instance.IsInProgress || CombatManager.Instance.IsOverOrEnding ||
             CombatManager.Instance.DebugOnlyGetState() is not { Players.Count: 1 } combat ||
-            !BlackFlowSpireEncounterFactory.TryGet(combat.Encounter, out _))
+            !EncounterFactory.TryGet(combat.Encounter, out _))
             return new(false, "Requires a solo forest battle.");
         int amount = 0;
         if (args.Length > 1 || args.Length == 1 && (!int.TryParse(args[0], out amount) || amount < 0))

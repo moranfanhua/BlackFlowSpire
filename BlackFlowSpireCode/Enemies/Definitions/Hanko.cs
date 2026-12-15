@@ -57,7 +57,7 @@ public class Hanko : BlackFlowSpireEnemyModel
         if (side != CombatSide.Player || !Creature.IsAlive || round == _lastSmokeRound) return;
         _lastSmokeRound = round;
 
-        var seed = BlackFlowSpireEncounterFactory.TryGetFixedSetup(combatState.Encounter, out var setup)
+        var seed = EncounterFactory.TryGetFixedSetup(combatState.Encounter, out var setup)
             ? setup.Seed : combatState.RunState.Rng.Seed;
         var random = new StableRandom(FormattableString.Invariant($"{seed}"), combatState.RunState.CurrentActIndex,
             FormattableString.Invariant($"hanko-smoke/{Creature.CombatId}/{round}"));

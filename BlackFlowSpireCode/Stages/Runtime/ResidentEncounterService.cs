@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Models.Monsters;
 
 namespace BlackFlowSpire.Stages.Runtime;
 
-internal static class BlackFlowSpireResidentEncounterService
+internal static class ResidentEncounterService
 {
     public static void Populate(BlackFlowSpireMap map)
     {

@@ -92,13 +92,13 @@ internal static class BlackFlowSpireStageGenericLayoutPatch
 
     private static void HasScene(EncounterModel __instance, ref bool __result)
     {
-        if (BlackFlowSpireEncounterFactory.TryGet(__instance, out var setup) && setup.Stage!.UseGenericEnemyLayout)
+        if (EncounterFactory.TryGet(__instance, out var setup) && setup.Stage!.UseGenericEnemyLayout)
             __result = false;
     }
 
     private static void Slots(EncounterModel __instance, ref IReadOnlyList<string> __result)
     {
-        if (BlackFlowSpireEncounterFactory.TryGet(__instance, out var setup) && setup.Stage!.UseGenericEnemyLayout)
+        if (EncounterFactory.TryGet(__instance, out var setup) && setup.Stage!.UseGenericEnemyLayout)
             __result = Array.Empty<string>();
     }
 }

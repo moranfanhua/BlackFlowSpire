@@ -52,13 +52,13 @@ internal static class BlackFlowSpireBattleRewardsPatch
         combat.ExtraRewards.TryGetValue(player, out var extras);
         var rewards = __instance.Rewards;
         var extraCount = extras?.Count ?? 0;
-        if (!BlackFlowSpireEncounterFactory.TryGetFixedSetup(combat.Encounter, out var setup))
+        if (!EncounterFactory.TryGetFixedSetup(combat.Encounter, out var setup))
         {
             ReplaceEventCards(rewards, __state, rewards.Count - extraCount, player, combat.RoomType);
             return;
         }
         var map = BlackFlowSpireGenerationService.GetOrGenerate(run);
-        var loot = BlackFlowSpireBattleLoot.For(map, setup, run.CurrentActIndex == run.Acts.Count - 1);
+        var loot = BattleLoot.For(map, setup, run.CurrentActIndex == run.Acts.Count - 1);
         var cardRoomType = setup.Special == BlackFlowSpireSpecialEncounter.Hunt && loot.Experience > 0
             ? RoomType.Boss : combat.RoomType;
         var pack = loot.CardPack ? BlackFlowSpireBattleCardPackReward.Draw(player, cardRoomType) : null;
@@ -112,12 +112,12 @@ internal static class BlackFlowSpireBattleRewardsPatch
     }
 
     private static void AddSharedLoot(List<Reward> added, List<Reward> existing, RunState run, Player player,
-        BlackFlowSpireMap map, BlackFlowSpireSpecialEncounter special, BlackFlowSpireBattleLoot loot)
+        BlackFlowSpireMap map, BlackFlowSpireSpecialEncounter special, BattleLoot loot)
     {
         var step = BlackFlowSpireGenerationService.GetProgress(run).StepsTaken;
         var seed = $"battle-loot/v1/{map.PositionNodeId}/{step}/{special}";
         var collectibleRng = new StableRandom(map.Seed, map.ActIndex, seed + "/collectibles");
-        if (BlackFlowSpireBattleLoot.Roll(collectibleRng, loot.CollectibleChance))
+        if (BattleLoot.Roll(collectibleRng, loot.CollectibleChance))
         {
             var excluded = BlackFlowSpireCollectibleReward.Excluded(BlackFlowSpireGenerationService.GetEngine(run), existing);
             List<Reward> candidates = [];

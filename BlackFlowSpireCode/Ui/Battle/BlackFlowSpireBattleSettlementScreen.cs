@@ -152,13 +152,13 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
             child.QueueFree();
         }
         var variant = room.RoomType switch { RoomType.Boss => "boss", RoomType.Elite => "emergency", _ => "normal" };
-        var kind = BlackFlowSpireEncounterFactory.SpecialKind(room.Encounter) switch
+        var kind = EncounterFactory.SpecialKind(room.Encounter) switch
         {
             BlackFlowSpireSpecialEncounter.Hunt => "hunt",
             BlackFlowSpireSpecialEncounter.Resident => "resident",
             _ => variant
         };
-        var title = BlackFlowSpireEncounterFactory.TryGet(room.Encounter, out var setup)
+        var title = EncounterFactory.TryGet(room.Encounter, out var setup)
             ? BlackFlowSpireText.Get(setup.Stage!.TitleKey) : room.Encounter.Title.GetFormattedText();
         _resultPlayback = BuildResult(_result, BlackFlowSpireMapAssets.Background(run.CurrentActIndex), LocalContext.GetMe(run)?.Character,
             title, Text(kind), LocManager.Instance.Language == "zhs",

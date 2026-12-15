@@ -22,7 +22,7 @@ internal static class BlackFlowSpireStagePhaseMusicPatch
         // BygoneEffigy also calls it before applying its wake-up buff. The native
         // method throws outside elite rooms, interrupting both ordinary stages.
         if (MusicRunState(__instance).CurrentRoom is CombatRoom { RoomType: RoomType.Monster } room
-            && BlackFlowSpireEncounterFactory.TryGet(room.Encounter, out var setup)
+            && EncounterFactory.TryGet(room.Encounter, out var setup)
             && setup.Stage?.Variant == BlackFlowSpireBattleVariant.Normal)
         {
             Entry.Logger.Info("[BlackFlowSpire] Keep normal battle music during phase transition: " + setup.Stage.StageId);

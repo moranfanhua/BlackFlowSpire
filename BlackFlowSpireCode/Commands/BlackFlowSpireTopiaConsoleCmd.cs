@@ -38,7 +38,7 @@ public sealed class BlackFlowSpireTopiaConsoleCmd : BlackFlowSpireConsoleCmd
                     if (changed && BlackFlowSpireTopiaRules.ForcesResidentStronghold(map))
                     {
                         ResidentAssignments.Populate(map);
-                        BlackFlowSpireResidentEncounterService.Populate(map);
+                        ResidentEncounterService.Populate(map);
                         if (BlackFlowSpireRuntime.State?.Map is BlackFlowSpireActMap adapter) adapter.RefreshPointTypes();
                     }
                     return (Describe(map, progress), changed);

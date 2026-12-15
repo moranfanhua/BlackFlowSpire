@@ -265,10 +265,10 @@ internal static class BlackFlowSpireCombatHealthRuntime
     {
         if (!Battles.TryGetValue(room.CombatState, out var battle) || battle.Result.HasValue || battle.TargetDefeat)
             return;
-        var experience = BlackFlowSpireEncounterFactory.TryGetFixedSetup(room.Encounter, out var setup)
-            ? BlackFlowSpireBattleLoot.For(BlackFlowSpireGenerationService.GetOrGenerate(run), setup,
+        var experience = EncounterFactory.TryGetFixedSetup(room.Encounter, out var setup)
+            ? BattleLoot.For(BlackFlowSpireGenerationService.GetOrGenerate(run), setup,
                 run.CurrentActIndex == run.Acts.Count - 1).Experience
-            : BlackFlowSpireBattleLoot.BattleExperience(run.CurrentActIndex, room.RoomType switch
+            : BattleLoot.BattleExperience(run.CurrentActIndex, room.RoomType switch
             {
                 RoomType.Boss => BlackFlowSpireBattleVariant.Boss,
                 RoomType.Elite => BlackFlowSpireBattleVariant.Emergency,
@@ -288,7 +288,7 @@ internal static class BlackFlowSpireCombatHealthRuntime
 
     internal static void RecordSpecialVictory(RunState run, CombatRoom room)
     {
-        var kind = BlackFlowSpireEncounterFactory.SpecialKind(room.Encounter);
+        var kind = EncounterFactory.SpecialKind(room.Encounter);
         if (kind == BlackFlowSpireSpecialEncounter.None || !Battles.TryGetValue(room.CombatState, out var battle)
             || battle.SpecialVictoryRecorded || battle.TargetDefeat) return;
 

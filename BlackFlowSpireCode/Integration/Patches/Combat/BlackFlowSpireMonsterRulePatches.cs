@@ -34,7 +34,7 @@ internal static class BlackFlowSpireMonsterRules
 
     internal static void Bind(EncounterModel? encounter, MonsterModel monster)
     {
-        if (!BlackFlowSpireEncounterFactory.TryGet(encounter, out var setup)) return;
+        if (!EncounterFactory.TryGet(encounter, out var setup)) return;
         var formation = encounter!.MonstersWithSlots;
         var index = Enumerable.Range(0, formation.Count)
             .FirstOrDefault(i => ReferenceEquals(formation[i].Item1, monster), -1);

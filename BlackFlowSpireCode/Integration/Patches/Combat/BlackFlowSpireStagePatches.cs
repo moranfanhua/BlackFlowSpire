@@ -43,7 +43,7 @@ internal static class BlackFlowSpireStageRoomTypePatch
 
     private static void Postfix(EncounterModel __instance, ref RoomType __result)
     {
-        if (!BlackFlowSpireEncounterFactory.TryGet(__instance, out var setup)) return;
+        if (!EncounterFactory.TryGet(__instance, out var setup)) return;
         __result = setup.Stage!.Variant switch
         {
             BlackFlowSpireBattleVariant.Normal => RoomType.Monster,
@@ -62,13 +62,13 @@ internal static class BlackFlowSpireStageEnemyHealthPatch
         if (side == CombatSide.Enemy) BlackFlowSpireMonsterRules.Bind(__instance.Encounter, monster);
     }
 
-    private static void Postfix(Creature __result) => BlackFlowSpireEncounterFactory.ScaleCreatedEnemy(__result);
+    private static void Postfix(Creature __result) => EncounterFactory.ScaleCreatedEnemy(__result);
 }
 
 [HarmonyPatch(typeof(EncounterModel), nameof(EncounterModel.GenerateMonstersWithSlots))]
 internal static class BlackFlowSpireStageFixedFormationPatch
 {
-    private static void Postfix(EncounterModel __instance) => BlackFlowSpireEncounterFactory.ApplyFixedFormation(__instance);
+    private static void Postfix(EncounterModel __instance) => EncounterFactory.ApplyFixedFormation(__instance);
 }
 
 [HarmonyPatch]
@@ -91,8 +91,8 @@ internal static class BlackFlowSpireStageMonsterAssetsPatch
 
     private static void Postfix(EncounterModel __instance, ref IEnumerable<MonsterModel> __result)
     {
-        if (!BlackFlowSpireEncounterFactory.TryGet(__instance, out var setup) || !setup.Stage!.UsesCustomFormation) return;
-        __result = __result.Concat(setup.Enemies.SelectMany(BlackFlowSpireEncounterFactory.FormationAssetModels))
+        if (!EncounterFactory.TryGet(__instance, out var setup) || !setup.Stage!.UsesCustomFormation) return;
+        __result = __result.Concat(setup.Enemies.SelectMany(EncounterFactory.FormationAssetModels))
             .DistinctBy(monster => monster.Id).ToArray();
     }
 }
@@ -106,7 +106,7 @@ internal static class BlackFlowSpireStageAttackDamagePatch
     private static void Prefix(Creature? dealer, ValueProp props, ref decimal damage)
     {
         if (dealer?.Side != CombatSide.Enemy || dealer.Monster == null || !props.HasFlag(ValueProp.Move)
-            || !BlackFlowSpireEncounterFactory.TryGet(dealer.CombatState?.Encounter, out var setup)) return;
+            || !EncounterFactory.TryGet(dealer.CombatState?.Encounter, out var setup)) return;
         damage = setup.Stage!.Balance.ScaleAttack(damage, dealer.Monster.Id.ToString());
     }
 }
@@ -116,7 +116,7 @@ internal static class BlackFlowSpireStageHatchHealthPatch
 {
     // Hatch explicitly rolls and replaces HP, after the egg was created.
     private static void Postfix(ToughEgg __instance, ref Task __result) =>
-        __result = HarmonyAsyncTaskBridge.After(__result, () => BlackFlowSpireEncounterFactory.ScaleCreatedEnemy(__instance.Creature));
+        __result = HarmonyAsyncTaskBridge.After(__result, () => EncounterFactory.ScaleCreatedEnemy(__instance.Creature));
 }
 
 [HarmonyPatch(typeof(CombatRoom), nameof(CombatRoom.ToSerializable))]
@@ -127,7 +127,7 @@ internal static class BlackFlowSpireStageSavePatch
 
     private static void Postfix(CombatRoom __instance, SerializableRoom __result)
     {
-        if (BlackFlowSpireEncounterFactory.TryGetFixedSetup(__instance.Encounter, out var setup))
+        if (EncounterFactory.TryGetFixedSetup(__instance.Encounter, out var setup))
             __result.EncounterState[StateKey] = JsonSerializer.Serialize(setup);
         if (__instance.IsPreFinished && BlackFlowSpireCombatHealthRuntime.GetSettlement(__instance) is { } result)
             __result.EncounterState[SettlementKey] = JsonSerializer.Serialize(result);
@@ -165,7 +165,7 @@ internal static class BlackFlowSpireStageRestorePatch
     private static void Postfix(CombatRoom __result, SerializableRoom serializableRoom, IRunState? runState, BlackFlowSpireCombatSetup? __state)
     {
         if (__state != null)
-            BlackFlowSpireEncounterFactory.Prepare(__result.Encounter, __state.Stage != null ? runState : null, __state);
+            EncounterFactory.Prepare(__result.Encounter, __state.Stage != null ? runState : null, __state);
         if (__result.IsPreFinished && serializableRoom.EncounterState.TryGetValue(BlackFlowSpireStageSavePatch.SettlementKey, out var json))
             BlackFlowSpireCombatHealthRuntime.RestoreSettlement(__result, JsonSerializer.Deserialize<BlackFlowSpireCombatHealthRuntime.Settlement>(json));
     }

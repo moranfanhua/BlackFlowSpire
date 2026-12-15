@@ -21,7 +21,7 @@ namespace BlackFlowSpire.Stages.Runtime;
 
 // Keep the native concrete type: several encounters cast themselves in monster
 // scripts or provide special slots/scenes. Only the new mutable instance is tagged.
-internal static class BlackFlowSpireEncounterFactory
+internal static class EncounterFactory
 {
     private static readonly AccessTools.FieldRef<EncounterModel, Rng?> EncounterRng =
         AccessTools.FieldRefAccess<EncounterModel, Rng?>("_rng");

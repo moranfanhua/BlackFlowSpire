@@ -114,7 +114,7 @@ internal sealed class TargetedAttack : MoveState
                 _lockedId = _fixedTarget();
                 return;
             }
-            var seed = BlackFlowSpireEncounterFactory.TryGetFixedSetup(combat.Encounter, out var setup)
+            var seed = EncounterFactory.TryGetFixedSetup(combat.Encounter, out var setup)
                 ? setup.Seed : combat.RunState.Rng.Seed;
             // Combat IDs are assigned by the replicated combat state, independent of local visual order.
             var stream = FormattableString.Invariant($"enemy-target/{attackerId}/{_moveId}/{_lockNumber++}");

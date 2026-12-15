@@ -18,7 +18,7 @@ internal static class BlackFlowSpireBattleDevicePatches
     [HarmonyPostfix, HarmonyPatch(typeof(Hook), nameof(Hook.BeforeCombatStart))]
     private static void Start(ICombatState? combatState, ref Task __result)
     {
-        if (combatState == null || !BlackFlowSpireEncounterFactory.TryGet(combatState.Encounter, out var setup)
+        if (combatState == null || !EncounterFactory.TryGet(combatState.Encounter, out var setup)
             || setup.Stage!.Devices is not { Count: > 0 } slots) return;
         __result = HarmonyAsyncTaskBridge.After(__result, () =>
         {

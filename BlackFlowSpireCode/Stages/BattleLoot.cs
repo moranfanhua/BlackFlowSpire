@@ -3,7 +3,7 @@ using BlackFlowSpire.Map.Models;
 
 namespace BlackFlowSpire.Stages;
 
-internal readonly record struct BlackFlowSpireBattleLoot(int Originium, int Experience, bool CardPack,
+internal readonly record struct BattleLoot(int Originium, int Experience, bool CardPack,
     int CollectibleChance = 0, int CollectibleChoices = 1, int PartChance = 0, int PartGroups = 1,
     int SinglePartChance = 0)
 {
@@ -12,7 +12,7 @@ internal readonly record struct BlackFlowSpireBattleLoot(int Originium, int Expe
     private static readonly int[] NormalExperience = [10, 12, 13, 15, 20];
     private static readonly int[] EmergencyExperience = [12, 18, 25, 30, 36];
 
-    internal static BlackFlowSpireBattleLoot For(BlackFlowSpireMap map, BlackFlowSpireCombatSetup setup, bool finalFloor)
+    internal static BattleLoot For(BlackFlowSpireMap map, BlackFlowSpireCombatSetup setup, bool finalFloor)
     {
         var floor = map.ActIndex;
         if (setup.Special == BlackFlowSpireSpecialEncounter.Resident)

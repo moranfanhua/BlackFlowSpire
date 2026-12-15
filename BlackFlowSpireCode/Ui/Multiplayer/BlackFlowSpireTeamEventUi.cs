@@ -100,7 +100,7 @@ internal partial class BlackFlowSpireTeamEventUi(RunState state, NMapScreen scre
         ForestEventPage.HuntNotice when progress.HuntPhase == BlackFlowSpireHuntPhase.NoticePending => new BlackFlowSpireHuntNotice(state, screen),
         ForestEventPage.HuntDetails when progress.HuntPhase == BlackFlowSpireHuntPhase.AwaitingBattle => new BlackFlowSpireHuntLayer(state, screen),
         ForestEventPage.HuntIntel when progress.HuntPhase == BlackFlowSpireHuntPhase.AwaitingBattle =>
-            new BlackFlowSpireEnemyIntelModal(BlackFlowSpireResidentEncounterService.CreateHunt(map), hunt: true),
+            new BlackFlowSpireEnemyIntelModal(ResidentEncounterService.CreateHunt(map), hunt: true),
         ForestEventPage.ExpeditionResult when ExpeditionRules.IsPending(map, progress)
             && progress.ExpeditionScene != BlackFlowSpireExpeditionScene.Intro =>
             new BlackFlowSpireExpeditionScreen(state, screen, map, progress, null, () => { }),

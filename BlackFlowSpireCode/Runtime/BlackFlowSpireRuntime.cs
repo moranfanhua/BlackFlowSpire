@@ -266,7 +266,7 @@ public static partial class BlackFlowSpireRuntime
                         BlackFlowSpireGenerationService.PrepareIncident(state, map, progress);
                         BlackFlowSpireGenerationService.PreparePortal(state, map, progress);
                     }
-                    BlackFlowSpireEncounterService.PopulateRefreshed(state, map, progress);
+                    EncounterService.PopulateRefreshed(state, map, progress);
                 }
                 BlackFlowSpirePartService.PrepareMovementRewards(state, map, progress, result);
                 ((BlackFlowSpireActMap)state.Map).RefreshPointTypes();
@@ -409,7 +409,7 @@ public static partial class BlackFlowSpireRuntime
             var result = BlackFlowSpirePassageRules.Resolve(map, progress, usePassage, BlackFlowSpireGenerationService.GetEngine(state));
             if (usePassage)
             {
-                BlackFlowSpireEncounterService.PopulateRefreshed(state, map, progress);
+                EncounterService.PopulateRefreshed(state, map, progress);
                 ((BlackFlowSpireActMap)state.Map).RefreshPointTypes();
             }
             BlackFlowSpireCollectibleService.QueueSurvey(state, map);

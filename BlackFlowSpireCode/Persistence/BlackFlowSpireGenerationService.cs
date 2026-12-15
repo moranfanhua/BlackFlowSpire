@@ -123,7 +123,7 @@ public static partial class BlackFlowSpireGenerationService
         options = options with { IsMultiplayer = runState.Players.Count > 1 };
         options = BlackFlowSpireCollectibleRules.ModifyGenerationOptions(engine.Collectibles, options);
         var map = BlackFlowSpireMapGenerator.Generate(seed, runState.CurrentActIndex, options);
-        BlackFlowSpireEncounterService.Populate(runState, map);
+        EncounterService.Populate(runState, map);
         BlackFlowSpireNaturalRules.NodesRevealed(engine, map.Nodes.Count(node => node.Revealed && node.Kind != BlackFlowSpireNodeKind.Empty));
         BlackFlowSpireCollectibleRules.RevealMap(map, engine);
         return map;

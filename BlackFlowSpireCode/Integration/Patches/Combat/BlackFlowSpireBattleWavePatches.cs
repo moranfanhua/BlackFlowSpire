@@ -74,7 +74,7 @@ internal static class BlackFlowSpireBattleWaves
     private static Progress? For(ICombatState combat)
     {
         if (Battles.TryGetValue(combat, out var progress)) return progress;
-        return BlackFlowSpireEncounterFactory.TryGet(combat.Encounter, out var setup) && setup.Stage!.Waves.Count > 0
+        return EncounterFactory.TryGet(combat.Encounter, out var setup) && setup.Stage!.Waves.Count > 0
             ? Battles.GetValue(combat, _ => new Progress(setup.Stage.Waves)) : null;
     }
 
@@ -151,7 +151,7 @@ internal static class BlackFlowSpireBattleWaves
                     if (!CanSpawn()) break;
                 }
                 var enemy = progress.Spawns.Peek();
-                var monster = BlackFlowSpireEncounterFactory.CreateFormationMonster(enemy);
+                var monster = EncounterFactory.CreateFormationMonster(enemy);
                 // Own the entry before any native spawn hook can reenter the victory check.
                 var creature = combat.CreateCreature(monster, CombatSide.Enemy, enemy.Slot);
                 progress.Spawns.Dequeue();
@@ -238,9 +238,9 @@ internal static class BlackFlowSpireBattleWaveAssetsPatch
 {
     private static void Postfix(EncounterModel __instance, ref IEnumerable<string> __result)
     {
-        if (!BlackFlowSpireEncounterFactory.TryGet(__instance, out var setup) || setup.Stage!.Waves.Count == 0) return;
+        if (!EncounterFactory.TryGet(__instance, out var setup) || setup.Stage!.Waves.Count == 0) return;
         __result = __result.Concat(setup.Stage.Waves.SelectMany(wave => wave.Enemies)
-            .SelectMany(BlackFlowSpireEncounterFactory.FormationAssetModels).DistinctBy(monster => monster.Id)
+            .SelectMany(EncounterFactory.FormationAssetModels).DistinctBy(monster => monster.Id)
             .SelectMany(monster => monster.AssetPaths)).Distinct(StringComparer.Ordinal);
     }
 }

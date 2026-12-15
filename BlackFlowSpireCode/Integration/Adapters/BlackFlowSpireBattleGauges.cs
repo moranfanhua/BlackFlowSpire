@@ -48,7 +48,7 @@ internal static class BlackFlowSpireBattleGauges
     [HarmonyPrefix, HarmonyPatch(typeof(Hook), nameof(Hook.BeforeCombatStart))]
     private static void Start(ICombatState? combatState)
     {
-        if (combatState == null || !BlackFlowSpireEncounterFactory.TryGet(combatState.Encounter, out var setup)) return;
+        if (combatState == null || !EncounterFactory.TryGet(combatState.Encounter, out var setup)) return;
         foreach (var id in setup.Stage!.Gauges) Enable(combatState, id);
     }
 

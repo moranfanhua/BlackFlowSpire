@@ -45,7 +45,7 @@ internal static class BlackFlowSpireFixedEncounterPatch
             var progress = BlackFlowSpireGenerationService.GetProgress(state);
             if (progress.HuntPhase == BlackFlowSpireHuntPhase.InBattle)
             {
-                __result = new CombatRoom(BlackFlowSpireEncounterFactory.Create(state, BlackFlowSpireResidentEncounterService.CreateHunt(map)), state);
+                __result = new CombatRoom(EncounterFactory.Create(state, ResidentEncounterService.CreateHunt(map)), state);
                 return false;
             }
             var node = map.GetNode(map.PositionNodeId);
@@ -54,12 +54,12 @@ internal static class BlackFlowSpireFixedEncounterPatch
             {
                 var specialSetup = BlackFlowSpireResidentRules.CombatSetupFor(map, node)
                     ?? throw new InvalidDataException($"The dedicated resident encounter is not configured for node {node.Id}.");
-                __result = new CombatRoom(BlackFlowSpireEncounterService.CreateEncounter(state, specialSetup), state);
+                __result = new CombatRoom(EncounterService.CreateEncounter(state, specialSetup), state);
                 return false;
             }
             if (node.Completed || node.Kind is not (BlackFlowSpireNodeKind.Combat or BlackFlowSpireNodeKind.Boss)) return true;
             var setup = node.CombatSetup ?? throw new InvalidDataException($"Missing fixed encounter for combat node {node.Id}.");
-            __result = new CombatRoom(BlackFlowSpireEncounterService.CreateEncounter(state, setup), state);
+            __result = new CombatRoom(EncounterService.CreateEncounter(state, setup), state);
             return false;
         }
         catch (InvalidDataException ex)
@@ -196,9 +196,9 @@ internal static class BlackFlowSpireRestorePositionPatch
             else if (progress.HuntPhase == BlackFlowSpireHuntPhase.Won)
             {
                 if (preFinishedRoom is not CombatRoom { IsPreFinished: true } hunt
-                    || BlackFlowSpireEncounterFactory.SpecialKind(hunt.Encounter) != BlackFlowSpireSpecialEncounter.Hunt)
+                    || EncounterFactory.SpecialKind(hunt.Encounter) != BlackFlowSpireSpecialEncounter.Hunt)
                 {
-                    hunt = new CombatRoom(BlackFlowSpireEncounterFactory.Create(null, BlackFlowSpireResidentEncounterService.CreateHunt(map)), state);
+                    hunt = new CombatRoom(EncounterFactory.Create(null, ResidentEncounterService.CreateHunt(map)), state);
                     hunt.MarkPreFinished();
                     preFinishedRoom = hunt;
                 }
@@ -231,7 +231,7 @@ internal static class BlackFlowSpireHuntProceedPatch
     private static bool Prefix(RunManager __instance, ref Task __result)
     {
         if (!BlackFlowSpireRuntime.CanContinueRun || BlackFlowSpireRuntime.State?.CurrentRoom is not CombatRoom { IsPreFinished: true } room
-            || BlackFlowSpireEncounterFactory.SpecialKind(room.Encounter) != BlackFlowSpireSpecialEncounter.Hunt) return true;
+            || EncounterFactory.SpecialKind(room.Encounter) != BlackFlowSpireSpecialEncounter.Hunt) return true;
         __instance.ActChangeSynchronizer.SetLocalPlayerReady();
         __result = Task.CompletedTask;
         return false;

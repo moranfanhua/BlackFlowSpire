@@ -30,7 +30,7 @@ public static partial class BlackFlowSpireGenerationService
     internal static void EnterPortal(RunState state, BlackFlowSpireMap mainMap, BlackFlowSpireExplorationProgress mainProgress,
         BlackFlowSpirePortalSession session)
     {
-        BlackFlowSpireEncounterService.Populate(state, session.Map);
+        EncounterService.Populate(state, session.Map);
         var engine = GetEngine(state);
         BlackFlowSpireNaturalRules.NodesRevealed(engine,
             session.Map.Nodes.Count(node => node.Revealed && node.Kind != BlackFlowSpireNodeKind.Empty));
