@@ -17,6 +17,7 @@ public sealed class HoundPathogenTests
         Assert.EndsWith("HOLLOW_PLANT", enemies[1].MonsterId);
         Assert.EndsWith("URSUS_CIVILIAN", enemies[1].DisguiseMonsterId);
         var wave = Assert.Single(version.BuildWaves(0));
+        Assert.Equal(variant == BlackFlowSpireBattleVariant.Normal, wave.AdvanceAfterFirstDeath);
         Assert.EndsWith("SARKAZ_MERCENARY_CASTER", Assert.Single(wave.Enemies).MonsterId);
         var signals = new HashSet<string>();
         Assert.False(wave.IsReady(round - 1, true, signals));
