@@ -295,11 +295,17 @@ internal static class BlackFlowSpireAttackTargetsPatch
             __result = group;
             return;
         }
-        if (!__instance.IsMultiTargeted || __instance.Attacker?.CombatState is not { } combat ||
-            !combat.Enemies.Any(HollowPlant.IsCivilian)) return;
-        __result = __instance.Attacker.Side == CombatSide.Enemy
-            ? __result.Concat(combat.Enemies.Where(HollowPlant.IsCivilian)).ToArray()
-            : __result.Where(c => !HollowPlant.IsCivilian(c)).ToArray();
+        // Native all-target and random attacks only check IsAlive. Respect our monsters'
+        // hit eligibility here as well, including direct targets locked before they hid.
+        if (__instance.Attacker?.Side == CombatSide.Player)
+        {
+            static bool Excluded(Creature target) => target.Monster is BlackFlowSpireEnemyModel && !target.IsHittable;
+            if (__result.Any(Excluded)) __result = __result.Where(target => !Excluded(target)).ToArray();
+            return;
+        }
+        if (__instance.IsMultiTargeted && __instance.Attacker?.CombatState is { } combat &&
+            combat.Enemies.Any(HollowPlant.IsCivilian))
+            __result = __result.Concat(combat.Enemies.Where(HollowPlant.IsCivilian)).ToArray();
     }
 }
 
