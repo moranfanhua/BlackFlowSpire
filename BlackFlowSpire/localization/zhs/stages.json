@@ -1,4 +1,6 @@
 {
+  "BLACK_FLOW_SPIRE.MAP.STAGE.STEAM.title": "洋红蒸汽",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.STEAM.rules": "敌方攻击伤害提高 [red]{Bonus}%[/red]，剩余 [gold]{Turns}[/gold] 个敌方回合。再次生成时刷新持续时间，不叠加。",
   "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.title": "血债账款",
   "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.active": "清算时刻",
   "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.progress": "敌方共享血债 [gold]{Amount}/{Capacity}[/gold]。累满后清空，进入持续 [red]{Duration}[/red] 个敌方回合的清算时刻。",

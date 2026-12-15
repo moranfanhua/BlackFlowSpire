@@ -1,4 +1,6 @@
 {
+  "BLACK_FLOW_SPIRE.MAP.STAGE.STEAM.title": "Magenta Steam",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.STEAM.rules": "Enemy attacks deal [red]{Bonus}%[/red] more damage for [gold]{Turns}[/gold] enemy turns. New steam refreshes the duration.",
   "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.title": "Blood Debt",
   "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.active": "Reckoning",
   "BLACK_FLOW_SPIRE.MAP.STAGE.DEBT.progress": "Enemies share [gold]{Amount}/{Capacity}[/gold] Blood Debt. When full, the meter resets and Reckoning begins for [red]{Duration}[/red] enemy turns.",
