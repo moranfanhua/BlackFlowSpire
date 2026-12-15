@@ -149,7 +149,7 @@
 | `task2` 独活 | `images/01_story/pic_rogue_6_21/pic_rogue_6_21.png` | [pic_rogue_6_21.png](../BlackFlowSpire/Images/Events/Incident/pic_rogue_6_21.png) |
 | `surprise` | `images/01_story/pic_rogue_6_34/pic_rogue_6_34.png` | [pic_rogue_6_34.png](../BlackFlowSpire/Images/Events/Incident/pic_rogue_6_34.png) |
 
-新增事件沿用上表的 `choice_view`、`choice_scene_anim` 和 `choice_item`。场景刷新、唯一离开选项及可用状态对应 `RoguelikeChoiceView._RefreshView`、`_IsOnlyLeaveOption` 和 `RoguelikeChoiceItemView.SetChoiceActive`，选项确认对应 `RoguelikeChoiceState._SelectChoice`。「愈创之心」的五项列表沿用 `choice_view/choice_scroll` 的纵向滚动、20 单位间距及 30 单位上下留白。实现见[共用事件脚本](../BlackFlowSpire/Scripts/Events/BlackFlowSpireEventChoice.gd)、[地图事件界面](../BlackFlowSpireCode/Ui/Events/BlackFlowSpireIncidentUi.cs)、[事件运行时](../BlackFlowSpireCode/Integration/BlackFlowSpireIncidentRuntime.cs)和[事件存档](../BlackFlowSpireCode/Persistence/BlackFlowSpireIncidentSave.cs)。
+新增事件沿用上表的 `choice_view`、`choice_scene_anim` 和 `choice_item`。场景刷新、唯一离开选项及可用状态对应 `RoguelikeChoiceView._RefreshView`、`_IsOnlyLeaveOption` 和 `RoguelikeChoiceItemView.SetChoiceActive`，选项确认对应 `RoguelikeChoiceState._SelectChoice`。「愈创之心」的五项列表沿用 `choice_view/choice_scroll` 的纵向滚动、20 单位间距及 30 单位上下留白。实现见[共用事件脚本](../BlackFlowSpire/Scripts/Events/BlackFlowSpireEventChoice.gd)、[地图事件界面](../BlackFlowSpireCode/Ui/Events/BlackFlowSpireIncidentUi.cs)、[事件运行时](../BlackFlowSpireCode/Runtime/BlackFlowSpireIncidentRuntime.cs)和[事件存档](../BlackFlowSpireCode/Persistence/BlackFlowSpireIncidentSave.cs)。
 
 「被歌颂的影子」沿用原场景编号和八轮分支。可查资料列出随机结果及分支走向，Mod 使用确定性等权抽选。第六轮的携带上限奖励在尖塔中换算为战斗手牌上限 +1。 [原版调查记录](https://wiki.biligame.com/arknights/沉沦者的黑流树海/调查记录#被歌颂的影子)
 
@@ -168,7 +168,7 @@
 
 原版 `RoguelikeExpeditionState._OnConfirmExpedition` 提交派遣，`RL06ExpeditionReturnDialog.RenderSingle` 绑定归队文本并播放入场动画。Mod 在 [派遣存档](../BlackFlowSpireCode/Persistence/BlackFlowSpireExpeditionSave.cs) 暂存卡牌，在换层时归还并发放加工品。归队场景的主要图层和 23 条入场曲线来自 `panel_exped_return_dialog` 的 `entry_expedition`。奖励池采用原版物品表中七件标为 `NORMAL` 的加工品。
 
-联机沿用 `expedition_view` 的选牌页和 `panel_exped_return_dialog` 的归队页，每台客户端绑定本人的牌组和归队结果。[事件交互](../BlackFlowSpireCode/Integration/BlackFlowSpireExpeditionRuntime.cs)按玩家确认派遣或留下，[队伍派遣记录](../BlackFlowSpireCode/Persistence/BlackFlowSpireExpeditionParty.cs)保存各自的卡牌，并在换层时统一结算奖励。
+联机沿用 `expedition_view` 的选牌页和 `panel_exped_return_dialog` 的归队页，每台客户端绑定本人的牌组和归队结果。[事件交互](../BlackFlowSpireCode/Runtime/BlackFlowSpireExpeditionRuntime.cs)按玩家确认派遣或留下，[队伍派遣记录](../BlackFlowSpireCode/Persistence/BlackFlowSpireExpeditionParty.cs)保存各自的卡牌，并在换层时统一结算奖励。
 
 失与得的事件正文和选项对应原表 `scene_ro6_sacrifice*`、`choice_ro6_sacrifice*`。`RoguelikeChoiceState._SelectChoice` 和 `RoguelikeDungeonPage._JumpToSacrificeInChoiceScene` 对应事件页进入交换页；`RoguelikeSacrificeView.OnValueChanged`、`_UpdateSacrificeTypePanels` 和 `RoguelikeSacrificeConfirmView._RenderCost` 对应列表、选中详情及确认按钮的显隐；`RoguelikeSacrificeViewModel.SelectItem` 对应再次点击同一物品时取消选择。`RL06SacrificeModelParamBuilder.Build`、`RL06SacrificeSelectedView.RenderCustomInfo` 和 `RL06SacrificeConfirmBehaviour.OnConfirmClick` 对应可用零件、估价及卸下在用加工品前的确认。原版选物后由 `RoguelikeSacrificeState._OnConfirmSacrifice` 提交服务端。Mod 使用[本地交换规则](../BlackFlowSpireCode/Map/Exploration/BlackFlowSpireSacrificeRules.cs)决定产物和深层分支条件；「焚毁文明」可获得，原作 Boss 专属效果未移植。
 
@@ -185,7 +185,7 @@
 
 卡牌招募券留存取自 `rogue_6.ab` 的 `panel_stash_ticket_button`、`stash_ticket_dialog`、`panel_stashed_ticket_window`、`stashed_ticket_item`、`stashed_ticket_title_item`、`stashed_ticket_use_view`、`stashed_ticket_use_item` 和 `panel_menu`。`RoguelikeSelectCharStashTicketButton.Render` 通过 `CheckCanStashTicket` 切换可用和满额图层，`EventOnClickStash` 打开确认，`RoguelikeStashTicketDialog.EventOnConfirmClicked` 再检查容量。库存按 `RL06MenuStashedTicketObject._Render` 和 `RL06MenuStashedTicketWindow.Render` 绑定数量及券项。用券的选中、确认和取消对应 `RoguelikeStashedTicketUseState._OnItemClicked`、`_OnConfirmUseStashedTicket`、`_OnLeaveBtnClick` 和 `_OnCancelLeaveClick`。
 
-Godot 界面沿用原图、确认区、库存列表和两列用券布局，采用 `popup_stash_ticket` 的主要淡入和位移关键帧，以及 `rl6_stashed_ticket_use_view_entry_anim` 的入场时序。弹窗背景采用原贴图图层。券面复用黑流尖塔战利品页的券图，最终候选牌由尖塔卡牌组件显示。[场景](../BlackFlowSpire/Scenes/Ui/StashedTickets/) · [战斗留存入口](../BlackFlowSpireCode/Ui/Rewards/BlackFlowSpireCardPackRarityScreen.cs) · [用券界面](../BlackFlowSpireCode/Ui/Rewards/BlackFlowSpireStashedTicketUi.cs) · [用券结算](../BlackFlowSpireCode/Integration/BlackFlowSpireStashedTicketService.cs)
+Godot 界面沿用原图、确认区、库存列表和两列用券布局，采用 `popup_stash_ticket` 的主要淡入和位移关键帧，以及 `rl6_stashed_ticket_use_view_entry_anim` 的入场时序。弹窗背景采用原贴图图层。券面复用黑流尖塔战利品页的券图，最终候选牌由尖塔卡牌组件显示。[场景](../BlackFlowSpire/Scenes/Ui/StashedTickets/) · [战斗留存入口](../BlackFlowSpireCode/Ui/Rewards/BlackFlowSpireCardPackRarityScreen.cs) · [用券界面](../BlackFlowSpireCode/Ui/Rewards/BlackFlowSpireStashedTicketUi.cs) · [用券结算](../BlackFlowSpireCode/Runtime/BlackFlowSpireStashedTicketService.cs)
 
 ## 血债账款
 
