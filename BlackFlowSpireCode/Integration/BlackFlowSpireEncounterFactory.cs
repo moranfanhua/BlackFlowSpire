@@ -38,11 +38,11 @@ internal static class BlackFlowSpireEncounterFactory
         version.ValidateFormation(desired);
         frozen.Waves = version.BuildWaves(seed)?.ToList()
             ?? throw new InvalidDataException("Stage code returned null reinforcement waves.");
-        frozen.Devices = version.BuildDevices(seed).ToList();
-        frozen.Gauges = [.. version.Gauges];
-        frozen.Validate();
-        foreach (var id in frozen.Gauges) BlackFlowSpireBattleGauges.Resolve(id);
-        foreach (var slot in frozen.Devices) BattleDevices.BlackFlowSpireBattleDeviceRegistry.Resolve(slot.Id);
+        frozen.Devices = version.BuildDevices(seed)?.ToList()
+            ?? throw new InvalidDataException("Stage code returned null battle devices.");
+        frozen.Gauges = version.Gauges?.ToList()
+            ?? throw new InvalidDataException("Stage code returned null battle gauges.");
+        ValidateSnapshot(frozen);
         frozen.Waves = frozen.Waves.Select(wave => wave.Copy()).ToList();
         ValidateWaves(encounter, frozen);
         frozen.UsesCustomFormation = !original.SequenceEqual(desired);
@@ -66,9 +66,9 @@ internal static class BlackFlowSpireEncounterFactory
     {
         if (!encounter.IsMutable || encounter.Id.ToString() != setup.EncounterId)
             throw new InvalidDataException("Saved encounter does not match the native instance.");
-        setup.Stage?.Validate();
         if (setup.Stage is { } snapshot)
         {
+            ValidateSnapshot(snapshot);
             BlackFlowSpireStageRoomTypePatch.EnsurePatched(encounter.GetType());
             BlackFlowSpireStageMonsterAssetsPatch.EnsurePatched(encounter.GetType());
             if (snapshot.SourceEncounterId != setup.EncounterId)
@@ -90,6 +90,13 @@ internal static class BlackFlowSpireEncounterFactory
             if (setup.Stage is { } stage)
                 BlackFlowSpireStageCatalog.Get(stage.StageId).GetVersion(stage.Variant).ValidateFormation(actual);
         }
+    }
+
+    private static void ValidateSnapshot(BlackFlowSpireStageSnapshot stage)
+    {
+        stage.Validate();
+        foreach (var id in stage.Gauges) BlackFlowSpireBattleGauges.Resolve(id);
+        foreach (var slot in stage.Devices) BattleDevices.BlackFlowSpireBattleDeviceRegistry.Resolve(slot.Id);
     }
 
     private static void ValidateWaves(EncounterModel encounter, BlackFlowSpireStageSnapshot stage)
