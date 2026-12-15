@@ -165,7 +165,8 @@
 
 - 在 `BlackFlowSpireCode/Enemies/Definitions/` 为每种敌人建立一个具体类，继承 [`BlackFlowSpireEnemyModel`](../BlackFlowSpireCode/Abstract/BlackFlowSpireEnemyModel.cs)，提供公开无参构造并标注 `[RegisterMonster]`。RitsuLib 在启动时自动注册到尖塔 `ModelDb`。
 - `SourceEnemyId` 记录黑流树海敌人表的原始 ID。关卡编成使用 `ModelDb.GetId<TMonster>()` 取得尖塔模型 ID。
-- 子类实现 `MinInitialHp`、`MaxInitialHp` 和 `GenerateMoveStateMachine()`，需要自定义形象时通过 `AssetProfile` 指定场景。尖塔会在预加载时构建行动状态机来读取意图，构建时应允许战斗尚未开始。关卡负责出场时机和本关数值覆盖。
+- 子类实现 `MinInitialHp`、`MaxInitialHp` 和 `GenerateMoveStateMachine()`。尖塔会在预加载时构建行动状态机来读取意图，构建时应允许战斗尚未开始。关卡负责出场时机和本关数值覆盖。
+- 敌人外观默认使用 `SourceEnemyId` 作为 `PrefabKey`。需要切换外观时，可像 [HollowPlant](../BlackFlowSpireCode/Enemies/Definitions/HollowPlant.cs) 一样重写 `PrefabKey`。[基类](../BlackFlowSpireCode/Abstract/BlackFlowSpireEnemyModel.cs) 通过 `EnemyBody.AtlasPath(PrefabKey)` 定位图集，调用 `EnemyVisuals.Create(PrefabKey)` 创建战斗节点，由 `EnemyBody` 播放网格动画。资源格式见[敌人战斗外观](ASSETS.md#敌人战斗外观)。
 - 单目标招式通过 `SingleTargetAttack(moveId, damage, rule, hits)` 创建 `MoveState`。规则可以锁定随机或当前生命最低的玩家，也可以允许召唤物成为目标。显示意图时绑定的目标会用于所有攻击段数，目标失效时这次攻击落空。联机随机以战斗种子和双方共用的 `CombatId` 为依据。
 - `AdjacentSplashAttack(moveId, damage, splashDamage)` 会在生成意图时锁定一名随机玩家，以及队伍席位中紧邻左右两席的可受击玩家。队伍席位顺序由联机共同的玩家列表决定。主目标失效时整发落空，邻位空缺或失效时跳过该侧。
 - 所有空植体共用 `HollowPlant`。开场和增援调用 `HollowPlant.DisguisedAs<MortarGunner>(slot)`，将目标写入 `DisguiseMonsterId`。不同原始 ID 只作为关卡别名，按本关 `summon.enemy_key` 指定目标，缺少目标时报错。若本关随机选择伪装对象，在 `BuildFormation` 或 `BuildWaves` 中用关卡种子确定目标并写入快照。
