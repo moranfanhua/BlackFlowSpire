@@ -149,7 +149,8 @@ internal sealed class BlackFlowSpireTargetedAttack : MoveState
             if (_pursuit != null && LockedTarget != null && _pursuit() > 0)
                 yield return new ExtraPreview(this, _lockedId, _pursuit);
             foreach (var id in _lockedGroup.Skip(1))
-                yield return new ExtraPreview(this, id, DamageCalc!);
+                if (Resolve(_monster.Creature, id) != null)
+                    yield return new ExtraPreview(this, id, DamageCalc!);
             if (_splashDamage == null || LockedTarget == null) yield break;
             foreach (var neighbor in ResolveNeighbors(_monster.Creature))
                 yield return new ExtraPreview(this, neighbor.CombatId, _splashDamage);
