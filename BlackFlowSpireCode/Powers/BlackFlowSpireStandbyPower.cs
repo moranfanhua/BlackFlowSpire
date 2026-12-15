@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Scaffolding.Content;
 
-namespace BlackFlowSpire.Combat;
+namespace BlackFlowSpire.Powers;
 
 /// <summary>Standby belongs to the combatant, including when its move set is borrowed.</summary>
 public abstract class BlackFlowSpireStandbyPower : ModPowerTemplate

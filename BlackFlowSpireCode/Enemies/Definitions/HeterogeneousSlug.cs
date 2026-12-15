@@ -1,5 +1,5 @@
 using BlackFlowSpire.Abstract.Combat;
-using BlackFlowSpire.Combat;
+using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Creatures;

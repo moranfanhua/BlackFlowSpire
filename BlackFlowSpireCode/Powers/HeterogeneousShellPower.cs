@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 
-namespace BlackFlowSpire.Combat;
+namespace BlackFlowSpire.Powers;
 
 [RegisterPower]
 public sealed class HeterogeneousShellPower : BlackFlowSpireShellPower

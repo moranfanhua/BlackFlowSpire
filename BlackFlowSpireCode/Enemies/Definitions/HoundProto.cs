@@ -1,5 +1,6 @@
 using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Combat;
+using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;

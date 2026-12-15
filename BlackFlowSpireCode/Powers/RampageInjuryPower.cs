@@ -1,3 +1,4 @@
+using BlackFlowSpire.Combat;
 using BlackFlowSpire.Ui;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -9,7 +10,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 
-namespace BlackFlowSpire.Combat;
+namespace BlackFlowSpire.Powers;
 
 [RegisterPower]
 public sealed class RampageInjuryPower : BlackFlowSpireElementalInjuryPower

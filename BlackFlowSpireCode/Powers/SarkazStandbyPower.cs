@@ -1,11 +1,11 @@
-using BlackFlowSpire.Enemies;
 using BlackFlowSpire.Enemies.Definitions;
+using BlackFlowSpire.Enemies;
 using BlackFlowSpire.Ui;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Localization;
 using STS2RitsuLib.Interop.AutoRegistration;
 
-namespace BlackFlowSpire.Combat;
+namespace BlackFlowSpire.Powers;
 
 [RegisterPower]
 public sealed class SarkazStandbyPower : BlackFlowSpireStandbyPower

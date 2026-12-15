@@ -1,6 +1,6 @@
-using BlackFlowSpire.Combat;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Powers;
 using BlackFlowSpire.Shop;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;

@@ -1,3 +1,4 @@
+using BlackFlowSpire.Combat;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -7,7 +8,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rooms;
 using STS2RitsuLib.Scaffolding.Content;
 
-namespace BlackFlowSpire.Combat;
+namespace BlackFlowSpire.Powers;
 
 /// <summary>Each element accumulates independently until one breaks the shared elemental gauge.</summary>
 public abstract class BlackFlowSpireElementalInjuryPower : ModPowerTemplate
