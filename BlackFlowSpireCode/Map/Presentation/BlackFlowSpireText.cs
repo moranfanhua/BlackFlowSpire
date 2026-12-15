@@ -27,7 +27,13 @@ public static class BlackFlowSpireText
 
     public static string Get(string key, params (string Name, object Value)[] variables)
     {
-        return _resolve(FullKey(key), variables.ToDictionary(pair => pair.Name, pair => pair.Value));
+        var fullKey = FullKey(key);
+        var text = _resolve(fullKey, variables.ToDictionary(pair => pair.Name, pair => pair.Value));
+        // The unpacked topic table uses literal newline escapes and Unity color spans.
+        // Keep angle brackets around named devices when rendering into Godot Labels.
+        return fullKey.StartsWith(Prefix + "MAP.STAGE.", StringComparison.Ordinal)
+            ? text.Replace(@"\n", "\n").Replace("<@rolv.rem>", "").Replace("</>", "")
+            : text;
     }
 
     public static void Configure(Func<string, IReadOnlyDictionary<string, object>, string> resolve)
