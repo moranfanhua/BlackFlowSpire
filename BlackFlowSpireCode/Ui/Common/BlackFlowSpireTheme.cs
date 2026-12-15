@@ -1,6 +1,6 @@
 using Godot;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Common;
 
 internal static class BlackFlowSpireTheme
 {

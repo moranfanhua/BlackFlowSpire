@@ -3,7 +3,7 @@ using System.Text.Json;
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Persistence;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Combat;

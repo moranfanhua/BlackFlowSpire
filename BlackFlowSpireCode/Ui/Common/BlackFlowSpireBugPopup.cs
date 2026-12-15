@@ -2,7 +2,7 @@ using BlackFlowSpire.Map.Presentation;
 using Godot;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Common;
 
 internal static class BlackFlowSpireBugPopup
 {

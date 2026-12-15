@@ -5,6 +5,11 @@ using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Events;
+using BlackFlowSpire.Ui.Map;
+using BlackFlowSpire.Ui.Multiplayer;
+using BlackFlowSpire.Ui.Parts;
 using Godot;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
@@ -18,7 +23,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Expedition;
 
 internal partial class BlackFlowSpireExpeditionUi(RunState state, NMapScreen screen, BlackFlowSpireMap map,
     BlackFlowSpireExplorationProgress progress) : Node

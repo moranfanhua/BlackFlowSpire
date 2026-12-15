@@ -2,12 +2,13 @@ using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Multiplayer;
 
 internal partial class BlackFlowSpireTeamMapStatus(RunState state, bool observing = false) : Label
 {

@@ -7,7 +7,7 @@ using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Topia;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Parts;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Gold;
 using MegaCrit.Sts2.Core.Entities.Merchant;

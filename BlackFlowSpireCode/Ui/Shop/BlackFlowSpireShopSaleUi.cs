@@ -2,6 +2,7 @@ using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Shop;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -10,7 +11,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Shop;
 
 internal partial class BlackFlowSpireShopController
 {

@@ -3,7 +3,7 @@ using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Map;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Nodes;

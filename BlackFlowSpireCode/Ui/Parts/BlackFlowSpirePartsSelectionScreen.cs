@@ -5,6 +5,8 @@ using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Shop;
 using Godot;
 using MegaCrit.Sts2.Core.ControllerInput;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
@@ -15,7 +17,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Parts;
 
 // The warehouse is modal so it remains above the map, sharing the same run inventory.
 internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool inspection) : Control, IScreenContext

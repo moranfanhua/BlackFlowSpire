@@ -1,5 +1,6 @@
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.addons.mega_text;
 using MegaCrit.Sts2.Core.Assets;
@@ -9,7 +10,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Saves;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Menu;
 
 public static class BlackFlowSpireModeMenu
 {

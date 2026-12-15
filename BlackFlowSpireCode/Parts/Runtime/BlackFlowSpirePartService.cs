@@ -6,7 +6,7 @@ using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Topia;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Map;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;

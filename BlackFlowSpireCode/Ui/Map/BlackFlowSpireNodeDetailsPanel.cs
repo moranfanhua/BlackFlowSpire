@@ -1,8 +1,10 @@
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Map.Presentation;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Hud;
 using Godot;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Map;
 
 // Layout, textures and typography belong to BlackFlowSpireNodeDetails.tscn.
 // This adapter only binds live data and behavior to the named scene controls.

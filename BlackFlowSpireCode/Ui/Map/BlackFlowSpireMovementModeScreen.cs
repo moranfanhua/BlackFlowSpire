@@ -5,6 +5,7 @@ using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Ui.Parts;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.ControllerInput;
@@ -15,7 +16,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Map;
 
 internal partial class BlackFlowSpireMovementModeScreen(RunState state, NMapScreen screen, Control widget,
     Action<BlackFlowSpireProcessedPart?> preview) : Control, IScreenContext

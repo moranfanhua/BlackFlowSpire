@@ -4,7 +4,7 @@ using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Persistence;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Events;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Gold;

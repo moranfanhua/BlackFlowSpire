@@ -4,6 +4,10 @@ using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Events;
+using BlackFlowSpire.Ui.Multiplayer;
+using BlackFlowSpire.Ui.Rewards;
 using Godot;
 using MegaCrit.Sts2.Core.ControllerInput;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
@@ -13,7 +17,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Map;
 
 internal partial class BlackFlowSpireFloorExitUi(RunState state, NMapScreen screen) : Node
 {

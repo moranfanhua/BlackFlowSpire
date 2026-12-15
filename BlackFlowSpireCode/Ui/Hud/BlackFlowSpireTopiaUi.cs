@@ -1,13 +1,13 @@
-using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Audio;
+using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Map.Presentation;
-using BlackFlowSpire.Topia;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Topia;
 using Godot;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Hud;
 
 internal static class BlackFlowSpireTopiaUi
 {

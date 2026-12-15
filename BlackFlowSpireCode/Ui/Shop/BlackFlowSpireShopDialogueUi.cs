@@ -4,7 +4,7 @@ using BlackFlowSpire.Shop;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Merchant;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Shop;
 
 internal partial class BlackFlowSpireShopController
 {

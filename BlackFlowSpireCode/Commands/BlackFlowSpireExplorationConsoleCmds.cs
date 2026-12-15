@@ -4,7 +4,7 @@ using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Map;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.DevConsole;
 using MegaCrit.Sts2.Core.DevConsole.ConsoleCommands;

@@ -5,7 +5,7 @@ using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Integration.Adapters;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Topia;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Creatures;

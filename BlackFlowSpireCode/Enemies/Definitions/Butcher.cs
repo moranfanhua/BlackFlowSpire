@@ -1,5 +1,5 @@
 using BlackFlowSpire.Abstract.Combat;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Localization;

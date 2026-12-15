@@ -1,6 +1,6 @@
 using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Powers;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;

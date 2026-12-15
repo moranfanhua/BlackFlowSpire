@@ -2,6 +2,8 @@ using BlackFlowSpire.Combat;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Map;
 using Godot;
 using MegaCrit.Sts2.addons.mega_text;
 using MegaCrit.Sts2.Core.Assets;
@@ -17,9 +19,9 @@ using MegaCrit.Sts2.Core.Nodes.Screens.CardSelection;
 using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Runs;
-using static BlackFlowSpire.Ui.BlackFlowSpireBattleSettlementArt;
+using static BlackFlowSpire.Ui.Battle.BlackFlowSpireBattleSettlementArt;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Rewards;
 
 internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, string packKey,
     IReadOnlyList<(CardRarity? Rarity, int Cost)> choices, IReadOnlySet<CardRarity> available,

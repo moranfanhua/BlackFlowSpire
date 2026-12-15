@@ -2,11 +2,13 @@ using BlackFlowSpire.Audio;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Map.Presentation;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Map;
 using Godot;
 using MegaCrit.Sts2.addons.mega_text;
 using MegaCrit.Sts2.Core.Models;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Battle;
 
 internal static class BlackFlowSpireBattleSettlementArt
 {

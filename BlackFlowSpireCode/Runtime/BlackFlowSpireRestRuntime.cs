@@ -2,7 +2,7 @@ using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Events;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;

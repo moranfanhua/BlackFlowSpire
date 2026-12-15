@@ -3,13 +3,18 @@ using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Ui.Battle;
+using BlackFlowSpire.Ui.Collectibles;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Map;
+using BlackFlowSpire.Ui.Shop;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Hud;
 
 // Keep the original HUD state on its owning run scene, including across
 // native room/overlay animations that attempt to show these controls again.

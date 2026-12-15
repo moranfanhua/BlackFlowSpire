@@ -3,6 +3,10 @@ using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Ui.Battle;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Map;
+using BlackFlowSpire.Ui.Shop;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
@@ -11,7 +15,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Rooms;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Parts;
 
 internal static class BlackFlowSpirePartsUi
 {

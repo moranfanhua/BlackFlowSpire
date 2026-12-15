@@ -1,3 +1,4 @@
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.addons.mega_text;
 using MegaCrit.Sts2.Core.Context;
@@ -13,7 +14,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.CardSelection;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Rewards;
 
 internal static class BlackFlowSpireCardPackSelection
 {

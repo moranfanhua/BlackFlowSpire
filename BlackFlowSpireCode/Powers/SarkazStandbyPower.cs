@@ -1,6 +1,6 @@
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Enemies;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Localization;
 using STS2RitsuLib.Interop.AutoRegistration;

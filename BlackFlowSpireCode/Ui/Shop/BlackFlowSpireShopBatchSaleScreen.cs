@@ -1,4 +1,5 @@
 using BlackFlowSpire.Map.Presentation;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.Core.ControllerInput;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
@@ -9,7 +10,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
 using MegaCrit.Sts2.Core.Runs;
 using BlackFlowSpire.Shop;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Shop;
 
 internal partial class BlackFlowSpireShopBatchSaleScreen(RunState state, Func<IReadOnlyList<int>, Task<bool>> sell) : Control, IOverlayScreen
 {

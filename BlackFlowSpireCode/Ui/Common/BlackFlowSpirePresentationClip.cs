@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Godot;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Common;
 
 // Samples the scalar channels and tangents exported from the Unity clips.
 internal sealed class BlackFlowSpirePresentationClip

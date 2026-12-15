@@ -2,10 +2,12 @@ using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Parts;
 using Godot;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Shop;
 
 internal sealed record BlackFlowSpireShopSaleItem(int Id, string Title, string Description, string IconId,
     string Category, int Gold, int Uses = 0, int MaxUses = 0, bool Loaded = false, int? Activations = null)

@@ -7,6 +7,8 @@ using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Stages.Runtime;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Map;
 using Godot;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.ControllerInput;
@@ -22,9 +24,9 @@ using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
-using static BlackFlowSpire.Ui.BlackFlowSpireBattleSettlementArt;
+using static BlackFlowSpire.Ui.Battle.BlackFlowSpireBattleSettlementArt;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Battle;
 
 internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScreen screen, RunState run, CombatRoom room) : Control
 {

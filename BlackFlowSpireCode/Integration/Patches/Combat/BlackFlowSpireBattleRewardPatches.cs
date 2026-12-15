@@ -10,7 +10,7 @@ using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Stages.Runtime;
 using BlackFlowSpire.Stages;
 using BlackFlowSpire.Topia;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Battle;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Ascension;

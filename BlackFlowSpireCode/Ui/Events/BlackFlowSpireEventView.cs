@@ -1,6 +1,6 @@
 using Godot;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Events;
 
 internal readonly record struct BlackFlowSpireEventOption(string Title, string Description, Texture2D Icon, bool Enabled = true);
 

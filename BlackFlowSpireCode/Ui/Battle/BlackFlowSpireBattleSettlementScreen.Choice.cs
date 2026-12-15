@@ -1,10 +1,11 @@
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Map.Presentation;
+using BlackFlowSpire.Ui.Map;
 using Godot;
 using MegaCrit.Sts2.Core.Nodes.Rewards;
-using static BlackFlowSpire.Ui.BlackFlowSpireBattleSettlementArt;
+using static BlackFlowSpire.Ui.Battle.BlackFlowSpireBattleSettlementArt;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Battle;
 
 internal sealed partial class BlackFlowSpireBattleSettlementScreen
 {

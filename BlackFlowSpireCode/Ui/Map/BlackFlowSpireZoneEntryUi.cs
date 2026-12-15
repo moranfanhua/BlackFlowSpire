@@ -3,10 +3,12 @@ using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Hud;
 using Godot;
 using MegaCrit.Sts2.Core.Nodes;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Map;
 
 internal partial class BlackFlowSpireZoneEntryUi : CanvasLayer
 {

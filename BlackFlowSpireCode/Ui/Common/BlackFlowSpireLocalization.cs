@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Localization;
 using STS2RitsuLib.Localization;
 using STS2RitsuLib.Utils;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Common;
 
 internal static class BlackFlowSpireLocalization
 {

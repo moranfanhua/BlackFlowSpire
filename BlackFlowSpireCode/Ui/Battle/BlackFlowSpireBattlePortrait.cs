@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Battle;
 
 internal static class BlackFlowSpireBattlePortrait
 {

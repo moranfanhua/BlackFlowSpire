@@ -3,6 +3,10 @@ using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Stages.Runtime;
+using BlackFlowSpire.Ui.Battle;
+using BlackFlowSpire.Ui.Events;
+using BlackFlowSpire.Ui.Expedition;
+using BlackFlowSpire.Ui.Map;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
@@ -10,7 +14,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Multiplayer;
 
 internal partial class BlackFlowSpireTeamEventUi(RunState state, NMapScreen screen, BlackFlowSpireMap map,
     BlackFlowSpireExplorationProgress progress, Func<int?> selected, Action<int?> followNode) : Node

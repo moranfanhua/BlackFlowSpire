@@ -2,10 +2,11 @@ using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts;
+using BlackFlowSpire.Ui.Parts;
 using Godot;
-using static BlackFlowSpire.Ui.BlackFlowSpireSacrificeScreen;
+using static BlackFlowSpire.Ui.Events.BlackFlowSpireSacrificeScreen;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Events;
 
 internal sealed class BlackFlowSpireSacrificePicker
 {

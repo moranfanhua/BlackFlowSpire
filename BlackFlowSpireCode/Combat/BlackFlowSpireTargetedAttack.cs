@@ -2,7 +2,7 @@ using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Stages.Runtime;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;

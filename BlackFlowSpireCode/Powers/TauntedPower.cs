@@ -1,4 +1,4 @@
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;

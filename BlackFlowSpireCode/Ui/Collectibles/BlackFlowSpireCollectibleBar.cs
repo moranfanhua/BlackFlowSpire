@@ -1,7 +1,9 @@
 using BlackFlowSpire.Collectibles;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Map;
 using Godot;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Collectibles;
 
 internal sealed class BlackFlowSpireCollectibleBar
 {

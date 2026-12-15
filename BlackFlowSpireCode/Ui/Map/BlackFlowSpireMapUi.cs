@@ -9,6 +9,14 @@ using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Topia;
+using BlackFlowSpire.Ui.Battle;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Employ;
+using BlackFlowSpire.Ui.Events;
+using BlackFlowSpire.Ui.Expedition;
+using BlackFlowSpire.Ui.Hud;
+using BlackFlowSpire.Ui.Multiplayer;
+using BlackFlowSpire.Ui.Parts;
 using Godot;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Map;
@@ -17,7 +25,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Runs;
 using System.Runtime.CompilerServices;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Map;
 
 public static class BlackFlowSpireMapUi
 {

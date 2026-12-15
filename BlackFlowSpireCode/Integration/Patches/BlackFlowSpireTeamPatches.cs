@@ -3,7 +3,7 @@ using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;

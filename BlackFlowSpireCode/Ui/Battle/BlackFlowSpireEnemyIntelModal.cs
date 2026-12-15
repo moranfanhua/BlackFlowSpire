@@ -1,12 +1,14 @@
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Map.Presentation;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Map;
 using Godot;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Battle;
 
 // Uses the game's modal, close button and original bestiary/monster visuals.
 // This screen reads the saved formation and never generates an encounter.

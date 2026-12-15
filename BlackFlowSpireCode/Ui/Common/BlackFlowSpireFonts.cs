@@ -1,6 +1,6 @@
 using Godot;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Common;
 
 // Shared with the editable scenes; fonts are bundled in the Mod's resource pack.
 internal static class BlackFlowSpireFonts

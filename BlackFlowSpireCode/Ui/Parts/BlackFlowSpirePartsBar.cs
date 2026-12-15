@@ -2,6 +2,12 @@ using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Ui.Battle;
+using BlackFlowSpire.Ui.Collectibles;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Employ;
+using BlackFlowSpire.Ui.Map;
+using BlackFlowSpire.Ui.Rewards;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.ControllerInput;
@@ -9,7 +15,7 @@ using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Parts;
 
 // A single run-owned footer, shared by the map, trader and other exploration rooms.
 internal partial class BlackFlowSpirePartsBar(NGlobalUi globalUi, RunState state) : Control

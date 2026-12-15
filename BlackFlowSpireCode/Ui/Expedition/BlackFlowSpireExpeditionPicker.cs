@@ -5,9 +5,9 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.UI;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards;
-using static BlackFlowSpire.Ui.BlackFlowSpireExpeditionScreen;
+using static BlackFlowSpire.Ui.Expedition.BlackFlowSpireExpeditionScreen;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Expedition;
 
 internal sealed class BlackFlowSpireExpeditionPicker
 {

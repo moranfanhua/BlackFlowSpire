@@ -1,6 +1,8 @@
 using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Rewards;
 using Godot;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Context;
@@ -10,7 +12,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Employ;
 
 internal sealed class BlackFlowSpireEmployInventory
 {

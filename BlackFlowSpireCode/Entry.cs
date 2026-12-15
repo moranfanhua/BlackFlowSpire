@@ -5,7 +5,7 @@ using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Integration.Patches;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;

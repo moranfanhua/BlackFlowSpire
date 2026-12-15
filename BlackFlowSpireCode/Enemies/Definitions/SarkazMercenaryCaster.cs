@@ -1,6 +1,6 @@
 using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.BattleDevices.Definitions;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.Rooms;

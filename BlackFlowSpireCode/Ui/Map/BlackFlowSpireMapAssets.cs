@@ -1,9 +1,10 @@
 using System.Text.Json;
+using BlackFlowSpire.Ui.Common;
 using Godot;
-using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Map.Presentation;
 
-namespace BlackFlowSpire.Ui;
+namespace BlackFlowSpire.Ui.Map;
 
 internal static class BlackFlowSpireMapAssets
 {

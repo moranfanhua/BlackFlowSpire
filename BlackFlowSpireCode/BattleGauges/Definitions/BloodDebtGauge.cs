@@ -1,7 +1,7 @@
 using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Audio;
 using BlackFlowSpire.Integration.Adapters;
-using BlackFlowSpire.Ui;
+using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.HoverTips;
