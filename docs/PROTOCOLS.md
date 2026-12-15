@@ -126,7 +126,7 @@
 
 - **抽象基类**：`BlackFlowSpireCode/Abstract/Incidents/BlackFlowSpireIncidentBehavior.cs`
 - **注册表、模型与规则**：`BlackFlowSpireCode/Incidents/BlackFlowSpireIncidentRegistry.cs`、`BlackFlowSpireIncidentModels.cs`、`BlackFlowSpireIncidentRules.cs`
-- **运行时与存档**：`Runtime/BlackFlowSpireIncidentRuntime.cs`、`Persistence/BlackFlowSpireGenerationService.Incident.cs`
+- **运行时与存档**：`Runtime/BlackFlowSpireRuntime.Incident.cs`、`Persistence/BlackFlowSpireGenerationService.Incident.cs`
 
 ### 新增事件步骤
 

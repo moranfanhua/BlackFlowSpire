@@ -149,7 +149,7 @@
 | `task2` 独活 | `images/01_story/pic_rogue_6_21/pic_rogue_6_21.png` | [pic_rogue_6_21.png](../BlackFlowSpire/Images/Events/Incident/pic_rogue_6_21.png) |
 | `surprise` | `images/01_story/pic_rogue_6_34/pic_rogue_6_34.png` | [pic_rogue_6_34.png](../BlackFlowSpire/Images/Events/Incident/pic_rogue_6_34.png) |
 
-新增事件沿用上表的 `choice_view`、`choice_scene_anim` 和 `choice_item`。场景刷新、唯一离开选项及可用状态对应 `RoguelikeChoiceView._RefreshView`、`_IsOnlyLeaveOption` 和 `RoguelikeChoiceItemView.SetChoiceActive`，选项确认对应 `RoguelikeChoiceState._SelectChoice`。「愈创之心」的五项列表沿用 `choice_view/choice_scroll` 的纵向滚动、20 单位间距及 30 单位上下留白。实现见[共用事件脚本](../BlackFlowSpire/Scripts/Events/BlackFlowSpireEventChoice.gd)、[地图事件界面](../BlackFlowSpireCode/Ui/Events/BlackFlowSpireIncidentUi.cs)、[事件运行时](../BlackFlowSpireCode/Runtime/BlackFlowSpireIncidentRuntime.cs)和[事件存档](../BlackFlowSpireCode/Persistence/BlackFlowSpireGenerationService.Incident.cs)。
+新增事件沿用上表的 `choice_view`、`choice_scene_anim` 和 `choice_item`。场景刷新、唯一离开选项及可用状态对应 `RoguelikeChoiceView._RefreshView`、`_IsOnlyLeaveOption` 和 `RoguelikeChoiceItemView.SetChoiceActive`，选项确认对应 `RoguelikeChoiceState._SelectChoice`。「愈创之心」的五项列表沿用 `choice_view/choice_scroll` 的纵向滚动、20 单位间距及 30 单位上下留白。实现见[共用事件脚本](../BlackFlowSpire/Scripts/Events/BlackFlowSpireEventChoice.gd)、[地图事件界面](../BlackFlowSpireCode/Ui/Events/BlackFlowSpireIncidentUi.cs)、[事件运行时](../BlackFlowSpireCode/Runtime/BlackFlowSpireRuntime.Incident.cs)和[事件存档](../BlackFlowSpireCode/Persistence/BlackFlowSpireGenerationService.Incident.cs)。
 
 「被歌颂的影子」沿用原场景编号和八轮分支。可查资料列出随机结果及分支走向，Mod 使用确定性等权抽选。第六轮的携带上限奖励在尖塔中换算为战斗手牌上限 +1。 [原版调查记录](https://wiki.biligame.com/arknights/沉沦者的黑流树海/调查记录#被歌颂的影子)
 
@@ -168,7 +168,7 @@
 
 原版 `RoguelikeExpeditionState._OnConfirmExpedition` 提交派遣，`RL06ExpeditionReturnDialog.RenderSingle` 绑定归队文本并播放入场动画。Mod 在 [派遣存档](../BlackFlowSpireCode/Persistence/BlackFlowSpireGenerationService.Expedition.cs) 暂存卡牌，在换层时归还并发放加工品。归队场景的主要图层和 23 条入场曲线来自 `panel_exped_return_dialog` 的 `entry_expedition`。奖励池采用原版物品表中七件标为 `NORMAL` 的加工品。
 
-联机沿用 `expedition_view` 的选牌页和 `panel_exped_return_dialog` 的归队页，每台客户端绑定本人的牌组和归队结果。[事件交互](../BlackFlowSpireCode/Runtime/BlackFlowSpireExpeditionRuntime.cs)按玩家确认派遣或留下，[队伍派遣记录](../BlackFlowSpireCode/Persistence/BlackFlowSpireRunData.ExpeditionParty.cs)保存各自的卡牌，并在换层时统一结算奖励。
+联机沿用 `expedition_view` 的选牌页和 `panel_exped_return_dialog` 的归队页，每台客户端绑定本人的牌组和归队结果。[事件交互](../BlackFlowSpireCode/Runtime/BlackFlowSpireRuntime.Expedition.cs)按玩家确认派遣或留下，[队伍派遣记录](../BlackFlowSpireCode/Persistence/BlackFlowSpireRunData.ExpeditionParty.cs)保存各自的卡牌，并在换层时统一结算奖励。
 
 失与得的事件正文和选项对应原表 `scene_ro6_sacrifice*`、`choice_ro6_sacrifice*`。`RoguelikeChoiceState._SelectChoice` 和 `RoguelikeDungeonPage._JumpToSacrificeInChoiceScene` 对应事件页进入交换页；`RoguelikeSacrificeView.OnValueChanged`、`_UpdateSacrificeTypePanels` 和 `RoguelikeSacrificeConfirmView._RenderCost` 对应列表、选中详情及确认按钮的显隐；`RoguelikeSacrificeViewModel.SelectItem` 对应再次点击同一物品时取消选择。`RL06SacrificeModelParamBuilder.Build`、`RL06SacrificeSelectedView.RenderCustomInfo` 和 `RL06SacrificeConfirmBehaviour.OnConfirmClick` 对应可用零件、估价及卸下在用加工品前的确认。原版选物后由 `RoguelikeSacrificeState._OnConfirmSacrifice` 提交服务端。Mod 使用[本地交换规则](../BlackFlowSpireCode/Map/Exploration/SacrificeRules.cs)决定产物和深层分支条件；「焚毁文明」可获得，原作 Boss 专属效果未移植。
 
