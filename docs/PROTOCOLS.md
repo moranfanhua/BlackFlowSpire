@@ -19,7 +19,11 @@
 | 不期而遇 | `Incidents/` (`BlackFlowSpire.Incidents`) | `BlackFlowSpireIncidentBehavior` | `BlackFlowSpireIncidentRegistry` | `Incidents/Definitions/` |
 | 关卡 | `Stages/` (`BlackFlowSpire.Stages`) | `BlackFlowSpireStageDefinition` 及 `Paired`/`Boss` 基类 | `BlackFlowSpireStageRegistry` | `Stages/Definitions/` |
 
-- **引擎对接层（`Integration/`、`Ui/`、`Persistence/`）**：Harmony 补丁、联机同步、RitsuLib 存档与 Godot 场景控制器。所有规则判断尽量下沉到纯 C# 领域层，`Integration/` 只做薄桥接。
+- **局内流程**：顶层 `Runtime/` 协调跨玩法流程。`Collectibles/Runtime/`、`Parts/Runtime/`、`Stages/Runtime/` 存放依赖游戏的域内服务，测试项目编译纯规则时排除这些子目录。
+- **联机与存档**：`Multiplayer/` 处理队伍命令、消息和快照。`Persistence/BlackFlowSpireRunStore.cs` 管理 RitsuLib 存档槽，`BlackFlowSpireGenerationService` 的分部文件按业务职责组织。
+- **引擎对接与界面**：`Integration/Patches/` 存放 Harmony 补丁，`Integration/Adapters/` 对接原版对象，`Ui/` 按界面功能组织 Godot 控制器。玩法规则尽量放在纯 C# 领域层。
+
+目录调整保留了现有命名空间。顶层 `Runtime/`、`Multiplayer/` 和各玩法域的运行时服务沿用 `BlackFlowSpire.Integration`。
 
 ### 0.2 反射注册与确定性规则
 
@@ -49,7 +53,7 @@
    - **经济与探索**：`ModifyBattleGold`、`ModifyShopPrice`、`ModifyEmployHirePrice`、`GetWishOfferBonus`、`GetChessboxRecruits`、`GetFloorEntryRelics`、`CanReenterFloor`、`ModifyGenerationOptions`、`RevealsEntireMap`、`RevealMap`、`GetSurveyReward`。
    - **零件联动**：`MakesLastPartUseFree`、`OnProcessedPartExhausted`、`ReimbursesPartDiscard`、`GetPartDiscardGold`。
 3. 如为全新编号，在 `BlackFlowSpire/Data/collectibles.json`、`BlackFlowSpire/localization/{zhs,eng}/collectibles.json` 补齐目录与文案，并将图标放入 `BlackFlowSpire/Images/Collectibles/`。
-4. 若引入了新的战斗/引擎触发点，在 `BlackFlowSpireCollectibleBehavior` 新增虚方法、在 `BlackFlowSpireCollectibleRules` 增加聚合方法，并在 `Integration/BlackFlowSpireCollectiblePatches.cs` 接入一次即可复用。
+4. 若引入了新的战斗/引擎触发点，在 `BlackFlowSpireCollectibleBehavior` 新增虚方法、在 `BlackFlowSpireCollectibleRules` 增加聚合方法，并在 `Integration/Patches/BlackFlowSpireCollectiblePatches.cs` 接入一次即可复用。
 
 ---
 
@@ -87,7 +91,7 @@
   - 主实托邦：`BlackFlowSpirePractopiaBehavior`（按系列定义，自动生成早期/中期/晚期 1/2/3 级 `BlackFlowSpirePractopiaDefinition`）
   - 方针副词条：`BlackFlowSpireSubPractopiaBehavior`
   - 乌托邦：`BlackFlowSpireUtopiaBehavior`
-- **注册表、规则与钩子**：`BlackFlowSpireTopiaRegistry.cs`、`BlackFlowSpireTopiaCatalog.cs`、`BlackFlowSpireTopiaRules.cs`、`Integration/BlackFlowSpireTopiaPatches.cs`
+- **注册表、规则与钩子**：`BlackFlowSpireTopiaRegistry.cs`、`BlackFlowSpireTopiaCatalog.cs`、`BlackFlowSpireTopiaRules.cs`、`Integration/Patches/BlackFlowSpireTopiaPatches.cs`
 - **资源与本地化**：`BlackFlowSpire/Images/Map/Topia/`、`BlackFlowSpire/Scenes/Map/BlackFlowSpire*Topia*.tscn`、`BlackFlowSpire/Scripts/Map/BlackFlowSpire*Topia*.gd`、`BlackFlowSpire/Shaders/Map/BlackFlowSpire_topia_*.gdshader`、`BlackFlowSpire/localization/{zhs,eng}/topia.json`（键前缀 `BLACK_FLOW_SPIRE.TOPIA.*`）
 - **调试命令**：`blackflowspire_topia`（示例：`blackflowspire_topia`、`blackflowspire_topia utopia utopia_01`）
 
@@ -109,7 +113,7 @@
 
 - **抽象基类**：`BlackFlowSpireCode/Abstract/Incidents/BlackFlowSpireIncidentBehavior.cs`
 - **注册表、模型与规则**：`BlackFlowSpireCode/Incidents/BlackFlowSpireIncidentRegistry.cs`、`BlackFlowSpireIncidentModels.cs`、`BlackFlowSpireIncidentRules.cs`
-- **运行时与存档**：`Integration/BlackFlowSpireIncidentRuntime.cs`、`Persistence/BlackFlowSpireIncidentSave.cs`
+- **运行时与存档**：`Runtime/BlackFlowSpireIncidentRuntime.cs`、`Persistence/BlackFlowSpireIncidentSave.cs`
 
 ### 新增事件步骤
 
@@ -220,7 +224,7 @@ await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, ta
 
 ### 6.1 联机同步约定
 
-- 所有会修改共享状态（地图、行动力、源石锭/金币、零件、藏品、事件进度、理想域状态）的操作，均须经由房主/当前操作员执行并通过 RitsuLib 存档槽与联机动作同步（参考 `Integration/BlackFlowSpireTeam.cs` 与 `Persistence/BlackFlowSpireGenerationService.cs`）。
+- 所有会修改共享状态（地图、行动力、源石锭/金币、零件、藏品、事件进度、理想域状态）的操作，均须经由房主/当前操作员执行并通过 RitsuLib 存档槽与联机动作同步（参考 `Multiplayer/BlackFlowSpireTeam.cs` 与 `Persistence/BlackFlowSpireGenerationService.cs`）。
 - 战斗中涉及随机数或金币变动时，遵循项目现有的 `StableRandom` / `run.Rng` 与 `BlackFlowSpireTeam.RecordGold` 约定，避免客机与房主状态分叉。
 
 ### 6.2 UI 与资源约定
