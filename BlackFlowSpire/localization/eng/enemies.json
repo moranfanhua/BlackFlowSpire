@@ -1,4 +1,7 @@
 {
+  "BLACK_FLOW_SPIRE.ENEMIES.FAMILY_SOLDIER.name": "Famiglia Soldier",
+  "BLACK_FLOW_SPIRE.ENEMIES.FAMILY_CAR.name": "Famiglia Luxury Sedan",
+  "BLACK_FLOW_SPIRE.ENEMIES.FAMILY_CLEANER.name": "Famiglia Cleaner",
   "BLACK_FLOW_SPIRE.ENEMIES.MEAL_TERMINAL.name": "Beta Self-Service Meal Terminal",
   "BLACK_FLOW_SPIRE.ENEMIES.REPAIR_ASSISTANT.name": "Lost Repair Assistant",
   "BLACK_FLOW_SPIRE.ENEMIES.TRANSLATION_BASE_ALPHA.name": "Translation Base α",

@@ -1,0 +1,108 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Family/star_56.png" id="star_56"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Family/star_54.png" id="star_54"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Family/trail_08.png" id="trail_08"]
+
+[sub_resource type="Gradient" id="Color_Layer1"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.9559, 0.8299, 0.6045, 0.1666, 0.9559, 0.8299, 0.6045, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Sheet_Layer1"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Size_Layer1"]
+max_value = 2.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.56839), 0.0, 0.0, 0, 0, Vector2(0.25, 0.96778), 0.0, 0.0, 0, 0, Vector2(0.375, 1.0069), 0.0, 0.0, 0, 0, Vector2(0.5, 0.89512), 0.0, 0.0, 0, 0, Vector2(0.625, 0.69064), 0.0, 0.0, 0, 0, Vector2(0.75, 0.44137), 0.0, 0.0, 0, 0, Vector2(0.875, 0.1952), 0.0, 0.0, 0, 0, Vector2(1.0, 0), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_Layer2"]
+offsets = PackedFloat32Array(0, 0.15, 0.5294, 0.7706, 1)
+colors = PackedColorArray(0.5201, 0.5201, 0.5201, 0, 0.4421, 0.4421, 0.4421, 1, 0.2448, 0.2448, 0.2448, 1, 0.1193, 0.1193, 0.1193, 0.6824, 0, 0, 0, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Sheet_Layer2"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Size_Layer2"]
+max_value = 1.0
+_data = [Vector2(0.0, 1), 0.0, 0.0, 0, 0, Vector2(0.125, 0.76562), 0.0, 0.0, 0, 0, Vector2(0.25, 0.5625), 0.0, 0.0, 0, 0, Vector2(0.375, 0.39062), 0.0, 0.0, 0, 0, Vector2(0.5, 0.25), 0.0, 0.0, 0, 0, Vector2(0.625, 0.14062), 0.0, 0.0, 0, 0, Vector2(0.75, 0.0625), 0.0, 0.0, 0, 0, Vector2(0.875, 0.015625), 0.0, 0.0, 0, 0, Vector2(1.0, 0), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_Layer3"]
+offsets = PackedFloat32Array(0, 0.5526, 0.7382, 1)
+colors = PackedColorArray(0.8015, 0.7659, 0.6895, 1, 0, 0, 0, 0.8941, 0, 0, 0, 0.8586, 0, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_Layer3"]
+max_value = 1.0
+_data = [Vector2(0.0, 1), 0.0, 0.0, 0, 0, Vector2(0.125, 0.69481), 0.0, 0.0, 0, 0, Vector2(0.25, 0.38962), 0.0, 0.0, 0, 0, Vector2(0.375, 0.22462), 0.0, 0.0, 0, 0, Vector2(0.5, 0.17969), 0.0, 0.0, 0, 0, Vector2(0.625, 0.13477), 0.0, 0.0, 0, 0, Vector2(0.75, 0.089846), 0.0, 0.0, 0, 0, Vector2(0.875, 0.044923), 0.0, 0.0, 0, 0, Vector2(1.0, 0), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Ambush" type="Node2D"]
+
+[node name="Layer1" type="CPUParticles2D" parent="."]
+position = Vector2(-81.54, -133.2)
+amount = 3
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_56")
+gravity = Vector2(0, 0)
+material = SubResource("Sheet_Layer1")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+scale_amount_curve = SubResource("Size_Layer1")
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.28125
+scale_amount_max = 0.28125
+color_ramp = SubResource("Color_Layer1")
+
+[node name="Layer2" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 8
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_54")
+gravity = Vector2(0, 0)
+material = SubResource("Sheet_Layer2")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+scale_amount_curve = SubResource("Size_Layer2")
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.49219
+scale_amount_max = 0.49219
+color_ramp = SubResource("Color_Layer2")
+
+[node name="Layer3" type="CPUParticles2D" parent="."]
+position = Vector2(-0, -0)
+amount = 3
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("trail_08")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_Layer3")
+spread = 180.0
+initial_velocity_min = 0.054
+initial_velocity_max = 0.18
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 1.4062
+scale_amount_max = 1.4062
+color_ramp = SubResource("Color_Layer3")
