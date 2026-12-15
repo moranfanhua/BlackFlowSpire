@@ -20,7 +20,7 @@ using MegaCrit.Sts2.Core.Saves;
 
 namespace BlackFlowSpire.Shop;
 
-internal sealed class BlackFlowSpireShopOfferEntry : MerchantEntry
+internal sealed class ShopOfferEntry : MerchantEntry
 {
     private readonly BlackFlowSpireShopOfferStock _stock;
     private readonly bool _replicated;
@@ -34,12 +34,12 @@ internal sealed class BlackFlowSpireShopOfferEntry : MerchantEntry
         BlackFlowSpireShopOfferKind.RemoveCard => "UI.SHOP.OFFER.REMOVE_CARD",
         BlackFlowSpireShopOfferKind.UpgradeCard => "UI.SHOP.OFFER.UPGRADE_CARD",
         BlackFlowSpireShopOfferKind.PotionPack => "UI.SHOP.OFFER.POTION_PACK",
-        _ => BlackFlowSpireCardPack.TextKey(Kind)
+        _ => ShopCardPack.TextKey(Kind)
     };
     public string Title => BlackFlowSpireText.Get(TextKey + ".title");
     public string Description => BlackFlowSpireText.Get(TextKey + ".description");
 
-    public BlackFlowSpireShopOfferEntry(Player player, BlackFlowSpireShopOfferStock stock, bool replicated = false) : base(player)
+    public ShopOfferEntry(Player player, BlackFlowSpireShopOfferStock stock, bool replicated = false) : base(player)
     {
         _stock = stock;
         _replicated = replicated;
@@ -102,7 +102,7 @@ internal sealed class BlackFlowSpireShopOfferEntry : MerchantEntry
         }
         else
         {
-            _cards ??= BlackFlowSpireCardPack.Draw(_player, Kind, _player.PlayerRng.Shops);
+            _cards ??= ShopCardPack.Draw(_player, Kind, _player.PlayerRng.Shops);
             var card = await BlackFlowSpireCardPackSelection.ChooseCard(_cards, _player);
             if (card != null)
             {

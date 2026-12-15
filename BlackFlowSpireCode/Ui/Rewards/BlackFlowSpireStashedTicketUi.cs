@@ -54,7 +54,7 @@ internal static class BlackFlowSpireStashedTicketUi
 
     internal static void BindTicket(Control item, BlackFlowSpireStashedTicket ticket)
     {
-        var key = BlackFlowSpireCardPack.TextKey(ticket.Kind);
+        var key = ShopCardPack.TextKey(ticket.Kind);
         item.GetNode<Label>("Title").Text = BlackFlowSpireText.Get(key + ".title");
         var description = ticket.OpenedOption is { } option
             ? Text("opened", ("Rarity", BlackFlowSpireBattleCardPackReward.Choices[option].Rarity?.ToLocString().GetFormattedText()
@@ -250,10 +250,10 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         {
             if (ticket.OpenedOption == null)
             {
-                var options = BlackFlowSpireCardPack.CreateBattleOptions(player, ticket.Kind, ticket.RoomType);
-                var pool = BlackFlowSpireCardPack.GetPossibleCards(player, options).ToArray();
+                var options = ShopCardPack.CreateBattleOptions(player, ticket.Kind, ticket.RoomType);
+                var pool = ShopCardPack.GetPossibleCards(player, options).ToArray();
                 if (pool.Length == 0) return;
-                var option = await BlackFlowSpireCardPackRarityScreen.Choose(player, BlackFlowSpireCardPack.TextKey(ticket.Kind),
+                var option = await BlackFlowSpireCardPackRarityScreen.Choose(player, ShopCardPack.TextKey(ticket.Kind),
                     BlackFlowSpireBattleCardPackReward.Choices, pool.Select(card => card.Rarity).ToHashSet(), null, pool[0], embeddedIn: this);
                 if (!IsInsideTree() || option == null
                     || !await StashedTicketService.OpenForPlayer(state, player, ticket.Id, option.Value)) return;

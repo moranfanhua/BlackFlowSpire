@@ -28,7 +28,7 @@ internal static partial class TeamSync
                     .Select(p => p.Id.ToString()).ToArray();
             else if (kind is not (BlackFlowSpireShopOfferKind.RemoveCard or BlackFlowSpireShopOfferKind.UpgradeCard))
             {
-                var draw = BlackFlowSpireCardPack.Draw(player, kind, player.PlayerRng.Shops);
+                var draw = ShopCardPack.Draw(player, kind, player.PlayerRng.Shops);
                 cards = draw.Select(c => BlackFlowSpireGenerationService.CaptureExpeditionCard(c.Card)).ToArray();
                 foreach (var candidate in draw) state.RemoveCard(candidate.Card);
             }

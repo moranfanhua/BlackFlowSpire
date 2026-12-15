@@ -32,7 +32,7 @@ internal partial class BlackFlowSpireShopController
         var origin = viewport.Position;
         _selling = selling;
         _confirmLeave = false;
-        Speak(selling ? BlackFlowSpireMerchantDialogueGroup.SaleMode : BlackFlowSpireMerchantDialogueGroup.Browse);
+        Speak(selling ? ShopDialogueGroup.SaleMode : ShopDialogueGroup.Browse);
         BindCurrentGoods();
         viewport.ScrollVertical = 0;
         Refresh();
@@ -143,7 +143,7 @@ internal partial class BlackFlowSpireShopController
     {
         if (_busy || _disposed || _inventory.Player.RunState is not RunState state) return;
         foreach (var goods in _saleGoods) NHoverTipSet.Remove(goods.Button);
-        Speak(BlackFlowSpireMerchantDialogueGroup.SaleSelection);
+        Speak(ShopDialogueGroup.SaleSelection);
         NOverlayStack.Instance?.Push(new BlackFlowSpireShopBatchSaleScreen(state, SellParts) { Name = "BlackFlowSpireShopBatchSale" });
     }
 
@@ -175,7 +175,7 @@ internal partial class BlackFlowSpireShopController
                 return await TeamSync.Operate(state, TeamAction.SellParts, items: selected);
             if (selected.Length == 1) await BlackFlowSpirePartService.Sell(selected[0]);
             else await BlackFlowSpirePartService.SellBatch(selected);
-            Speak(BlackFlowSpireMerchantDialogueGroup.SaleComplete);
+            Speak(ShopDialogueGroup.SaleComplete);
             return true;
         }
         catch (Exception error)

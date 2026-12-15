@@ -12,27 +12,27 @@ namespace BlackFlowSpire.Shop;
 
 // Prepared once per native inventory, after its original hidden slots initialize.
 // Reopening a picker or refreshing the UI never draws another pair of offers.
-internal sealed class BlackFlowSpireShopInventory
+internal sealed class ShopInventory
 {
     public const int RefreshPriceStepOriginium = 4;
-    private static readonly ConditionalWeakTable<MerchantInventory, BlackFlowSpireShopInventory> Inventories = new();
+    private static readonly ConditionalWeakTable<MerchantInventory, ShopInventory> Inventories = new();
     private readonly MerchantInventory _inventory;
     private readonly List<MerchantEntry> _subscribed = [];
 
-    public IReadOnlyList<BlackFlowSpireShopOfferEntry> Offers { get; private set; } = [];
-    public BlackFlowSpireShopPartEntry? Part { get; private set; }
-    public IReadOnlyList<BlackFlowSpireShopPartEntry> SecretParts { get; private set; } = [];
-    public IReadOnlyList<BlackFlowSpireShopCollectibleEntry> Collectibles { get; private set; } = [];
+    public IReadOnlyList<ShopOfferEntry> Offers { get; private set; } = [];
+    public ShopPartEntry? Part { get; private set; }
+    public IReadOnlyList<ShopPartEntry> SecretParts { get; private set; } = [];
+    public IReadOnlyList<ShopCollectibleEntry> Collectibles { get; private set; } = [];
     public bool IsSecret => SecretParts.Count > 0;
     public bool CanRefresh => Part != null || IsSecret;
     public int RefreshGold => checked(RefreshPriceStepOriginium
         * (1 + (Part?.PaidRefreshCount ?? SecretParts.FirstOrDefault()?.PaidRefreshCount ?? 0))
         * BlackFlowSpirePartService.GoldPerOriginium);
 
-    public static BlackFlowSpireShopInventory Prepare(MerchantInventory inventory) =>
-        Inventories.GetValue(inventory, static value => new BlackFlowSpireShopInventory(value));
+    public static ShopInventory Prepare(MerchantInventory inventory) =>
+        Inventories.GetValue(inventory, static value => new ShopInventory(value));
 
-    private BlackFlowSpireShopInventory(MerchantInventory inventory)
+    private ShopInventory(MerchantInventory inventory)
     {
         _inventory = inventory;
         ((IList<MerchantCardEntry>)inventory.CharacterCardEntries).Clear();
@@ -41,10 +41,10 @@ internal sealed class BlackFlowSpireShopInventory
         AccessTools.PropertySetter(typeof(MerchantInventory), nameof(MerchantInventory.CardRemovalEntry))
             .Invoke(inventory, [null]);
 
-        SecretParts = BlackFlowSpireShopPartEntry.CreateSecret(inventory);
+        SecretParts = ShopPartEntry.CreateSecret(inventory);
         if (!IsSecret)
         {
-            Part = BlackFlowSpireShopPartEntry.Create(inventory);
+            Part = ShopPartEntry.Create(inventory);
             ReadTraderStock();
         }
         Subscribe();
@@ -67,16 +67,16 @@ internal sealed class BlackFlowSpireShopInventory
         if (refresh || !progress.ShopCollectibles.TryGetValue(nodeId, out var collectibles))
         {
             var engine = BlackFlowSpireGenerationService.GetEngine(state);
-            collectibles = BlackFlowSpireTraderStock.RollCollectibles(map.Seed, map.ActIndex, nodeId, Part?.RefreshCount ?? 0, engine);
+            collectibles = TraderStock.RollCollectibles(map.Seed, map.ActIndex, nodeId, Part?.RefreshCount ?? 0, engine);
             progress.ShopCollectibles[nodeId] = collectibles;
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
         }
         // Keep the saved stock and use the same order as the goods grid.
         var partSlots = Part == null ? 0 : 1;
         var slots = BlackFlowSpireTopiaRules.ShopSlotCount(map, nodeId, partSlots + offers.Count + collectibles.Count) - partSlots;
-        Offers = offers.Take(slots).Select(stock => new BlackFlowSpireShopOfferEntry(_inventory.Player, stock)).ToArray();
+        Offers = offers.Take(slots).Select(stock => new ShopOfferEntry(_inventory.Player, stock)).ToArray();
         Collectibles = collectibles.Take(slots - Offers.Count)
-            .Select(stock => new BlackFlowSpireShopCollectibleEntry(_inventory.Player, state, stock)).ToArray();
+            .Select(stock => new ShopCollectibleEntry(_inventory.Player, state, stock)).ToArray();
     }
 
     private void Subscribe()
@@ -97,10 +97,10 @@ internal sealed class BlackFlowSpireShopInventory
         {
             var state = (RunState)_inventory.Player.RunState;
             var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
-            var stock = BlackFlowSpireSecretShop.GetStock(state);
-            var ids = BlackFlowSpireSecretShop.DrawStock(map, map.PositionNodeId, ++stock.RefreshCount);
+            var stock = SecretShop.GetStock(state);
+            var ids = SecretShop.DrawStock(map, map.PositionNodeId, ++stock.RefreshCount);
             for (var index = 0; index < stock.Goods.Count; index++) stock.Goods[index].Refresh(paid, ids[index]);
-            SecretParts = BlackFlowSpireShopPartEntry.CreateSecret(_inventory);
+            SecretParts = ShopPartEntry.CreateSecret(_inventory);
             BlackFlowSpireGenerationService.MarkChanged(state, map, BlackFlowSpireGenerationService.GetProgress(state));
         }
         else
@@ -115,10 +115,10 @@ internal sealed class BlackFlowSpireShopInventory
     {
         foreach (var entry in _subscribed) entry.PurchaseCompleted -= RefreshEntries;
         _subscribed.Clear();
-        if (IsSecret) SecretParts = BlackFlowSpireShopPartEntry.CreateSecret(_inventory);
+        if (IsSecret) SecretParts = ShopPartEntry.CreateSecret(_inventory);
         else
         {
-            Part = BlackFlowSpireShopPartEntry.Create(_inventory);
+            Part = ShopPartEntry.Create(_inventory);
             ReadTraderStock();
         }
         Subscribe();

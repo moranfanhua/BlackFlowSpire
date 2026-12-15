@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace BlackFlowSpire.Shop;
 
-internal static class BlackFlowSpireSecretShop
+internal static class SecretShop
 {
     public const int GoodsCount = 6;
     public static bool IsCurrent(RunState state)

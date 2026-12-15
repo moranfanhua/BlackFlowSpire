@@ -12,14 +12,14 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace BlackFlowSpire.Shop;
 
-internal sealed class BlackFlowSpireShopCollectibleEntry : MerchantEntry
+internal sealed class ShopCollectibleEntry : MerchantEntry
 {
     private readonly RunState _state;
     private readonly BlackFlowSpireCollectibleStock _slot;
     internal BlackFlowSpireCollectible Item { get; }
     public override bool IsStocked => !_slot.Purchased && !BlackFlowSpireGenerationService.GetEngine(_state).Collectibles.Has(Item.Number);
 
-    internal BlackFlowSpireShopCollectibleEntry(Player buyer, RunState state, BlackFlowSpireCollectibleStock slot) : base(buyer)
+    internal ShopCollectibleEntry(Player buyer, RunState state, BlackFlowSpireCollectibleStock slot) : base(buyer)
     {
         _state = state;
         _slot = slot;

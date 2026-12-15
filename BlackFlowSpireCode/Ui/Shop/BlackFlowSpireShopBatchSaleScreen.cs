@@ -30,7 +30,7 @@ internal partial class BlackFlowSpireShopBatchSaleScreen(RunState state, Func<IR
         MouseFilter = MouseFilterEnum.Stop;
         _layout = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopBatchSale.tscn").Instantiate<Control>();
         AddChild(_layout);
-        if (BlackFlowSpireSecretShop.IsCurrent(state))
+        if (SecretShop.IsCurrent(state))
             _layout.GetNode<TextureRect>("Canvas/Background").Texture = ResourceLoader.Load<Texture2D>("res://BlackFlowSpire/Images/Shop/Secret/bg_scrap_shop.png");
         BlackFlowSpireLocalization.BindStaticText(_layout);
         _parts = BlackFlowSpireShopSaleItem.Get(state);

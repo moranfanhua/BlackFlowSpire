@@ -177,13 +177,13 @@ internal static partial class TeamSync
                 else await BlackFlowSpirePartService.SellBatch(ids);
                 break;
             case TeamAction.Cultivate:
-                if (!BlackFlowSpireSecretShop.IsCurrent(state) || cmd.Argument <= 0 || cmd.Argument > BlackFlowSpireSecretShop.SeedCount(state)
-                    || BlackFlowSpireSecretShop.GetStock(state).PendingHarvest.Count > 0) return false;
-                await BlackFlowSpireSecretShop.Cultivate(state, cmd.Argument);
+                if (!SecretShop.IsCurrent(state) || cmd.Argument <= 0 || cmd.Argument > SecretShop.SeedCount(state)
+                    || SecretShop.GetStock(state).PendingHarvest.Count > 0) return false;
+                await SecretShop.Cultivate(state, cmd.Argument);
                 break;
             case TeamAction.Harvest:
-                if (!BlackFlowSpireSecretShop.IsCurrent(state)) return false;
-                await BlackFlowSpireSecretShop.AcknowledgeHarvest(state);
+                if (!SecretShop.IsCurrent(state)) return false;
+                await SecretShop.AcknowledgeHarvest(state);
                 break;
             case TeamAction.LeaveNode:
                 ReturnToMap();
@@ -192,7 +192,7 @@ internal static partial class TeamSync
             case TeamAction.ShopCollectible:
             case TeamAction.ShopRefresh:
                 var inventory = RunManager.Instance.MerchantSynchronizer.GetInventoryFor(player);
-                var stock = BlackFlowSpireShopInventory.Prepare(inventory);
+                var stock = ShopInventory.Prepare(inventory);
                 stock.ReadSharedStock();
                 if (cmd.Action == TeamAction.ShopRefresh)
                 {
@@ -207,7 +207,7 @@ internal static partial class TeamSync
                     MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry? entry = cmd.Action == TeamAction.ShopCollectible
                         ? stock.Collectibles.FirstOrDefault(c => c.Item.Number == cmd.Argument)
                         : stock.Part ?? stock.SecretParts.ElementAtOrDefault(cmd.Argument);
-                    if (entry == null || entry is BlackFlowSpireShopPartEntry part && part.Part.Id != cmd.Key
+                    if (entry == null || entry is ShopPartEntry part && part.Part.Id != cmd.Key
                         || !await entry.OnTryPurchaseUnsynchronized(inventory)) return false;
                 }
                 if (cmd.Action == TeamAction.ShopRefresh) await BlackFlowSpirePartService.SaveAndRefresh(state);

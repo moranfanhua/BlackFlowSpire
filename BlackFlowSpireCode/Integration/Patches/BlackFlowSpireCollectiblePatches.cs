@@ -283,7 +283,7 @@ internal static class BlackFlowSpireCollectiblePricePatch
 {
     private static void Postfix(IRunState runState, MerchantEntry entry, ref decimal __result)
     {
-        if (entry is BlackFlowSpireShopPartEntry or BlackFlowSpireShopCollectibleEntry && runState is RunState run
+        if (entry is ShopPartEntry or ShopCollectibleEntry && runState is RunState run
             && BlackFlowSpireGenerationService.IsEnabled(run))
             __result = BlackFlowSpireCollectibleRules.ShopPrice(BlackFlowSpireCollectibleService.GetInventory(run), __result);
     }

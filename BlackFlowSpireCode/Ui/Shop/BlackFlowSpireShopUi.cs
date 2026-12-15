@@ -38,7 +38,7 @@ internal static class BlackFlowSpireShopUi
         }
         if (TeamSync.IsOnline && BlackFlowSpireRuntime.State is { } state)
             foreach (var player in state.Players)
-                BlackFlowSpireShopInventory.Prepare(RunManager.Instance.MerchantSynchronizer.GetInventoryFor(player));
+                ShopInventory.Prepare(RunManager.Instance.MerchantSynchronizer.GetInventoryFor(player));
         foreach (var child in room.GetChildren().OfType<CanvasItem>()) child.Hide();
         room.AddChild(new BlackFlowSpireShopController(room) { Name = ControllerName });
         ActiveScreenContext.Instance.Update();
@@ -54,7 +54,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
     private readonly List<GoodsBinding> _goods = [];
     private Control _view = null!;
     private MerchantInventory _inventory = null!;
-    private BlackFlowSpireShopInventory _stock = null!;
+    private ShopInventory _stock = null!;
     private Button _leave = null!;
     private Button _refresh = null!;
     private bool _busy;
@@ -77,7 +77,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         MouseFilter = MouseFilterEnum.Stop;
         _inventory = DisplayInventory();
-        _stock = BlackFlowSpireShopInventory.Prepare(_inventory);
+        _stock = ShopInventory.Prepare(_inventory);
         _view = ResourceLoader.Load<PackedScene>(_stock.IsSecret
             ? "res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireSecretShopScreen.tscn"
             : "res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopScreen.tscn").Instantiate<Control>();
@@ -95,9 +95,9 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         BindGoods();
         _inventory.Player.GoldChanged += Refresh;
         BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
-        Speak(BlackFlowSpireMerchantDialogueGroup.Browse);
+        Speak(ShopDialogueGroup.Browse);
         Refresh();
-        if (_stock.IsSecret && _inventory.Player.RunState is RunState state && BlackFlowSpireSecretShop.GetStock(state).PendingHarvest.Count > 0)
+        if (_stock.IsSecret && _inventory.Player.RunState is RunState state && SecretShop.GetStock(state).PendingHarvest.Count > 0)
             Callable.From(() => OpenGarden()).CallDeferred();
     }
 
@@ -152,7 +152,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
                 _inventory.Player.GoldChanged -= Refresh;
                 _inventory = display;
                 _inventory.Player.GoldChanged += Refresh;
-                _stock = BlackFlowSpireShopInventory.Prepare(display);
+                _stock = ShopInventory.Prepare(display);
             }
             _stock.ReadSharedStock();
             BindCurrentGoods();
@@ -173,7 +173,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         {
             var garden = _view.GetNode<Button>("Canvas/GoodsViewport/Padding/Grid/Garden");
             garden.Disabled = _busy || !TeamSync.CanOperate;
-            garden.GetNode<Label>("Count").Text = BlackFlowSpireSecretShop.SeedCount(state).ToString();
+            garden.GetNode<Label>("Count").Text = SecretShop.SeedCount(state).ToString();
             garden.Visible = !_selling;
         }
         foreach (var goods in _goods)
@@ -182,11 +182,11 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
             var sale = false;
             switch (entry)
             {
-                case BlackFlowSpireShopPartEntry part:
+                case ShopPartEntry part:
                     goods.Title = part.Title;
                     goods.Artwork = ResourceLoader.Load<Texture2D>(part.ArtworkPath);
                     break;
-                case BlackFlowSpireShopOfferEntry offer:
+                case ShopOfferEntry offer:
                     goods.Title = offer.Title;
                     goods.Artwork = offer.Kind switch
                     {
@@ -196,7 +196,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
                         _ => ResourceLoader.Load<Texture2D>(ImageHelper.GetImagePath("ui/reward_screen/reward_icon_card.png"))
                     };
                     break;
-                case BlackFlowSpireShopCollectibleEntry collectible:
+                case ShopCollectibleEntry collectible:
                     goods.Title = collectible.Item.Title;
                     goods.Artwork = ResourceLoader.Load<Texture2D>(collectible.Item.IconPath);
                     break;
@@ -205,7 +205,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
             goods.Button.GetNode<TextureRect>("Artwork").Texture = goods.Artwork;
             goods.Button.Call("bind_item", goods.Title, entry.IsStocked ? entry.Cost : 0, entry.IsStocked,
                 entry.EnoughGold, sale);
-            if (entry is BlackFlowSpireShopPartEntry partEntry)
+            if (entry is ShopPartEntry partEntry)
                 goods.Button.Call("bind_part", partEntry.Part.Processed.HasValue ? "processed" : partEntry.Part.Natural.HasValue ? "natural" : "concept",
                     partEntry.Part.Processed is { } processed ? BlackFlowSpireProcessedParts.Get(processed).Uses : 0,
                     partEntry.Part.Processed is { } maximum ? BlackFlowSpireProcessedParts.Get(maximum).Uses : 0, false);
@@ -240,7 +240,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
             }
             _stock.RefreshStock(chargeGold);
             BindCurrentGoods();
-            if (chargeGold) Speak(BlackFlowSpireMerchantDialogueGroup.Browse);
+            if (chargeGold) Speak(ShopDialogueGroup.Browse);
             await (_stock.Part ?? _stock.SecretParts[0]).Save();
             return true;
         }
@@ -274,9 +274,9 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
             {
                 bool bought = goods.Entry switch
                 {
-                    BlackFlowSpireShopOfferEntry offer => await TeamSync.Operate(state, TeamAction.ShopOffer, (int)offer.Kind),
-                    BlackFlowSpireShopCollectibleEntry collectible => await TeamSync.Operate(state, TeamAction.ShopCollectible, collectible.Item.Number),
-                    BlackFlowSpireShopPartEntry part => await TeamSync.Operate(state, TeamAction.ShopPart,
+                    ShopOfferEntry offer => await TeamSync.Operate(state, TeamAction.ShopOffer, (int)offer.Kind),
+                    ShopCollectibleEntry collectible => await TeamSync.Operate(state, TeamAction.ShopCollectible, collectible.Item.Number),
+                    ShopPartEntry part => await TeamSync.Operate(state, TeamAction.ShopPart,
                         _stock.IsSecret ? _stock.SecretParts.ToList().IndexOf(part) : 0, key: part.Part.Id),
                     _ => false
                 };
@@ -307,7 +307,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
 
     private void OnPurchaseCompleted(PurchaseStatus status, MerchantEntry entry)
     {
-        Speak(BlackFlowSpireMerchantDialogueGroup.Purchase);
+        Speak(ShopDialogueGroup.Purchase);
         Refresh();
     }
 
@@ -325,12 +325,12 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         NHoverTipSet.Remove(goods.Button);
         NHoverTipSet? tip = goods.Entry switch
         {
-            BlackFlowSpireShopPartEntry part => NHoverTipSet.CreateAndShow(goods.Button,
+            ShopPartEntry part => NHoverTipSet.CreateAndShow(goods.Button,
                 new HoverTip(BlackFlowSpireLocalization.CreateLocString(part.NameKey), part.Description)),
-            BlackFlowSpireShopOfferEntry offer => NHoverTipSet.CreateAndShow(goods.Button,
+            ShopOfferEntry offer => NHoverTipSet.CreateAndShow(goods.Button,
                 new HoverTip(BlackFlowSpireLocalization.CreateLocString(offer.TextKey + ".title"),
                     BlackFlowSpireLocalization.CreateLocString(offer.TextKey + ".description"))),
-            BlackFlowSpireShopCollectibleEntry collectible => NHoverTipSet.CreateAndShow(goods.Button,
+            ShopCollectibleEntry collectible => NHoverTipSet.CreateAndShow(goods.Button,
                 new HoverTip(BlackFlowSpireLocalization.CreateLocString(collectible.Item.TextKey + ".name"), collectible.Item.Description)),
             _ => null
         };
@@ -425,7 +425,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         if (_busy || _disposed || !TeamSync.CanOperate || !_stock.IsSecret || _inventory.Player.RunState is not RunState state
             || MegaCrit.Sts2.Core.Nodes.Screens.Overlays.NOverlayStack.Instance is not { } overlays) return;
         foreach (var goods in _goods) NHoverTipSet.Remove(goods.Button);
-        Speak(BlackFlowSpireMerchantDialogueGroup.Browse);
+        Speak(ShopDialogueGroup.Browse);
         _busy = true;
         Refresh();
         SetCultivationVisible(true);

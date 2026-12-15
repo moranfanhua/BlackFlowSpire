@@ -32,7 +32,7 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
     protected override string IconPath => ImageHelper.GetImagePath("ui/reward_screen/reward_icon_card.png");
     public override int RewardsSetIndex => 5;
     public override bool IsPopulated => true;
-    private string TextKey => BlackFlowSpireCardPack.TextKey(kind);
+    private string TextKey => ShopCardPack.TextKey(kind);
     public override LocString Description => BlackFlowSpireLocalization.CreateLocString(TextKey + ".title");
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [new HoverTip(Description, BlackFlowSpireLocalization.CreateLocString(TextKey + ".description"))];
@@ -45,8 +45,8 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
         {
             var index = rng.NextInt(kinds.Count);
             var kind = kinds[index];
-            var options = BlackFlowSpireCardPack.CreateBattleOptions(player, kind, roomType);
-            var pool = BlackFlowSpireCardPack.GetPossibleCards(player, options).ToArray();
+            var options = ShopCardPack.CreateBattleOptions(player, kind, roomType);
+            var pool = ShopCardPack.GetPossibleCards(player, options).ToArray();
             if (pool.Length > 0)
                 return new BlackFlowSpireBattleCardPackReward(player, kind, options, pool.Select(card => card.Rarity).ToHashSet(), pool[0], roomType);
             kinds.RemoveAt(index);
@@ -79,7 +79,7 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
             if (!await TeamSync.TryPayHope(run, Player, choiceId, cost)) return false;
             try
             {
-                cards = BlackFlowSpireCardPack.Draw(Player, options, rarity);
+                cards = ShopCardPack.Draw(Player, options, rarity);
                 if (cards.Count == 0) return false;
                 _opened = (option, cards);
             }

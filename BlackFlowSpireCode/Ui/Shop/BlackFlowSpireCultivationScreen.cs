@@ -34,7 +34,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
         1 => _view.GetNode<Button>("Canvas/Playback/Skip"),
         _ => _view.GetNode<Button>("Canvas/Playback/Results/Confirm")
     };
-    private int SeedCount => BlackFlowSpireSecretShop.SeedCount(state);
+    private int SeedCount => SecretShop.SeedCount(state);
 
     public override void _Ready()
     {
@@ -56,7 +56,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
         _view.GetNode<Button>("Canvas/Playback/Results/Confirm").Pressed += () => TaskHelper.RunSafely(Acknowledge());
         BlackFlowSpireLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
-        if (BlackFlowSpireSecretShop.GetStock(state).PendingHarvest.Count > 0) ShowHarvest();
+        if (SecretShop.GetStock(state).PendingHarvest.Count > 0) ShowHarvest();
     }
 
     private void Refresh()
@@ -85,7 +85,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
             {
                 if (!await TeamSync.Operate(state, TeamAction.Cultivate, _quantity)) return;
             }
-            else await BlackFlowSpireSecretShop.Cultivate(state, _quantity);
+            else await SecretShop.Cultivate(state, _quantity);
             if (_closing || !IsInsideTree()) return;
             _stage = 1;
             _view.Call("set_stage", 1);
@@ -99,7 +99,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
             Entry.Logger.Error("[BlackFlowSpire] Cultivation failed: " + error);
             // If a checkpoint failed after committing the in-memory receipt,
             // show that harvest; do not charge seeds a second time.
-            if (!_closing && BlackFlowSpireSecretShop.GetStock(state).PendingHarvest.Count > 0) ShowHarvest();
+            if (!_closing && SecretShop.GetStock(state).PendingHarvest.Count > 0) ShowHarvest();
         }
         finally
         {
@@ -157,7 +157,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
         foreach (var child in cards.GetChildren()) { cards.RemoveChild(child); child.QueueFree(); }
         var held = BlackFlowSpireShopSaleItem.Get(state).ToDictionary(part => part.Id);
         var scene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireHarvestCard.tscn");
-        foreach (var id in BlackFlowSpireSecretShop.GetStock(state).PendingHarvest)
+        foreach (var id in SecretShop.GetStock(state).PendingHarvest)
         {
             if (!held.TryGetValue(id, out var part)) continue;
             var card = scene.Instantiate<Control>();
@@ -181,7 +181,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
         try
         {
             if (TeamSync.IsOnline) await TeamSync.Operate(state, TeamAction.Harvest);
-            else await BlackFlowSpireSecretShop.AcknowledgeHarvest(state);
+            else await SecretShop.AcknowledgeHarvest(state);
             _busy = false;
             Close();
         }

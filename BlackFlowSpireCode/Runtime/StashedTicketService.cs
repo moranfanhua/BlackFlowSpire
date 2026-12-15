@@ -80,8 +80,8 @@ internal static class StashedTicketService
         if (index < 0 || tickets![index] is not { OpenedOption: null } ticket) return false;
         var (rarity, cost) = BlackFlowSpireBattleCardPackReward.Choices[option];
         if (BlackFlowSpireGenerationService.GetHopeStatus(state, playerId).Balance < cost) return false;
-        var options = BlackFlowSpireCardPack.CreateBattleOptions(player, ticket.Kind, ticket.RoomType);
-        var drawn = BlackFlowSpireCardPack.Draw(player, options, rarity);
+        var options = ShopCardPack.CreateBattleOptions(player, ticket.Kind, ticket.RoomType);
+        var drawn = ShopCardPack.Draw(player, options, rarity);
         if (drawn.Count == 0) return false;
         JsonElement[] cards;
         try { cards = drawn.Select(candidate => BlackFlowSpireGenerationService.CaptureExpeditionCard(candidate.Card)).ToArray(); }

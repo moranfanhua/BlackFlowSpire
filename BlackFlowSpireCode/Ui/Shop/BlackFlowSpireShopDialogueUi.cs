@@ -8,11 +8,11 @@ namespace BlackFlowSpire.Ui.Shop;
 
 internal partial class BlackFlowSpireShopController
 {
-    private readonly BlackFlowSpireMerchantDialogue _dialogue = new();
+    private readonly ShopDialogue _dialogue = new();
     private ulong _dialogueProtectedUntil;
     private object? _dialogueSubject;
 
-    private void Speak(BlackFlowSpireMerchantDialogueGroup group, object? subject = null)
+    private void Speak(ShopDialogueGroup group, object? subject = null)
     {
         if (_disposed) return;
         var now = Time.GetTicksMsec();
@@ -35,11 +35,11 @@ internal partial class BlackFlowSpireShopController
     {
         var group = goods.Entry switch
         {
-            BlackFlowSpireShopPartEntry => BlackFlowSpireMerchantDialogueGroup.Scrap,
-            BlackFlowSpireShopCollectibleEntry => BlackFlowSpireMerchantDialogueGroup.Relic,
-            BlackFlowSpireShopOfferEntry { Kind: BlackFlowSpireShopOfferKind.PotionPack } => BlackFlowSpireMerchantDialogueGroup.ActiveTool,
+            ShopPartEntry => ShopDialogueGroup.Scrap,
+            ShopCollectibleEntry => ShopDialogueGroup.Relic,
+            ShopOfferEntry { Kind: BlackFlowSpireShopOfferKind.PotionPack } => ShopDialogueGroup.ActiveTool,
             // Card packs and services are not recruitment tickets.
-            _ => BlackFlowSpireMerchantDialogueGroup.Browse
+            _ => ShopDialogueGroup.Browse
         };
         Speak(group, goods);
     }
@@ -47,7 +47,7 @@ internal partial class BlackFlowSpireShopController
     private void BrowseSalePart(Button button, BlackFlowSpireShopSaleItem part)
     {
         if (_busy || _disposed) return;
-        Speak(BlackFlowSpireMerchantDialogueGroup.SaleSelection, button);
+        Speak(ShopDialogueGroup.SaleSelection, button);
         ShowSaleTip(button, part);
     }
 }

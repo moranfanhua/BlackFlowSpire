@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace BlackFlowSpire.Shop;
 
-internal static class BlackFlowSpireCardPack
+internal static class ShopCardPack
 {
     private const int CardCount = 4;
 

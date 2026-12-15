@@ -16,7 +16,7 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace BlackFlowSpire.Shop;
 
-internal sealed class BlackFlowSpireShopPartEntry : MerchantEntry
+internal sealed class ShopPartEntry : MerchantEntry
 {
     private readonly RunState _state;
     private readonly BlackFlowSpireMap _map;
@@ -36,7 +36,7 @@ internal sealed class BlackFlowSpireShopPartEntry : MerchantEntry
         : BlackFlowSpirePartsUi.ConceptDescription(Part.Concept!.Value);
     public string ArtworkPath => $"res://BlackFlowSpire/Images/Parts/{Part.Id}.png";
 
-    public static BlackFlowSpireShopPartEntry? Create(MerchantInventory inventory)
+    public static ShopPartEntry? Create(MerchantInventory inventory)
     {
         if (inventory.Player.RunState is not RunState state || !BlackFlowSpireGenerationService.IsEnabled(state)) return null;
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
@@ -49,20 +49,20 @@ internal sealed class BlackFlowSpireShopPartEntry : MerchantEntry
             progress.ShopParts.Add(node.Id, stock);
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
         }
-        return new BlackFlowSpireShopPartEntry(inventory.Player, state, map, progress, node.Id, stock);
+        return new ShopPartEntry(inventory.Player, state, map, progress, node.Id, stock);
     }
 
-    public static IReadOnlyList<BlackFlowSpireShopPartEntry> CreateSecret(MerchantInventory inventory)
+    public static IReadOnlyList<ShopPartEntry> CreateSecret(MerchantInventory inventory)
     {
-        if (inventory.Player.RunState is not RunState state || !BlackFlowSpireSecretShop.IsCurrent(state)) return [];
+        if (inventory.Player.RunState is not RunState state || !SecretShop.IsCurrent(state)) return [];
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
-        var goods = BlackFlowSpireSecretShop.GetStock(state).Goods;
+        var goods = SecretShop.GetStock(state).Goods;
         return goods.Take(BlackFlowSpireTopiaRules.ShopSlotCount(map, map.PositionNodeId, goods.Count)).Select((stock, slot) =>
-            new BlackFlowSpireShopPartEntry(inventory.Player, state, map, progress, map.PositionNodeId, stock, slot)).ToArray();
+            new ShopPartEntry(inventory.Player, state, map, progress, map.PositionNodeId, stock, slot)).ToArray();
     }
 
-    private BlackFlowSpireShopPartEntry(Player player, RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress,
+    private ShopPartEntry(Player player, RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress,
         int nodeId, BlackFlowSpireShopPartStock stock, int? secretSlot = null) : base(player)
     {
         _state = state;

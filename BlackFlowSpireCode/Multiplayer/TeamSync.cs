@@ -445,7 +445,7 @@ internal static partial class TeamSync
         }
     }
 
-    private static async Task<BlackFlowSpireShopOfferEntry?> PurchaseOffer(RunState state, Player player, BlackFlowSpireShopOfferKind kind)
+    private static async Task<ShopOfferEntry?> PurchaseOffer(RunState state, Player player, BlackFlowSpireShopOfferKind kind)
     {
         if (state.CurrentRoom is not MerchantRoom) return null;
         var inventory = RunManager.Instance.MerchantSynchronizer.GetInventoryFor(player);
@@ -453,7 +453,7 @@ internal static partial class TeamSync
         if (!progress.ShopOffers.TryGetValue(BlackFlowSpireGenerationService.GetOrGenerate(state).PositionNodeId, out var offers)) return null;
         var stock = offers.FirstOrDefault(item => item.Kind == kind && !item.Purchased);
         if (stock == null) return null;
-        var offer = new BlackFlowSpireShopOfferEntry(player, stock, replicated: true);
+        var offer = new ShopOfferEntry(player, stock, replicated: true);
         return await offer.OnTryPurchaseUnsynchronized(inventory) ? offer : null;
     }
 
