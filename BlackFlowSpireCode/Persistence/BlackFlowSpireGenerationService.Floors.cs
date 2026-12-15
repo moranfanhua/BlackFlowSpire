@@ -1,8 +1,7 @@
 using BlackFlowSpire.Collectibles;
+using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
-using BlackFlowSpire.Parts;
-using BlackFlowSpire.Integration;
 using BlackFlowSpire.Topia;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Runs;

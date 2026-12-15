@@ -1,5 +1,7 @@
 // 异铁小圆盾
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible047Behavior : BlackFlowSpireCollectibleBehavior

@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Ui;

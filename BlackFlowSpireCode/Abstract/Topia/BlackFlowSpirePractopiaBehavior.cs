@@ -1,4 +1,6 @@
-namespace BlackFlowSpire.Topia;
+using BlackFlowSpire.Topia;
+
+namespace BlackFlowSpire.Abstract.Topia;
 
 public abstract class BlackFlowSpirePractopiaBehavior : BlackFlowSpireTopiaBehavior
 {

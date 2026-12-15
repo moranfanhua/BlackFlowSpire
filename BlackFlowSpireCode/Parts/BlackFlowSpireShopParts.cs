@@ -1,5 +1,7 @@
 using System.Text.Json.Serialization;
 
+using BlackFlowSpire.Abstract.Parts;
+
 namespace BlackFlowSpire.Parts;
 
 // Only parts with an original purchase price belong here. Purchase price is

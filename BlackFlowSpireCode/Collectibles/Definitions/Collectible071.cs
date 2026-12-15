@@ -1,5 +1,7 @@
 // 苍白花冠
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible071Behavior : BlackFlowSpireCollectibleBehavior

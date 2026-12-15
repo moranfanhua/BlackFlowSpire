@@ -1,5 +1,7 @@
 // “黑夜呢喃”
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible076Behavior : BlackFlowSpireCollectibleBehavior

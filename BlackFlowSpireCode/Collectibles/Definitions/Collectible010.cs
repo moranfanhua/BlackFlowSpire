@@ -1,5 +1,7 @@
 // 教堂救济餐券
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible010Behavior : BlackFlowSpireCollectibleBehavior

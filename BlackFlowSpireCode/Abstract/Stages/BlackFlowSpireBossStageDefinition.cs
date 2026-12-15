@@ -1,4 +1,6 @@
-namespace BlackFlowSpire.Stages;
+using BlackFlowSpire.Stages;
+
+namespace BlackFlowSpire.Abstract.Stages;
 
 public abstract class BlackFlowSpireBossStageDefinition : BlackFlowSpireStageDefinition
 {

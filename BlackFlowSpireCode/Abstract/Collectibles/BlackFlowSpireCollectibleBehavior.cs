@@ -1,8 +1,9 @@
+using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Parts;
 
-namespace BlackFlowSpire.Collectibles;
+namespace BlackFlowSpire.Abstract.Collectibles;
 
 public abstract class BlackFlowSpireCollectibleBehavior
 {

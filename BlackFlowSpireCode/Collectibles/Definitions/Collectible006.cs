@@ -1,5 +1,7 @@
 // 皮特水果什锦
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible006Behavior : BlackFlowSpireCollectibleBehavior

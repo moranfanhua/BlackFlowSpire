@@ -1,5 +1,7 @@
 // 古旧的蒸汽甲胄
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible049Behavior : BlackFlowSpireCollectibleBehavior

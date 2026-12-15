@@ -1,4 +1,4 @@
-using BlackFlowSpire.Enemies;
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Integration;
 using BlackFlowSpire.Map.Generation;

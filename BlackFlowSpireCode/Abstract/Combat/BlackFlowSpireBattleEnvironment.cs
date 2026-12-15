@@ -1,4 +1,4 @@
-namespace BlackFlowSpire.BattleEnvironments;
+namespace BlackFlowSpire.Abstract.Combat;
 
 public abstract class BlackFlowSpireBattleEnvironment
 {

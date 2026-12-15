@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Audio;
 using BlackFlowSpire.Integration;
 using BlackFlowSpire.Ui;

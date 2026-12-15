@@ -1,5 +1,6 @@
 // 鸭力板
 
+using BlackFlowSpire.Abstract.Collectibles;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;

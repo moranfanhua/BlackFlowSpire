@@ -1,5 +1,7 @@
 // 树海贵宾套餐
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible216Behavior : BlackFlowSpireCollectibleBehavior

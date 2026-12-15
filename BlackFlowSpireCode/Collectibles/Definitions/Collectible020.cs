@@ -1,5 +1,6 @@
 // 古怪的长笛
 
+using BlackFlowSpire.Abstract.Collectibles;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Parts;

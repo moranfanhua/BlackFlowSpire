@@ -1,5 +1,7 @@
 // 活玫瑰
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible070Behavior : BlackFlowSpireCollectibleBehavior

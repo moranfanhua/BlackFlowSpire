@@ -1,4 +1,6 @@
-namespace BlackFlowSpire.Stages;
+using BlackFlowSpire.Stages;
+
+namespace BlackFlowSpire.Abstract.Stages;
 
 // Hunt rewards and progression are selected by SpecialEncounter.Hunt.
 // The underlying monster room has only one version.

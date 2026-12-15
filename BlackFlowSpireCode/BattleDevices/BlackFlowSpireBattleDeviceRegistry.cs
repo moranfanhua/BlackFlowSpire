@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Combat;
+
 namespace BlackFlowSpire.BattleDevices;
 
 internal static class BlackFlowSpireBattleDeviceRegistry

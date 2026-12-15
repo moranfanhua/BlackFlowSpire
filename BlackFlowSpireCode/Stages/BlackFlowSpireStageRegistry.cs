@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Stages;
+
 namespace BlackFlowSpire.Stages;
 
 public static class BlackFlowSpireStageRegistry

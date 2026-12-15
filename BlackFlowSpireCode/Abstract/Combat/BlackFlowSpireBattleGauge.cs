@@ -1,4 +1,4 @@
-namespace BlackFlowSpire.BattleGauges;
+namespace BlackFlowSpire.Abstract.Combat;
 
 public interface IBattleGaugeIntent
 {

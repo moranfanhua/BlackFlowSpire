@@ -1,7 +1,8 @@
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Topia;
 
-namespace BlackFlowSpire.Topia;
+namespace BlackFlowSpire.Abstract.Topia;
 
 public abstract class BlackFlowSpireTopiaBehavior : IBlackFlowSpireTopiaEffect
 {

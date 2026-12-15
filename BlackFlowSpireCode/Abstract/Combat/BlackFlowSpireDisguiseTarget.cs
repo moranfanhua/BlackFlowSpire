@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 
-namespace BlackFlowSpire.Enemies;
+namespace BlackFlowSpire.Abstract.Combat;
 
 /// <summary>A monster whose moves can be performed by its own creature or by a disguise.</summary>
 public abstract class BlackFlowSpireDisguiseTarget : BlackFlowSpireEnemyModel

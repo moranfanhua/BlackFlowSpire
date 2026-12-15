@@ -1,4 +1,5 @@
 using BlackFlowSpire.Combat;
+using BlackFlowSpire.Enemies;
 using BlackFlowSpire.Integration;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Combat;
@@ -9,7 +10,7 @@ using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using STS2RitsuLib.Scaffolding.Content;
 
-namespace BlackFlowSpire.Enemies;
+namespace BlackFlowSpire.Abstract.Combat;
 
 /// <summary>Base model for a BlackFlowSpire enemy that can appear in multiple encounters.</summary>
 public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate

@@ -1,6 +1,6 @@
 using MegaCrit.Sts2.Core.DevConsole.ConsoleCommands;
 
-namespace BlackFlowSpire.Commands;
+namespace BlackFlowSpire.Abstract.Commands;
 
 public abstract class BlackFlowSpireConsoleCmd : AbstractConsoleCmd
 {

@@ -1,5 +1,7 @@
 // 迷迭香之拥
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible075Behavior : BlackFlowSpireCollectibleBehavior

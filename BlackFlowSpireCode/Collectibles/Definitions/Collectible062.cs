@@ -1,5 +1,7 @@
 // 药枚
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible062Behavior : BlackFlowSpireCollectibleBehavior

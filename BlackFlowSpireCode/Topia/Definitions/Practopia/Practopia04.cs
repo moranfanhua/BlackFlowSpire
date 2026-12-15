@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Topia;
+
 namespace BlackFlowSpire.Topia.Definitions.Practopia;
 
 internal sealed class Practopia04 : BlackFlowSpirePractopiaBehavior

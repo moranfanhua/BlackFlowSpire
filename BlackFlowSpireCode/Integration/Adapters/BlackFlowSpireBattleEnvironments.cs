@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using BlackFlowSpire.BattleEnvironments;
+using BlackFlowSpire.Abstract.Combat;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Helpers;

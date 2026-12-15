@@ -1,9 +1,9 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Collectibles;
-using BlackFlowSpire.Enemies;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Map.Models;
-using BlackFlowSpire.Stages;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Stages;
 using BlackFlowSpire.Topia;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;

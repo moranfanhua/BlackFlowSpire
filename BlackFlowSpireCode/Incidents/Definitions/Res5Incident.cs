@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Incidents;
+
 namespace BlackFlowSpire.Incidents.Definitions;
 
 internal sealed class Res5Incident : BlackFlowSpireIncidentBehavior

@@ -1,5 +1,5 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Combat;
-using BlackFlowSpire.Enemies;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;

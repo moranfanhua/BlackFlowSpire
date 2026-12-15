@@ -2,7 +2,7 @@ using BlackFlowSpire.Stages;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 
-namespace BlackFlowSpire.BattleDevices;
+namespace BlackFlowSpire.Abstract.Combat;
 
 /// <summary>One instance per slot per combat. Visuals are optional and must never determine game state.</summary>
 public abstract class BlackFlowSpireBattleDevice

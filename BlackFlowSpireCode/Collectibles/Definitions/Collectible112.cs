@@ -1,5 +1,7 @@
 // “剑锤”
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible112Behavior : BlackFlowSpireCollectibleBehavior

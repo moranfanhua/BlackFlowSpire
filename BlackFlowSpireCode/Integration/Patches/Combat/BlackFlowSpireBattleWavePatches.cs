@@ -1,6 +1,6 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using BlackFlowSpire.Enemies;
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Stages;

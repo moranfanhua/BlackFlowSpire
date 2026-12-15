@@ -1,3 +1,5 @@
+using BlackFlowSpire.Abstract.Incidents;
+
 namespace BlackFlowSpire.Incidents;
 
 public static class BlackFlowSpireIncidentRegistry

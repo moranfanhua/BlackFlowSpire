@@ -1,4 +1,6 @@
-namespace BlackFlowSpire.Parts;
+using BlackFlowSpire.Parts;
+
+namespace BlackFlowSpire.Abstract.Parts;
 
 public abstract class BlackFlowSpirePartBehavior
 {

@@ -1,6 +1,7 @@
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Stages;
 
-namespace BlackFlowSpire.Stages;
+namespace BlackFlowSpire.Abstract.Stages;
 
 // INKLETS provides a native room with free placement for custom formations.
 public abstract class BlackFlowSpireForestStageVersion(string stageId, bool emergency)

@@ -1,4 +1,4 @@
-using BlackFlowSpire.BattleGauges;
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.BattleGauges.Definitions;
 using BlackFlowSpire.Ui;
 using Godot;

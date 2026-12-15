@@ -1,5 +1,7 @@
 // 装饰性佯谬
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible212Behavior : BlackFlowSpireCollectibleBehavior

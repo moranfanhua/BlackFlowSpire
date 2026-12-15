@@ -1,5 +1,7 @@
 // 金酒之杯
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible192Behavior : BlackFlowSpireCollectibleBehavior

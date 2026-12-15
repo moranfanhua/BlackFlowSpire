@@ -1,6 +1,7 @@
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Parts;
 
-namespace BlackFlowSpire.Parts;
+namespace BlackFlowSpire.Abstract.Parts;
 
 public abstract class BlackFlowSpireNaturalPartBehavior : BlackFlowSpirePartBehavior
 {

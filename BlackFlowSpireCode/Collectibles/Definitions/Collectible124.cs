@@ -1,5 +1,7 @@
 // 染血辞典
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible124Behavior : BlackFlowSpireCollectibleBehavior

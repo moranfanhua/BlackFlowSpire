@@ -1,5 +1,7 @@
 // 缠梦古堡模型
 
+using BlackFlowSpire.Abstract.Collectibles;
+
 namespace BlackFlowSpire.Collectibles.Definitions;
 
 internal sealed class Collectible058Behavior : BlackFlowSpireCollectibleBehavior

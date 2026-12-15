@@ -1,6 +1,7 @@
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Stages;
 
-namespace BlackFlowSpire.Stages;
+namespace BlackFlowSpire.Abstract.Stages;
 
 // A family only groups versions for map selection; it imposes no shared source,
 // formation, localization or balance configuration on its versions.
