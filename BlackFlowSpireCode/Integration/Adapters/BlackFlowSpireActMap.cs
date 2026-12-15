@@ -4,7 +4,7 @@ using BlackFlowSpire.Runtime;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Rooms;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Adapters;
 
 // Native map data adapter. BlackFlowSpireRuntime handles traversal and fixed room selection.
 public sealed class BlackFlowSpireActMap : ActMap

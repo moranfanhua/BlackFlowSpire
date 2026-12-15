@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Combat;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Integration.Patches;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Persistence;

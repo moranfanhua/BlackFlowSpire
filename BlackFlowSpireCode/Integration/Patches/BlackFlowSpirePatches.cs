@@ -17,7 +17,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Runs.History;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches;
 
 [HarmonyPatch(typeof(LocManager), nameof(LocManager.Initialize))]
 internal static class BlackFlowSpireLocalizationReadyPatch

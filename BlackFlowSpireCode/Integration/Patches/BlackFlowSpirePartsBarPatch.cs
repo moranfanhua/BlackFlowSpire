@@ -4,7 +4,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches;
 
 [HarmonyPatch(typeof(NGlobalUi), nameof(NGlobalUi.Initialize))]
 internal static class BlackFlowSpirePartsBarPatch

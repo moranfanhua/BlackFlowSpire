@@ -17,7 +17,7 @@ using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches.Combat;
 
 internal static class BlackFlowSpireBattleWaves
 {

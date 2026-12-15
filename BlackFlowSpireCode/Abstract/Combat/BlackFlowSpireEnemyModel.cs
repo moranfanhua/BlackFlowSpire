@@ -1,6 +1,6 @@
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Enemies;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Integration.Patches.Combat;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;

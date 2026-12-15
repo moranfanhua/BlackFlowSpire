@@ -1,5 +1,5 @@
 using BlackFlowSpire.Abstract.Combat;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Integration.Adapters;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Ui;
 using MegaCrit.Sts2.Core.Combat;

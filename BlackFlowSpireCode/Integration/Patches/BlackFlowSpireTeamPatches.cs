@@ -16,7 +16,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib.Utils.HarmonyIl;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches;
 
 [HarmonyPatch(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.OnSubmenuOpened))]
 internal static class BlackFlowSpireTeamLobbyPatch

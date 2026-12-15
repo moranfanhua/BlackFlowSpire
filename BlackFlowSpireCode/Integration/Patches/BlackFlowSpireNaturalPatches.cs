@@ -1,3 +1,4 @@
+using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Parts;
@@ -14,7 +15,7 @@ using STS2RitsuLib;
 using STS2RitsuLib.Lifecycle;
 using STS2RitsuLib.Utils.HarmonyIl;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches;
 
 [HarmonyPatch(typeof(Hook), nameof(Hook.BeforeCombatStart))]
 internal static class BlackFlowSpireConceptCombatStartPatch

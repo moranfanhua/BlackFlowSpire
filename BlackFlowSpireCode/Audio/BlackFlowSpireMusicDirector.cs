@@ -1,4 +1,4 @@
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Integration.Adapters;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Persistence;

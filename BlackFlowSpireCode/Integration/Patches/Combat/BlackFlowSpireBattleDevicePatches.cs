@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using STS2RitsuLib.Utils.HarmonyIl;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches.Combat;
 
 [HarmonyPatch]
 internal static class BlackFlowSpireBattleDevicePatches

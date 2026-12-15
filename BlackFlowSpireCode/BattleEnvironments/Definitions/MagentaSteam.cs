@@ -1,6 +1,6 @@
 using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Enemies;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Integration.Adapters;
 using BlackFlowSpire.Ui;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;

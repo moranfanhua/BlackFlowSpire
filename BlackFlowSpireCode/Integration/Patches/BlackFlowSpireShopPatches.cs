@@ -9,7 +9,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Screens.Shops;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches;
 
 [HarmonyPatch(typeof(NStandardMerchantRoom), nameof(NStandardMerchantRoom._Ready))]
 internal static class BlackFlowSpireShopReadyPatch

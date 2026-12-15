@@ -1,6 +1,7 @@
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Incidents;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Integration.Adapters;
+using BlackFlowSpire.Integration.Patches;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Multiplayer;

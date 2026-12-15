@@ -1,7 +1,7 @@
 using System.Globalization;
 using BlackFlowSpire.Audio;
 using BlackFlowSpire.Combat;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Parts.Runtime;

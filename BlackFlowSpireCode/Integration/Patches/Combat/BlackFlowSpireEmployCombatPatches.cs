@@ -21,7 +21,7 @@ using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using STS2RitsuLib.Utils.HarmonyIl;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches.Combat;
 
 internal static class BlackFlowSpireEmployCombatRuntime
 {

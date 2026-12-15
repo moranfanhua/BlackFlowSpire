@@ -27,7 +27,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Utils;
 using STS2RitsuLib.Utils.HarmonyIl;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches.Combat;
 
 internal static class BlackFlowSpireCombatHealthRuntime
 {

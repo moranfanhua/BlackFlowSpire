@@ -1,4 +1,4 @@
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Persistence;
 using Godot;

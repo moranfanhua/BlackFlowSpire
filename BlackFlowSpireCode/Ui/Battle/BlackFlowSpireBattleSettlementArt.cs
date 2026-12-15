@@ -1,6 +1,6 @@
 using BlackFlowSpire.Audio;
 using BlackFlowSpire.Combat;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Map.Presentation;
 using Godot;
 using MegaCrit.Sts2.addons.mega_text;

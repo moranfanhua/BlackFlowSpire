@@ -4,7 +4,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Adapters;
 
 internal static class BlackFlowSpireDisguiseVisuals
 {

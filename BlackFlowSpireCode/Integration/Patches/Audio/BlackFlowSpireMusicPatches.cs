@@ -3,7 +3,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Nodes.Audio;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches.Audio;
 
 [HarmonyPatch(typeof(NRunMusicController), nameof(NRunMusicController.SetRunState))]
 internal static class BlackFlowSpireMusicRunPatch

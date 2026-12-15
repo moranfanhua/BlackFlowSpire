@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches.Combat;
 
 [HarmonyPatch]
 internal static class BlackFlowSpireStageNativePropertyPatch

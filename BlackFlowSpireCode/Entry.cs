@@ -1,7 +1,8 @@
 using System.Reflection;
 using BlackFlowSpire.Audio;
 using BlackFlowSpire.Combat;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Integration.Patches.Combat;
+using BlackFlowSpire.Integration.Patches;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Ui;

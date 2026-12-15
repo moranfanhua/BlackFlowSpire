@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using BlackFlowSpire.Abstract.Topia;
+using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts.Runtime;
@@ -22,7 +23,7 @@ using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Utils.HarmonyIl;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches;
 
 internal static class BlackFlowSpireTopiaCombat
 {

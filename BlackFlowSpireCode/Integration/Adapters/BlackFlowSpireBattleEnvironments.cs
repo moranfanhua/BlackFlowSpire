@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Integration.Patches;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Helpers;
@@ -7,7 +8,7 @@ using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using STS2RitsuLib.Utils.HarmonyIl;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Adapters;
 
 [HarmonyPatch]
 internal static class BlackFlowSpireBattleEnvironments

@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Collectibles;
+using BlackFlowSpire.Integration.Adapters;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Topia;
 using BlackFlowSpire.Ui;
@@ -12,7 +13,7 @@ using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches.Combat;
 
 [HarmonyPatch(typeof(Hook), "ModifyDamageInternal")]
 internal static class BlackFlowSpireDamageMultiplierPatch

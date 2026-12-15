@@ -1,5 +1,5 @@
 using BlackFlowSpire.Collectibles.Runtime;
-using BlackFlowSpire.Integration;
+using BlackFlowSpire.Integration.Adapters;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts.Runtime;

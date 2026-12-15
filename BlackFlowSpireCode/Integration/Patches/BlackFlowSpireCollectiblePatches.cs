@@ -1,5 +1,6 @@
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Collectibles;
+using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Runtime;
@@ -26,7 +27,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Models;
 using STS2RitsuLib.Utils.HarmonyIl;
 
-namespace BlackFlowSpire.Integration;
+namespace BlackFlowSpire.Integration.Patches;
 
 [RegisterSingleton]
 internal sealed class BlackFlowSpireHandSizeModifier() : HookedSingletonModel(HookType.Combat), IMaxHandSizeModifier
