@@ -9,7 +9,7 @@ namespace BlackFlowSpire.Persistence;
 public static partial class BlackFlowSpireGenerationService
 {
     internal static void GrantCollectible(RunState state, BlackFlowSpireMap map, BlackFlowSpireCollectible item)
-        => BlackFlowSpireRunStore.Modify(state, data => GrantCollectible(state, data, map, item));
+        => RunStore.Modify(state, data => GrantCollectible(state, data, map, item));
 
     private static void GrantCollectible(RunState state, BlackFlowSpireRunData data, BlackFlowSpireMap map, BlackFlowSpireCollectible item)
     {
@@ -31,7 +31,7 @@ public static partial class BlackFlowSpireGenerationService
         int argument, bool exchange)
     {
         var changed = false;
-        BlackFlowSpireRunStore.Modify(state, data =>
+        RunStore.Modify(state, data =>
         {
             changed = exchange
                 ? SacrificeRules.TryExchange(map, progress, data.Engine, argument)
@@ -59,7 +59,7 @@ public static partial class BlackFlowSpireGenerationService
             || !BlackFlowSpireRestRules.Options(map, map.PositionNodeId).Contains(choice)) return false;
 
         // Store the reward and its result scene in the same run-data update.
-        BlackFlowSpireRunStore.Modify(state, data =>
+        RunStore.Modify(state, data =>
         {
             switch (choice)
             {
@@ -89,7 +89,7 @@ public static partial class BlackFlowSpireGenerationService
         if (progress.PendingPartReward is not { } reward) return null;
         if (reward.ActIndex != map.ActIndex || reward.NodeId != map.PositionNodeId)
             throw new InvalidOperationException("The part reward does not match the movement destination.");
-        BlackFlowSpireRunStore.Modify(state, data =>
+        RunStore.Modify(state, data =>
         {
             GrantTeamHope(state, data, reward.Hope);
             progress.PendingPartReward = null;

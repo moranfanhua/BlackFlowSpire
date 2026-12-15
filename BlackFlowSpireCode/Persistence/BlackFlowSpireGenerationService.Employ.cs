@@ -8,7 +8,7 @@ namespace BlackFlowSpire.Persistence;
 public static partial class BlackFlowSpireGenerationService
 {
     public static IReadOnlyList<BlackFlowSpireEmployedCard> GetEmployedCards(RunState state, ulong playerId) =>
-        BlackFlowSpireRunStore.Get(state).EmployedCards.GetValueOrDefault(playerId)?.Cards.ToArray() ?? [];
+        RunStore.Get(state).EmployedCards.GetValueOrDefault(playerId)?.Cards.ToArray() ?? [];
 
     public static BlackFlowSpireEmployedCard AddEmployedCard(RunState state, ulong playerId, CardModel card) =>
         AddEmployedCard(state, playerId, CaptureCard(card));
@@ -17,7 +17,7 @@ public static partial class BlackFlowSpireGenerationService
     {
         if (cardIds.Count == 0) return 0;
         var removed = 0;
-        BlackFlowSpireRunStore.Modify(state, data =>
+        RunStore.Modify(state, data =>
             removed = data.EmployedCards.GetValueOrDefault(playerId)?.Remove(cardIds) ?? 0);
         return removed;
     }
@@ -28,7 +28,7 @@ public static partial class BlackFlowSpireGenerationService
     internal static BlackFlowSpireEmployedCard AddEmployedCard(RunState state, ulong playerId, JsonElement card)
     {
         BlackFlowSpireEmployedCard entry = null!;
-        BlackFlowSpireRunStore.Modify(state, data => entry = AddEmployedCard(data, playerId, card));
+        RunStore.Modify(state, data => entry = AddEmployedCard(data, playerId, card));
         return entry;
     }
 

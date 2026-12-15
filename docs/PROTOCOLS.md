@@ -20,7 +20,7 @@
 | 关卡 | `Stages/` (`BlackFlowSpire.Stages`) | `BlackFlowSpireStageDefinition` 及 `Paired`/`Boss` 基类 | `BlackFlowSpireStageRegistry` | `Stages/Definitions/` |
 
 - **局内流程**：顶层 `Runtime/` 协调跨玩法流程。`Collectibles/Runtime/`、`Parts/Runtime/`、`Stages/Runtime/` 存放依赖游戏的域内服务，测试项目编译纯规则时排除这些子目录。
-- **联机与存档**：`Multiplayer/` 处理队伍命令、消息和快照。`Persistence/BlackFlowSpireRunStore.cs` 管理 RitsuLib 存档槽，`BlackFlowSpireGenerationService` 的分部文件按业务职责组织。
+- **联机与存档**：`Multiplayer/` 处理队伍命令、消息和快照。`Persistence/RunStore.cs` 管理 RitsuLib 存档槽，`BlackFlowSpireGenerationService` 的分部文件按业务职责组织。
 - **引擎对接与界面**：`Integration/Patches/` 存放 Harmony 补丁，`Integration/Adapters/` 对接原版对象，`Ui/` 按界面功能组织 Godot 控制器。玩法规则尽量放在纯 C# 领域层。
 
 #### 命名空间与目录

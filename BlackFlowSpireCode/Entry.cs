@@ -27,7 +27,7 @@ public static class Entry
         Logger = RitsuLibFramework.CreateLogger(ModId);
         BlackFlowSpireLocalization.AttachLocaleManager();
         ModTypeDiscoveryHub.RegisterModAssembly(ModId, Assembly.GetExecutingAssembly());
-        BlackFlowSpireRunStore.Register();
+        RunStore.Register();
         BlackFlowSpireCollectibleReward.Register();
         BlackFlowSpirePartReward.Register();
         TeamSync.Register();

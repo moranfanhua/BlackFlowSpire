@@ -7,16 +7,16 @@ namespace BlackFlowSpire.Persistence;
 
 public static partial class BlackFlowSpireGenerationService
 {
-    internal static BlackFlowSpireRunData TeamData(RunState state) => BlackFlowSpireRunStore.Get(state);
-    internal static void SaveTeamChange(RunState state) => BlackFlowSpireRunStore.Set(state, BlackFlowSpireRunStore.Get(state));
-    internal static ulong? GetTeamOwnerId(RunState state) => BlackFlowSpireRunStore.Get(state).TeamOwnerId;
-    internal static long GetCommandId(RunState state) => BlackFlowSpireRunStore.Get(state).TeamCommandId;
-    internal static void SetCommandId(RunState state, long id) => BlackFlowSpireRunStore.Modify(state, data => data.TeamCommandId = id);
+    internal static BlackFlowSpireRunData TeamData(RunState state) => RunStore.Get(state);
+    internal static void SaveTeamChange(RunState state) => RunStore.Set(state, RunStore.Get(state));
+    internal static ulong? GetTeamOwnerId(RunState state) => RunStore.Get(state).TeamOwnerId;
+    internal static long GetCommandId(RunState state) => RunStore.Get(state).TeamCommandId;
+    internal static void SetCommandId(RunState state, long id) => RunStore.Modify(state, data => data.TeamCommandId = id);
 
     internal static BlackFlowSpireRunData CaptureFloor(RunState state)
     {
         GetProgress(state);
-        return BlackFlowSpireRunStore.Get(state).ActiveFloor(state.CurrentActIndex);
+        return RunStore.Get(state).ActiveFloor(state.CurrentActIndex);
     }
 
     internal static void ApplyFloor(RunState state, BlackFlowSpireRunData authoritative)
@@ -34,9 +34,9 @@ public static partial class BlackFlowSpireGenerationService
             BlackFlowSpireMapValidator.Validate(portal.Map);
             activeMap = portal.Map;
         }
-        var saved = BlackFlowSpireRunStore.Get(state);
+        var saved = RunStore.Get(state);
         authoritative.KeepOtherFloors(saved, act);
-        BlackFlowSpireRunStore.Set(state, authoritative);
+        RunStore.Set(state, authoritative);
         if (state.Map is BlackFlowSpireActMap adapter && adapter.Rebind(activeMap)) return;
         state.Map = new BlackFlowSpireActMap(activeMap);
     }

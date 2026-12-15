@@ -18,10 +18,10 @@ public static partial class BlackFlowSpireGenerationService
         (CardRarity.Basic or CardRarity.Curse or CardRarity.Status or CardRarity.Quest)
         && card.Type is CardType.Attack or CardType.Skill or CardType.Power;
 
-    internal static bool HasExpeditionChoice(RunState state, ulong id) => BlackFlowSpireRunStore.Get(state).ExpeditionChoices.ContainsKey(id);
+    internal static bool HasExpeditionChoice(RunState state, ulong id) => RunStore.Get(state).ExpeditionChoices.ContainsKey(id);
 
     internal static bool ExpeditionReady(RunState state) => TeamSync.IsHost
-        ? RunManager.Instance.RunLobby is { } lobby && BlackFlowSpireRunStore.Get(state).HasAllExpeditionChoices(lobby.PlayerIds)
+        ? RunManager.Instance.RunLobby is { } lobby && RunStore.Get(state).HasAllExpeditionChoices(lobby.PlayerIds)
         : LocalContext.GetMe(state) is { } player && HasExpeditionChoice(state, player.NetId);
 
     internal static bool RecordExpeditionChoice(RunState state, Player player, int act, int node, BlackFlowSpireExpeditionSelection choice)
@@ -31,7 +31,7 @@ public static partial class BlackFlowSpireGenerationService
         if (map.ActIndex != act || map.PositionNodeId != node || !ExpeditionRules.IsPending(map, progress)
             || progress.ExpeditionScene != BlackFlowSpireExpeditionScene.Intro || !ChoiceMatches(player, choice)) return false;
         var added = false;
-        BlackFlowSpireRunStore.Modify(state, data => { added = data.ExpeditionChoices.TryAdd(player.NetId, choice); });
+        RunStore.Modify(state, data => { added = data.ExpeditionChoices.TryAdd(player.NetId, choice); });
         return added;
     }
 
@@ -53,7 +53,7 @@ public static partial class BlackFlowSpireGenerationService
         if (!ExpeditionRules.IsPending(map, progress)) return false;
         var resolved = false;
         BlackFlowSpireExpeditionDispatch? departure = null;
-        BlackFlowSpireRunStore.Modify(state, data =>
+        RunStore.Modify(state, data =>
         {
             if (command == ExpeditionRules.Leave)
             {
@@ -89,8 +89,8 @@ public static partial class BlackFlowSpireGenerationService
 
     internal static void SettleExpeditionReturn(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)
     {
-        if (BlackFlowSpireRunStore.Get(state).ExpeditionDispatch is not { } party || party.SourceActIndex >= map.ActIndex) return;
-        BlackFlowSpireRunStore.Modify(state, data =>
+        if (RunStore.Get(state).ExpeditionDispatch is not { } party || party.SourceActIndex >= map.ActIndex) return;
+        RunStore.Modify(state, data =>
         {
             var returned = ApplyExpeditionDeck(state, party, returned: true);
             data.CompleteExpeditionReturn(map.ActIndex, progress, returned, state.Players.Select(player => player.NetId).ToArray());

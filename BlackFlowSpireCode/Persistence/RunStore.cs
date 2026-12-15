@@ -5,7 +5,7 @@ using STS2RitsuLib.RunData;
 
 namespace BlackFlowSpire.Persistence;
 
-internal static class BlackFlowSpireRunStore
+internal static class RunStore
 {
     private static RunSavedData<BlackFlowSpireRunData>? _slot;
 

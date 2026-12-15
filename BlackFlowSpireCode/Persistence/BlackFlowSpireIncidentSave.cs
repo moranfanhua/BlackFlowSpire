@@ -16,7 +16,7 @@ public static partial class BlackFlowSpireGenerationService
     {
         if (TeamSync.IsGuest || progress.IncidentProgress != null || !BlackFlowSpireIncidentRules.IsPending(map, progress))
             return false;
-        BlackFlowSpireRunStore.Modify(state, data => progress.IncidentProgress = BlackFlowSpireIncidentRules.Draw(map, progress, data.SeenIncidents));
+        RunStore.Modify(state, data => progress.IncidentProgress = BlackFlowSpireIncidentRules.Draw(map, progress, data.SeenIncidents));
         return true;
     }
 
@@ -24,7 +24,7 @@ public static partial class BlackFlowSpireGenerationService
     {
         if (TeamSync.IsGuest) return false;
         var triggered = false;
-        BlackFlowSpireRunStore.Modify(state, data =>
+        RunStore.Modify(state, data =>
             triggered = BlackFlowSpireIncidentRules.TryTriggerXiaoBajieSurprise(map, progress, data.SeenIncidents));
         return triggered;
     }
@@ -34,7 +34,7 @@ public static partial class BlackFlowSpireGenerationService
         BlackFlowSpireNode? destination, StableRandom random, (ulong PlayerId, JsonElement Card)[] recruits)
     {
         BlackFlowSpireMoveResult? movement = null;
-        BlackFlowSpireRunStore.Modify(state, data =>
+        RunStore.Modify(state, data =>
         {
             var reward = choice.Reward;
             data.TargetLife -= choice.TargetLifeCost(data.TargetLife);
