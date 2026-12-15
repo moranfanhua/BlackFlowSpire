@@ -32,6 +32,11 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 毛绒游戏的敌人与洋红蒸汽
+
+- 温泉“淘气包”、风情街“操盘手”、城市“风行者”分别使用 `enemy_1344_ddlamb`、`enemy_1345_tplamb`、`enemy_1348_rllamb` 的 `spine/1` 骨骼及分离透明通道贴图。按 30 fps 烘焙到 `Animations/Enemies/`，攻击事件分别位于第 10、16、20 帧。命中和死亡表现位于 `Enemies/Wool/`。风行者的 `Talents/Dye` 下两组 Boom 引用对应 [UrbanWindrunner](../BlackFlowSpireCode/Enemies/Definitions/UrbanWindrunner.cs) 死亡时生成的两个单位。
+- `level_rogue6_c-1-b` 的 `env_007_act27side` 和 `act27sisde_enemy_global_buff` 对应蒸汽机制。反编译索引可定位到 `Act27SideBattleManager._InitPredefinedSteam` 和 `ToggleTileSideType`，没有方法体。按 `mapeff_v042_vapour` 的 `OnPink`、`OnEnd`、`pink_birth_01` 和 `pink_loop` 资源，在 [MagentaSteam](../BlackFlowSpireCode/BattleEnvironments/Definitions/MagentaSteam.cs) 中用 Godot 粒子与着色器重建，复用 `smoke_63`、`flow_69`、`flow_71_3`。原版地格范围改为敌方区域，持续时间和伤害倍率按回合制设计。
+
 ### 血夜回魂的家族敌人
 
 三者使用各自战斗预制体关联的 `spine/1`，合并独立透明通道，以 30 帧每秒采样。攻击时点取自 Spine 的 `OnAttack` 事件。[Family](../BlackFlowSpire/Animations/Enemies/Family) 保留解包特效贴图，使用 Godot 粒子近似还原起手、命中和死亡效果。血债由关卡启用，敌人不会自行创建横条。
