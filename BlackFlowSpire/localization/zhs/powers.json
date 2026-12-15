@@ -1,4 +1,6 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_SHELL.title": "异质外壳",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_SHELL.description": "受到的攻击伤害降低 50%。每轮开始时有 20% 的概率嘲讽一名随机玩家。",
   "BLACK_FLOW_SPIRE.POWERS.FLIGHT.title": "飞行",
   "BLACK_FLOW_SPIRE.POWERS.FLIGHT.description": "飞行期间受到的攻击伤害降低 50%。",
   "BLACK_FLOW_SPIRE.POWERS.SARKAZ_ALARM.title": "警报",

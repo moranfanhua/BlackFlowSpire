@@ -1,0 +1,80 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/trail_08.png" id="trail_08"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/ccripr_01.png" id="ccripr_01"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Animations/Enemies/Jungle/star_02.png" id="star_02"]
+
+[sub_resource type="Gradient" id="Color_suduxian_01"]
+offsets = PackedFloat32Array(0, 0.04706, 0.09706, 0.1088, 0.2941, 0.4471, 0.6147, 0.7647, 1)
+colors = PackedColorArray(0.3088, 0.2144, 0.04542, 0, 0.3088, 0.2144, 0.04542, 0, 0.3088, 0.2144, 0.04542, 1, 0.3088, 0.2144, 0.04542, 1, 0.3088, 0.01817, 0.01817, 1, 0.1972, 0.0095, 0.0095, 1, 0.07494, 0, 0, 1, 0.07494, 0, 0, 1, 0.07494, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_suduxian_01"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.4228), 0.0, 0.0, 0, 0, Vector2(0.25, 0.84264), 0.0, 0.0, 0, 0, Vector2(0.375, 0.79226), 0.0, 0.0, 0, 0, Vector2(0.5, 0.74187), 0.0, 0.0, 0, 0, Vector2(0.625, 0.69148), 0.0, 0.0, 0, 0, Vector2(0.75, 0.6411), 0.0, 0.0, 0, 0, Vector2(0.875, 0.59071), 0.0, 0.0, 0, 0, Vector2(1.0, 0.54032), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_congci"]
+offsets = PackedFloat32Array(0, 0.2177, 0.3353, 0.3941, 0.4647, 0.5588, 0.6647, 1)
+colors = PackedColorArray(0.4118, 0, 0, 0, 0.4118, 0, 0, 0.3258, 0.2941, 0.02272, 0, 0.502, 0.2353, 0.03408, 0, 0.502, 1, 1, 1, 0.502, 1, 0, 0, 0.502, 0.76, 0, 0, 0.502, 0, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_congci"]
+max_value = 2.0
+_data = [Vector2(0.0, 0.36257), 0.0, 0.0, 0, 0, Vector2(0.125, 1.1143), 0.0, 0.0, 0, 0, Vector2(0.25, 1.484), 0.0, 0.0, 0, 0, Vector2(0.375, 1.57), 0.0, 0.0, 0, 0, Vector2(0.5, 1.656), 0.0, 0.0, 0, 0, Vector2(0.625, 1.742), 0.0, 0.0, 0, 0, Vector2(0.75, 1.828), 0.0, 0.0, 0, 0, Vector2(0.875, 1.914), 0.0, 0.0, 0, 0, Vector2(1.0, 2), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Gradient" id="Color_baoshan"]
+offsets = PackedFloat32Array(0, 0.4529, 0.5118, 0.6118, 0.6147, 0.7412, 1)
+colors = PackedColorArray(0.2059, 0, 0, 0, 0.2059, 0, 0, 0.06748, 0.3128, 0, 0, 0.07624, 0.4946, 0, 0, 0.2525, 0.5, 0, 0, 0.2506, 0.2206, 0, 0, 0.1683, 0.2206, 0, 0, 0)
+
+[sub_resource type="Curve" id="Size_baoshan"]
+max_value = 1.0
+_data = [Vector2(0.0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.30459), 0.0, 0.0, 0, 0, Vector2(0.25, 0.60918), 0.0, 0.0, 0, 0, Vector2(0.375, 0.80495), 0.0, 0.0, 0, 0, Vector2(0.5, 0.84396), 0.0, 0.0, 0, 0, Vector2(0.625, 0.88297), 0.0, 0.0, 0, 0, Vector2(0.75, 0.92198), 0.0, 0.0, 0, 0, Vector2(0.875, 0.96099), 0.0, 0.0, 0, 0, Vector2(1.0, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[node name="Rush" type="Node2D"]
+
+[node name="suduxian_01" type="CPUParticles2D" parent="."]
+position = Vector2(46.8, -90)
+amount = 5
+lifetime = 0.65
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("trail_08")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_suduxian_01")
+spread = 180.0
+initial_velocity_min = 108
+initial_velocity_max = 360
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.5625
+scale_amount_max = 0.5625
+color_ramp = SubResource("Color_suduxian_01")
+
+[node name="congci" type="CPUParticles2D" parent="."]
+position = Vector2(70.2, -90)
+amount = 1
+lifetime = 0.15
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("ccripr_01")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_congci")
+scale_amount_min = 1.4062
+scale_amount_max = 1.4062
+color_ramp = SubResource("Color_congci")
+
+[node name="baoshan" type="CPUParticles2D" parent="."]
+position = Vector2(-39.6, -83.7)
+amount = 1
+lifetime = 0.15
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("star_02")
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Size_baoshan")
+scale_amount_min = 1.125
+scale_amount_max = 1.125
+color_ramp = SubResource("Color_baoshan")

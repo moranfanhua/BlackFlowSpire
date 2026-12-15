@@ -32,6 +32,23 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 提亚卡乌、雷遁忍者、游击队与异质裂兽
+
+下表的 ID 省略 `enemy_` 前缀。各自的战斗预制体关联到 [Enemies](../BlackFlowSpire/Animations/Enemies) 下同名的图集和网格。以 30 帧每秒采样 Spine 动作，攻击帧取自 `Attack` 的事件。[JungleVisuals.Attack](../BlackFlowSpireCode/Enemies/JungleVisuals.cs) 将起手特效放在施放者脚下，命中特效放在目标受击点。[Jungle](../BlackFlowSpire/Animations/Enemies/Jungle) 内的场景使用解包贴图和粒子参数，在 Godot 中近似还原原版效果。
+
+| 预制体 ID | 实现 | 攻击帧 | 原特效 |
+| --- | --- | --- | --- |
+| `1093_ccsbr` | [提亚卡乌战士](../BlackFlowSpireCode/Enemies/Definitions/TiacauhWarrior.cs) | 24 | `enemy_ccsbr_attack_01_hit` |
+| `1095_ccripr` | [提亚卡乌好战者](../BlackFlowSpireCode/Enemies/Definitions/TiacauhBrave.cs) | 10 | `enemy_ccripr_attack_01_start`、`hit` |
+| `10113_ymgung` | [雷遁忍者](../BlackFlowSpireCode/Enemies/Definitions/LightningNinja.cs) | 14 | 空中动作取自 `Jump` |
+| `1078_sotisc`、`1078_sotisc_2` | [游击队战士](../BlackFlowSpireCode/Enemies/Definitions/GuerrillaFighter.cs)、[组长](../BlackFlowSpireCode/Enemies/Definitions/GuerrillaLeader.cs) | 12 | `common_enemy_hit_01` |
+| `1082_soticn` | [游击队迫击炮兵](../BlackFlowSpireCode/Enemies/Definitions/GuerrillaMortar.cs) | 16 | `mortar_attack_01_start`、`hit` |
+| `10127_rkmbst` | [异质裂兽](../BlackFlowSpireCode/Enemies/Definitions/HeterogeneousBeast.cs) | 24 | `enemy_rkmbst_attack_start_01`、`hit_01` |
+
+提亚卡乌战士沿 `spine/1` 的 SkeletonData 跨包引用解析骨骼与图集。雷遁忍者将 `Jump` 第 0–13 帧作为起跳，第 14–18 帧往返播放作为空中待机，第 14–59 帧用于落地，在原动作第 53 帧落地命中。[EnemyVisuals.SetAnchorOffset](../BlackFlowSpireCode/Enemies/EnemyVisuals.cs) 按空中脚底高度调整锚点，复用尖塔 `NCreature.UpdateBounds(Node)` 同步选中框、准星与意图。血条仍遵循尖塔布局，固定在地面。
+
+完全格挡后的动作、力量追击和装填规则均为回合制适配。异质裂兽通过 `BreakShell` 播放 `Trans` 并切换到 `B_` 动作组，破壳条件留给矿工机制。外壳复用 [BlackFlowSpireShellPower](../BlackFlowSpireCode/Powers/BlackFlowSpireShellPower.cs) 的减伤与嘲讽，反伤仅属于异质源石虫。
+
 ### 萨卡兹哨兵、魔剑士和百夫长
 
 三名敌人均使用对应预制体的 Spine 数据和 `OnAttack` 事件。[动作与特效入口](../BlackFlowSpireCode/Enemies/SarkazVisuals.cs) 通过 `AttackCommand.AfterAttackerAnim` 和 `WithHitVfxNode` 分别播放出手与命中特效。[粒子与贴图](../BlackFlowSpire/Animations/Enemies/Sarkaz) 从本地 `battle/prefabs/effects` 的 dscout、dmgswd、demonk 包提取，选择原版图层和颜色、尺寸曲线，用 Godot 二维粒子近似。未接入原版声音。
