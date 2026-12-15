@@ -287,11 +287,10 @@ internal static class BlackFlowSpireBattleWaveLayoutPatch
         room.CreatureNodes.Where(node => node.Entity.IsEnemy && node.Entity.IsAlive)
             .OrderBy(node => node.Entity.CombatId).ToList();
 
-    private static void Postfix(NCombatRoom __instance, Creature creature)
+    private static void Postfix(Creature creature)
     {
-        if (!creature.IsEnemy || creature.CombatState is not { Encounter: { } encounter } combat
+        if (!creature.IsEnemy || creature.CombatState is not { } combat
             || !BlackFlowSpireBattleWaves.NeedsLayout(combat)) return;
-        PositionEnemies(__instance, LivingEnemies(__instance), encounter.GetCameraScaling());
-        __instance.UpdateCreatureNavigation();
+        ArrangeAfterSummon(combat);
     }
 }

@@ -5,10 +5,11 @@ namespace BlackFlowSpire.Stages;
 /// <summary>A group of reinforcements in authored spawn order.</summary>
 public sealed record BlackFlowSpireBattleWave(
     IReadOnlyList<BlackFlowSpireEnemySlot> Enemies, int EarliestRound = 0, bool WaitForClear = true, string? Signal = null,
-    bool AdvanceAfterFirstDeath = false)
+    bool AdvanceAfterFirstDeath = false, bool AdvanceOnClear = false)
 {
     internal bool IsReady(int round, bool battlefieldClear, IReadOnlySet<string> signals, int? firstDeathRound = null) =>
-        (round >= EarliestRound || AdvanceAfterFirstDeath && firstDeathRound < round) && (!WaitForClear || battlefieldClear) && (Signal == null || signals.Contains(Signal));
+        (round >= EarliestRound || AdvanceAfterFirstDeath && firstDeathRound < round || AdvanceOnClear && battlefieldClear)
+        && (!WaitForClear || battlefieldClear) && (Signal == null || signals.Contains(Signal));
 
     internal void Validate()
     {
