@@ -13,6 +13,12 @@ internal static class BlackFlowSpireEncounterService
     {
         var assignments = BlackFlowSpireStageAssignments.Build(map, state.Act.Id.Entry, state.Act.BossEncounter.Id.ToString());
         ApplyAssignments(state, map, assignments);
+        if (map.HuntSetup == null && BlackFlowSpireStageAssignments.BuildHunt(map) is { } hunt)
+        {
+            var setup = BlackFlowSpireEncounterFactory.CreateSetup(state, hunt.Stage, hunt.Seed);
+            setup.Special = BlackFlowSpireSpecialEncounter.Hunt;
+            map.HuntSetup = setup;
+        }
         BlackFlowSpireResidentEncounterService.Populate(map);
         Entry.Logger.Info($"[BlackFlowSpire] Fixed stage variants for {state.Act.Id.Entry}: {assignments.Count} nodes.");
     }

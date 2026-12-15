@@ -97,6 +97,8 @@ public sealed class BlackFlowSpireMap
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool IsPortal { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BlackFlowSpireCombatSetup? HuntSetup { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? PortalZoneId { get; set; }
     public BlackFlowSpireGenerationOptions Options { get; set; } = new();
     public int StartNodeId { get; set; }

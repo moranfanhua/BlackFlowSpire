@@ -7,8 +7,12 @@ public static class BlackFlowSpireStageCatalog
     public static BlackFlowSpireStageDefinition Get(string id) => Find(id) ?? throw new InvalidDataException($"Unknown forest stage: {id}");
     public static BlackFlowSpireStageDefinition? Find(string id) => Stages.Value.GetValueOrDefault(id);
 
-    public static IEnumerable<BlackFlowSpireBattleVariant> Variants(BlackFlowSpireStageDefinition definition) => definition.IsBoss
-        ? new[] { BlackFlowSpireBattleVariant.Boss } : new[] { BlackFlowSpireBattleVariant.Normal, BlackFlowSpireBattleVariant.Emergency };
+    public static IEnumerable<BlackFlowSpireBattleVariant> Variants(BlackFlowSpireStageDefinition definition) => definition switch
+    {
+        BlackFlowSpireHuntStageDefinition => [BlackFlowSpireBattleVariant.Normal],
+        { IsBoss: true } => [BlackFlowSpireBattleVariant.Boss],
+        _ => [BlackFlowSpireBattleVariant.Normal, BlackFlowSpireBattleVariant.Emergency]
+    };
 
     public static BlackFlowSpireStageDefinition? FindBossByEncounter(string encounterId)
     {
@@ -25,7 +29,8 @@ public static class BlackFlowSpireStageCatalog
             || string.Equals(region, "UNDERDOCKS", StringComparison.OrdinalIgnoreCase))
             region = "RO6_1";
         return Stages.Value.Values
-            .Where(stage => !stage.IsBoss && string.Equals(stage.Region, region, StringComparison.OrdinalIgnoreCase))
+            .Where(stage => !stage.IsBoss && stage is not BlackFlowSpireHuntStageDefinition
+                && string.Equals(stage.Region, region, StringComparison.OrdinalIgnoreCase))
             .OrderBy(stage => stage.Id, StringComparer.Ordinal).ToArray();
     }
 

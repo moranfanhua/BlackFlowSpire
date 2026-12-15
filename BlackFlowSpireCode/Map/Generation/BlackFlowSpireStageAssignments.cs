@@ -18,6 +18,19 @@ public static class BlackFlowSpireStageAssignments
         return Build(map.Nodes, pool, boss, random, uniformStage: BlackFlowSpirePortalRules.UsesUniformCombatStage(map));
     }
 
+    internal static BlackFlowSpireStageAssignment? BuildHunt(BlackFlowSpireMap map)
+    {
+        if (map.IsPortal || map.ActIndex != 0) return null;
+        var pool = BlackFlowSpireStageCatalog.Definitions.OfType<BlackFlowSpireHuntStageDefinition>()
+            .Where(stage => stage.Region == "RO6_1")
+            .OrderBy(stage => stage.Id, StringComparer.Ordinal).ToArray();
+        if (pool.Length == 0) return null;
+        var random = new StableRandom(map.Seed, map.ActIndex, "hunt-stage/v1");
+        var snapshot = pool[random.Next(pool.Length)].CreateSnapshot(BlackFlowSpireBattleVariant.Normal);
+        var seed = ((ulong)(uint)random.Next(int.MaxValue) << 32) | (uint)random.Next(int.MaxValue);
+        return new(snapshot.SourceEncounterId, seed, snapshot);
+    }
+
     internal static IReadOnlyDictionary<int, BlackFlowSpireStageAssignment> BuildRefreshed(BlackFlowSpireMap map, string region,
         StableRandom random) =>
         Build(map.Nodes.Where(node => node.Content is BlackFlowSpireNodeContent.NormalCombat or BlackFlowSpireNodeContent.EliteCombat
