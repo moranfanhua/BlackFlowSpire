@@ -21,5 +21,13 @@
   "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_INJURY.description": "{Amount}/{Threshold}. At the threshold, clear all elemental buildup and enter Rampage for 3 of your turns.",
   "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.title": "Rampage",
   "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.description": "{Amount} turns left. Gain 1 maximum Energy. Take {Tick} damage through Block at the end of your turn. Each Attack card played increases this damage by 1 for this burst, up to 12. No elemental buildup during the burst.",
-  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.monster": "{Amount} turns left. Each attack hit deals 2 extra damage. Take 7, 16, then 25 damage through Block at the end of your turns. Next tick deals {Tick}. No elemental buildup during the burst."
+  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.monster": "{Amount} turns left. Each attack hit deals 2 extra damage. Take 7, 16, then 25 damage through Block at the end of your turns. Next tick deals {Tick}. No elemental buildup during the burst.",
+  "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.title": "Death Burst",
+  "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.description": "On death, deal {Damage} blockable damage to all players.",
+  "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.frost": "On death, deal {Damage} blockable damage and apply 1 Cold to all players.",
+  "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.radiant": "On death, deal {Damage} blockable damage to all players. Other enemies with an energy meter gain 1 energy.",
+  "BLACK_FLOW_SPIRE.POWERS.COLD.title": "Cold",
+  "BLACK_FLOW_SPIRE.POWERS.COLD.description": "The first non-X Attack you play manually each turn costs 1 more. At 2 stacks, become Frozen and skip your next turn. Full turns left: {Turns}.",
+  "BLACK_FLOW_SPIRE.POWERS.FROZEN.title": "Frozen",
+  "BLACK_FLOW_SPIRE.POWERS.FROZEN.description": "Skip one turn of actions. Draw cards and resolve start and end of turn effects as usual. Immune to Cold while Frozen."
 }

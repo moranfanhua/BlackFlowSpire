@@ -21,5 +21,13 @@
   "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_INJURY.description": "累计 {Amount}/{Threshold}。满时清空所有元素损伤并进入狂躁爆发，持续 3 个自身回合。",
   "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.title": "狂躁爆发",
   "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.description": "剩余 {Amount} 回合。自身能量上限 +1。回合结束时受到 {Tick} 点无视格挡的伤害。每打出一张攻击牌，此伤害提高 1，至多 12，爆发结束时重置。期间不再积累元素损伤。",
-  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.monster": "剩余 {Amount} 回合。自身每段攻击伤害 +2。回合结束时依次受到 7、16、25 点无视格挡的伤害，本次为 {Tick} 点。期间不再积累元素损伤。"
+  "BLACK_FLOW_SPIRE.POWERS.RAMPAGE_BURST.monster": "剩余 {Amount} 回合。自身每段攻击伤害 +2。回合结束时依次受到 7、16、25 点无视格挡的伤害，本次为 {Tick} 点。期间不再积累元素损伤。",
+  "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.title": "死亡爆破",
+  "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.description": "死亡时对所有玩家造成 {Damage} 点可格挡伤害。",
+  "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.frost": "死亡时对所有玩家造成 {Damage} 点可格挡伤害，并施加 1 层寒冷。",
+  "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.radiant": "死亡时对所有玩家造成 {Damage} 点可格挡伤害，其他有能量槽的敌人获得 1 点能量。",
+  "BLACK_FLOW_SPIRE.POWERS.COLD.title": "寒冷",
+  "BLACK_FLOW_SPIRE.POWERS.COLD.description": "每回合手动打出的首张非 X 费攻击牌费用增加 1 点。累计 2 层时转为冻结，下个回合无法行动。剩余 {Turns} 个完整回合。",
+  "BLACK_FLOW_SPIRE.POWERS.FROZEN.title": "冻结",
+  "BLACK_FLOW_SPIRE.POWERS.FROZEN.description": "跳过一次行动，仍会抽牌并触发回合开始与结束效果。冻结期间免疫寒冷。"
 }

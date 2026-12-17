@@ -70,6 +70,20 @@
 
 完全格挡后的动作、力量追击和装填规则均为回合制适配。异质裂兽通过 `BreakShell` 播放 `Trans` 并切换到 `B_` 动作组，破壳条件留给矿工机制。外壳复用 [BlackFlowSpireShellPower](../BlackFlowSpireCode/Powers/BlackFlowSpireShellPower.cs) 的减伤与嘲讽，反伤仅属于异质源石虫。
 
+### 虫虫游戏厅
+
+七个模型从本地对应敌人预制体的 `Graphic`、`HitPoint`、`HeadPoint` 和 Spine 骨骼导出。[动画目录](../BlackFlowSpire/Animations/Enemies/) 使用源 ID 命名，包含图集和 30 帧采样的网格。各模型在 [Definitions](../BlackFlowSpireCode/Enemies/Definitions/) 通过 `WithAttackerAnim` 对齐 `Attack` 的 `OnAttack` 事件。
+
+| 模型 | 源 ID | 命中帧 |
+|---|---|---:|
+| 黑水源石虫、α | `enemy_1246_aslime`、`enemy_1246_aslime_2` | 32 |
+| 高能源石虫 | `enemy_1021_bslime` | 14 |
+| 冰爆源石虫、α | `enemy_1067_snslime`、`enemy_1067_snslime_2` | 14 |
+| 辐能源石虫 | `enemy_1352_eslime` | 12 |
+| 压力舒缓帮手 | `enemy_10119_ymgbxm` | 18 |
+
+[死亡爆破](../BlackFlowSpireCode/Powers/SlugExplosionPower.cs) 参考尖塔 `ExplosivePower.AfterDeath`，复用 `NFireSmokePuffVfx.Create` 和 `GasBomb` 的爆炸音效。爆破、寒冷和冻结分别借用尖塔 `ExplosivePower`、`SlowPower` 和 `ChainsOfBindingPower` 的图标。辐能只给实现 `IEnemyEnergyReceiver` 的存活友军充能。压力舒缓帮手采用三次待机后重击、再交替待机与重击的回合制设计。
+
 ### 萨卡兹哨兵、魔剑士和百夫长
 
 三名敌人均使用对应预制体的 Spine 数据和 `OnAttack` 事件。[动作与特效入口](../BlackFlowSpireCode/Enemies/SarkazVisuals.cs) 通过 `AttackCommand.AfterAttackerAnim` 和 `WithHitVfxNode` 分别播放出手与命中特效。[粒子与贴图](../BlackFlowSpire/Animations/Enemies/Sarkaz) 从本地 `battle/prefabs/effects` 的 dscout、dmgswd、demonk 包提取，选择原版图层和颜色、尺寸曲线，用 Godot 二维粒子近似。未接入原版声音。
