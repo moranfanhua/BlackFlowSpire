@@ -70,6 +70,19 @@
 
 完全格挡后的动作、力量追击和装填规则均为回合制适配。异质裂兽通过 `BreakShell` 播放 `Trans` 并切换到 `B_` 动作组，破壳条件留给矿工机制。外壳复用 [BlackFlowSpireShellPower](../BlackFlowSpireCode/Powers/BlackFlowSpireShellPower.cs) 的减伤与嘲讽，反伤仅属于异质源石虫。
 
+### 二层追猎 · 咩的朋友与外显尖牙
+
+六个敌人的 `prefab.json` 提供 `Graphic` 动作映射、缩放、`HitPoint` 和 `HeadPoint`。按 30 FPS 采样对应 Spine 骨骼，生成[敌人动画](../BlackFlowSpire/Animations/Enemies/)中的同名图集与网格。下表命中帧取自 `OnAttack` 事件。
+
+| 模型 | 源 ID | 动作与接入位置 |
+|---|---|---|
+| [角兽](../BlackFlowSpireCode/Enemies/Definitions/Hornbeast.cs) | `enemy_1303_mhshep` | 休憩时播放 `Idle`，冲撞 `Attack` 第 11 帧命中。`HerdRestPower` 在 `CreatureCmd.Damage` 的 `BeforeDamageReceived` 阶段唤醒同类，涵盖致命一击和完全格挡。 |
+| [打手](../BlackFlowSpireCode/Enemies/Definitions/Brawler.cs)、[精干打手](../BlackFlowSpireCode/Enemies/Definitions/SkilledBrawler.cs) | `enemy_1056_ganwar`、`enemy_1056_ganwar_2` | 各自的 `Attack` 在第 4 帧命中，每一拳单独播放。 |
+| [家族术师](../BlackFlowSpireCode/Enemies/Definitions/FamilyCaster.cs)、[家族精英术师](../BlackFlowSpireCode/Enemies/Definitions/EliteFamilyCaster.cs) | `enemy_1280_sgmag`、`enemy_1280_sgmag_2` | `Attack` 第 14 帧命中。煽动仇恨使用 `Skill_Begin` → `Skill_Loop`（导出为 `Skill_Idle`）→ `Skill_End`。空植体复用术师动作。 |
+| [阿格尼尔神父](../BlackFlowSpireCode/Enemies/Definitions/AgnirPriest.cs) | `enemy_1284_sgprst` | 普通射击用 `Attack` 第 23 帧，清算齐射用 `Skill` 第 43 帧，`Die` 长 65 帧。 |
+
+[血债账款](../BlackFlowSpireCode/BattleGauges/Definitions/BloodDebtGauge.cs)由关卡启用。`BattleGaugeRuntime.Enable` 监听清算切换，通过尖塔 `MonsterModel.SetMoveImmediate` 替换待执行动作。休憩、穿甲弹药、清算者分别复用尖塔 `AsleepPower`、`ArsenalPower`、`RitualPower` 的大小图标。
+
 ### 本性难移
 
 三个模型均可由 `HollowPlant` 伪装。以各自 `prefab.json` 的 `Graphic`、`HitPoint`、`HeadPoint` 为准，按 30 FPS 采样本地 Spine 文件，输出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。三个模型共用 `EnemyBody.SetForm` 切换动作，保留各自的 `Idle` 和 `Die`。

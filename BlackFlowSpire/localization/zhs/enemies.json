@@ -62,5 +62,12 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_CASTER.shackles": "对 {Target} 施加枷锁。下回合每打出一张攻击牌，受到 2 点无视格挡的伤害。",
   "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_LANCER.name": "萨卡兹穿刺手",
   "BLACK_FLOW_SPIRE.ENEMIES.STABLE_SARKAZ_CASTER_CRYSTAL.name": "稳定态萨卡兹术师结晶",
-  "BLACK_FLOW_SPIRE.ENEMIES.STABLE_SARKAZ_CASTER_CRYSTAL.lock": "对所有玩家施加 1 层能量封锁。下回合自然恢复的能量减少 1 点。"
+  "BLACK_FLOW_SPIRE.ENEMIES.STABLE_SARKAZ_CASTER_CRYSTAL.lock": "对所有玩家施加 1 层能量封锁。下回合自然恢复的能量减少 1 点。",
+  "BLACK_FLOW_SPIRE.ENEMIES.HORNBEAST.name": "角兽",
+  "BLACK_FLOW_SPIRE.ENEMIES.BRAWLER.name": "打手",
+  "BLACK_FLOW_SPIRE.ENEMIES.SKILLED_BRAWLER.name": "精干打手",
+  "BLACK_FLOW_SPIRE.ENEMIES.FAMILY_CASTER.name": "家族术师",
+  "BLACK_FLOW_SPIRE.ENEMIES.FAMILY_CASTER.incite": "煽动仇恨，使血债账款增加 {Debt} 点。清算时刻期间改为攻击。",
+  "BLACK_FLOW_SPIRE.ENEMIES.ELITE_FAMILY_CASTER.name": "家族精英术师",
+  "BLACK_FLOW_SPIRE.ENEMIES.AGNIR_PRIEST.name": "阿格尼尔神父"
 }

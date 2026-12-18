@@ -62,5 +62,12 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_CASTER.shackles": "Shackle {Target}. Next turn, each Attack played deals 2 damage through Block.",
   "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_LANCER.name": "Sarkaz Lancer",
   "BLACK_FLOW_SPIRE.ENEMIES.STABLE_SARKAZ_CASTER_CRYSTAL.name": "Stable Sarkaz Caster Crystal",
-  "BLACK_FLOW_SPIRE.ENEMIES.STABLE_SARKAZ_CASTER_CRYSTAL.lock": "Apply 1 Energy Lock to all players. They recharge 1 less Energy next turn."
+  "BLACK_FLOW_SPIRE.ENEMIES.STABLE_SARKAZ_CASTER_CRYSTAL.lock": "Apply 1 Energy Lock to all players. They recharge 1 less Energy next turn.",
+  "BLACK_FLOW_SPIRE.ENEMIES.HORNBEAST.name": "Hornbeast",
+  "BLACK_FLOW_SPIRE.ENEMIES.BRAWLER.name": "Brawler",
+  "BLACK_FLOW_SPIRE.ENEMIES.SKILLED_BRAWLER.name": "Skilled Brawler",
+  "BLACK_FLOW_SPIRE.ENEMIES.FAMILY_CASTER.name": "Famiglia Caster",
+  "BLACK_FLOW_SPIRE.ENEMIES.FAMILY_CASTER.incite": "Incite hatred to add {Debt} Blood Debt. Attacks instead during the Reckoning.",
+  "BLACK_FLOW_SPIRE.ENEMIES.ELITE_FAMILY_CASTER.name": "Elite Famiglia Caster",
+  "BLACK_FLOW_SPIRE.ENEMIES.AGNIR_PRIEST.name": "Father Agnir"
 }

@@ -3,6 +3,7 @@ namespace BlackFlowSpire.Abstract.Combat;
 public interface IBattleGaugeIntent
 {
     string GaugeId { get; }
+    string? ReplacementMove(string move, bool active) => null;
 }
 
 /// <summary>One shared meter per combat. A full meter starts a timed phase.</summary>

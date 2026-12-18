@@ -50,5 +50,11 @@
   "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_COUNTDOWN.title": "蓄能",
   "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_COUNTDOWN.description": "倒计时归零时对所有玩家施加 1 层能量封锁，然后重新开始 3 回合倒计时。",
   "BLACK_FLOW_SPIRE.POWERS.ENERGY_LOCK.title": "能量封锁",
-  "BLACK_FLOW_SPIRE.POWERS.ENERGY_LOCK.description": "下次回合开始时，每层使自然恢复的能量减少 1 点。"
+  "BLACK_FLOW_SPIRE.POWERS.ENERGY_LOCK.description": "下次回合开始时，每层使自然恢复的能量减少 1 点。",
+  "BLACK_FLOW_SPIRE.POWERS.HERD_REST.title": "休憩",
+  "BLACK_FLOW_SPIRE.POWERS.HERD_REST.description": "受到攻击时惊醒场上所有角兽，完全格挡或受到致命攻击也会触发。第 4 回合开始时自动苏醒。",
+  "BLACK_FLOW_SPIRE.POWERS.ARMOR_PIERCING_AMMO.title": "穿甲弹药",
+  "BLACK_FLOW_SPIRE.POWERS.ARMOR_PIERCING_AMMO.description": "每次射击消耗 1 发弹药，对每名被击中的玩家施加 1 层脆弱。",
+  "BLACK_FLOW_SPIRE.POWERS.DEBT_COLLECTOR.title": "清算者",
+  "BLACK_FLOW_SPIRE.POWERS.DEBT_COLLECTOR.description": "每次射击结束后，血债账款增加 1 点。清算时刻期间改为攻击所有玩家，暂停积累血债账款。"
 }

@@ -50,5 +50,11 @@
   "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_COUNTDOWN.title": "Charging",
   "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_COUNTDOWN.description": "At zero, apply 1 Energy Lock to all players and restart the 3-turn countdown.",
   "BLACK_FLOW_SPIRE.POWERS.ENERGY_LOCK.title": "Energy Lock",
-  "BLACK_FLOW_SPIRE.POWERS.ENERGY_LOCK.description": "At the start of your next turn, recharge 1 less Energy per stack."
+  "BLACK_FLOW_SPIRE.POWERS.ENERGY_LOCK.description": "At the start of your next turn, recharge 1 less Energy per stack.",
+  "BLACK_FLOW_SPIRE.POWERS.HERD_REST.title": "Resting",
+  "BLACK_FLOW_SPIRE.POWERS.HERD_REST.description": "When attacked, wake all Hornbeasts, even if the hit is fully blocked or lethal. Wakes automatically at the start of round 4.",
+  "BLACK_FLOW_SPIRE.POWERS.ARMOR_PIERCING_AMMO.title": "Armor-Piercing Rounds",
+  "BLACK_FLOW_SPIRE.POWERS.ARMOR_PIERCING_AMMO.description": "Each shot consumes 1 round and applies 1 Frail to each player hit.",
+  "BLACK_FLOW_SPIRE.POWERS.DEBT_COLLECTOR.title": "Debt Collector",
+  "BLACK_FLOW_SPIRE.POWERS.DEBT_COLLECTOR.description": "Add 1 Blood Debt after each shot. During the Reckoning, attack all players and stop accruing Blood Debt."
 }

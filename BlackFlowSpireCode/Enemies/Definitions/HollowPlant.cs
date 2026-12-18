@@ -26,7 +26,7 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
     public static BlackFlowSpireEnemySlot DisguisedAs<T>(string? slot = null) where T : BlackFlowSpireDisguiseTarget =>
         new(ModelDb.GetId<HollowPlant>().ToString(), slot, ModelDb.GetId<T>().ToString());
 
-    private BlackFlowSpireDisguiseTarget? ActiveDisguise => _revealed ? null : _configuredTarget;
+    internal BlackFlowSpireDisguiseTarget? ActiveDisguise => _revealed ? null : _configuredTarget;
 
     internal static bool IsCivilian(Creature creature) =>
         creature.IsAlive && creature.Monster is HollowPlant { ActiveDisguise: UrsusCivilian };
