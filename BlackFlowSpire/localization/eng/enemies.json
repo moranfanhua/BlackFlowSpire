@@ -57,5 +57,10 @@
   "BLACK_FLOW_SPIRE.ENEMIES.BREACH.warning": "Approaching the exit. Will breach the defenses on its next move.",
   "BLACK_FLOW_SPIRE.ENEMIES.BREACH.exit": "Will escape this turn. Lose 1 Objective Life at settlement, using Objective Shield first.",
   "BLACK_FLOW_SPIRE.ENEMIES.RAMPAGING_FLOWER.name": "Rampaging Flytrap",
-  "BLACK_FLOW_SPIRE.ENEMIES.RAMPAGING_FLOWER.devour": "Even if blocked, swallow a highest-cost card in the discard pile, excluding Status, Curse and X-cost cards. Digest it after two turns."
+  "BLACK_FLOW_SPIRE.ENEMIES.RAMPAGING_FLOWER.devour": "Even if blocked, swallow a highest-cost card in the discard pile, excluding Status, Curse and X-cost cards. Digest it after two turns.",
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_CASTER.name": "Sarkaz Caster",
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_CASTER.shackles": "Shackle {Target}. Next turn, each Attack played deals 2 damage through Block.",
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_LANCER.name": "Sarkaz Lancer",
+  "BLACK_FLOW_SPIRE.ENEMIES.STABLE_SARKAZ_CASTER_CRYSTAL.name": "Stable Sarkaz Caster Crystal",
+  "BLACK_FLOW_SPIRE.ENEMIES.STABLE_SARKAZ_CASTER_CRYSTAL.lock": "Apply 1 Energy Lock to all players. They recharge 1 less Energy next turn."
 }

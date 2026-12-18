@@ -70,6 +70,18 @@
 
 完全格挡后的动作、力量追击和装填规则均为回合制适配。异质裂兽通过 `BreakShell` 播放 `Trans` 并切换到 `B_` 动作组，破壳条件留给矿工机制。外壳复用 [BlackFlowSpireShellPower](../BlackFlowSpireCode/Powers/BlackFlowSpireShellPower.cs) 的减伤与嘲讽，反伤仅属于异质源石虫。
 
+### 本性难移
+
+三个模型均可由 `HollowPlant` 伪装。以各自 `prefab.json` 的 `Graphic`、`HitPoint`、`HeadPoint` 为准，按 30 FPS 采样本地 Spine 文件，输出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。三个模型共用 `EnemyBody.SetForm` 切换动作，保留各自的 `Idle` 和 `Die`。
+
+| 模型 | 源 ID | 动作与接入位置 |
+|---|---|---|
+| [萨卡兹术师](../BlackFlowSpireCode/Enemies/Definitions/SarkazCaster.cs) | `enemy_1022_dmage` | `Attack` 第 30 帧命中。枷锁使用 `Skill_Begin`（26 帧）→ `Skill_Loop`（导出为 `Skill_Idle`）→ `Skill_End`。 |
+| [萨卡兹穿刺手](../BlackFlowSpireCode/Enemies/Definitions/SarkazLancer.cs) | `enemy_1072_dlancer` | `Move` 导出为 `Run_Idle`，助跑期间循环。突刺只移动模型，`Attack` 第 4 帧命中。 |
+| [稳定态萨卡兹术师结晶](../BlackFlowSpireCode/Enemies/Definitions/StableSarkazCasterCrystal.cs) | `enemy_10079_mpmage` | 蓄能使用 `Skill_Begin` → `Skill_Loop`（导出为 `Skill_Idle`），封锁时播放 `Skill_End`，每三次行动重复。 |
+
+状态图标通过原版 `PowerModel.PackedIconPath` 和 `ResolvedBigIconPath` 复用，枷锁、冲锋、蓄能、能量封锁分别取自 `ChainsOfBindingPower`、`VigorPower`、`ExplosivePower`、`SlowPower`。
+
 ### 无主地和木本玉米
 
 原始预制体取各敌人目录下的 `prefab.json`，按 `Graphic` 的骨骼、缩放和动作映射，结合 `HitPoint`、`HeadPoint` 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。下表命中帧来自 30 帧采样的 Spine `OnAttack`。

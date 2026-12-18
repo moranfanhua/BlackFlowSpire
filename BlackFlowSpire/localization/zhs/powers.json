@@ -42,5 +42,13 @@
   "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.title": "灼燃爆发",
   "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.description": "自身回合结束时受到 2 点无视格挡的伤害。持续期间免疫元素损伤。",
   "BLACK_FLOW_SPIRE.POWERS.DIGESTION.title": "消化",
-  "BLACK_FLOW_SPIRE.POWERS.DIGESTION.description": "已吞下「{Meal}」。倒计时结束时回复 6 点生命，并在本场战斗中移除该牌。提前击杀或揭露伪装可取回该牌。"
+  "BLACK_FLOW_SPIRE.POWERS.DIGESTION.description": "已吞下「{Meal}」。倒计时结束时回复 6 点生命，并在本场战斗中移除该牌。提前击杀或揭露伪装可取回该牌。",
+  "BLACK_FLOW_SPIRE.POWERS.SHACKLES.title": "枷锁",
+  "BLACK_FLOW_SPIRE.POWERS.SHACKLES.description": "每打出一张攻击牌，受到 2 点无视格挡的伤害。回合结束、施法者死亡或伪装被揭露时解除。",
+  "BLACK_FLOW_SPIRE.POWERS.LANCER_CHARGE.title": "冲锋",
+  "BLACK_FLOW_SPIRE.POWERS.LANCER_CHARGE.description": "每层使下次突刺伤害增加 4 点。每张命中的攻击牌移除 1 层，即使完全格挡也生效。",
+  "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_COUNTDOWN.title": "蓄能",
+  "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_COUNTDOWN.description": "倒计时归零时对所有玩家施加 1 层能量封锁，然后重新开始 3 回合倒计时。",
+  "BLACK_FLOW_SPIRE.POWERS.ENERGY_LOCK.title": "能量封锁",
+  "BLACK_FLOW_SPIRE.POWERS.ENERGY_LOCK.description": "下次回合开始时，每层使自然恢复的能量减少 1 点。"
 }

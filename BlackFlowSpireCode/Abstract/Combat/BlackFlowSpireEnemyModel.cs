@@ -37,7 +37,11 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
     protected internal MoveState PursuitAttack(string moveId, Func<decimal> damage, Func<decimal> pursuit,
         Action<AttackCommand>? presentation = null, Action? afterSequence = null) =>
         new TargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1,
-            presentation, pursuit: pursuit, afterSequence: afterSequence);
+            presentation, pursuit: pursuit, afterSequence: () =>
+            {
+                afterSequence?.Invoke();
+                return Task.CompletedTask;
+            });
 
     protected static bool FullyBlocked(AttackCommand command)
     {

@@ -19,7 +19,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 [RegisterMonster]
 public sealed class HollowPlant : BlackFlowSpireEnemyModel
 {
-    private const string WaitMoveId = "REVEALED_WAIT_MOVE";
+    internal const string WaitMoveId = "REVEALED_WAIT_MOVE";
     private BlackFlowSpireDisguiseTarget? _configuredTarget;
     private bool _revealed;
 

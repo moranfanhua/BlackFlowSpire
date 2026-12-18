@@ -42,5 +42,13 @@
   "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.title": "Burn Burst",
   "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.description": "Take 2 damage through Block at the end of your turn. Immune to elemental injury while active.",
   "BLACK_FLOW_SPIRE.POWERS.DIGESTION.title": "Digestion",
-  "BLACK_FLOW_SPIRE.POWERS.DIGESTION.description": "Holding {Meal}. At zero, heal 6 HP and remove the card for this combat. Defeat the enemy or reveal its disguise beforehand to recover it."
+  "BLACK_FLOW_SPIRE.POWERS.DIGESTION.description": "Holding {Meal}. At zero, heal 6 HP and remove the card for this combat. Defeat the enemy or reveal its disguise beforehand to recover it.",
+  "BLACK_FLOW_SPIRE.POWERS.SHACKLES.title": "Shackles",
+  "BLACK_FLOW_SPIRE.POWERS.SHACKLES.description": "Take 2 damage through Block per Attack card played. Ends at turn end or when the caster dies or is exposed.",
+  "BLACK_FLOW_SPIRE.POWERS.LANCER_CHARGE.title": "Charge",
+  "BLACK_FLOW_SPIRE.POWERS.LANCER_CHARGE.description": "Each stack adds 4 damage to the next thrust. Each Attack card that hits removes 1 stack, even if fully blocked.",
+  "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_COUNTDOWN.title": "Charging",
+  "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_COUNTDOWN.description": "At zero, apply 1 Energy Lock to all players and restart the 3-turn countdown.",
+  "BLACK_FLOW_SPIRE.POWERS.ENERGY_LOCK.title": "Energy Lock",
+  "BLACK_FLOW_SPIRE.POWERS.ENERGY_LOCK.description": "At the start of your next turn, recharge 1 less Energy per stack."
 }

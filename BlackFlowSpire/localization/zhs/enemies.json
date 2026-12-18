@@ -57,5 +57,10 @@
   "BLACK_FLOW_SPIRE.ENEMIES.BREACH.warning": "正在接近终点，下次行动将突破防线。",
   "BLACK_FLOW_SPIRE.ENEMIES.BREACH.exit": "本次行动将突破防线并离场。结算时扣除 1 点目标生命，优先消耗目标护盾。",
   "BLACK_FLOW_SPIRE.ENEMIES.RAMPAGING_FLOWER.name": "暴走食虫花",
-  "BLACK_FLOW_SPIRE.ENEMIES.RAMPAGING_FLOWER.devour": "即使完全格挡，也会吞下弃牌堆中费用最高的一张牌，状态、诅咒和 X 费牌除外。两回合后消化。"
+  "BLACK_FLOW_SPIRE.ENEMIES.RAMPAGING_FLOWER.devour": "即使完全格挡，也会吞下弃牌堆中费用最高的一张牌，状态、诅咒和 X 费牌除外。两回合后消化。",
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_CASTER.name": "萨卡兹术师",
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_CASTER.shackles": "对 {Target} 施加枷锁。下回合每打出一张攻击牌，受到 2 点无视格挡的伤害。",
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_LANCER.name": "萨卡兹穿刺手",
+  "BLACK_FLOW_SPIRE.ENEMIES.STABLE_SARKAZ_CASTER_CRYSTAL.name": "稳定态萨卡兹术师结晶",
+  "BLACK_FLOW_SPIRE.ENEMIES.STABLE_SARKAZ_CASTER_CRYSTAL.lock": "对所有玩家施加 1 层能量封锁。下回合自然恢复的能量减少 1 点。"
 }
