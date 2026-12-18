@@ -40,5 +40,7 @@
   "BLACK_FLOW_SPIRE.POWERS.BURN_INJURY.title": "灼燃损伤",
   "BLACK_FLOW_SPIRE.POWERS.BURN_INJURY.description": "累计 {Threshold} 点时爆发灼燃，立即受到 6 点无视格挡的伤害，此后 3 个自身回合结束时各受到 2 点无视格挡的伤害。",
   "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.title": "灼燃爆发",
-  "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.description": "自身回合结束时受到 2 点无视格挡的伤害。持续期间免疫元素损伤。"
+  "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.description": "自身回合结束时受到 2 点无视格挡的伤害。持续期间免疫元素损伤。",
+  "BLACK_FLOW_SPIRE.POWERS.DIGESTION.title": "消化",
+  "BLACK_FLOW_SPIRE.POWERS.DIGESTION.description": "已吞下「{Meal}」。倒计时结束时回复 6 点生命，并在本场战斗中移除该牌。提前击杀或揭露伪装可取回该牌。"
 }

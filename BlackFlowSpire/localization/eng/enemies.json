@@ -45,5 +45,17 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SWADDLING.name": "“Swaddling”",
   "BLACK_FLOW_SPIRE.ENEMIES.SCORCH_VINE.name": "Scorch Vine",
   "BLACK_FLOW_SPIRE.ENEMIES.SCORCH_VINE.heat": "Heat up and ignite an unlit Cabbage Seed if available. Attack all players next turn.",
-  "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "Wind Hunter"
+  "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "Wind Hunter",
+  "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "Tiacauh Spearthrower",
+  "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "Tiacauh Destroyer",
+  "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.shatter": "Remove up to 5 Block from the target before attacking.",
+  "BLACK_FLOW_SPIRE.ENEMIES.TREE_SHIELD.name": "Tree Shield",
+  "BLACK_FLOW_SPIRE.ENEMIES.TREE_SHIELD.protect": "Give all other allies 6 Block. Retreat when only guards remain. After losing HP, permanently switch to attacking and fight to the death.",
+  "BLACK_FLOW_SPIRE.ENEMIES.FOREST_GHOST.name": "Wraith",
+  "BLACK_FLOW_SPIRE.ENEMIES.INFUSED_PUPPET.name": "Infused Puppet",
+  "BLACK_FLOW_SPIRE.ENEMIES.INFUSED_GROWTH.name": "Infused Growth",
+  "BLACK_FLOW_SPIRE.ENEMIES.BREACH.warning": "Approaching the exit. Will breach the defenses on its next move.",
+  "BLACK_FLOW_SPIRE.ENEMIES.BREACH.exit": "Will escape this turn. Lose 1 Objective Life at settlement, using Objective Shield first.",
+  "BLACK_FLOW_SPIRE.ENEMIES.RAMPAGING_FLOWER.name": "Rampaging Flytrap",
+  "BLACK_FLOW_SPIRE.ENEMIES.RAMPAGING_FLOWER.devour": "Even if blocked, swallow a highest-cost card in the discard pile, excluding Status, Curse and X-cost cards. Digest it after two turns."
 }

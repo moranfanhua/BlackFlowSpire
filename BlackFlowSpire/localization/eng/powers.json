@@ -40,5 +40,7 @@
   "BLACK_FLOW_SPIRE.POWERS.BURN_INJURY.title": "Burn Injury",
   "BLACK_FLOW_SPIRE.POWERS.BURN_INJURY.description": "At {Threshold}, take 6 damage immediately and 2 at the end of each of your next 3 turns. This damage ignores Block.",
   "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.title": "Burn Burst",
-  "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.description": "Take 2 damage through Block at the end of your turn. Immune to elemental injury while active."
+  "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.description": "Take 2 damage through Block at the end of your turn. Immune to elemental injury while active.",
+  "BLACK_FLOW_SPIRE.POWERS.DIGESTION.title": "Digestion",
+  "BLACK_FLOW_SPIRE.POWERS.DIGESTION.description": "Holding {Meal}. At zero, heal 6 HP and remove the card for this combat. Defeat the enemy or reveal its disguise beforehand to recover it."
 }

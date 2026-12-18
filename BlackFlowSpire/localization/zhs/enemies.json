@@ -45,5 +45,17 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SWADDLING.name": "“襁褓”",
   "BLACK_FLOW_SPIRE.ENEMIES.SCORCH_VINE.name": "灼藤",
   "BLACK_FLOW_SPIRE.ENEMIES.SCORCH_VINE.heat": "蓄热并点燃一只未点燃的卷心籽。下次行动攻击全体玩家。",
-  "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "聆风猎手"
+  "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "聆风猎手",
+  "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "提亚卡乌投矛手",
+  "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "提亚卡乌破坏者",
+  "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.shatter": "攻击前移除目标最多 5 点格挡。",
+  "BLACK_FLOW_SPIRE.ENEMIES.TREE_SHIELD.name": "树盾",
+  "BLACK_FLOW_SPIRE.ENEMIES.TREE_SHIELD.protect": "为所有其他友军提供 6 点格挡。仅剩守护单位时撤退。首次损失生命后永久改为攻击，必须击败。",
+  "BLACK_FLOW_SPIRE.ENEMIES.FOREST_GHOST.name": "幽灵",
+  "BLACK_FLOW_SPIRE.ENEMIES.INFUSED_PUPPET.name": "畸变体傀儡",
+  "BLACK_FLOW_SPIRE.ENEMIES.INFUSED_GROWTH.name": "畸变赘生物",
+  "BLACK_FLOW_SPIRE.ENEMIES.BREACH.warning": "正在接近终点，下次行动将突破防线。",
+  "BLACK_FLOW_SPIRE.ENEMIES.BREACH.exit": "本次行动将突破防线并离场。结算时扣除 1 点目标生命，优先消耗目标护盾。",
+  "BLACK_FLOW_SPIRE.ENEMIES.RAMPAGING_FLOWER.name": "暴走食虫花",
+  "BLACK_FLOW_SPIRE.ENEMIES.RAMPAGING_FLOWER.devour": "即使完全格挡，也会吞下弃牌堆中费用最高的一张牌，状态、诅咒和 X 费牌除外。两回合后消化。"
 }

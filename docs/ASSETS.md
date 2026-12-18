@@ -70,6 +70,22 @@
 
 完全格挡后的动作、力量追击和装填规则均为回合制适配。异质裂兽通过 `BreakShell` 播放 `Trans` 并切换到 `B_` 动作组，破壳条件留给矿工机制。外壳复用 [BlackFlowSpireShellPower](../BlackFlowSpireCode/Powers/BlackFlowSpireShellPower.cs) 的减伤与嘲讽，反伤仅属于异质源石虫。
 
+### 无主地和木本玉米
+
+原始预制体取各敌人目录下的 `prefab.json`，按 `Graphic` 的骨骼、缩放和动作映射，结合 `HitPoint`、`HeadPoint` 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。下表命中帧来自 30 帧采样的 Spine `OnAttack`。
+
+| 模型 | 源 ID | 动作与接入位置 |
+|---|---|---|
+| [提亚卡乌投矛手](../BlackFlowSpireCode/Enemies/Definitions/TiacauhSpearThrower.cs) | `enemy_1094_ccspm` | `Attack` 第 14 帧，双段投矛锁定同一目标 |
+| [提亚卡乌破坏者](../BlackFlowSpireCode/Enemies/Definitions/TiacauhDestroyer.cs) | `enemy_1097_cclmbjk` | `Attack`、`Attack_Down` 第 43 帧，砸地在 `BeforeDamage` 移除格挡 |
+| [暴走食虫花](../BlackFlowSpireCode/Enemies/Definitions/RampagingFlower.cs) | `enemy_10003_trwlpl` | `Attack_Begin` 第 24 帧吞食，消化期间使用 `Attack_Idle`、`Attack_Die`，完成时播放 `Attack_End` |
+| [树盾](../BlackFlowSpireCode/Enemies/Definitions/TreeShield.cs) | `enemy_10069_ftlsj` | `Born` 映射 `Start`，首次损失生命后切换为 `Attack` 第 17 帧 |
+| [幽灵](../BlackFlowSpireCode/Enemies/Definitions/ForestGhost.cs) | `enemy_1008_ghost` | `Move` 映射 `Move_Loop`。穿行、预告及突破复用[突破逻辑](../BlackFlowSpireCode/Combat/Breakthrough.cs) |
+| [畸变体傀儡](../BlackFlowSpireCode/Enemies/Definitions/InfusedPuppet.cs) | `enemy_1130_infstr` | `Attack` 第 10 帧，真身按死亡天赋延迟 0.2 秒生成两只赘生物 |
+| [畸变赘生物](../BlackFlowSpireCode/Enemies/Definitions/InfusedGrowth.cs) | `enemy_1137_plasm` | `Move` 蠕动一次后使用 `Attack` 第 12 帧，随后突破 |
+
+[消化](../BlackFlowSpireCode/Powers/DigestionPower.cs) 的能力图标和卡牌悬浮提示参考尖塔 `SwipePower.ExtraHoverTips`、`HoverTipFactory.FromCard`。吞食暂存原战斗卡实例，提前击杀或空植体解除伪装时通过 `CardPileCmd.Add` 归还，手牌已满时进入弃牌堆。两次消化行动结束后仅移除战斗实例。三种伪装目标共用 `HollowPlant` 的揭露逻辑。
+
 ### 枝头陷阱
 
 五个敌人使用各自预制体的 `Graphic` 骨骼和图集，按 `HitPoint`、`HeadPoint` 设置受击点和意图高度。[动画目录](../BlackFlowSpire/Animations/Enemies/) 按源 ID 存放 PNG 和 30 帧采样网格。攻击命中时刻取自 Spine 的 `OnAttack` 事件。

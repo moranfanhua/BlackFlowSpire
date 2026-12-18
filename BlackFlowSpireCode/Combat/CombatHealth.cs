@@ -5,6 +5,9 @@ internal sealed class CombatHealth
     public const int InitialTargetLife = 10;
     private long _teamHpLost;
     private int _escapedCivilians;
+    private int _breaches;
+
+    public void RecordBreach() => _breaches++;
 
     public void RecordCivilianEscape() => _escapedCivilians++;
 
@@ -18,7 +21,8 @@ internal sealed class CombatHealth
         var totalAvailable = (long)targetLife + shield;
         while (loveGrassCount-- > 0 && steps > 0 && steps < totalAvailable)
             steps *= 2;
-        var totalLost = Math.Min(totalAvailable, steps);
+        // Breaches cost one point each, outside the HP-loss multiplier but still shieldable.
+        var totalLost = Math.Min(totalAvailable, steps + _breaches);
         var shieldUsed = (int)Math.Min(shield, totalLost);
         return (Math.Min(targetLife, (int)(totalLost - shieldUsed) + _escapedCivilians), shieldUsed);
     }

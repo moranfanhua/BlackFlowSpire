@@ -194,8 +194,12 @@
 - `MultiTargetAttack(moveId, damage, count)` 在意图生成时锁定最多 count 个不同的存活玩家。每名玩家独立显示实线箭头和伤害，同一条攻击命令结算所有目标。失效的目标留空，不重选。
 - 将 Power 及其抽象类放在 `BlackFlowSpireCode/Powers/`。可伪装单位通过 `EnterDisguise(actor)` 初始化实际作战单位的能力，`LeaveDisguise(actor)` 在揭露时移除。待命能力继承 `BlackFlowSpireStandbyPower`，指定唤醒后的招式 ID。调用 `Wake()` 会立刻切换意图，直接移除待命则不会唤醒。
 - 仅作支援的敌人可覆盖 `RetreatWhenAlone`。其他战斗单位清空且没有后续关卡增援时，支援单位自动撤走，不消耗目标生命。
+- `RetreatWhenAlone` 可随战斗状态变化。树盾在 `AfterCurrentHpChanged` 收到负变化后永久退出守护状态，立即切换攻击意图。完全格挡不会触发这次切换。
+- 主动突破的敌人使用 [Breakthrough](../BlackFlowSpireCode/Combat/Breakthrough.cs) 的 `Exit(actor)`。每次突破在战斗结算时扣除 1 点目标护盾或目标生命，优先消耗护盾。伪装目标传入实际作战单位，揭露后由空植体的待机行动接管。
 
 ### 死亡增援与战场环境
+
+若增援单位的首个行动本身已承担入场待机，覆盖 `StartsWithArrivalWait` 返回 `true`，避免在玩家阶段生成时多等一轮。例见 [畸变赘生物](../BlackFlowSpireCode/Enemies/Definitions/InfusedGrowth.cs)。
 
 - 在 `AfterDeath` 中确认死亡未被阻止，再调用 `DeployOnDeath`。按出场顺序传入 `ModelDb.Monster<T>()`，每个位置生成独立实例。玩家阶段生成的单位先执行一次待机，再恢复首次意图。敌方行动中生成的单位不在 `CombatManager.ExecuteEnemyTurn` 已取得的行动名单中，无需额外待机。存活单位的主动召唤仍用 `Summon<T>()`。
 - 战场环境继承 `BlackFlowSpireBattleEnvironment`，放入 `BattleEnvironments/Definitions/`。通过 `BattleEnvironmentRuntime.Apply<T>(combat)` 按战斗和类型创建或刷新。持续时间按完整敌方回合计算，敌方行动中首次生效或刷新时不扣当轮。重复调用 `Show` 应复用已有节点，`Hide` 负责清理悬停提示和表现。
