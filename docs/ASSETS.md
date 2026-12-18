@@ -70,6 +70,20 @@
 
 完全格挡后的动作、力量追击和装填规则均为回合制适配。异质裂兽通过 `BreakShell` 播放 `Trans` 并切换到 `B_` 动作组，破壳条件留给矿工机制。外壳复用 [BlackFlowSpireShellPower](../BlackFlowSpireCode/Powers/BlackFlowSpireShellPower.cs) 的减伤与嘲讽，反伤仅属于异质源石虫。
 
+### 枝头陷阱
+
+五个敌人使用各自预制体的 `Graphic` 骨骼和图集，按 `HitPoint`、`HeadPoint` 设置受击点和意图高度。[动画目录](../BlackFlowSpire/Animations/Enemies/) 按源 ID 存放 PNG 和 30 帧采样网格。攻击命中时刻取自 Spine 的 `OnAttack` 事件。
+
+| 模型 | 源 ID | 命中帧 | 动作与接入位置 |
+|---|---|---:|---|
+| [巡游草叶](../BlackFlowSpireCode/Enemies/Definitions/RoamingLeaf.cs) | `enemy_10064_ftyzss` | 17 | 出场使用 `Attack` 意图。第三次受击后若存活，`Split` 播放 `Skill`，按天赋配置延迟 0.7 秒生成三只卷心籽并移除本体 |
+| [卷心籽](../BlackFlowSpireCode/Enemies/Definitions/CabbageSeed.cs) | `enemy_10065_ftzlc` | 18 | 预制体 `Modes/OnFire` 对应 `Ignite`。用 `EnemyBody.SetForm` 播放 `Skill` 并切换至 `2_Idle`、`2_Attack` 和 `2_Die`，复用死亡爆破 |
+| [“襁褓”](../BlackFlowSpireCode/Enemies/Definitions/Swaddling.cs) | `enemy_10066_ftxjl_2` | 18 | [生长](../BlackFlowSpireCode/Powers/UnhinderedGrowthPower.cs) 在玩家回合结束时检查受击记录，成长时播放 `Bigger` |
+| [灼藤](../BlackFlowSpireCode/Enemies/Definitions/ScorchVine.cs) | `enemy_10067_ftsjc` | 22 | `IgniteSeed` 选择未点燃的卷心籽。群攻与抽打共用 `Attack`，按穿透格挡的目标累积灼燃损伤 |
+| [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs) | `enemy_2135_shkrbt` | 13 | `Skills/Blink` 对应 `Blink`。播放 `Disappear` 和 `Appear`，以攻击者的战斗 ID 锁定强化攻击。只移动角色模型，保留战场席位 |
+
+受击次数、成长轮数、闪现增伤和灼燃数值为回合制适配。能力图标复用尖塔的 `ThornsPower`、`ExplosivePower`、`RegenPower`、`FlameBarrierPower`、`DemonFormPower` 和 `EnragePower`。
+
 ### 虫虫游戏厅
 
 七个模型从本地对应敌人预制体的 `Graphic`、`HitPoint`、`HeadPoint` 和 Spine 骨骼导出。[动画目录](../BlackFlowSpire/Animations/Enemies/) 使用源 ID 命名，包含图集和 30 帧采样的网格。各模型在 [Definitions](../BlackFlowSpireCode/Enemies/Definitions/) 通过 `WithAttackerAnim` 对齐 `Attack` 的 `OnAttack` 事件。

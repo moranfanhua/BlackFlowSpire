@@ -29,5 +29,16 @@
   "BLACK_FLOW_SPIRE.POWERS.COLD.title": "Cold",
   "BLACK_FLOW_SPIRE.POWERS.COLD.description": "The first non-X Attack you play manually each turn costs 1 more. At 2 stacks, become Frozen and skip your next turn. Full turns left: {Turns}.",
   "BLACK_FLOW_SPIRE.POWERS.FROZEN.title": "Frozen",
-  "BLACK_FLOW_SPIRE.POWERS.FROZEN.description": "Skip one turn of actions. Draw cards and resolve start and end of turn effects as usual. Immune to Cold while Frozen."
+  "BLACK_FLOW_SPIRE.POWERS.FROZEN.description": "Skip one turn of actions. Draw cards and resolve start and end of turn effects as usual. Immune to Cold while Frozen.",
+  "BLACK_FLOW_SPIRE.POWERS.IGNITED.title": "Ignited",
+  "BLACK_FLOW_SPIRE.POWERS.SCATTER_SEEDS.title": "Scatter Seeds",
+  "BLACK_FLOW_SPIRE.POWERS.SCATTER_SEEDS.description": "Lose 1 stack per attack hit, even if blocked. If still alive on the last hit, split into 3 Cabbage Seeds that wait on their first move.",
+  "BLACK_FLOW_SPIRE.POWERS.UNHINDERED_GROWTH.title": "Growth",
+  "BLACK_FLOW_SPIRE.POWERS.UNHINDERED_GROWTH.description": "At the end of each player turn, if not attacked, gain 5 Max HP, heal 5 HP and gain 2 Strength. Each growth consumes 1 stack.",
+  "BLACK_FLOW_SPIRE.POWERS.WIND_CHASE.title": "Wind Chase",
+  "BLACK_FLOW_SPIRE.POWERS.WIND_CHASE.description": "On the first attack hit each round, blink and target the attacker for 3 extra damage on the next strike. Miss if the target is lost.",
+  "BLACK_FLOW_SPIRE.POWERS.BURN_INJURY.title": "Burn Injury",
+  "BLACK_FLOW_SPIRE.POWERS.BURN_INJURY.description": "At {Threshold}, take 6 damage immediately and 2 at the end of each of your next 3 turns. This damage ignores Block.",
+  "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.title": "Burn Burst",
+  "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.description": "Take 2 damage through Block at the end of your turn. Immune to elemental injury while active."
 }

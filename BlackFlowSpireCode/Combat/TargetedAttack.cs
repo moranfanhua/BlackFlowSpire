@@ -300,7 +300,8 @@ internal static class BlackFlowSpireAttackTargetsPatch
         // hit eligibility here as well, including direct targets locked before they hid.
         if (__instance.Attacker?.Side == CombatSide.Player)
         {
-            static bool Excluded(Creature target) => target.Monster is BlackFlowSpireEnemyModel && !target.IsHittable;
+            static bool Excluded(Creature target) => target.Monster is BlackFlowSpireEnemyModel &&
+                (target.CombatState == null || !target.IsHittable);
             if (__result.Any(Excluded)) __result = __result.Where(target => !Excluded(target)).ToArray();
             return;
         }

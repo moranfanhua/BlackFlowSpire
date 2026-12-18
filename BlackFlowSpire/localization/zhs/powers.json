@@ -29,5 +29,16 @@
   "BLACK_FLOW_SPIRE.POWERS.COLD.title": "寒冷",
   "BLACK_FLOW_SPIRE.POWERS.COLD.description": "每回合手动打出的首张非 X 费攻击牌费用增加 1 点。累计 2 层时转为冻结，下个回合无法行动。剩余 {Turns} 个完整回合。",
   "BLACK_FLOW_SPIRE.POWERS.FROZEN.title": "冻结",
-  "BLACK_FLOW_SPIRE.POWERS.FROZEN.description": "跳过一次行动，仍会抽牌并触发回合开始与结束效果。冻结期间免疫寒冷。"
+  "BLACK_FLOW_SPIRE.POWERS.FROZEN.description": "跳过一次行动，仍会抽牌并触发回合开始与结束效果。冻结期间免疫寒冷。",
+  "BLACK_FLOW_SPIRE.POWERS.IGNITED.title": "点燃",
+  "BLACK_FLOW_SPIRE.POWERS.SCATTER_SEEDS.title": "散籽",
+  "BLACK_FLOW_SPIRE.POWERS.SCATTER_SEEDS.description": "每受到一段攻击，层数减 1。最后一层消耗时若仍存活，分裂成 3 只首次行动待机的卷心籽。完全格挡也计数。",
+  "BLACK_FLOW_SPIRE.POWERS.UNHINDERED_GROWTH.title": "生长",
+  "BLACK_FLOW_SPIRE.POWERS.UNHINDERED_GROWTH.description": "玩家回合结束时，若本回合未受到攻击，增加 5 点最大生命，回复 5 点生命并获得 2 点力量。层数表示剩余成长次数。",
+  "BLACK_FLOW_SPIRE.POWERS.WIND_CHASE.title": "聆风",
+  "BLACK_FLOW_SPIRE.POWERS.WIND_CHASE.description": "每轮首次受到攻击时闪现，下一击改为锁定攻击者，伤害增加 3 点。目标失效时攻击落空。",
+  "BLACK_FLOW_SPIRE.POWERS.BURN_INJURY.title": "灼燃损伤",
+  "BLACK_FLOW_SPIRE.POWERS.BURN_INJURY.description": "累计 {Threshold} 点时爆发灼燃，立即受到 6 点无视格挡的伤害，此后 3 个自身回合结束时各受到 2 点无视格挡的伤害。",
+  "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.title": "灼燃爆发",
+  "BLACK_FLOW_SPIRE.POWERS.BURN_BURST.description": "自身回合结束时受到 2 点无视格挡的伤害。持续期间免疫元素损伤。"
 }

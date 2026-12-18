@@ -25,7 +25,8 @@ public sealed class SlugExplosionPower : ModPowerTemplate
     public override PowerStackType StackType => PowerStackType.Counter;
     public override string CustomIconPath => ModelDb.Power<ExplosivePower>().PackedIconPath;
     public override string CustomBigIconPath => ModelDb.Power<ExplosivePower>().ResolvedBigIconPath;
-    public override LocString Title => ModLocalization.CreateLocString("POWERS.SLUG_EXPLOSION.title");
+    public override LocString Title => ModLocalization.CreateLocString(
+        IsMutable && Owner?.Monster is CabbageSeed ? "POWERS.IGNITED.title" : "POWERS.SLUG_EXPLOSION.title");
     public override LocString Description
     {
         get
