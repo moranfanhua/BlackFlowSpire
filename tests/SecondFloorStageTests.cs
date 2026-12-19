@@ -1,3 +1,4 @@
+using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Map.Serialization;
@@ -30,12 +31,15 @@ public sealed class SecondFloorStageTests
     [InlineData(2, "HIVE", "HIVE")]
     public void InitialAndRefreshedNodesUseForestFloor(int act, string region, string expected)
     {
-        var map = MapFixture.Create();
-        map.ActIndex = act;
-        var initial = BlackFlowSpireStageAssignments.Build(map, region, "ENCOUNTER.VANTOM_BOSS");
+        var map = BlackFlowSpireMapGenerator.Generate("forest-exit", act);
+        var initial = BlackFlowSpireStageAssignments.Build(map, region, null);
         var refreshed = BlackFlowSpireStageAssignments.BuildRefreshed(map, region, new StableRandom(map.Seed, act, "refresh"));
         Assert.NotEmpty(refreshed);
-        Assert.Equal("VANTOM.BOSS", initial[map.BossNodeId].Stage.VersionId);
+        var exit = map.GetNode(map.BossNodeId);
+        Assert.True(BlackFlowSpireFloorExitRules.IsChoice(map, exit));
+        Assert.DoesNotContain(map.Nodes, node => node.Content == BlackFlowSpireNodeContent.Boss);
+        Assert.DoesNotContain(exit.Id, initial.Keys);
+        Assert.DoesNotContain(exit.Id, refreshed.Keys);
         foreach (var id in refreshed.Keys)
         {
             Assert.Equal(expected, BlackFlowSpireStageCatalog.Get(initial[id].Stage.StageId).Region);

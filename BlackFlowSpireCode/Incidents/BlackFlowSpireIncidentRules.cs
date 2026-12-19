@@ -23,8 +23,7 @@ public static class BlackFlowSpireIncidentRules
 
     public static bool TryTriggerXiaoBajieSurprise(BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress, HashSet<string> seen)
     {
-        if (BlackFlowSpireFloorPlan.Get(map.ActIndex).ExitContent == BlackFlowSpireNodeContent.Boss
-            || seen.Contains(SurpriseId)) return false;
+        if (!BlackFlowSpireFloorExitRules.IsExitFloor(map.ActIndex) || seen.Contains(SurpriseId)) return false;
         var random = new StableRandom(map.Seed, map.ActIndex, $"xiaobajie-surprise/v1/{map.PositionNodeId}/{progress.StepsTaken}");
         if (random.Next(XiaoBajieSurpriseScale) >= XiaoBajieSurprisePermyriadParts) return false;
         seen.Add(SurpriseId);

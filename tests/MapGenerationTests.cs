@@ -1,4 +1,5 @@
 using System.Text.Json;
+using BlackFlowSpire.Incidents;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
@@ -10,7 +11,7 @@ public sealed class MapGenerationTests
 {
     [Theory]
     [InlineData(0, 25, BlackFlowSpireNodeContent.Final)]
-    [InlineData(1, 35, BlackFlowSpireNodeContent.Boss)]
+    [InlineData(1, 35, BlackFlowSpireNodeContent.Final)]
     [InlineData(2, 45, BlackFlowSpireNodeContent.Final)]
     [InlineData(3, 49, BlackFlowSpireNodeContent.Boss)]
     [InlineData(4, 49, BlackFlowSpireNodeContent.Boss)]
@@ -43,6 +44,35 @@ public sealed class MapGenerationTests
             snapshots.Add(BlackFlowSpireMapJson.Serialize(map));
         }
         Assert.True(snapshots.Count > 1, "Different seeds should produce different maps.");
+    }
+
+    [Theory]
+    [InlineData(0, true)]
+    [InlineData(1, true)]
+    [InlineData(2, true)]
+    [InlineData(3, false)]
+    [InlineData(4, false)]
+    public void ShortcutAndXiaoBajieSurpriseShareExitFloors(int floor, bool enabled)
+    {
+        var options = BlackFlowSpireFloorPlan.GenerationOptions(floor) with { ShortcutChancePercent = 100 };
+        var map = BlackFlowSpireMapGenerator.Generate("shortcut", floor, options);
+        Assert.Equal(enabled ? 1 : 0, map.Nodes.Count(n => n.Content == BlackFlowSpireNodeContent.Evacuate));
+        BlackFlowSpireMapValidator.Validate(map);
+
+        // Use a winning roll on each floor so a random miss cannot hide an incorrect floor check.
+        var progress = new BlackFlowSpireExplorationProgress { StepsTaken = 1 };
+        var stream = $"xiaobajie-surprise/v1/{map.PositionNodeId}/{progress.StepsTaken}";
+        map.Seed = Enumerable.Range(0, 10000).Select(i => $"surprise-{i}").First(seed =>
+            new StableRandom(seed, floor, stream).Next(BlackFlowSpireIncidentRules.XiaoBajieSurpriseScale)
+                < BlackFlowSpireIncidentRules.XiaoBajieSurprisePermyriadParts);
+        var seen = new HashSet<string>();
+        Assert.Equal(enabled, BlackFlowSpireIncidentRules.TryTriggerXiaoBajieSurprise(map, progress, seen));
+        Assert.Equal(enabled, BlackFlowSpireIncidentRules.IsPending(map, progress));
+        if (enabled)
+        {
+            Assert.Equal(BlackFlowSpireIncidentRules.SurpriseId, progress.IncidentProgress?.EventId);
+            Assert.False(BlackFlowSpireIncidentRules.TryTriggerXiaoBajieSurprise(map, new() { StepsTaken = 1 }, seen));
+        }
     }
 
     [Theory]

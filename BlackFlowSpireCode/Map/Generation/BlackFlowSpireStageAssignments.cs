@@ -9,12 +9,11 @@ public sealed record BlackFlowSpireStageAssignment(string EncounterId, ulong See
 
 public static class BlackFlowSpireStageAssignments
 {
-    public static IReadOnlyDictionary<int, BlackFlowSpireStageAssignment> Build(BlackFlowSpireMap map, string region, string bossEncounterId)
+    public static IReadOnlyDictionary<int, BlackFlowSpireStageAssignment> Build(BlackFlowSpireMap map, string region, string? bossEncounterId)
     {
         var pool = CombatPool(map, region);
         if (pool.Count == 0) throw new ArgumentException("No stages are configured for this region.", nameof(region));
-        var boss = BlackFlowSpireStageCatalog.FindBossByEncounter(bossEncounterId);
-        if (boss is not { IsBoss: true }) throw new ArgumentException("The selected boss has no dedicated stage.", nameof(bossEncounterId));
+        var boss = bossEncounterId == null ? null : BlackFlowSpireStageCatalog.FindBossByEncounter(bossEncounterId);
         var random = new StableRandom(map.Seed, map.ActIndex, "stage-assignments/v1");
         return Build(map.Nodes, pool, boss, random, uniformStage: BlackFlowSpirePortalRules.UsesUniformCombatStage(map));
     }

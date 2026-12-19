@@ -11,7 +11,9 @@ internal static class EncounterService
 {
     public static void Populate(RunState state, BlackFlowSpireMap map)
     {
-        var assignments = BlackFlowSpireStageAssignments.Build(map, state.Act.Id.Entry, state.Act.BossEncounter.Id.ToString());
+        var bossId = map.GetNode(map.BossNodeId).Content == BlackFlowSpireNodeContent.Boss
+            ? state.Act.BossEncounter.Id.ToString() : null;
+        var assignments = BlackFlowSpireStageAssignments.Build(map, state.Act.Id.Entry, bossId);
         ApplyAssignments(state, map, assignments);
         if (map.HuntSetup == null && BlackFlowSpireStageAssignments.BuildHunt(map) is { } hunt)
         {

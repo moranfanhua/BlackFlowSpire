@@ -81,7 +81,7 @@ public static class BlackFlowSpireMapValidator
                 throw new InvalidDataException("A portal map cannot contain portal entrances, bosses or floor exits.");
             if (node.Content is BlackFlowSpireNodeContent.Final or BlackFlowSpireNodeContent.Evacuate
                 && !BlackFlowSpireFloorExitRules.IsExitFloor(map.ActIndex))
-                throw new InvalidDataException("Only floors one and three may contain floor-exit choices.");
+                throw new InvalidDataException("Floor-exit choices require a floor with a Final exit.");
             if (node.CreatedByCompletion && node.Kind != BlackFlowSpireNodeKind.Empty)
                 throw new InvalidDataException("A clearing produced by a completed encounter must remain empty.");
             if (node.VantageActivated && node.Content != BlackFlowSpireNodeContent.Light)
