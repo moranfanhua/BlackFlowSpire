@@ -58,13 +58,18 @@ internal partial class BlackFlowSpireEnemyIntelModal : Control, IScreenContext
         _popup.NoButton.Position = new Vector2(400, 625);
         _popup.NoButton.Size = new Vector2(180, 72);
 
-        var roster = _setup.Enemies.Concat(_setup.Stage?.Waves.SelectMany(wave => wave.Enemies) ?? []).ToArray();
+        var waves = _setup.Stage?.Waves ?? [];
+        var roster = _setup.Enemies.Select(e => (e.MonsterId, Conditional: false))
+            .Concat(waves.SelectMany(w => w.Enemies.Select(e => (e.MonsterId, Conditional: w.RepeatOnGauge != null))))
+            .ToArray();
+        var fixedCount = roster.Count(entry => !entry.Conditional);
         string Summary()
         {
             var name = _setup.Stage is { UsesCustomFormation: true } stage
                 ? BlackFlowSpireText.Get(stage.TitleKey)
                 : ModelDb.GetById<EncounterModel>(ModelId.Deserialize(_setup.EncounterId)).Title.GetFormattedText();
-            return BlackFlowSpireText.Get("UI.ENEMY_INTEL.summary", ("Encounter", name), ("Count", roster.Length));
+            return BlackFlowSpireText.Get(fixedCount == roster.Length ? "UI.ENEMY_INTEL.summary" : "UI.ENEMY_INTEL.conditionalSummary",
+                ("Encounter", name), ("Count", fixedCount));
         }
 
         var summary = AddLabel(Summary(),
@@ -79,14 +84,16 @@ internal partial class BlackFlowSpireEnemyIntelModal : Control, IScreenContext
         var preview = new Control { Position = new(385, 195), Size = new(510, 340), MouseFilter = MouseFilterEnum.Ignore };
         _popup.AddChild(preview);
         var title = AddLabel("", new(380, 550), new(520, 44), 28, true);
-        var groups = roster.GroupBy(enemy => enemy.MonsterId).ToArray();
-        string? selectedMonsterId = null;
-        var rows = new List<(Button Button, MonsterModel Monster, int Count)>();
+        var groups = roster.GroupBy(enemy => enemy).ToArray();
+        static string Row(MonsterModel monster, int count, bool conditional) =>
+            BlackFlowSpireText.Get(conditional ? "UI.ENEMY_INTEL.conditionalRow" : "UI.ENEMY_INTEL.row",
+                ("Name", monster.Title.GetFormattedText()), ("Count", count));
+        var rows = new List<(Button Button, MonsterModel Monster, int Count, bool Conditional)>();
         foreach (var group in groups)
         {
-            var monster = ModelDb.GetById<MonsterModel>(ModelId.Deserialize(group.Key));
-            var button = new Button { Text = BlackFlowSpireText.Get("UI.ENEMY_INTEL.row", ("Name", monster.Title.GetFormattedText()), ("Count", group.Count())), CustomMinimumSize = new(270, 68) };
-            rows.Add((button, monster, group.Count()));
+            var monster = ModelDb.GetById<MonsterModel>(ModelId.Deserialize(group.Key.MonsterId));
+            var button = new Button { Text = Row(monster, group.Count(), group.Key.Conditional), CustomMinimumSize = new(270, 68) };
+            rows.Add((button, monster, group.Count(), group.Key.Conditional));
             button.AddThemeFontOverride("font", MapAssets.Font);
             button.AddThemeFontSizeOverride("font_size", 23);
             var style = new StyleBoxFlat { BgColor = new Color("172e38"), BorderColor = new Color("759caa"),
@@ -107,9 +114,8 @@ internal partial class BlackFlowSpireEnemyIntelModal : Control, IScreenContext
                     preview.RemoveChild(child);
                     child.QueueFree();
                 }
-                selectedMonsterId = group.Key;
                 SelectedIndex = index;
-                title.Text = BlackFlowSpireText.Get("UI.ENEMY_INTEL.row", ("Name", monster.Title.GetFormattedText()), ("Count", group.Count()));
+                title.Text = Row(monster, group.Count(), group.Key.Conditional);
                 var visuals = monster.CreateVisuals();
                 preview.AddChild(visuals);
                 // Fit using the same authored bounds used by the native bestiary.
@@ -133,8 +139,8 @@ internal partial class BlackFlowSpireEnemyIntelModal : Control, IScreenContext
             summary.Text = Summary();
             foreach (var row in rows)
             {
-                row.Button.Text = BlackFlowSpireText.Get("UI.ENEMY_INTEL.row", ("Name", row.Monster.Title.GetFormattedText()), ("Count", row.Count));
-                if (row.Monster.Id.ToString() == selectedMonsterId) title.Text = row.Button.Text;
+                row.Button.Text = Row(row.Monster, row.Count, row.Conditional);
+                if (row.Button == rows[SelectedIndex].Button) title.Text = row.Button.Text;
             }
         });
     }

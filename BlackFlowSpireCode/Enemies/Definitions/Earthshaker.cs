@@ -1,10 +1,12 @@
 using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Combat;
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using STS2RitsuLib.Interop.AutoRegistration;
 
@@ -26,9 +28,19 @@ public sealed class Earthshaker : BlackFlowSpireEnemyModel
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         static void Slam(AttackCommand command) => command.WithAttackerAnim("Attack", 74f / 30f);
-        var step = AllTargetAttack("STEP_MOVE", 8, Slam);
+        MoveState Shockwave(string id, int damage) => new(id, _ =>
+        {
+            var attack = DamageCmd.Attack(damage).FromMonster(this);
+            Slam(attack);
+            var targets = CombatState.Creatures.Where(c => c != Creature && c.IsAlive)
+                .OrderBy(c => c.CombatId).ToArray();
+            BlackFlowSpireAttackTargetsPatch.LockedGroups.Set(attack, targets);
+            return attack.Execute(null);
+        }, new SingleAttackIntent(damage));
+
+        var step = Shockwave("STEP_MOVE", 8);
         var hit = SingleTargetAttack("HEAVY_MOVE", () => 12, presentation: Slam);
-        var quake = AllTargetAttack("QUAKE_MOVE", 16, Slam);
+        var quake = Shockwave("QUAKE_MOVE", 16);
         step.FollowUpState = hit;
         hit.FollowUpState = quake;
         quake.FollowUpState = step;

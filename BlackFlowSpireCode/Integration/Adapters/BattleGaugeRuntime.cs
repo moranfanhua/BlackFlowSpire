@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Integration.Patches;
+using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Stages.Runtime;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
@@ -38,6 +39,7 @@ internal static class BattleGaugeRuntime
         gauges.Add(gauge);
         gauge.PhaseChanged += () =>
         {
+            if (gauge.Active) BattleWaves.GaugeActivated(combat, id);
             foreach (var enemy in combat.Enemies)
             {
                 if (!enemy.IsAlive || enemy.Monster is not BlackFlowSpireEnemyModel actor || actor.IsPerformingMove) continue;

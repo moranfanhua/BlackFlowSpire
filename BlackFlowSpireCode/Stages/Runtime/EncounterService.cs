@@ -20,7 +20,7 @@ internal static class EncounterService
             map.HuntSetup = setup;
         }
         ResidentEncounterService.Populate(map);
-        Entry.Logger.Info($"[BlackFlowSpire] Fixed stage variants for {state.Act.Id.Entry}: {assignments.Count} nodes.");
+        Entry.Logger.Info($"[BlackFlowSpire] Fixed stage variants for floor {map.ActIndex + 1} ({state.Act.Id.Entry}): {assignments.Count} nodes.");
     }
 
     internal static void PopulateRefreshed(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)

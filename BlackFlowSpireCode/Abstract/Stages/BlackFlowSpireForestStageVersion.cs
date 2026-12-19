@@ -16,4 +16,11 @@ public abstract class BlackFlowSpireForestStageVersion(string stageId, bool emer
 
     protected static BlackFlowSpireEnemySlot Enemy(string id) =>
         new("MONSTER.BLACK_FLOW_SPIRE_MONSTER_" + id, null);
+
+    protected static BlackFlowSpireEnemySlot Disguise(string id) =>
+        new(Enemy("HOLLOW_PLANT").MonsterId, null, Enemy(id).MonsterId);
+
+    // The map seed is already frozen per encounter. Use separate bits for independent pairs.
+    protected static BlackFlowSpireEnemySlot[] DisguisedPair(string id, ulong seed) =>
+        (seed & 1) == 0 ? [Enemy(id), Disguise(id)] : [Disguise(id), Enemy(id)];
 }

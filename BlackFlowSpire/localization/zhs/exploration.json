@@ -114,5 +114,7 @@
   "BLACK_FLOW_SPIRE.UI.PORTAL.choice_6.title": "不应该冒进",
   "BLACK_FLOW_SPIRE.UI.PORTAL.choice_6.description": "多一事不如少一事",
   "BLACK_FLOW_SPIRE.UI.PORTAL.step_zero.title": "离开黑潭",
-  "BLACK_FLOW_SPIRE.UI.PORTAL.step_zero.message": "你耗尽了所有行动力，即将返回林间"
+  "BLACK_FLOW_SPIRE.UI.PORTAL.step_zero.message": "你耗尽了所有行动力，即将返回林间",
+  "BLACK_FLOW_SPIRE.UI.ENEMY_INTEL.conditionalSummary": "{Encounter} · 固定 {Count} 名敌人，另有条件增援",
+  "BLACK_FLOW_SPIRE.UI.ENEMY_INTEL.conditionalRow": "{Name} ×{Count}／次"
 }
