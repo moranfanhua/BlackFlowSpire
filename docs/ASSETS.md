@@ -70,6 +70,19 @@
 
 完全格挡后的动作、力量追击和装填规则均为回合制适配。异质裂兽通过 `BreakShell` 播放 `Trans` 并切换到 `B_` 动作组，破壳条件留给矿工机制。外壳复用 [BlackFlowSpireShellPower](../BlackFlowSpireCode/Powers/BlackFlowSpireShellPower.cs) 的减伤与嘲讽，反伤仅属于异质源石虫。
 
+### 二层追猎 · 易燃隐患
+
+按各自 `prefab.json` 的 `Graphic`、`HeadPoint` 和 `HitPoint` 还原缩放、动作映射和挂点，结合 Spine 骨骼及分离透明通道，以 30 FPS 导出[敌人图集和网格](../BlackFlowSpire/Animations/Enemies/)。四个模型均使用 `Idle`、`Attack` 和 `Die`，命中帧取自 `OnAttack`。
+
+| 模型 | 源 ID | 动作和接入位置 |
+|---|---|---|
+| [炽焰源石虫](../BlackFlowSpireCode/Enemies/Definitions/BlazingSlug.cs) | `enemy_1305_mhslim_2` | 使用 `enemy_1305_mhslim/spine/2`。第 20 帧命中，破防时调用 `BlackFlowSpireElementalInjuryPower.Inflict<BurnInjuryPower>`。 |
+| [高能源石虫·α](../BlackFlowSpireCode/Enemies/Definitions/VolatileSlugAlpha.cs) | `enemy_1021_bslime_2` | 使用 `enemy_1021_bslime/spine/2`。与普通型同在第 14 帧命中，复用 `SlugExplosionPower.AfterDeath`。 |
+| [磐蟹](../BlackFlowSpireCode/Enemies/Definitions/RockCrab.cs) | `enemy_1016_diaman` | 第 12 帧命中，死亡动画 36 帧。`HardCarapacePower.ModifyDamageAdditive` 逐段减伤。 |
+| [“庞贝”](../BlackFlowSpireCode/Enemies/Definitions/Pompeii.cs) | `enemy_1050_lslime` | 第 32 帧命中。岩浆爆发叠加尖塔 `NFireSmokePuffVfx.Create`，喷射使用独立的 `LavaBurnPower`。半血时通过 `MonsterModel.SetMoveImmediate` 更新意图。 |
+
+坚硬甲壳、熔岩灼烧和熔岩沸腾分别复用尖塔 `HardenedShellPower`、`FlameBarrierPower` 和 `EnragePower` 的大小图标。
+
 ### 二层追猎 · 一视同仁
 
 [撼地遗众](../BlackFlowSpireCode/Enemies/Definitions/Earthshaker.cs) 和 [狂躁异质裂兽](../BlackFlowSpireCode/Enemies/Definitions/FrenziedBeast.cs) 取各自 `prefab.json` 的 `Graphic` 动作映射、`HeadPoint` 和 `HitPoint`，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。

@@ -68,5 +68,12 @@
   "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.disguise": "Takes 30% less attack damage. Unblocked bites mark prey.",
   "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.escape": "Fleeing for {Turns} more actions. Can be attacked but cannot fall below 20% HP. Enters its second form afterwards.",
   "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.extreme": "Extreme frenzy lasts {Turns} more actions. Takes 40% less attack damage. Rockfall stuns the player who dealt the most damage for 1 turn.",
-  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.calm": "Frenzy has ended. Rockfall stuns the player who dealt the most damage for 1 turn."
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.calm": "Frenzy has ended. Rockfall stuns the player who dealt the most damage for 1 turn.",
+  "BLACK_FLOW_SPIRE.POWERS.HARD_CARAPACE.title": "Hard Carapace",
+  "BLACK_FLOW_SPIRE.POWERS.HARD_CARAPACE.description": "Reduce each incoming attack hit by {Reduction} damage, to a minimum of 0.",
+  "BLACK_FLOW_SPIRE.POWERS.LAVA_BURN.title": "Lava Burn",
+  "BLACK_FLOW_SPIRE.POWERS.LAVA_BURN.description": "Take 3 damage through Block at the end of your turn. Reapplying Lava Burn refreshes its duration to 2 turns.",
+  "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.title": "Boiling Magma",
+  "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.description": "Unblocked spray damage applies 2 turns of Lava Burn. At half HP or less, permanently switch to alternating double sprays and eruptions.",
+  "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.active": "Alternates double sprays and eruptions. Unblocked spray damage applies 2 turns of Lava Burn."
 }

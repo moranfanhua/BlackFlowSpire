@@ -68,5 +68,12 @@
   "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.disguise": "受到的攻击伤害降低 30%。撕咬破防后施加猎物标记。",
   "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.escape": "逃窜中，剩余 {Turns} 次行动。可以受到攻击，生命不会低于 20%。结束后进入第二形态。",
   "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.extreme": "极限狂怒剩余 {Turns} 次行动。受到的攻击伤害降低 40%。落石瞄准累计造成伤害最多的玩家并使其眩晕 1 回合。",
-  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.calm": "狂怒已结束。落石瞄准累计造成伤害最多的玩家并使其眩晕 1 回合。"
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.calm": "狂怒已结束。落石瞄准累计造成伤害最多的玩家并使其眩晕 1 回合。",
+  "BLACK_FLOW_SPIRE.POWERS.HARD_CARAPACE.title": "坚硬甲壳",
+  "BLACK_FLOW_SPIRE.POWERS.HARD_CARAPACE.description": "每段攻击造成的伤害减少 {Reduction} 点，最低降至 0 点。",
+  "BLACK_FLOW_SPIRE.POWERS.LAVA_BURN.title": "熔岩灼烧",
+  "BLACK_FLOW_SPIRE.POWERS.LAVA_BURN.description": "自身回合结束时受到 3 点无视格挡的伤害。再次受到灼烧时，持续时间刷新至 2 回合。",
+  "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.title": "熔岩沸腾",
+  "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.description": "熔岩喷射造成未被格挡的伤害时施加 2 回合熔岩灼烧。生命首次降至一半或以下时，改为交替使用双重喷射和岩浆爆发。",
+  "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.active": "交替使用双重喷射和岩浆爆发。双重喷射造成未被格挡的伤害时施加 2 回合熔岩灼烧。"
 }
