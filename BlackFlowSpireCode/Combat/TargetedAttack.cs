@@ -32,6 +32,9 @@ internal sealed class TargetedAttack : MoveState
 {
     private readonly TargetedIntent _intent;
 
+    // Retaliation can override the initial lock, including with another enemy.
+    internal Func<Creature?>? PriorityTarget { init => _intent.PriorityTarget = value; }
+
     internal static StableRandom TargetRandom(ICombatState combat, uint attackerId, string moveId, int sequence)
     {
         var seed = EncounterFactory.TryGetFixedSetup(combat.Encounter, out var setup)
@@ -144,7 +147,11 @@ internal sealed class TargetedAttack : MoveState
             _lockedNeighbors = EnemyTargeting.AdjacentPlayerSeats(seatIds, targetId);
         }
 
-        private Creature? Resolve(Creature owner) => Resolve(owner, _lockedId);
+        internal Func<Creature?>? PriorityTarget { get; set; }
+
+        private Creature? Resolve(Creature owner) =>
+            PriorityTarget?.Invoke() is { IsHittable: true } target && target != owner && target.CombatState == owner.CombatState
+                ? target : Resolve(owner, _lockedId);
 
         public Creature? LockedTarget => Resolve(_monster.Creature);
 

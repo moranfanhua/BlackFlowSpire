@@ -15,13 +15,8 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace BlackFlowSpire.Powers;
 
 [RegisterPower]
-public sealed class FrozenPower : ModPowerTemplate
+public sealed class FrozenPower : SkipTurnPower
 {
-    internal bool Skipping { get; private set; }
-    public override PowerType Type => PowerType.Debuff;
-    public override PowerStackType StackType => PowerStackType.Single;
-    public override string CustomIconPath => ModelDb.Power<ChainsOfBindingPower>().PackedIconPath;
-    public override string CustomBigIconPath => ModelDb.Power<ChainsOfBindingPower>().ResolvedBigIconPath;
     public override LocString Title => ModLocalization.CreateLocString("POWERS.FROZEN.title");
     public override LocString Description => ModLocalization.CreateLocString("POWERS.FROZEN.description");
 
@@ -32,27 +27,4 @@ public sealed class FrozenPower : ModPowerTemplate
         modifiedAmount = blocked ? 0 : amount;
         return blocked;
     }
-
-    public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side,
-        IReadOnlyList<Creature> participants, ICombatState combatState)
-    {
-        if (side == CombatSide.Player && participants.Contains(Owner)) Skipping = true;
-        return Task.CompletedTask;
-    }
-
-    public override bool ShouldPlay(CardModel card, AutoPlayType autoPlayType) =>
-        !Skipping || card.Owner.Creature != Owner || autoPlayType != AutoPlayType.None;
-
-    public override Task AfterAutoPrePlayPhaseEnteredLate(PlayerChoiceContext choiceContext, Player player)
-    {
-        // Let turn setup, draw and automatic plays finish. Each peer marks only this player ready.
-        if (Skipping && player.Creature == Owner && Owner.IsAlive)
-            CombatManager.Instance.SetReadyToEndTurn(player, canBackOut: false);
-        return Task.CompletedTask;
-    }
-
-    public override Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side,
-        IEnumerable<Creature> participants) =>
-        Skipping && side == CombatSide.Player && participants.Contains(Owner)
-            ? PowerCmd.Remove(this) : Task.CompletedTask;
 }

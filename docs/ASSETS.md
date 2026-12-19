@@ -70,6 +70,19 @@
 
 完全格挡后的动作、力量追击和装填规则均为回合制适配。异质裂兽通过 `BreakShell` 播放 `Trans` 并切换到 `B_` 动作组，破壳条件留给矿工机制。外壳复用 [BlackFlowSpireShellPower](../BlackFlowSpireCode/Powers/BlackFlowSpireShellPower.cs) 的减伤与嘲讽，反伤仅属于异质源石虫。
 
+### 二层追猎 · 一视同仁
+
+[撼地遗众](../BlackFlowSpireCode/Enemies/Definitions/Earthshaker.cs) 和 [狂躁异质裂兽](../BlackFlowSpireCode/Enemies/Definitions/FrenziedBeast.cs) 取各自 `prefab.json` 的 `Graphic` 动作映射、`HeadPoint` 和 `HitPoint`，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。
+
+| 源 ID | 动作和事件 |
+|---|---|
+| `enemy_2136_shcolo` | 读取 Spine 二进制骨骼。`Attack` 第 74 帧命中，`Die` 长 75 帧。每段攻击独立计入崩解，完全格挡也计数。 |
+| `enemy_1571_mirbst` | 读取 Spine JSON 骨骼。`Attack` 第 19、26 帧有命中事件，二连击只播放一次动画。逃窜使用 `Move_2_Begin` 和循环的 `Move_2`（导出为 `Run_Idle`），原地保留血条和受击区域。横扫使用 `Attack_2` 第 24 帧，落石使用 `Skill` 第 66 帧。 |
+
+原关卡 `level_rogue6_c-4` 的 `RunController`、`HpRatioCtrl` 和 `M2LimitCrazyBonus` 分别提供第一形态的时间和半血阈值、20% 生命下限和第二形态强化时间。[BeastCycle](../BlackFlowSpireCode/Combat/HuntRules.cs) 按实际行动推进 6、2、3 次倒计时。空植体只使用第一形态攻击，揭露时清理其标记。
+
+尖塔 `NCreature` 通过 `%HealthBar` 挂载 `NCreatureStateDisplay`，后者通过自己的 `%HealthBar` 获取 `NHealthBar`。`NHealthBar.SetHpBarContainerSizeWithOffsets` 控制血条宽度。[BeastRagePower.DrawTimer](../BlackFlowSpireCode/Powers/BeastRagePower.cs) 在 `HpBarContainer` 下沿添加随宽度变化的分段条，橙色表示狂怒、蓝色表示逃窜、红色表示极限狂怒。平静时移除。崩解、狂怒、猎物标记、眩晕分别使用尖塔 `ThornsPower`、`EnragePower`、`VulnerablePower`、`ChainsOfBindingPower` 的状态图标。
+
 ### 二层追猎 · 咩的朋友与外显尖牙
 
 六个敌人的 `prefab.json` 提供 `Graphic` 动作映射、缩放、`HitPoint` 和 `HeadPoint`。按 30 FPS 采样对应 Spine 骨骼，生成[敌人动画](../BlackFlowSpire/Animations/Enemies/)中的同名图集与网格。下表命中帧取自 `OnAttack` 事件。

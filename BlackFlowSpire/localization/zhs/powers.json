@@ -56,5 +56,17 @@
   "BLACK_FLOW_SPIRE.POWERS.ARMOR_PIERCING_AMMO.title": "穿甲弹药",
   "BLACK_FLOW_SPIRE.POWERS.ARMOR_PIERCING_AMMO.description": "每次射击消耗 1 发弹药，对每名被击中的玩家施加 1 层脆弱。",
   "BLACK_FLOW_SPIRE.POWERS.DEBT_COLLECTOR.title": "清算者",
-  "BLACK_FLOW_SPIRE.POWERS.DEBT_COLLECTOR.description": "每次射击结束后，血债账款增加 1 点。清算时刻期间改为攻击所有玩家，暂停积累血债账款。"
+  "BLACK_FLOW_SPIRE.POWERS.DEBT_COLLECTOR.description": "每次射击结束后，血债账款增加 1 点。清算时刻期间改为攻击所有玩家，暂停积累血债账款。",
+  "BLACK_FLOW_SPIRE.POWERS.COLLAPSE.title": "崩解",
+  "BLACK_FLOW_SPIRE.POWERS.COLLAPSE.description": "每受到 3 段攻击获得 1 层，完全格挡也计数。最多 5 层。已受击 {Hits} 次，当前 {Stacks} 层，回合结束时失去 {Loss} 点生命。",
+  "BLACK_FLOW_SPIRE.POWERS.PREY_MARK.title": "猎物标记",
+  "BLACK_FLOW_SPIRE.POWERS.PREY_MARK.description": "下次受到施加标记的裂兽攻击时，每段额外受到 3 点伤害。",
+  "BLACK_FLOW_SPIRE.POWERS.ROCK_STUN.title": "眩晕",
+  "BLACK_FLOW_SPIRE.POWERS.ROCK_STUN.description": "跳过下一个行动回合。",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.title": "狂怒",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.description": "剩余 {Turns} 次行动。受到的攻击伤害降低 30%，反击最后攻击自己的单位。撕咬破防后施加猎物标记。狂怒结束或生命降至一半时逃窜，逃窜结束前生命不会低于 20%。",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.disguise": "受到的攻击伤害降低 30%。撕咬破防后施加猎物标记。",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.escape": "逃窜中，剩余 {Turns} 次行动。可以受到攻击，生命不会低于 20%。结束后进入第二形态。",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.extreme": "极限狂怒剩余 {Turns} 次行动。受到的攻击伤害降低 40%。落石瞄准累计造成伤害最多的玩家并使其眩晕 1 回合。",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.calm": "狂怒已结束。落石瞄准累计造成伤害最多的玩家并使其眩晕 1 回合。"
 }

@@ -56,5 +56,17 @@
   "BLACK_FLOW_SPIRE.POWERS.ARMOR_PIERCING_AMMO.title": "Armor-Piercing Rounds",
   "BLACK_FLOW_SPIRE.POWERS.ARMOR_PIERCING_AMMO.description": "Each shot consumes 1 round and applies 1 Frail to each player hit.",
   "BLACK_FLOW_SPIRE.POWERS.DEBT_COLLECTOR.title": "Debt Collector",
-  "BLACK_FLOW_SPIRE.POWERS.DEBT_COLLECTOR.description": "Add 1 Blood Debt after each shot. During the Reckoning, attack all players and stop accruing Blood Debt."
+  "BLACK_FLOW_SPIRE.POWERS.DEBT_COLLECTOR.description": "Add 1 Blood Debt after each shot. During the Reckoning, attack all players and stop accruing Blood Debt.",
+  "BLACK_FLOW_SPIRE.POWERS.COLLAPSE.title": "Collapse",
+  "BLACK_FLOW_SPIRE.POWERS.COLLAPSE.description": "Gain 1 stack per 3 attack hits, including blocked hits. Max 5 stacks. {Hits} hits, {Stacks} stacks. Lose {Loss} HP at turn end.",
+  "BLACK_FLOW_SPIRE.POWERS.PREY_MARK.title": "Prey Mark",
+  "BLACK_FLOW_SPIRE.POWERS.PREY_MARK.description": "The next attack from the beast that marked you deals 3 extra damage per hit.",
+  "BLACK_FLOW_SPIRE.POWERS.ROCK_STUN.title": "Stunned",
+  "BLACK_FLOW_SPIRE.POWERS.ROCK_STUN.description": "Skip your next turn.",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.title": "Frenzy",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.description": "{Turns} actions left. Takes 30% less attack damage and targets its last attacker. Unblocked bites mark prey. Flees at half HP or when frenzy ends. HP cannot fall below 20% until escape ends.",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.disguise": "Takes 30% less attack damage. Unblocked bites mark prey.",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.escape": "Fleeing for {Turns} more actions. Can be attacked but cannot fall below 20% HP. Enters its second form afterwards.",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.extreme": "Extreme frenzy lasts {Turns} more actions. Takes 40% less attack damage. Rockfall stuns the player who dealt the most damage for 1 turn.",
+  "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.calm": "Frenzy has ended. Rockfall stuns the player who dealt the most damage for 1 turn."
 }

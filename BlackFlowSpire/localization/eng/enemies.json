@@ -69,5 +69,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.FAMILY_CASTER.name": "Famiglia Caster",
   "BLACK_FLOW_SPIRE.ENEMIES.FAMILY_CASTER.incite": "Incite hatred to add {Debt} Blood Debt. Attacks instead during the Reckoning.",
   "BLACK_FLOW_SPIRE.ENEMIES.ELITE_FAMILY_CASTER.name": "Elite Famiglia Caster",
-  "BLACK_FLOW_SPIRE.ENEMIES.AGNIR_PRIEST.name": "Father Agnir"
+  "BLACK_FLOW_SPIRE.ENEMIES.AGNIR_PRIEST.name": "Father Agnir",
+  "BLACK_FLOW_SPIRE.ENEMIES.EARTHSHAKER.name": "Earthshaker",
+  "BLACK_FLOW_SPIRE.ENEMIES.FRENZIED_BEAST.name": "Frenzied Aberrant Beast"
 }
