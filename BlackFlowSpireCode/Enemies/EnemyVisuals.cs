@@ -34,6 +34,26 @@ internal static class EnemyVisuals
         return visuals;
     }
 
+    private const float IntentClearance = 40f;
+
+    internal static void SetFormationScale(NCreature node, float scale)
+    {
+        if (node.Visuals.Body is not EnemyBody body || body.Scale.X == scale) return;
+        var visuals = node.Visuals;
+        // Keep flight offsets and extra intent clearance (e.g. the standby eye).
+        float ratio = scale / body.Scale.X;
+        body.Scale = Vector2.One * scale;
+        visuals.Bounds.Position *= ratio;
+        visuals.Bounds.Size = body.BodyBounds.Size * scale;
+        visuals.GetNode<Marker2D>("CenterPos").Position *= ratio;
+        // Native intent icons and damage labels keep their original size.
+        var clearance = Vector2.Up * IntentClearance;
+        visuals.IntentPosition.Position = (visuals.IntentPosition.Position - clearance) * ratio + clearance;
+        if (visuals.GetNodeOrNull<Node2D>("StandbyEye") is { } eye)
+            eye.Position *= ratio;
+        RefreshBounds(node);
+    }
+
     internal static void SetAnchorOffset(NCreature node, Vector2 offset)
     {
         if (node.Visuals.Body is not EnemyBody body) return;
@@ -44,10 +64,10 @@ internal static class EnemyVisuals
     private static void PositionAnchors(NCreatureVisuals visuals, EnemyBody body, Vector2 offset)
     {
         var bounds = body.BodyBounds;
-        visuals.GetNode<Control>("Bounds").Position = bounds.Position + offset;
-        visuals.GetNode<Marker2D>("CenterPos").Position = Vector2.Up * body.HitHeight + offset;
+        visuals.GetNode<Control>("Bounds").Position = (bounds.Position + offset) * body.Scale;
+        visuals.GetNode<Marker2D>("CenterPos").Position = (Vector2.Up * body.HitHeight + offset) * body.Scale;
         visuals.GetNode<Marker2D>("IntentPos").Position =
-            Vector2.Up * (Math.Max(body.HeadHeight, -bounds.Position.Y) + 40) + offset;
+            (Vector2.Up * Math.Max(body.HeadHeight, -bounds.Position.Y) + offset) * body.Scale + Vector2.Up * IntentClearance;
     }
 
     internal static void Attack(AttackCommand attack, string directory, int frame, string hit, string? cast = null)

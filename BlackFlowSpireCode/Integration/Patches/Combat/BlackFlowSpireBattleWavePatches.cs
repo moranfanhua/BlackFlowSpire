@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Enemies;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Stages.Runtime;
@@ -255,53 +256,64 @@ internal static class BlackFlowSpireBattleWaveAssetsPatch
     }
 }
 
-[HarmonyPatch(typeof(NCombatRoom), nameof(NCombatRoom.AddCreature))]
+[HarmonyPatch(typeof(NCombatRoom))]
 internal static class BlackFlowSpireBattleWaveLayoutPatch
 {
-    private static readonly Action<NCombatRoom, List<NCreature>, float> PositionEnemies = AccessTools.Method(
-        typeof(NCombatRoom), "PositionEnemies").CreateDelegate<Action<NCombatRoom, List<NCreature>, float>>();
+    // Opening positions and duplicate monster scales are assigned after AddCreature.
+    [HarmonyPostfix, HarmonyPatch("CreateEnemyNodes")]
+    private static void AfterOpening(NCombatRoom __instance) => Arrange(__instance);
+
+    [HarmonyPostfix, HarmonyPatch(nameof(NCombatRoom.AddCreature))]
+    private static void AfterWaveSpawn(NCombatRoom __instance, Creature creature)
+    {
+        if (creature.IsEnemy && creature.CombatState is { } combat && BattleWaves.NeedsLayout(combat))
+            Arrange(__instance, allowFinale: true);
+    }
+
+    private static NCombatRoom? _pendingRemoval;
+
+    [HarmonyPostfix, HarmonyPatch(nameof(NCombatRoom.RemoveCreatureNode))]
+    private static void AfterRemoval(NCombatRoom __instance, NCreature node)
+    {
+        if (!node.Entity.IsEnemy || node.Visuals.Body is not EnemyBody || _pendingRemoval == __instance) return;
+        // A group can die in one frame. Refresh only the survivors once, otherwise
+        // NHealthBar queues deferred size updates on nodes about to be freed.
+        _pendingRemoval = __instance;
+        Callable.From(() =>
+        {
+            if (_pendingRemoval != __instance) return;
+            _pendingRemoval = null;
+            if (GodotObject.IsInstanceValid(__instance) && __instance.IsInsideTree() && !__instance.IsQueuedForDeletion())
+                Arrange(__instance);
+        }).CallDeferred();
+    }
 
     internal static void ArrangeAfterSummon(ICombatState combat)
     {
-        if (NCombatRoom.Instance is not { } room || combat.Encounter is not { } encounter) return;
-        var enemies = LivingEnemies(room);
-        if (enemies.Count == 0) return;
-
-        // PositionEnemies uses 960 camera units, a 150-unit inset and a minimum gap of 5.
-        // Split wide formations before the native routine would push the last creature off screen.
-        float scale = encounter.GetCameraScaling();
-        float width = 960f / scale - 150f;
-        List<List<NCreature>> rows = [[]];
-        float occupied = 0;
-        foreach (var enemy in enemies)
-        {
-            float size = enemy.Visuals.Bounds.Size.X;
-            if (occupied > 0 && occupied + size > width)
-            {
-                rows.Add([]);
-                occupied = 0;
-            }
-            rows[^1].Add(enemy);
-            occupied += size + 5f;
-        }
-
-        float spacing = 360f / Math.Max(1, rows.Count - 1);
-        for (int i = 0; i < rows.Count; i++)
-        {
-            PositionEnemies(room, rows[i], scale);
-            foreach (var node in rows[i]) node.Position += Vector2.Up * (i * spacing);
-        }
-        room.UpdateCreatureNavigation();
+        if (NCombatRoom.Instance is { } room && combat.Encounter is { HasScene: false })
+            Arrange(room);
     }
 
-    private static List<NCreature> LivingEnemies(NCombatRoom room) =>
-        room.CreatureNodes.Where(node => node.Entity.IsEnemy && node.Entity.IsAlive)
-            .OrderBy(node => node.Entity.CombatId).ToList();
-
-    private static void Postfix(Creature creature)
+    private static void Arrange(NCombatRoom room, bool allowFinale = false)
     {
-        if (!creature.IsEnemy || creature.CombatState is not { } combat
-            || !BattleWaves.NeedsLayout(combat)) return;
-        ArrangeAfterSummon(combat);
+        // Dedicated encounter scenes own their slots. Weather hounds arrive after the scene clears.
+        var enemies = room.CreatureNodes.Where(n => n.Entity.IsEnemy && n.Entity.IsAlive)
+            .OrderBy(n => n.Entity.CombatId).ToArray();
+        if (enemies.Length == 0 || enemies.Any(n => n.Visuals.Body is not EnemyBody)) return;
+
+        if (enemies[0].Entity.CombatState?.Encounter is not { } encounter || encounter.HasScene && !allowFinale) return;
+        var bounds = enemies.Select(n =>
+        {
+            var rect = ((EnemyBody)n.Visuals.Body).BodyBounds;
+            return new EnemyFormation.Bounds(rect.Position.X, rect.Size.X);
+        }).ToArray();
+        var placements = EnemyFormation.Arrange(bounds, encounter.GetCameraScaling());
+        for (int i = 0; i < enemies.Length; i++)
+        {
+            var (x, y, scale) = placements[i];
+            enemies[i].Position = new Vector2(x, y);
+            EnemyVisuals.SetFormationScale(enemies[i], scale);
+        }
+        room.UpdateCreatureNavigation();
     }
 }

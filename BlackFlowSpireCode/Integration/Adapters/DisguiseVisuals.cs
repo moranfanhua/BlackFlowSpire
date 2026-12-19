@@ -1,4 +1,5 @@
 using BlackFlowSpire.Enemies;
+using BlackFlowSpire.Integration.Patches.Combat;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Models;
@@ -25,5 +26,7 @@ internal static class DisguiseVisuals
         SetVisuals(node, visuals);
         EnemyVisuals.RefreshBounds(node);
         oldVisuals.QueueFree();
+        if (node.Entity.CombatState is { } combat)
+            BlackFlowSpireBattleWaveLayoutPatch.ArrangeAfterSummon(combat);
     }
 }
