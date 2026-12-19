@@ -35,6 +35,8 @@ public sealed class BlackFlowSpireStageSnapshot
         foreach (var wave in Waves) wave.Validate();
         if (Gauges == null || Gauges.Any(string.IsNullOrWhiteSpace) || Gauges.Distinct().Count() != Gauges.Count)
             throw new InvalidDataException("Invalid saved battle gauges.");
+        if (Waves.Any(w => w.RepeatOnGauge != null && !Gauges.Contains(w.RepeatOnGauge)))
+            throw new InvalidDataException("Reinforcements require an enabled gauge.");
         if (Devices == null || Devices.Any(device => device == null))
             throw new InvalidDataException("Invalid saved stage devices.");
         foreach (var device in Devices) device.Validate();

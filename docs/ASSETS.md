@@ -70,6 +70,101 @@
 
 完全格挡后的动作、力量追击和装填规则均为回合制适配。异质裂兽通过 `BreakShell` 播放 `Trans` 并切换到 `B_` 动作组，破壳条件留给矿工机制。外壳复用 [BlackFlowSpireShellPower](../BlackFlowSpireCode/Powers/BlackFlowSpireShellPower.cs) 的减伤与嘲讽，反伤仅属于异质源石虫。
 
+### 二层追猎 · 易燃隐患
+
+按各自 `prefab.json` 的 `Graphic`、`HeadPoint` 和 `HitPoint` 还原缩放、动作映射和挂点，结合 Spine 骨骼及分离透明通道，以 30 FPS 导出[敌人图集和网格](../BlackFlowSpire/Animations/Enemies/)。四个模型均使用 `Idle`、`Attack` 和 `Die`，命中帧取自 `OnAttack`。
+
+| 模型 | 源 ID | 动作和接入位置 |
+|---|---|---|
+| [炽焰源石虫](../BlackFlowSpireCode/Enemies/Definitions/BlazingSlug.cs) | `enemy_1305_mhslim_2` | 使用 `enemy_1305_mhslim/spine/2`。第 20 帧命中，破防时调用 `BlackFlowSpireElementalInjuryPower.Inflict<BurnInjuryPower>`。 |
+| [高能源石虫·α](../BlackFlowSpireCode/Enemies/Definitions/VolatileSlugAlpha.cs) | `enemy_1021_bslime_2` | 使用 `enemy_1021_bslime/spine/2`。与普通型同在第 14 帧命中，复用 `SlugExplosionPower.AfterDeath`。 |
+| [磐蟹](../BlackFlowSpireCode/Enemies/Definitions/RockCrab.cs) | `enemy_1016_diaman` | 第 12 帧命中，死亡动画 36 帧。`HardCarapacePower.ModifyDamageAdditive` 逐段减伤。 |
+| [“庞贝”](../BlackFlowSpireCode/Enemies/Definitions/Pompeii.cs) | `enemy_1050_lslime` | 第 32 帧命中。岩浆爆发叠加尖塔 `NFireSmokePuffVfx.Create`，喷射使用独立的 `LavaBurnPower`。半血时通过 `MonsterModel.SetMoveImmediate` 更新意图。 |
+
+坚硬甲壳、熔岩灼烧和熔岩沸腾分别复用尖塔 `HardenedShellPower`、`FlameBarrierPower` 和 `EnragePower` 的大小图标。
+
+### 二层追猎 · 一视同仁
+
+[撼地遗众](../BlackFlowSpireCode/Enemies/Definitions/Earthshaker.cs) 和 [狂躁异质裂兽](../BlackFlowSpireCode/Enemies/Definitions/FrenziedBeast.cs) 取各自 `prefab.json` 的 `Graphic` 动作映射、`HeadPoint` 和 `HitPoint`，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。
+
+| 源 ID | 动作和事件 |
+|---|---|
+| `enemy_2136_shcolo` | 读取 Spine 二进制骨骼。`Attack` 第 74 帧命中，`Die` 长 75 帧。每段攻击独立计入崩解，完全格挡也计数。 |
+| `enemy_1571_mirbst` | 读取 Spine JSON 骨骼。`Attack` 第 19、26 帧有命中事件，二连击只播放一次动画。逃窜使用 `Move_2_Begin` 和循环的 `Move_2`（导出为 `Run_Idle`），原地保留血条和受击区域。横扫使用 `Attack_2` 第 24 帧，落石使用 `Skill` 第 66 帧。 |
+
+原关卡 `level_rogue6_c-4` 的 `RunController`、`HpRatioCtrl` 和 `M2LimitCrazyBonus` 分别提供第一形态的时间和半血阈值、20% 生命下限和第二形态强化时间。[BeastCycle](../BlackFlowSpireCode/Combat/HuntRules.cs) 按实际行动推进 6、2、3 次倒计时。空植体只使用第一形态攻击，揭露时清理其标记。
+
+尖塔 `NCreature` 通过 `%HealthBar` 挂载 `NCreatureStateDisplay`，后者通过自己的 `%HealthBar` 获取 `NHealthBar`。`NHealthBar.SetHpBarContainerSizeWithOffsets` 控制血条宽度。[BeastRagePower.DrawTimer](../BlackFlowSpireCode/Powers/BeastRagePower.cs) 在 `HpBarContainer` 下沿添加随宽度变化的分段条，橙色表示狂怒、蓝色表示逃窜、红色表示极限狂怒。平静时移除。崩解、狂怒、猎物标记、眩晕分别使用尖塔 `ThornsPower`、`EnragePower`、`VulnerablePower`、`ChainsOfBindingPower` 的状态图标。
+
+### 二层追猎 · 咩的朋友与外显尖牙
+
+六个敌人的 `prefab.json` 提供 `Graphic` 动作映射、缩放、`HitPoint` 和 `HeadPoint`。按 30 FPS 采样对应 Spine 骨骼，生成[敌人动画](../BlackFlowSpire/Animations/Enemies/)中的同名图集与网格。下表命中帧取自 `OnAttack` 事件。
+
+| 模型 | 源 ID | 动作与接入位置 |
+|---|---|---|
+| [角兽](../BlackFlowSpireCode/Enemies/Definitions/Hornbeast.cs) | `enemy_1303_mhshep` | 休憩时播放 `Idle`，冲撞 `Attack` 第 11 帧命中。`HerdRestPower` 在 `CreatureCmd.Damage` 的 `BeforeDamageReceived` 阶段唤醒同类，涵盖致命一击和完全格挡。 |
+| [打手](../BlackFlowSpireCode/Enemies/Definitions/Brawler.cs)、[精干打手](../BlackFlowSpireCode/Enemies/Definitions/SkilledBrawler.cs) | `enemy_1056_ganwar`、`enemy_1056_ganwar_2` | 各自的 `Attack` 在第 4 帧命中，每一拳单独播放。 |
+| [家族术师](../BlackFlowSpireCode/Enemies/Definitions/FamilyCaster.cs)、[家族精英术师](../BlackFlowSpireCode/Enemies/Definitions/EliteFamilyCaster.cs) | `enemy_1280_sgmag`、`enemy_1280_sgmag_2` | `Attack` 第 14 帧命中。煽动仇恨使用 `Skill_Begin` → `Skill_Loop`（导出为 `Skill_Idle`）→ `Skill_End`。空植体复用术师动作。 |
+| [阿格尼尔神父](../BlackFlowSpireCode/Enemies/Definitions/AgnirPriest.cs) | `enemy_1284_sgprst` | 普通射击用 `Attack` 第 23 帧，清算齐射用 `Skill` 第 43 帧，`Die` 长 65 帧。 |
+
+[血债账款](../BlackFlowSpireCode/BattleGauges/Definitions/BloodDebtGauge.cs)由关卡启用。`BattleGaugeRuntime.Enable` 监听清算切换，通过尖塔 `MonsterModel.SetMoveImmediate` 替换待执行动作。休憩、穿甲弹药、清算者分别复用尖塔 `AsleepPower`、`ArsenalPower`、`RitualPower` 的大小图标。
+
+### 本性难移
+
+三个模型均可由 `HollowPlant` 伪装。以各自 `prefab.json` 的 `Graphic`、`HitPoint`、`HeadPoint` 为准，按 30 FPS 采样本地 Spine 文件，输出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。三个模型共用 `EnemyBody.SetForm` 切换动作，保留各自的 `Idle` 和 `Die`。
+
+| 模型 | 源 ID | 动作与接入位置 |
+|---|---|---|
+| [萨卡兹术师](../BlackFlowSpireCode/Enemies/Definitions/SarkazCaster.cs) | `enemy_1022_dmage` | `Attack` 第 30 帧命中。枷锁使用 `Skill_Begin`（26 帧）→ `Skill_Loop`（导出为 `Skill_Idle`）→ `Skill_End`。 |
+| [萨卡兹穿刺手](../BlackFlowSpireCode/Enemies/Definitions/SarkazLancer.cs) | `enemy_1072_dlancer` | `Move` 导出为 `Run_Idle`，助跑期间循环。突刺只移动模型，`Attack` 第 4 帧命中。 |
+| [稳定态萨卡兹术师结晶](../BlackFlowSpireCode/Enemies/Definitions/StableSarkazCasterCrystal.cs) | `enemy_10079_mpmage` | 蓄能使用 `Skill_Begin` → `Skill_Loop`（导出为 `Skill_Idle`），封锁时播放 `Skill_End`，每三次行动重复。 |
+
+状态图标通过原版 `PowerModel.PackedIconPath` 和 `ResolvedBigIconPath` 复用，枷锁、冲锋、蓄能、能量封锁分别取自 `ChainsOfBindingPower`、`VigorPower`、`ExplosivePower`、`SlowPower`。
+
+### 无主地和木本玉米
+
+原始预制体取各敌人目录下的 `prefab.json`，按 `Graphic` 的骨骼、缩放和动作映射，结合 `HitPoint`、`HeadPoint` 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。下表命中帧来自 30 帧采样的 Spine `OnAttack`。
+
+| 模型 | 源 ID | 动作与接入位置 |
+|---|---|---|
+| [提亚卡乌投矛手](../BlackFlowSpireCode/Enemies/Definitions/TiacauhSpearThrower.cs) | `enemy_1094_ccspm` | `Attack` 第 14 帧，双段投矛锁定同一目标 |
+| [提亚卡乌破坏者](../BlackFlowSpireCode/Enemies/Definitions/TiacauhDestroyer.cs) | `enemy_1097_cclmbjk` | `Attack`、`Attack_Down` 第 43 帧，砸地在 `BeforeDamage` 移除格挡 |
+| [暴走食虫花](../BlackFlowSpireCode/Enemies/Definitions/RampagingFlower.cs) | `enemy_10003_trwlpl` | `Attack_Begin` 第 24 帧吞食，消化期间使用 `Attack_Idle`、`Attack_Die`，完成时播放 `Attack_End` |
+| [树盾](../BlackFlowSpireCode/Enemies/Definitions/TreeShield.cs) | `enemy_10069_ftlsj` | `Born` 映射 `Start`，首次损失生命后切换为 `Attack` 第 17 帧 |
+| [幽灵](../BlackFlowSpireCode/Enemies/Definitions/ForestGhost.cs) | `enemy_1008_ghost` | `Move` 映射 `Move_Loop`。穿行、预告及突破复用[突破逻辑](../BlackFlowSpireCode/Combat/Breakthrough.cs) |
+| [畸变体傀儡](../BlackFlowSpireCode/Enemies/Definitions/InfusedPuppet.cs) | `enemy_1130_infstr` | `Attack` 第 10 帧，真身按死亡天赋延迟 0.2 秒生成两只赘生物 |
+| [畸变赘生物](../BlackFlowSpireCode/Enemies/Definitions/InfusedGrowth.cs) | `enemy_1137_plasm` | `Move` 蠕动一次后使用 `Attack` 第 12 帧，随后突破 |
+
+[消化](../BlackFlowSpireCode/Powers/DigestionPower.cs) 的能力图标和卡牌悬浮提示参考尖塔 `SwipePower.ExtraHoverTips`、`HoverTipFactory.FromCard`。吞食暂存原战斗卡实例，提前击杀或空植体解除伪装时通过 `CardPileCmd.Add` 归还，手牌已满时进入弃牌堆。两次消化行动结束后仅移除战斗实例。三种伪装目标共用 `HollowPlant` 的揭露逻辑。
+
+### 枝头陷阱
+
+五个敌人使用各自预制体的 `Graphic` 骨骼和图集，按 `HitPoint`、`HeadPoint` 设置受击点和意图高度。[动画目录](../BlackFlowSpire/Animations/Enemies/) 按源 ID 存放 PNG 和 30 帧采样网格。攻击命中时刻取自 Spine 的 `OnAttack` 事件。
+
+| 模型 | 源 ID | 命中帧 | 动作与接入位置 |
+|---|---|---:|---|
+| [巡游草叶](../BlackFlowSpireCode/Enemies/Definitions/RoamingLeaf.cs) | `enemy_10064_ftyzss` | 17 | 出场使用 `Attack` 意图。第三次受击后若存活，`Split` 播放 `Skill`，按天赋配置延迟 0.7 秒生成三只卷心籽并移除本体 |
+| [卷心籽](../BlackFlowSpireCode/Enemies/Definitions/CabbageSeed.cs) | `enemy_10065_ftzlc` | 18 | 预制体 `Modes/OnFire` 对应 `Ignite`。用 `EnemyBody.SetForm` 播放 `Skill` 并切换至 `2_Idle`、`2_Attack` 和 `2_Die`，复用死亡爆破 |
+| [“襁褓”](../BlackFlowSpireCode/Enemies/Definitions/Swaddling.cs) | `enemy_10066_ftxjl_2` | 18 | [生长](../BlackFlowSpireCode/Powers/UnhinderedGrowthPower.cs) 在玩家回合结束时检查受击记录，成长时播放 `Bigger` |
+| [灼藤](../BlackFlowSpireCode/Enemies/Definitions/ScorchVine.cs) | `enemy_10067_ftsjc` | 22 | `IgniteSeed` 选择未点燃的卷心籽。群攻与抽打共用 `Attack`，按穿透格挡的目标累积灼燃损伤 |
+| [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs) | `enemy_2135_shkrbt` | 13 | `Skills/Blink` 对应 `Blink`。播放 `Disappear` 和 `Appear`，以攻击者的战斗 ID 锁定强化攻击。只移动角色模型，保留战场席位 |
+
+受击次数、成长轮数、闪现增伤和灼燃数值为回合制适配。能力图标复用尖塔的 `ThornsPower`、`ExplosivePower`、`RegenPower`、`FlameBarrierPower`、`DemonFormPower` 和 `EnragePower`。
+
+### 虫虫游戏厅
+
+七个模型从本地对应敌人预制体的 `Graphic`、`HitPoint`、`HeadPoint` 和 Spine 骨骼导出。[动画目录](../BlackFlowSpire/Animations/Enemies/) 使用源 ID 命名，包含图集和 30 帧采样的网格。各模型在 [Definitions](../BlackFlowSpireCode/Enemies/Definitions/) 通过 `WithAttackerAnim` 对齐 `Attack` 的 `OnAttack` 事件。
+
+| 模型 | 源 ID | 命中帧 |
+|---|---|---:|
+| 黑水源石虫、α | `enemy_1246_aslime`、`enemy_1246_aslime_2` | 32 |
+| 高能源石虫 | `enemy_1021_bslime` | 14 |
+| 冰爆源石虫、α | `enemy_1067_snslime`、`enemy_1067_snslime_2` | 14 |
+| 辐能源石虫 | `enemy_1352_eslime` | 12 |
+| 压力舒缓帮手 | `enemy_10119_ymgbxm` | 18 |
+
+[死亡爆破](../BlackFlowSpireCode/Powers/SlugExplosionPower.cs) 参考尖塔 `ExplosivePower.AfterDeath`，复用 `NFireSmokePuffVfx.Create` 和 `GasBomb` 的爆炸音效。爆破、寒冷和冻结分别借用尖塔 `ExplosivePower`、`SlowPower` 和 `ChainsOfBindingPower` 的图标。辐能只给实现 `IEnemyEnergyReceiver` 的存活友军充能。压力舒缓帮手采用三次待机后重击、再交替待机与重击的回合制设计。
+
 ### 萨卡兹哨兵、魔剑士和百夫长
 
 三名敌人均使用对应预制体的 Spine 数据和 `OnAttack` 事件。[动作与特效入口](../BlackFlowSpireCode/Enemies/SarkazVisuals.cs) 通过 `AttackCommand.AfterAttackerAnim` 和 `WithHitVfxNode` 分别播放出手与命中特效。[粒子与贴图](../BlackFlowSpire/Animations/Enemies/Sarkaz) 从本地 `battle/prefabs/effects` 的 dscout、dmgswd、demonk 包提取，选择原版图层和颜色、尺寸曲线，用 Godot 二维粒子近似。未接入原版声音。

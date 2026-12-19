@@ -11,12 +11,19 @@ public static class BlackFlowSpireStageAssignments
 {
     public static IReadOnlyDictionary<int, BlackFlowSpireStageAssignment> Build(BlackFlowSpireMap map, string region, string bossEncounterId)
     {
-        var pool = BlackFlowSpireStageCatalog.ForRegion(region);
+        var pool = CombatPool(map, region);
         if (pool.Count == 0) throw new ArgumentException("No stages are configured for this region.", nameof(region));
         var boss = BlackFlowSpireStageCatalog.FindBossByEncounter(bossEncounterId);
         if (boss is not { IsBoss: true }) throw new ArgumentException("The selected boss has no dedicated stage.", nameof(bossEncounterId));
         var random = new StableRandom(map.Seed, map.ActIndex, "stage-assignments/v1");
         return Build(map.Nodes, pool, boss, random, uniformStage: BlackFlowSpirePortalRules.UsesUniformCombatStage(map));
+    }
+
+    // Multiple forest floors share a native act. Use its pool only for unmigrated floors.
+    private static IReadOnlyList<BlackFlowSpireStageDefinition> CombatPool(BlackFlowSpireMap map, string region)
+    {
+        var pool = BlackFlowSpireStageCatalog.ForRegion($"RO6_{map.ActIndex + 1}");
+        return pool.Count > 0 ? pool : BlackFlowSpireStageCatalog.ForRegion(region);
     }
 
     internal static BlackFlowSpireStageAssignment? BuildHunt(BlackFlowSpireMap map)
@@ -37,7 +44,7 @@ public static class BlackFlowSpireStageAssignments
         StableRandom random) =>
         Build(map.Nodes.Where(node => node.Content is BlackFlowSpireNodeContent.NormalCombat or BlackFlowSpireNodeContent.EliteCombat
                 && node.CombatSetup == null),
-            BlackFlowSpireStageCatalog.ForRegion(region), boss: null, random, uniformStage: false);
+            CombatPool(map, region), boss: null, random, uniformStage: false);
 
     private static IReadOnlyDictionary<int, BlackFlowSpireStageAssignment> Build(IEnumerable<BlackFlowSpireNode> nodes,
         IReadOnlyList<BlackFlowSpireStageDefinition> pool, BlackFlowSpireStageDefinition? boss, StableRandom random,

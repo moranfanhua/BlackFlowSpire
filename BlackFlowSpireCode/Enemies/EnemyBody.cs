@@ -61,6 +61,7 @@ internal partial class EnemyBody : Node2D
     private bool _dying;
     private int _frame;
     private double _elapsed;
+    internal float LoopSpeed { get; set; } = 1;
     private const double DamageFlashDuration = 0.3;
     private double _flashRemaining;
 
@@ -118,7 +119,7 @@ internal partial class EnemyBody : Node2D
             float weight = 1 - Math.Abs((float)(2 * _flashRemaining / DamageFlashDuration - 1));
             SelfModulate = Colors.White.Lerp(Colors.Red, weight);
         }
-        _elapsed += delta;
+        _elapsed += _clip.Loop ? delta * LoopSpeed : delta;
         if (_elapsed >= _clip.Duration)
         {
             if (_clip.Loop) _elapsed %= _clip.Duration;

@@ -18,6 +18,7 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
     /// <summary>The enemy ID in the source blackflow data. Formations use the model's own <c>Id</c>.</summary>
     public abstract string SourceEnemyId { get; }
 
+    internal virtual bool StartsWithArrivalWait => false;
     internal virtual bool RetreatWhenAlone => false;
     internal virtual string? DeathEffect => null;
     internal virtual string DeathAnimation => "Die";
@@ -36,7 +37,11 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
     protected internal MoveState PursuitAttack(string moveId, Func<decimal> damage, Func<decimal> pursuit,
         Action<AttackCommand>? presentation = null, Action? afterSequence = null) =>
         new TargetedAttack(this, moveId, damage, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1,
-            presentation, pursuit: pursuit, afterSequence: afterSequence);
+            presentation, pursuit: pursuit, afterSequence: () =>
+            {
+                afterSequence?.Invoke();
+                return Task.CompletedTask;
+            });
 
     protected static bool FullyBlocked(AttackCommand command)
     {
@@ -78,7 +83,8 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
         {
             var unit = await CreatureCmd.Add(model.ToMutable(), combat);
             // ExecuteEnemyTurn snapshots its roster. Only player-side spawns would join it immediately.
-            if (waitThisTurn && unit.IsAlive && unit.Monster is { } monster)
+            if (waitThisTurn && unit.IsAlive && unit.Monster is { } monster &&
+                monster is not BlackFlowSpireEnemyModel { StartsWithArrivalWait: true })
             {
                 var arrival = new MoveState("ARRIVAL_MOVE", _ => Task.CompletedTask, new SleepIntent())
                 {

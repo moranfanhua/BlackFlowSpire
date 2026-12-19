@@ -19,14 +19,14 @@ namespace BlackFlowSpire.Enemies.Definitions;
 [RegisterMonster]
 public sealed class HollowPlant : BlackFlowSpireEnemyModel
 {
-    private const string WaitMoveId = "REVEALED_WAIT_MOVE";
+    internal const string WaitMoveId = "REVEALED_WAIT_MOVE";
     private BlackFlowSpireDisguiseTarget? _configuredTarget;
     private bool _revealed;
 
     public static BlackFlowSpireEnemySlot DisguisedAs<T>(string? slot = null) where T : BlackFlowSpireDisguiseTarget =>
         new(ModelDb.GetId<HollowPlant>().ToString(), slot, ModelDb.GetId<T>().ToString());
 
-    private BlackFlowSpireDisguiseTarget? ActiveDisguise => _revealed ? null : _configuredTarget;
+    internal BlackFlowSpireDisguiseTarget? ActiveDisguise => _revealed ? null : _configuredTarget;
 
     internal static bool IsCivilian(Creature creature) =>
         creature.IsAlive && creature.Monster is HollowPlant { ActiveDisguise: UrsusCivilian };

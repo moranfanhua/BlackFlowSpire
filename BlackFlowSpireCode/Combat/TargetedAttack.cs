@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Combat;
 
 internal interface ILockedIntent
 {
+    void LockTarget() { }
     Creature? LockedTarget { get; }
     bool IsSplash => false;
     bool IsExtraPreview => false;
@@ -31,10 +32,22 @@ internal sealed class TargetedAttack : MoveState
 {
     private readonly TargetedIntent _intent;
 
+    // Retaliation can override the initial lock, including with another enemy.
+    internal Func<Creature?>? PriorityTarget { init => _intent.PriorityTarget = value; }
+
+    internal static StableRandom TargetRandom(ICombatState combat, uint attackerId, string moveId, int sequence)
+    {
+        var seed = EncounterFactory.TryGetFixedSetup(combat.Encounter, out var setup)
+            ? setup.Seed : combat.RunState.Rng.Seed;
+        // Combat IDs are assigned by the replicated combat state, independent of local visual order.
+        var stream = FormattableString.Invariant($"enemy-target/{attackerId}/{moveId}/{sequence}");
+        return new StableRandom(FormattableString.Invariant($"{seed}"), combat.RunState.CurrentActIndex, stream);
+    }
+
     internal TargetedAttack(BlackFlowSpireEnemyModel monster, string id, Func<decimal> damage,
         BlackFlowSpireEnemyTargetRule rule, int hits, Action<AttackCommand>? presentation, Func<decimal>? splashDamage = null,
         Func<uint?>? fixedTarget = null, int targetCount = 1, Func<decimal>? pursuit = null,
-        Action? afterSequence = null, params AbstractIntent[] additionalIntents)
+        Func<Task>? afterSequence = null, params AbstractIntent[] additionalIntents)
         : this(id, new TargetedIntent(monster, id, damage, rule, hits, presentation, splashDamage, fixedTarget, targetCount, pursuit), afterSequence, additionalIntents)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(hits);
@@ -42,23 +55,21 @@ internal sealed class TargetedAttack : MoveState
         if (!Enum.IsDefined(rule)) throw new ArgumentOutOfRangeException(nameof(rule));
     }
 
-    private TargetedAttack(string id, TargetedIntent intent, Action? afterSequence, AbstractIntent[] additionalIntents)
+    private TargetedAttack(string id, TargetedIntent intent, Func<Task>? afterSequence, AbstractIntent[] additionalIntents)
         : base(id, async targets =>
         {
             await intent.Execute(targets);
-            afterSequence?.Invoke();
+            if (afterSequence != null) await afterSequence();
         }, [intent, .. additionalIntents]) => _intent = intent;
 
     // Forced moves enter here before the native intent refresh. The initial move is also prepared after RollMove.
-    public override void OnEnterState() => Prepare();
+    public override void OnEnterState() => _intent.LockTarget();
 
     public override void OnExitState()
     {
         base.OnExitState();
         _intent.ClearLock();
     }
-
-    internal void Prepare() => _intent.Prepare();
 
     internal IEnumerable<AbstractIntent> ExtraPreviews() => _intent.ExtraPreviews();
 
@@ -104,7 +115,7 @@ internal sealed class TargetedAttack : MoveState
             _lockedNeighbors = default;
         }
 
-        internal void Prepare()
+        public void LockTarget()
         {
             if (_hasPrepared || _monster.Creature is not { CombatId: uint attackerId, CombatState: { } combat }) return;
             _hasPrepared = true;
@@ -114,11 +125,7 @@ internal sealed class TargetedAttack : MoveState
                 _lockedId = _fixedTarget();
                 return;
             }
-            var seed = EncounterFactory.TryGetFixedSetup(combat.Encounter, out var setup)
-                ? setup.Seed : combat.RunState.Rng.Seed;
-            // Combat IDs are assigned by the replicated combat state, independent of local visual order.
-            var stream = FormattableString.Invariant($"enemy-target/{attackerId}/{_moveId}/{_lockNumber++}");
-            var random = new StableRandom(FormattableString.Invariant($"{seed}"), combat.RunState.CurrentActIndex, stream);
+            var random = TargetRandom(combat, attackerId, _moveId, _lockNumber++);
             var candidates = EnemyTargeting.IncludesSummons(_rule) ? combat.Allies : combat.PlayerCreatures;
             if (_targetCount > 1)
             {
@@ -140,29 +147,33 @@ internal sealed class TargetedAttack : MoveState
             _lockedNeighbors = EnemyTargeting.AdjacentPlayerSeats(seatIds, targetId);
         }
 
-        private Creature? Resolve(Creature owner) => Resolve(owner, _lockedId);
+        internal Func<Creature?>? PriorityTarget { get; set; }
+
+        private Creature? Resolve(Creature owner) =>
+            PriorityTarget?.Invoke() is { IsHittable: true } target && target != owner && target.CombatState == owner.CombatState
+                ? target : Resolve(owner, _lockedId);
 
         public Creature? LockedTarget => Resolve(_monster.Creature);
 
         internal IEnumerable<AbstractIntent> ExtraPreviews()
         {
             if (_pursuit != null && LockedTarget != null && _pursuit() > 0)
-                yield return new ExtraPreview(this, _lockedId, _pursuit);
+                yield return new ExtraPreview(this, () => LockedTarget, _pursuit);
             foreach (var id in _lockedGroup.Skip(1))
                 if (Resolve(_monster.Creature, id) != null)
-                    yield return new ExtraPreview(this, id, DamageCalc!);
+                    yield return new ExtraPreview(this, () => Resolve(_monster.Creature, id), DamageCalc!);
             if (_splashDamage == null || LockedTarget == null) yield break;
             foreach (var neighbor in ResolveNeighbors(_monster.Creature))
-                yield return new ExtraPreview(this, neighbor.CombatId, _splashDamage);
+                yield return new ExtraPreview(this, () => Resolve(_monster.Creature, neighbor.CombatId), _splashDamage);
         }
 
         // Keep secondary icons out of the native attack count.
-        private sealed class ExtraPreview(TargetedIntent primary, uint? id, Func<decimal> damage)
+        private sealed class ExtraPreview(TargetedIntent primary, Func<Creature?> resolveTarget, Func<decimal> damage)
             : SingleAttackIntent(damage), ILockedIntent
         {
             public bool IsExtraPreview => true;
             public bool IsSplash => primary._splashDamage != null;
-            public Creature? LockedTarget => IsSplash && primary.LockedTarget == null ? null : Resolve(primary._monster.Creature, id);
+            public Creature? LockedTarget => IsSplash && primary.LockedTarget == null ? null : resolveTarget();
 
             public override int GetTotalDamage(IEnumerable<Creature> targets, Creature owner) =>
                 LockedTarget is { } target ? DamageAgainst(owner, target, DamageCalc!()) : 0;
@@ -190,7 +201,7 @@ internal sealed class TargetedAttack : MoveState
 
         internal async Task Execute(IReadOnlyList<Creature> _)
         {
-            Prepare();
+            LockTarget();
             if (_targetCount > 1)
             {
                 var victims = _lockedGroup.Select(id => Resolve(_monster.Creature, id)).OfType<Creature>().ToArray();
@@ -300,7 +311,8 @@ internal static class BlackFlowSpireAttackTargetsPatch
         // hit eligibility here as well, including direct targets locked before they hid.
         if (__instance.Attacker?.Side == CombatSide.Player)
         {
-            static bool Excluded(Creature target) => target.Monster is BlackFlowSpireEnemyModel && !target.IsHittable;
+            static bool Excluded(Creature target) => target.Monster is BlackFlowSpireEnemyModel &&
+                (target.CombatState == null || !target.IsHittable);
             if (__result.Any(Excluded)) __result = __result.Where(target => !Excluded(target)).ToArray();
             return;
         }
@@ -315,7 +327,8 @@ internal static class BlackFlowSpirePrepareTargetedMovePatch
 {
     private static void Postfix(MonsterModel __instance)
     {
-        if (__instance.NextMove is TargetedAttack move) move.Prepare();
+        foreach (var intent in __instance.NextMove.Intents)
+            if (intent is ILockedIntent targeted) targeted.LockTarget();
     }
 }
 

@@ -53,6 +53,12 @@ internal static class CombatHealthRuntime
     }
 
     private static readonly ConditionalWeakTable<CombatState, Battle> Battles = new();
+    internal static void RecordBreach(ICombatState combat)
+    {
+        if (combat is CombatState state && Battles.TryGetValue(state, out var battle) && !battle.Settled)
+            battle.Health.RecordBreach();
+    }
+
     internal static void RecordCivilianEscape(CombatState combat)
     {
         if (Battles.TryGetValue(combat, out var battle) && !battle.Settled) battle.Health.RecordCivilianEscape();

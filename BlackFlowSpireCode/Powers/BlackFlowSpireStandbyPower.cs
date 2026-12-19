@@ -16,9 +16,11 @@ public abstract class BlackFlowSpireStandbyPower : ModPowerTemplate
     public sealed override PowerStackType StackType => PowerStackType.Single;
     protected abstract string OpeningMoveId { get; }
 
+    protected virtual bool WakeOnHpLoss => true;
+
     public sealed override Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target,
         DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource) =>
-        target == Owner && result.UnblockedDamage > 0 ? Wake() : Task.CompletedTask;
+        WakeOnHpLoss && target == Owner && result.UnblockedDamage > 0 ? Wake() : Task.CompletedTask;
 
     public async Task Wake()
     {

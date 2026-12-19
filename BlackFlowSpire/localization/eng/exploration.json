@@ -114,5 +114,7 @@
   "BLACK_FLOW_SPIRE.UI.PORTAL.choice_6.title": "Do not act rashly",
   "BLACK_FLOW_SPIRE.UI.PORTAL.choice_6.description": "Better not invite unnecessary trouble",
   "BLACK_FLOW_SPIRE.UI.PORTAL.step_zero.title": "Leave the Black Pool",
-  "BLACK_FLOW_SPIRE.UI.PORTAL.step_zero.message": "You have run out of Action Points and are about to return to the forest"
+  "BLACK_FLOW_SPIRE.UI.PORTAL.step_zero.message": "You have run out of Action Points and are about to return to the forest",
+  "BLACK_FLOW_SPIRE.UI.ENEMY_INTEL.conditionalSummary": "{Encounter} · {Count} enemies plus conditional reinforcements",
+  "BLACK_FLOW_SPIRE.UI.ENEMY_INTEL.conditionalRow": "{Name} ×{Count} per trigger"
 }

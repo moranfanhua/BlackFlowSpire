@@ -1,11 +1,14 @@
 using System.Runtime.CompilerServices;
 using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Integration.Patches;
+using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Stages.Runtime;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using STS2RitsuLib.Utils.HarmonyIl;
 
@@ -36,10 +39,19 @@ internal static class BattleGaugeRuntime
         gauges.Add(gauge);
         gauge.PhaseChanged += () =>
         {
+            if (gauge.Active) BattleWaves.GaugeActivated(combat, id);
             foreach (var enemy in combat.Enemies)
-                if (enemy.IsAlive && enemy.Monster is IBattleGaugeIntent listener &&
-                    listener.GaugeId == id && enemy.GetCreatureNode() is { } node)
+            {
+                if (!enemy.IsAlive || enemy.Monster is not BlackFlowSpireEnemyModel actor || actor.IsPerformingMove) continue;
+                var model = actor is HollowPlant plant ? plant.ActiveDisguise : actor;
+                if (model is not IBattleGaugeIntent listener || listener.GaugeId != id) continue;
+                // Switch the actual move even on clients with no creature node.
+                if (listener.ReplacementMove(actor.NextMove.Id, gauge.Active) is { } replacement &&
+                    actor.MoveStateMachine?.States.GetValueOrDefault(replacement) is MoveState next)
+                    actor.SetMoveImmediate(next, forceTransition: true);
+                else if (enemy.GetCreatureNode() is { } node)
                     TaskHelper.RunSafely(node.RefreshIntents());
+            }
         };
         gauge.Attach(gauges.Count - 1);
         return gauge;

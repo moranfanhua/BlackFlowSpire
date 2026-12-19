@@ -5,7 +5,7 @@ namespace BlackFlowSpire.Stages;
 /// <summary>A group of reinforcements in authored spawn order.</summary>
 public sealed record BlackFlowSpireBattleWave(
     IReadOnlyList<BlackFlowSpireEnemySlot> Enemies, int EarliestRound = 0, bool WaitForClear = true, string? Signal = null,
-    bool AdvanceAfterFirstDeath = false, bool AdvanceOnClear = false)
+    bool AdvanceAfterFirstDeath = false, bool AdvanceOnClear = false, string? RepeatOnGauge = null)
 {
     internal bool IsReady(int round, bool battlefieldClear, IReadOnlySet<string> signals, int? firstDeathRound = null) =>
         (round >= EarliestRound || AdvanceAfterFirstDeath && firstDeathRound < round || AdvanceOnClear && battlefieldClear)
@@ -13,6 +13,9 @@ public sealed record BlackFlowSpireBattleWave(
 
     internal void Validate()
     {
+        if (RepeatOnGauge != null && (string.IsNullOrWhiteSpace(RepeatOnGauge) || WaitForClear ||
+            EarliestRound != 0 || Signal != null || AdvanceAfterFirstDeath || AdvanceOnClear))
+            throw new InvalidDataException("Gauge reinforcements cannot have scheduled wave conditions.");
         if (EarliestRound < 0 || (Signal != null && string.IsNullOrWhiteSpace(Signal)) || Enemies == null || Enemies.Count == 0
             || Enemies.Any(enemy => enemy == null || string.IsNullOrWhiteSpace(enemy.MonsterId)
                 || (enemy.Slot != null && string.IsNullOrWhiteSpace(enemy.Slot))))
