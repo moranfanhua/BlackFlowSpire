@@ -18,7 +18,7 @@ internal static class FrozenPotionAvailabilityPatch
 {
     private static void Postfix(Player __instance, ref bool __result)
     {
-        if (__result && __instance.Creature?.GetPower<SkipTurnPower>()?.Skipping == true) __result = false;
+        if (__result && SkipTurnPower.IsSkipping(__instance.Creature)) __result = false;
     }
 }
 
@@ -26,5 +26,5 @@ internal static class FrozenPotionAvailabilityPatch
 internal static class FrozenManualPotionPatch
 {
     private static bool Prefix(PotionModel __instance) =>
-        __instance.Owner.Creature.GetPower<SkipTurnPower>()?.Skipping != true;
+        !SkipTurnPower.IsSkipping(__instance.Owner?.Creature);
 }

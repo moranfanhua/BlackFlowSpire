@@ -109,6 +109,8 @@ internal static class EncounterFactory
         var usesSlots = !stage.UseGenericEnemyLayout && encounter.HasScene;
         foreach (var wave in stage.Waves)
         {
+            if (usesSlots && wave.RepeatOnGauge != null)
+                throw new InvalidDataException($"Gauge reinforcements in {stage.VersionId} require a free enemy layout.");
             if (usesSlots && wave.Enemies.Count > encounter.Slots.Count)
                 throw new InvalidDataException($"A wave in {stage.VersionId} exceeds the number of encounter slots.");
             foreach (var enemy in wave.Enemies)

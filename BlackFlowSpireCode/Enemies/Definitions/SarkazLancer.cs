@@ -41,12 +41,12 @@ public sealed class SarkazLancer : BlackFlowSpireDisguiseTarget
                 attack.WithAttackerAnim("Attack", 4f / 30f);
                 if (actor.Creature.GetCreatureNode()?.Visuals.Body is not EnemyBody body ||
                     attack.SingleTarget?.GetCreatureNode() is not { } target) return;
-                var home = body.GlobalPosition;
+                var home = body.Position;
                 var destination = target.Visuals.GlobalPosition + Vector2.Right * 150;
                 var tween = body.CreateTween();
                 tween.TweenProperty(body, "global_position", destination, 4f / 30f);
                 tween.TweenInterval(0.15);
-                tween.TweenProperty(body, "global_position", home, 0.3);
+                tween.TweenProperty(body, "position", home, 0.3);
             }, afterSequence: () => PowerCmd.Remove<LancerChargePower>(actor.Creature));
         run.FollowUpState = thrust;
         thrust.FollowUpState = run;

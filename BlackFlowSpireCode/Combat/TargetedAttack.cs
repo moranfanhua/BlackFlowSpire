@@ -158,22 +158,22 @@ internal sealed class TargetedAttack : MoveState
         internal IEnumerable<AbstractIntent> ExtraPreviews()
         {
             if (_pursuit != null && LockedTarget != null && _pursuit() > 0)
-                yield return new ExtraPreview(this, _lockedId, _pursuit);
+                yield return new ExtraPreview(this, () => LockedTarget, _pursuit);
             foreach (var id in _lockedGroup.Skip(1))
                 if (Resolve(_monster.Creature, id) != null)
-                    yield return new ExtraPreview(this, id, DamageCalc!);
+                    yield return new ExtraPreview(this, () => Resolve(_monster.Creature, id), DamageCalc!);
             if (_splashDamage == null || LockedTarget == null) yield break;
             foreach (var neighbor in ResolveNeighbors(_monster.Creature))
-                yield return new ExtraPreview(this, neighbor.CombatId, _splashDamage);
+                yield return new ExtraPreview(this, () => Resolve(_monster.Creature, neighbor.CombatId), _splashDamage);
         }
 
         // Keep secondary icons out of the native attack count.
-        private sealed class ExtraPreview(TargetedIntent primary, uint? id, Func<decimal> damage)
+        private sealed class ExtraPreview(TargetedIntent primary, Func<Creature?> resolveTarget, Func<decimal> damage)
             : SingleAttackIntent(damage), ILockedIntent
         {
             public bool IsExtraPreview => true;
             public bool IsSplash => primary._splashDamage != null;
-            public Creature? LockedTarget => IsSplash && primary.LockedTarget == null ? null : Resolve(primary._monster.Creature, id);
+            public Creature? LockedTarget => IsSplash && primary.LockedTarget == null ? null : resolveTarget();
 
             public override int GetTotalDamage(IEnumerable<Creature> targets, Creature owner) =>
                 LockedTarget is { } target ? DamageAgainst(owner, target, DamageCalc!()) : 0;

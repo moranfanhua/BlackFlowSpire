@@ -29,10 +29,10 @@ public sealed class WindChasePower : ModPowerTemplate
         DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
     {
         if (target != Owner || Owner.Monster is not WindHunter hunter || !Owner.IsAlive ||
-            !props.IsPoweredAttack() || dealer is not { Side: CombatSide.Player, CombatId: not null } ||
-            _lastRound == CombatState.RoundNumber) return;
+            !props.IsPoweredAttack() || dealer is not { Side: CombatSide.Player } ||
+            _lastRound == CombatState.RoundNumber || !hunter.TryBlink(dealer)) return;
         _lastRound = CombatState.RoundNumber;
         Flash();
-        await hunter.Blink(dealer);
+        await hunter.PlayBlink(dealer);
     }
 }

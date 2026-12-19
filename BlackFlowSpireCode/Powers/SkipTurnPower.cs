@@ -15,6 +15,9 @@ namespace BlackFlowSpire.Powers;
 public abstract class SkipTurnPower : ModPowerTemplate
 {
     internal bool Skipping { get; private set; }
+    internal static bool IsSkipping(Creature? creature) =>
+        creature?.GetPowerInstances<SkipTurnPower>().Any(power => power.Skipping) == true;
+
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Single;
     public override string CustomIconPath => ModelDb.Power<ChainsOfBindingPower>().PackedIconPath;

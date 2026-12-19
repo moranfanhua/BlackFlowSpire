@@ -44,14 +44,18 @@ public sealed class WindHunter : BlackFlowSpireEnemyModel
         return new MonsterMoveStateMachine([thrust, slash, strongThrust, strongSlash], thrust);
     }
 
-    internal async Task Blink(Creature dealer)
+    internal bool TryBlink(Creature dealer)
     {
-        if (NextMove.Id is not (Thrust or Slash) || IsPerformingMove) return;
-        _attacker = dealer.CombatId;
+        if (NextMove.Id is not (Thrust or Slash) || IsPerformingMove || dealer.CombatId is not uint id) return false;
         var move = NextMove.Id == Thrust ? BlinkThrust : BlinkSlash;
-        if (MoveStateMachine?.States[move] is not MoveState blink) return;
+        if (MoveStateMachine?.States.GetValueOrDefault(move) is not MoveState blink) return false;
+        _attacker = id;
         SetMoveImmediate(blink, forceTransition: true);
+        return true;
+    }
 
+    internal async Task PlayBlink(Creature dealer)
+    {
         if (Creature.GetCreatureNode()?.Visuals.Body is not EnemyBody body ||
             dealer.GetCreatureNode() is not { } target) return;
         var home = body.Position;

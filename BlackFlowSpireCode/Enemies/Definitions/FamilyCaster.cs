@@ -50,7 +50,7 @@ public class FamilyCaster : BlackFlowSpireDisguiseTarget, IBattleGaugeIntent
             body?.SetForm("Skill_", "Skill_Begin");
             await Cmd.CustomScaledWait(0.75f, 0.75f);
             Gauge()?.Add(Debt);
-            body?.SetForm("", "Skill_End");
+            if (body != null && Godot.GodotObject.IsInstanceValid(body)) body.SetForm("", "Skill_End");
         }, new InciteIntent(Debt));
         var phase = new ConditionalBranchState("CHECK_DEBT");
         phase.AddState(incite, () => Gauge() is { Active: false });

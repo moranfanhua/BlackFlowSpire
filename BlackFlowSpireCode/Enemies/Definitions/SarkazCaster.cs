@@ -76,8 +76,9 @@ public sealed class SarkazCaster : BlackFlowSpireDisguiseTarget
             body?.SetForm("Skill_", "Skill_Begin");
             await Cmd.CustomScaledWait(26f / 30f, 26f / 30f);
             await PowerCmd.Apply<ShacklesPower>(new ThrowingPlayerChoiceContext(), target, 2, caster, null);
-            if (!target.GetPowerInstances<ShacklesPower>().Any(p => p.Applier == caster))
-                body?.SetForm("", "Skill_End");
+            if (body != null && Godot.GodotObject.IsInstanceValid(body) &&
+                !target.GetPowerInstances<ShacklesPower>().Any(p => p.Applier == caster))
+                body.SetForm("", "Skill_End");
         }
     }
 }

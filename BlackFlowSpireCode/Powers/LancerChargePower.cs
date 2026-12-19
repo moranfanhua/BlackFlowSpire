@@ -25,7 +25,8 @@ public sealed class LancerChargePower : ModPowerTemplate
     public override LocString Title => ModLocalization.CreateLocString("POWERS.LANCER_CHARGE.title");
     public override LocString Description => ModLocalization.CreateLocString("POWERS.LANCER_CHARGE.description");
 
-    private readonly HashSet<CardModel> _counted = [];
+    protected override object InitInternalData() => new HashSet<CardModel>();
+    private HashSet<CardModel> Counted => GetInternalData<HashSet<CardModel>>();
 
     internal void StartRun()
     {
@@ -36,7 +37,7 @@ public sealed class LancerChargePower : ModPowerTemplate
 
     public override Task BeforeCardPlayed(CardPlay cardPlay)
     {
-        if (cardPlay.IsFirstInSeries) _counted.Remove(cardPlay.Card);
+        if (cardPlay.IsFirstInSeries) Counted.Remove(cardPlay.Card);
         return Task.CompletedTask;
     }
 
@@ -44,7 +45,7 @@ public sealed class LancerChargePower : ModPowerTemplate
         ValueProp props, Creature? dealer, CardModel? cardSource)
     {
         if (target != Owner || !Owner.IsAlive || !props.IsPoweredAttack() || cardSource?.Type != CardType.Attack ||
-            !Owner.Powers.Contains(this) || !_counted.Add(cardSource)) return;
+            !Owner.Powers.Contains(this) || !Counted.Add(cardSource)) return;
         await PowerCmd.Decrement(this);
         if (Owner.GetCreatureNode() is not { } node) return;
         if (node.Visuals.Body is EnemyBody body) body.LoopSpeed = 1;
