@@ -1,4 +1,12 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.NECROSIS_INJURY.title": "凋亡损伤",
+  "BLACK_FLOW_SPIRE.POWERS.NECROSIS_INJURY.description": "达到 3 层时爆发，清空元素损伤，下回合少获得 1 点能量。",
+  "BLACK_FLOW_SPIRE.POWERS.NECROSIS_BURST.title": "凋亡爆发",
+  "BLACK_FLOW_SPIRE.POWERS.NECROSIS_BURST.description": "下次恢复能量时少获得 1 点。回合结束前免疫元素损伤。",
+  "BLACK_FLOW_SPIRE.POWERS.REBIRTH_SUPPORT.title": "重生支援",
+  "BLACK_FLOW_SPIRE.POWERS.REBIRTH_SUPPORT.description": "补给车在场时，仁慈之触和慷慨之赐的攻击伤害增加 2，造成未被格挡的伤害时额外施加 1 层凋亡损伤。",
+  "BLACK_FLOW_SPIRE.POWERS.SWALLOWED_CARDS.title": "吞纳",
+  "BLACK_FLOW_SPIRE.POWERS.SWALLOWED_CARDS.description": "消化完毕或死亡时归还吞下的牌。吞噬者归还到手牌，吸纳者归还到弃牌堆。",
   "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.title": "匪帮能量",
   "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.description": "当前能量为 {Energy}/{Capacity}。满能时下一次攻击进入过载，攻击后清空能量。",
   "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.thug": "当前能量为 {Energy}/{Capacity}。满能时下一次攻击进入过载，攻击后清空能量。普通攻击获得 5 点能量。过载时攻击 3 次，每次造成 5 点基础伤害，并获得 8 点格挡。",

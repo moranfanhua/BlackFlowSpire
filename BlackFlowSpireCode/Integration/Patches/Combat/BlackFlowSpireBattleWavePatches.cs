@@ -89,8 +89,14 @@ internal static class BattleWaves
         if (!progress.InFinale) progress.HoundsRemaining = count;
     }
 
+    private static readonly ConditionalWeakTable<ICombatState, StrongBox<int>> Deaths = new();
+
+    internal static int PriorDeaths(ICombatState combat) =>
+        Deaths.TryGetValue(combat, out var deaths) ? deaths.Value : 0;
+
     internal static void RecordEnemyDeath(ICombatState combat)
     {
+        if (EncounterFactory.TryGet(combat.Encounter, out _)) Deaths.GetOrCreateValue(combat).Value++;
         if (For(combat) is { HasPending: true } progress) progress.FirstDeathRound ??= combat.RoundNumber;
     }
 

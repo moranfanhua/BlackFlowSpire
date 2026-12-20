@@ -1,4 +1,13 @@
 {
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_HEIR_LEADER.name": "Sarkaz Heir Warrior Leader",
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_WRATH_BEARER.name": "Sarkaz Heir Wrathbearer",
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_SUPPLY_TRUCK.name": "Modified Sarkaz Heir Supply Truck",
+  "BLACK_FLOW_SPIRE.ENEMIES.MERCIFUL_TOUCH.name": "Merciful Touch",
+  "BLACK_FLOW_SPIRE.ENEMIES.GENEROUS_GIFT.name": "Generous Gift",
+  "BLACK_FLOW_SPIRE.ENEMIES.CARRION_APOSTLE.name": "Carrion Apostle",
+  "BLACK_FLOW_SPIRE.ENEMIES.WITHERED_CASTER_LEADER.name": "Withered Sarkaz Caster Leader",
+  "BLACK_FLOW_SPIRE.ENEMIES.WITHERED_DEVOURER.name": "Withered Sarkaz Devourer",
+  "BLACK_FLOW_SPIRE.ENEMIES.WITHERED_ABSORBER.name": "Withered Sarkaz Absorber",
   "BLACK_FLOW_SPIRE.ENEMIES.GANG_THUG.name": "Gang Thug",
   "BLACK_FLOW_SPIRE.ENEMIES.GANG_SHOOTER.name": "Gang Shooter",
   "BLACK_FLOW_SPIRE.ENEMIES.GANG_AXEMAN.name": "Gang Axeman",

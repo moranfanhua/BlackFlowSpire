@@ -32,6 +32,20 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 焦土之家的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各自的 `prefab.json`（`Graphic._animations`、缩放、`HeadPoint`、`HitPoint`）、Spine 骨骼和分离透明通道贴图，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。食腐使徒和枯朽吞噬者取 `spine/1`，其余取 `spine/2`。攻击按 OnAttack 事件结算。
+
+| 原始 ID | 动作与实现 |
+| --- | --- |
+| `enemy_1222_dpvt_2` | `SarkazHeirLeader` 挥击第 35 帧，死亡后生成仁慈之触。 |
+| `enemy_1226_dklord_2` | `SarkazWrathBearer` 怒击、挥斩第 31 帧，死亡后生成慷慨之赐。 |
+| `enemy_1220_dzoms_2`、`enemy_1221_dzomg_2` | `MercifulTouch`、`GenerousGift` 以 Born 入场，触击分别在第 12、21 帧。 |
+| `enemy_1224_dsuply_2` | `SarkazSupplyTruck` 撞击第 13 帧。 |
+| `enemy_1266_nhapos` | `CarrionApostle` 以 Born 入场，喷吐、撕咬第 29 帧。 |
+| `enemy_1268_nhnrs_2` | `WitheredCasterLeader` 咒弹第 16 帧。治疗播放 Skill_Begin、Skill_Loop（映射为 Skill_Idle）、Skill_End。 |
+| `enemy_1271_nhkodo`、`enemy_1271_nhkodo_2` | `WitheredDevourer`、`WitheredAbsorber` 用 Attack_A 吞牌，空腹时用 Attack_A2 攻击。持牌时切换到 Full_ 形态（Idle_B、Attack_B、Die_B），攻击均在第 25 帧。 |
+
 ### 趁火打劫的敌人
 
 从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 下三个敌人的 `prefab.json` 读取 `Graphic._animations`、缩放、`HeadPoint` 和 `HitPoint`，使用各自的 `spine/1` 骨骼与分离透明通道贴图，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。命中帧取自 OnAttack 事件。

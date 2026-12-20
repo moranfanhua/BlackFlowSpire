@@ -1,4 +1,12 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.NECROSIS_INJURY.title": "Necrosis Injury",
+  "BLACK_FLOW_SPIRE.POWERS.NECROSIS_INJURY.description": "At 3 stacks, trigger Necrosis, clear all elemental injuries and gain 1 less Energy next turn.",
+  "BLACK_FLOW_SPIRE.POWERS.NECROSIS_BURST.title": "Necrosis Burst",
+  "BLACK_FLOW_SPIRE.POWERS.NECROSIS_BURST.description": "Gain 1 less Energy on the next refill. Immune to elemental injuries until the end of that turn.",
+  "BLACK_FLOW_SPIRE.POWERS.REBIRTH_SUPPORT.title": "Rebirth Support",
+  "BLACK_FLOW_SPIRE.POWERS.REBIRTH_SUPPORT.description": "While the truck is alive, Merciful Touch and Generous Gift deal 2 more attack damage and inflict 1 extra Necrosis Injury on unblocked hits.",
+  "BLACK_FLOW_SPIRE.POWERS.SWALLOWED_CARDS.title": "Swallowed",
+  "BLACK_FLOW_SPIRE.POWERS.SWALLOWED_CARDS.description": "Returns held cards after digestion or on death. The Devourer returns them to your hand and the Absorber to your discard pile.",
   "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.title": "Gang Energy",
   "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.description": "Energy: {Energy}/{Capacity}. At full energy, the next attack overloads and consumes all energy.",
   "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.thug": "Energy: {Energy}/{Capacity}. At full energy, the next attack overloads and consumes all energy. Gain 5 energy on a normal attack. Overload deals 5 base damage 3 times and grants 8 Block.",
