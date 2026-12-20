@@ -13,7 +13,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace BlackFlowSpire.Enemies.Definitions;
 
 [RegisterMonster]
-public sealed class StreetOperator : BlackFlowSpireEnemyModel
+public class StreetOperator : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1345_tplamb";
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.STREET_OPERATOR.name");
@@ -30,8 +30,8 @@ public sealed class StreetOperator : BlackFlowSpireEnemyModel
         return Task.CompletedTask;
     }
 
-    private Creature? Pilot => CombatState.Enemies
-        .Where(enemy => enemy.IsAlive && enemy.Monster is BlackFlowSpireEnemyModel
+    protected Creature? Pilot => CombatState.Enemies
+        .Where(enemy => enemy.IsHittable && enemy.Monster is BlackFlowSpireEnemyModel
             { SourceEnemyId: "enemy_1347_fyshp" or "enemy_1347_fyshp_2" or "enemy_1347_fyshp_2_b" })
         .OrderBy(enemy => enemy.CombatId).FirstOrDefault();
 

@@ -15,7 +15,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace BlackFlowSpire.Enemies.Definitions;
 
 [RegisterMonster]
-public sealed class WindHunter : BlackFlowSpireEnemyModel
+public sealed class WindHunter : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_2135_shkrbt";
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.WIND_HUNTER.name");
@@ -25,38 +25,39 @@ public sealed class WindHunter : BlackFlowSpireEnemyModel
 
     private const string Thrust = "THRUST_MOVE", Slash = "SLASH_MOVE";
     private const string BlinkThrust = "BLINK_THRUST_MOVE", BlinkSlash = "BLINK_SLASH_MOVE";
-    private uint? _attacker;
+    protected internal override Task EnterDisguise(BlackFlowSpireEnemyModel actor) =>
+        PowerCmd.Apply<WindChasePower>(new ThrowingPlayerChoiceContext(), actor.Creature, 1, actor.Creature, null);
 
-    public override Task AfterAddedToRoom() =>
-        PowerCmd.Apply<WindChasePower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
+    protected internal override Task LeaveDisguise(BlackFlowSpireEnemyModel actor) =>
+        PowerCmd.Remove<WindChasePower>(actor.Creature);
 
-    protected override MonsterMoveStateMachine GenerateMoveStateMachine()
+    protected internal override MonsterMoveStateMachine BuildDisguiseMoves(BlackFlowSpireEnemyModel actor)
     {
+        uint? Attacker() => actor.Creature.GetPower<WindChasePower>()?.Attacker;
         static void Animate(AttackCommand attack) => attack.WithAttackerAnim("Attack", 13f / 30f);
-        var thrust = SingleTargetAttack(Thrust, () => 7, presentation: Animate);
-        var slash = SingleTargetAttack(Slash, () => 10, presentation: Animate);
-        var strongThrust = new TargetedAttack(this, BlinkThrust, () => 10,
-            BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, Animate, fixedTarget: () => _attacker);
-        var strongSlash = new TargetedAttack(this, BlinkSlash, () => 13,
-            BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, Animate, fixedTarget: () => _attacker);
+        var thrust = actor.SingleTargetAttack(Thrust, () => 7, presentation: Animate);
+        var slash = actor.SingleTargetAttack(Slash, () => 10, presentation: Animate);
+        var strongThrust = new TargetedAttack(actor, BlinkThrust, () => 10,
+            BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, Animate, fixedTarget: Attacker);
+        var strongSlash = new TargetedAttack(actor, BlinkSlash, () => 13,
+            BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, Animate, fixedTarget: Attacker);
         thrust.FollowUpState = strongThrust.FollowUpState = slash;
         slash.FollowUpState = strongSlash.FollowUpState = thrust;
         return new MonsterMoveStateMachine([thrust, slash, strongThrust, strongSlash], thrust);
     }
 
-    internal bool TryBlink(Creature dealer)
+    internal static bool TryBlink(BlackFlowSpireEnemyModel actor)
     {
-        if (NextMove.Id is not (Thrust or Slash) || IsPerformingMove || dealer.CombatId is not uint id) return false;
-        var move = NextMove.Id == Thrust ? BlinkThrust : BlinkSlash;
-        if (MoveStateMachine?.States.GetValueOrDefault(move) is not MoveState blink) return false;
-        _attacker = id;
-        SetMoveImmediate(blink, forceTransition: true);
+        if (actor.NextMove.Id is not (Thrust or Slash) || actor.IsPerformingMove) return false;
+        var move = actor.NextMove.Id == Thrust ? BlinkThrust : BlinkSlash;
+        if (actor.MoveStateMachine?.States.GetValueOrDefault(move) is not MoveState blink) return false;
+        actor.SetMoveImmediate(blink, forceTransition: true);
         return true;
     }
 
-    internal async Task PlayBlink(Creature dealer)
+    internal static async Task PlayBlink(Creature actor, Creature dealer)
     {
-        if (Creature.GetCreatureNode()?.Visuals.Body is not EnemyBody body ||
+        if (actor.GetCreatureNode()?.Visuals.Body is not EnemyBody body ||
             dealer.GetCreatureNode() is not { } target) return;
         var home = body.Position;
         var destination = target.Visuals.GlobalPosition + Vector2.Right * 130;

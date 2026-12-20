@@ -32,6 +32,17 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 预算否决的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 的对应 `prefab.json` 读取 `Graphic._animations`、缩放、`HeadPoint` 和 `HitPoint`。按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。两种飞空员共用同一预制体和网格。
+
+| 骨骼 | 动作与实现 |
+|---|---|
+| `enemy_1263_durbus/spine/1`、`enemy_1263_durbus/spine/2` | [全封闭沙滩车](../BlackFlowSpireCode/Enemies/Definitions/BeachBuggy.cs)与[竞赛级沙滩车](../BlackFlowSpireCode/Enemies/Definitions/RacingBuggy.cs)的 Attack 均在第 38 帧命中。死亡分别为 30 帧与 21 帧。 |
+| `enemy_1347_fyshp_2/spine/1` | [满天飞空员](../BlackFlowSpireCode/Enemies/Definitions/StreetPilot.cs)使用 Idle 悬浮，B_Attack 第 15 帧命中，合体后切换 C_Idle、C_Attack（第 16 帧命中）和 C_Die。[独飞变体](../BlackFlowSpireCode/Enemies/Definitions/SoloStreetPilot.cs)使用 Stun 对应的 B_Start 落地，B_Idle 待机。 |
+| `enemy_1345_tplamb_2/spine/1` | [健美操盘手](../BlackFlowSpireCode/Enemies/Definitions/FitnessOperator.cs)的 Attack 在第 16 帧命中。复用普通操盘手的掌击表现、死亡特效和洋红蒸汽。 |
+| `enemy_2135_shkrbt` | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs)与伪装体共用追击动作。锁定目标保存在各自的 [WindChasePower](../BlackFlowSpireCode/Powers/WindChasePower.cs)，揭露时移除。 |
+
 ### 毛绒游戏的敌人与洋红蒸汽
 
 - 温泉“淘气包”、风情街“操盘手”、城市“风行者”分别使用 `enemy_1344_ddlamb`、`enemy_1345_tplamb`、`enemy_1348_rllamb` 的 `spine/1` 骨骼及分离透明通道贴图。按 30 fps 烘焙到 `Animations/Enemies/`，攻击事件分别位于第 10、16、20 帧。命中和死亡表现位于 `Enemies/Wool/`。风行者的 `Talents/Dye` 下两组 Boom 引用对应 [UrbanWindrunner](../BlackFlowSpireCode/Enemies/Definitions/UrbanWindrunner.cs) 死亡时生成的两个单位。

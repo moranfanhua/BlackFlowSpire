@@ -1,4 +1,9 @@
 {
+  "BLACK_FLOW_SPIRE.ENEMIES.BEACH_BUGGY.name": "Enclosed Beach Buggy",
+  "BLACK_FLOW_SPIRE.ENEMIES.RACING_BUGGY.name": "Racing Beach Buggy",
+  "BLACK_FLOW_SPIRE.ENEMIES.STREET_PILOT.name": "Street Aviator",
+  "BLACK_FLOW_SPIRE.ENEMIES.SOLO_STREET_PILOT.name": "Street Aviator",
+  "BLACK_FLOW_SPIRE.ENEMIES.FITNESS_OPERATOR.name": "Street Fitness Operator",
   "BLACK_FLOW_SPIRE.ENEMIES.HOT_SPRING_TROUBLEMAKER.name": "Hot Spring Troublemaker",
   "BLACK_FLOW_SPIRE.ENEMIES.STREET_OPERATOR.name": "Street Operator",
   "BLACK_FLOW_SPIRE.ENEMIES.URBAN_WINDRUNNER.name": "Urban Windrunner",
