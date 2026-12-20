@@ -32,6 +32,16 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 生存习性的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各预制体的 `Graphic._animations`、缩放、`HeadPoint` 和 `HitPoint`。合并独立透明通道，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。命中帧取自 Attack 的 OnAttack 事件。
+
+| 骨骼 | 动作与实现 |
+|---|---|
+| `enemy_1303_mhshep/spine/2` | [亢角兽](../BlackFlowSpireCode/Enemies/Definitions/RagingHornbeast.cs)使用实际出场 ID `enemy_1303_mhshep_2b`，预制体键为 `enemy_1303_mhshep_2`。顶撞与防御攻击均在第 11 帧命中。 |
+| `enemy_1307_mhrhcr/spine/2` | [坚岩冠兽](../BlackFlowSpireCode/Enemies/Definitions/StoneCrown.cs)第 15 帧命中。[坚岩冠](../BlackFlowSpireCode/Powers/CrownGuardPower.cs)在首次入场与转身结束后生效。 |
+| `enemy_1309_mhboar/spine/2` | [狂暴凶豕兽](../BlackFlowSpireCode/Enemies/Definitions/RagingBoar.cs)第 7 帧命中。[蓄势](../BlackFlowSpireCode/Powers/BoarChargePower.cs)期间将 12 帧的 Move 作为 Run_Idle 循环播放。空植体在揭露时移除自身的蓄势。 |
+
 ### 预算否决的敌人
 
 从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 的对应 `prefab.json` 读取 `Graphic._animations`、缩放、`HeadPoint` 和 `HitPoint`。按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。两种飞空员共用同一预制体和网格。

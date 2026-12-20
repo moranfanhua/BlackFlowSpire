@@ -1,4 +1,8 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.CROWN_GUARD.title": "Stone Crown",
+  "BLACK_FLOW_SPIRE.POWERS.CROWN_GUARD.description": "Before ramming, takes 75% less attack damage from every hit of the first Attack card that hits it. Inactive while turning.",
+  "BLACK_FLOW_SPIRE.POWERS.BOAR_CHARGE.title": "Charging",
+  "BLACK_FLOW_SPIRE.POWERS.BOAR_CHARGE.description": "Rush deals 17 base damage. Lose 1 stack per HP lost. At 0 stacks, this Rush deals 8 base damage instead.",
   "BLACK_FLOW_SPIRE.POWERS.BUGGY_PASSENGER.title": "On Board",
   "BLACK_FLOW_SPIRE.POWERS.BUGGY_PASSENGER.description": "Cannot act, be targeted, or be hit. Each passenger adds 3 damage to the buggy’s ram. Passengers disembark when the buggy is destroyed.",
   "BLACK_FLOW_SPIRE.POWERS.BEAST_SHELL.title": "Heterogeneous Shell",
