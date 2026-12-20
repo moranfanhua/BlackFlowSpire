@@ -1,4 +1,10 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.SLUMBER_CARRY.title": "沉眠搬运",
+  "BLACK_FLOW_SPIRE.POWERS.SLUMBER_CARRY.description": "暂时无法行动，也无法被选中或命中。下个敌方回合开始时或伴随兽死亡时返回。",
+  "BLACK_FLOW_SPIRE.POWERS.NERVOUS_INJURY.title": "神经损伤",
+  "BLACK_FLOW_SPIRE.POWERS.NERVOUS_INJURY.description": "达到 3 层时爆发，清空元素损伤，将 1 张晕眩洗入抽牌堆。",
+  "BLACK_FLOW_SPIRE.POWERS.NERVOUS_BURST.title": "神经损伤爆发",
+  "BLACK_FLOW_SPIRE.POWERS.NERVOUS_BURST.description": "已将 1 张晕眩洗入抽牌堆。下个己方回合结束前免疫元素损伤。",
   "BLACK_FLOW_SPIRE.POWERS.NECROSIS_INJURY.title": "凋亡损伤",
   "BLACK_FLOW_SPIRE.POWERS.NECROSIS_INJURY.description": "达到 3 层时爆发，清空元素损伤，下回合少获得 1 点能量。",
   "BLACK_FLOW_SPIRE.POWERS.NECROSIS_BURST.title": "凋亡爆发",

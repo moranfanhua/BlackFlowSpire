@@ -1,4 +1,7 @@
 {
+  "BLACK_FLOW_SPIRE.ENEMIES.SPECIAL_AGENT.name": "Special Agent",
+  "BLACK_FLOW_SPIRE.ENEMIES.HEAVY_CROSSBOW_HUNTER.name": "Heavy Crossbow Hunter",
+  "BLACK_FLOW_SPIRE.ENEMIES.SLUMBER_COMPANION.name": "Slumber Companion",
   "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_HEIR_LEADER.name": "Sarkaz Heir Warrior Leader",
   "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_WRATH_BEARER.name": "Sarkaz Heir Wrathbearer",
   "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_SUPPLY_TRUCK.name": "Modified Sarkaz Heir Supply Truck",

@@ -15,18 +15,23 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace BlackFlowSpire.Powers;
 
 [RegisterPower]
-public sealed class BuggyPassengerPower : ModPowerTemplate
+public sealed class BuggyPassengerPower : TransportedAllyPower
 {
-    private const string Riding = "BUGGY_PASSENGER_MOVE";
+    protected override string Riding => "BUGGY_PASSENGER_MOVE";
+    public override string CustomIconPath => ModelDb.Power<IntangiblePower>().PackedIconPath;
+    public override string CustomBigIconPath => ModelDb.Power<IntangiblePower>().ResolvedBigIconPath;
+    public override LocString Title => ModLocalization.CreateLocString("POWERS.BUGGY_PASSENGER.title");
+    public override LocString Description => ModLocalization.CreateLocString("POWERS.BUGGY_PASSENGER.description");
+}
+
+public abstract class TransportedAllyPower : ModPowerTemplate
+{
+    protected abstract string Riding { get; }
     private MoveState? _resume;
     private Color _color = Colors.White;
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
-    public override string CustomIconPath => ModelDb.Power<IntangiblePower>().PackedIconPath;
-    public override string CustomBigIconPath => ModelDb.Power<IntangiblePower>().ResolvedBigIconPath;
-    public override LocString Title => ModLocalization.CreateLocString("POWERS.BUGGY_PASSENGER.title");
-    public override LocString Description => ModLocalization.CreateLocString("POWERS.BUGGY_PASSENGER.description");
     public override bool ShouldAllowHitting(Creature creature) => creature != Owner;
     public override bool ShouldAllowTargeting(Creature target) => target != Owner;
 

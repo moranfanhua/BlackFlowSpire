@@ -1,4 +1,10 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.SLUMBER_CARRY.title": "Carried Asleep",
+  "BLACK_FLOW_SPIRE.POWERS.SLUMBER_CARRY.description": "Cannot act, be targeted or be hit. Returns at the start of the next enemy turn or when the carrier dies.",
+  "BLACK_FLOW_SPIRE.POWERS.NERVOUS_INJURY.title": "Nervous Impairment",
+  "BLACK_FLOW_SPIRE.POWERS.NERVOUS_INJURY.description": "At 3 stacks, clear all elemental injuries and shuffle 1 Dazed into your draw pile.",
+  "BLACK_FLOW_SPIRE.POWERS.NERVOUS_BURST.title": "Nervous Impairment Burst",
+  "BLACK_FLOW_SPIRE.POWERS.NERVOUS_BURST.description": "Shuffled 1 Dazed into the draw pile. Immune to elemental injuries until the end of your next turn.",
   "BLACK_FLOW_SPIRE.POWERS.NECROSIS_INJURY.title": "Necrosis Injury",
   "BLACK_FLOW_SPIRE.POWERS.NECROSIS_INJURY.description": "At 3 stacks, trigger Necrosis, clear all elemental injuries and gain 1 less Energy next turn.",
   "BLACK_FLOW_SPIRE.POWERS.NECROSIS_BURST.title": "Necrosis Burst",

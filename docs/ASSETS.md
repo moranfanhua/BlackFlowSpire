@@ -32,6 +32,16 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 黑色逆流的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各自的 `prefab.json`（`Graphic._animations`、缩放、`HeadPoint`、`HitPoint`）和 Spine 资源，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。命中帧取自 OnAttack 事件。
+
+| 原始 ID | 动作与实现 |
+| --- | --- |
+| `enemy_10107_mjcdog_2` | `SlumberCompanion` 使用 `spine/1`，Born 映射到 Start。撕咬第 42 帧，搬运时播放 AtoB 并切换 B_Idle。 |
+| `enemy_1049_eagent` | `SpecialAgent` 使用 `spine/2` 的完整骨骼和分离透明通道贴图。刺击第 16 帧。空植体通过 `HollowPlant.DisguisedAs<SpecialAgent>()` 复用外观与行动。 |
+| `enemy_1404_msnip_2`、`enemy_1404_msnip_2_b` | `HeavyCrossbowHunter` 与 `HeavyCrossbowHunterVariant` 共用前者的 `spine/1`。瞄准播放 Skill_Begin、Skill_Loop（映射为 Skill_Idle），发射在 Skill_End 第 2 帧。 |
+
 ### 焦土之家的敌人
 
 从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各自的 `prefab.json`（`Graphic._animations`、缩放、`HeadPoint`、`HitPoint`）、Spine 骨骼和分离透明通道贴图，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。食腐使徒和枯朽吞噬者取 `spine/1`，其余取 `spine/2`。攻击按 OnAttack 事件结算。
