@@ -32,6 +32,16 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 辟路行进的敌人
+
+三种敌人使用本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 下各自的 `prefab.json` 和 `spine/1`。按 `Graphic._animations` 映射动作，读取 `HeadPoint` 和 `HitPoint` 挂点，合并独立透明通道，以 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。命中时刻取自 OnAttack 事件。
+
+| 原始 ID | 动作与实现 |
+|---|---|
+| `enemy_1076_bsthmr` | [爆破攻坚手](../BlackFlowSpireCode/Enemies/Definitions/Demolitionist.cs)的 Attack 第 48 帧命中。爆破复用邻座溅射，装药时获得格挡。 |
+| `enemy_1111_ucommd` | [乌萨斯突击者](../BlackFlowSpireCode/Enemies/Definitions/UrsusRaider.cs)的 Attack_01 对应 Attack 第 17 帧，Attack_02 对应 Combat 第 18 帧。射击伪装平民与远射共用后者，死亡动作长 27 帧。 |
+| `enemy_1113_empace` | [帝国前锋精锐](../BlackFlowSpireCode/Enemies/Definitions/ImperialStriker.cs)的 Attack_01 对应 Attack_1_Loop 第 15 帧，Attack_02 对应 Attack_2 第 31 帧。生命首次降到一半以下时获得力量。 |
+
 ### 生存习性的敌人
 
 从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各预制体的 `Graphic._animations`、缩放、`HeadPoint` 和 `HitPoint`。合并独立透明通道，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。命中帧取自 Attack 的 OnAttack 事件。
