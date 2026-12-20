@@ -32,6 +32,18 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 趁火打劫的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 下三个敌人的 `prefab.json` 读取 `Graphic._animations`、缩放、`HeadPoint` 和 `HitPoint`，使用各自的 `spine/1` 骨骼与分离透明通道贴图，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。命中帧取自 OnAttack 事件。
+
+| 原始 ID | 动作与实现 |
+|---|---|
+| `enemy_1353_esabr` | [匪帮混混](../BlackFlowSpireCode/Enemies/Definitions/GangThug.cs)的 Attack 第 12 帧命中。过载三连击只播放一次攻击动画。 |
+| `enemy_1357_erob` | [匪帮斧手](../BlackFlowSpireCode/Enemies/Definitions/GangAxeman.cs)的 Attack 第 40 帧命中。普通斧击后按战斗 ID 顺序抽取能量。 |
+| `enemy_1356_egun` | [匪帮射手](../BlackFlowSpireCode/Enemies/Definitions/GangShooter.cs)的 Attack 第 13 帧命中，过载扫射使用 Skill 第 8 帧。空植体沿用射手外观和动作。 |
+
+[匪帮能量](../BlackFlowSpireCode/Powers/GangEnergyPower.cs)复用原生 HighVoltagePower 图标。能量归实际出场单位所有，[匪帮敌人基类](../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireGangEnemy.cs)在伪装揭露时移除该能力。辐能源石虫死亡时可给真身和伪装体分别充能。
+
 ### 辟路行进的敌人
 
 三种敌人使用本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 下各自的 `prefab.json` 和 `spine/1`。按 `Graphic._animations` 映射动作，读取 `HeadPoint` 和 `HitPoint` 挂点，合并独立透明通道，以 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。命中时刻取自 OnAttack 事件。

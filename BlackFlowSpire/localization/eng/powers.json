@@ -1,4 +1,9 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.title": "Gang Energy",
+  "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.description": "Energy: {Energy}/{Capacity}. At full energy, the next attack overloads and consumes all energy.",
+  "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.thug": "Energy: {Energy}/{Capacity}. At full energy, the next attack overloads and consumes all energy. Gain 5 energy on a normal attack. Overload deals 5 base damage 3 times and grants 8 Block.",
+  "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.shooter": "Energy: {Energy}/{Capacity}. At full energy, the next attack overloads and consumes all energy. Gain 10 energy on a normal shot. Overload deals 4 base damage 3 times.",
+  "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.axeman": "Energy: {Energy}/{Capacity}. At full energy, the next attack overloads and consumes all energy. Gain 6 energy on a normal attack and drain up to 2 energy from each ally. Overload deals 22 base damage.",
   "BLACK_FLOW_SPIRE.POWERS.CROWN_GUARD.title": "Stone Crown",
   "BLACK_FLOW_SPIRE.POWERS.CROWN_GUARD.description": "Before ramming, takes 75% less attack damage from every hit of the first Attack card that hits it. Inactive while turning.",
   "BLACK_FLOW_SPIRE.POWERS.BOAR_CHARGE.title": "Charging",

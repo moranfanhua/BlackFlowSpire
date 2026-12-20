@@ -1,4 +1,9 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.title": "匪帮能量",
+  "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.description": "当前能量为 {Energy}/{Capacity}。满能时下一次攻击进入过载，攻击后清空能量。",
+  "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.thug": "当前能量为 {Energy}/{Capacity}。满能时下一次攻击进入过载，攻击后清空能量。普通攻击获得 5 点能量。过载时攻击 3 次，每次造成 5 点基础伤害，并获得 8 点格挡。",
+  "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.shooter": "当前能量为 {Energy}/{Capacity}。满能时下一次攻击进入过载，攻击后清空能量。普通射击获得 10 点能量。过载时扫射 3 次，每次造成 4 点基础伤害。",
+  "BLACK_FLOW_SPIRE.POWERS.GANG_ENERGY.axeman": "当前能量为 {Energy}/{Capacity}。满能时下一次攻击进入过载，攻击后清空能量。普通攻击获得 6 点能量，并从每名友军抽取至多 2 点能量。过载时重劈造成 22 点基础伤害。",
   "BLACK_FLOW_SPIRE.POWERS.CROWN_GUARD.title": "坚岩冠",
   "BLACK_FLOW_SPIRE.POWERS.CROWN_GUARD.description": "顶撞前，第一张命中该单位的攻击牌造成的所有攻击伤害降低 75%。转身时不减伤。",
   "BLACK_FLOW_SPIRE.POWERS.BOAR_CHARGE.title": "蓄势",

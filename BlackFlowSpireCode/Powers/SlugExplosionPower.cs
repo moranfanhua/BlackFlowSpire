@@ -67,8 +67,11 @@ public sealed class SlugExplosionPower : ModPowerTemplate
         else if (creature.Monster is RadiantSlug)
         {
             foreach (var ally in combat.Enemies.OrderBy(c => c.CombatId).ToArray())
-                if (ally != creature && ally.IsAlive && ally.Monster is IEnemyEnergyReceiver receiver)
-                    await receiver.GainEnergy(1);
+            {
+                if (ally == creature || !ally.IsAlive) continue;
+                var receiver = ally.Monster as IEnemyEnergyReceiver ?? ally.Powers.OfType<IEnemyEnergyReceiver>().FirstOrDefault();
+                if (receiver != null) await receiver.GainEnergy(1);
+            }
         }
     }
 }
