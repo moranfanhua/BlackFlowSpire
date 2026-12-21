@@ -32,6 +32,19 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 铁腕迷思的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各自的 `prefab.json`（`Graphic._animations`、缩放、`HeadPoint`、`HitPoint`）及 Spine 骨骼和图集，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。除反装甲步兵组长外均使用各自的 `spine/1`。命中帧取自 OnAttack 事件。
+
+| 原始 ID | 动作与实现 |
+| --- | --- |
+| `enemy_1140_merhd` | `TacticalHound` 撕咬、飞扑第 12 帧。 |
+| `enemy_1141_merbow` | `TacticalCrossbowman` 以 Skill 呼叫破片，射击第 14 帧。 |
+| `enemy_1143_merrpg`、`enemy_1143_merrpg_2` | `AntiArmorInfantry`、`AntiArmorInfantryLeader` 榴弹第 15 帧，发射后切换 Melee_ 形态（Idle_B、Attack_B、Die_B），近击第 12 帧。组长骨骼和贴图来自 `enemy_1143_merrpg/spine/2`。 |
+| `enemy_1144_merlgd` | `WarGhost` 首击和背刺第 24 帧，首次半血呼叫铁砧。 |
+| `enemy_1145_atkspd` | `FragmentDrone` 第 1 帧发射，两段榴弹共用一次 Attack 动画。 |
+| `enemy_1146_defspd` | `AnvilDrone` 资源只提供待机、移动和死亡动作，支援时保持 Idle。 |
+
 ### 圆石技艺的敌人
 
 从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各自的 `prefab.json`（`Graphic._animations`、缩放、`HeadPoint`、`HitPoint`）和 Spine 资源，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。除传令兵组长外均使用各自的 `spine/1`。攻击帧取自 OnAttack 事件。

@@ -73,6 +73,12 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
     protected Task Summon<T>() where T : BlackFlowSpireEnemyModel =>
         Creature.IsAlive ? Deploy(false, ModelDb.Monster<T>()) : Task.CompletedTask;
 
+    // Check the shared slot at resolution, including summons from a player-side HP threshold.
+    protected Task SummonUnique<T>() where T : BlackFlowSpireEnemyModel =>
+        !Creature.IsAlive || CombatState.Enemies.Any(c => c.IsAlive && c.Monster is T)
+            ? Task.CompletedTask
+            : Deploy(CombatState.CurrentSide == CombatSide.Player, ModelDb.Monster<T>());
+
     protected Task DeployOnDeath(params MonsterModel[] reinforcements) =>
         Deploy(CombatState.CurrentSide == CombatSide.Player, reinforcements);
 

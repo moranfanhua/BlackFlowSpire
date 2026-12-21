@@ -173,18 +173,24 @@ internal sealed class TargetedAttack : MoveState
         {
             public bool IsExtraPreview => true;
             public bool IsSplash => primary._splashDamage != null;
+            public override int Repeats => IsSplash ? primary.Repeats : 1;
             public Creature? LockedTarget => IsSplash && primary.LockedTarget == null ? null : resolveTarget();
 
             public override int GetTotalDamage(IEnumerable<Creature> targets, Creature owner) =>
-                LockedTarget is { } target ? DamageAgainst(owner, target, DamageCalc!()) : 0;
+                LockedTarget is { } target ? DamageAgainst(owner, target, DamageCalc!()) * Repeats : 0;
+
+            public override LocString GetIntentLabel(IEnumerable<Creature> targets, Creature owner) =>
+                DamageLabel(owner, LockedTarget, DamageCalc!, Repeats);
 
             protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner)
             {
                 if (LockedTarget is not { } target)
                     return ModLocalization.CreateLocString("UI.TARGETED_ATTACK.lost");
-                var text = ModLocalization.CreateLocString(IsSplash ? "UI.TARGETED_ATTACK.splash_preview" : "UI.TARGETED_ATTACK.single");
+                var text = ModLocalization.CreateLocString(Repeats > 1 ? "UI.TARGETED_ATTACK.splash_preview_multi"
+                    : IsSplash ? "UI.TARGETED_ATTACK.splash_preview" : "UI.TARGETED_ATTACK.single");
                 text.Add("Target", target.Name);
-                text.Add("Damage", GetTotalDamage(targets, owner));
+                text.Add("Damage", DamageAgainst(owner, target, DamageCalc!()));
+                text.Add("Repeat", Repeats);
                 return text;
             }
         }
@@ -263,13 +269,15 @@ internal sealed class TargetedAttack : MoveState
         public override int GetTotalDamage(IEnumerable<Creature> targets, Creature owner) =>
             Resolve(owner) is { } target ? DamageAgainst(owner, target, DamageCalc!()) * Repeats : 0;
 
-        public override LocString GetIntentLabel(IEnumerable<Creature> targets, Creature owner)
+        public override LocString GetIntentLabel(IEnumerable<Creature> targets, Creature owner) =>
+            DamageLabel(owner, Resolve(owner), DamageCalc!, Repeats);
+
+        private static LocString DamageLabel(Creature owner, Creature? target, Func<decimal> damage, int repeats)
         {
-            var target = Resolve(owner);
             if (target == null) return new LocString("intents", "FORMAT_EMPTY");
-            var label = new LocString("intents", Repeats == 1 ? "FORMAT_DAMAGE_SINGLE" : "FORMAT_DAMAGE_MULTI");
-            label.Add("Damage", DamageAgainst(owner, target, DamageCalc!()));
-            label.Add("Repeat", Repeats);
+            var label = new LocString("intents", repeats == 1 ? "FORMAT_DAMAGE_SINGLE" : "FORMAT_DAMAGE_MULTI");
+            label.Add("Damage", DamageAgainst(owner, target, damage()));
+            label.Add("Repeat", repeats);
             return label;
         }
 
@@ -284,7 +292,8 @@ internal sealed class TargetedAttack : MoveState
                 hit.Add("Damage", DamageAgainst(owner, neighbor, _splashDamage()));
                 return hit.GetFormattedText();
             }).ToArray();
-            var description = ModLocalization.CreateLocString(splash.Length > 0 ? "UI.TARGETED_ATTACK.splash"
+            var description = ModLocalization.CreateLocString(splash.Length > 0
+                ? Repeats > 1 ? "UI.TARGETED_ATTACK.splash_multi" : "UI.TARGETED_ATTACK.splash"
                 : Repeats == 1 ? "UI.TARGETED_ATTACK.single" : "UI.TARGETED_ATTACK.multi");
             description.Add("Target", target.Name);
             description.Add("Damage", DamageAgainst(owner, target, DamageCalc!()));
