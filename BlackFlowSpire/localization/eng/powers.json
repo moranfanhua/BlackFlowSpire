@@ -1,4 +1,11 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.title": "Off Balance",
+  "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.description": "Losing {Remaining} more HP to players this round skips the next move and permanently disables self-guard. Resets to 20 each round.",
+  "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.fall": "Losing {Remaining} more HP to players this round removes all Block, skips the next move and deals 10 unblockable damage to each other enemy. Resets to 20 each round. Triggers once per combat.",
+  "BLACK_FLOW_SPIRE.POWERS.KNIFE_FLOURISH.title": "Knife Flourish",
+  "BLACK_FLOW_SPIRE.POWERS.KNIFE_FLOURISH.description": "The next attack deals 3 extra damage per hit.",
+  "BLACK_FLOW_SPIRE.POWERS.HERALD_AURA.title": "Rallying Call",
+  "BLACK_FLOW_SPIRE.POWERS.HERALD_AURA.description": "While the herald is alive, other enemies deal 2 extra attack damage and gain 4 Block at the start of each round.",
   "BLACK_FLOW_SPIRE.POWERS.SLUMBER_CARRY.title": "Carried Asleep",
   "BLACK_FLOW_SPIRE.POWERS.SLUMBER_CARRY.description": "Cannot act, be targeted or be hit. Returns at the start of the next enemy turn or when the carrier dies.",
   "BLACK_FLOW_SPIRE.POWERS.NERVOUS_INJURY.title": "Nervous Impairment",

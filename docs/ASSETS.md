@@ -32,6 +32,18 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 圆石技艺的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各自的 `prefab.json`（`Graphic._animations`、缩放、`HeadPoint`、`HitPoint`）和 Spine 资源，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。除传令兵组长外均使用各自的 `spine/1`。攻击帧取自 OnAttack 事件。
+
+| 原始 ID | 动作与实现 |
+| --- | --- |
+| `enemy_10221_agporc_2` | `OveractingChild` 攻击第 16 帧，失衡播放 A_Trans，后续使用 B_Idle、B_Attack、B_Die。 |
+| `enemy_10224_agmess_2` | `GreatCloak` 使用 Idle_A、Attack_A、Die_A，全体攻击第 12 帧。下一动撤退，间隔一轮后重新入场。 |
+| `enemy_10228_agball_2` | `Glutton` 攻击第 13 帧。摔倒播放 Dizzy_Begin、Dizzy_Loop（映射为 Dizzy_Idle），跳过行动后播放 Dizzy_End。 |
+| `enemy_10229_agactr_2` | `FlashingChef` 切割第 22 帧，空植体通过 `HollowPlant.DisguisedAs<FlashingChef>()` 复用外观和行动。 |
+| `enemy_1080_sotidp_2` | `GuerrillaHeraldLeader` 跨目录读取 `enemy_1080_sotidp/spine/2` 骨骼和分离透明通道贴图，攻击第 12 帧。 |
+
 ### 黑色逆流的敌人
 
 从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各自的 `prefab.json`（`Graphic._animations`、缩放、`HeadPoint`、`HitPoint`）和 Spine 资源，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。命中帧取自 OnAttack 事件。

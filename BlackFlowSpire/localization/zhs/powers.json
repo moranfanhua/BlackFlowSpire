@@ -1,4 +1,11 @@
 {
+  "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.title": "失衡",
+  "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.description": "本轮玩家再使其失去 {Remaining} 点生命就会失衡，跳过下一动，永久失去自护。每轮重置为 20。",
+  "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.fall": "本轮玩家再使其失去 {Remaining} 点生命就会摔倒，清空格挡、跳过下一动，并对其他敌人各造成 10 点无视格挡的伤害。每轮重置为 20，每场只触发一次。",
+  "BLACK_FLOW_SPIRE.POWERS.KNIFE_FLOURISH.title": "炫目刀技",
+  "BLACK_FLOW_SPIRE.POWERS.KNIFE_FLOURISH.description": "下次攻击每段伤害增加 3。",
+  "BLACK_FLOW_SPIRE.POWERS.HERALD_AURA.title": "号令",
+  "BLACK_FLOW_SPIRE.POWERS.HERALD_AURA.description": "传令兵在场时，其他敌人攻击伤害增加 2，每轮开始时获得 4 点格挡。",
   "BLACK_FLOW_SPIRE.POWERS.SLUMBER_CARRY.title": "沉眠搬运",
   "BLACK_FLOW_SPIRE.POWERS.SLUMBER_CARRY.description": "暂时无法行动，也无法被选中或命中。下个敌方回合开始时或伴随兽死亡时返回。",
   "BLACK_FLOW_SPIRE.POWERS.NERVOUS_INJURY.title": "神经损伤",
