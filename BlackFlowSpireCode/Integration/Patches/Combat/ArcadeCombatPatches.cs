@@ -8,9 +8,10 @@ using MegaCrit.Sts2.Core.Models;
 namespace BlackFlowSpire.Integration.Patches.Combat;
 
 [HarmonyPatch(typeof(Creature), nameof(Creature.StunInternal))]
-internal static class StressReliefStunPatch
+internal static class MonsterStunImmunityPatch
 {
-    private static bool Prefix(Creature __instance) => __instance.Monster is not StressReliefHelper;
+    private static bool Prefix(Creature __instance) =>
+        __instance.Monster is not (StressReliefHelper or GoldBarTarget) && !__instance.HasPower<PlunderPower>();
 }
 
 [HarmonyPatch(typeof(Player), nameof(Player.CanUseOrRemovePotions), MethodType.Getter)]

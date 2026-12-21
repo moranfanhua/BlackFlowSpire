@@ -1,6 +1,9 @@
 using System.Runtime.CompilerServices;
 using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.BattleDevices;
+using BlackFlowSpire.BattleDevices.Definitions;
+using BlackFlowSpire.Enemies.Definitions;
+using BlackFlowSpire.Stages;
 using BlackFlowSpire.Stages.Runtime;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
@@ -18,16 +21,22 @@ internal static class BlackFlowSpireBattleDevicePatches
     [HarmonyPostfix, HarmonyPatch(typeof(Hook), nameof(Hook.BeforeCombatStart))]
     private static void Start(ICombatState? combatState, ref Task __result)
     {
-        if (combatState == null || !EncounterFactory.TryGet(combatState.Encounter, out var setup)
-            || setup.Stage!.Devices is not { Count: > 0 } slots) return;
-        __result = HarmonyAsyncTaskBridge.After(__result, () =>
+        if (combatState == null) return;
+        var slots = EncounterFactory.TryGet(combatState.Encounter, out var setup)
+            ? setup.Stage!.Devices.ToList() : new List<BlackFlowSpireBattleDeviceSlot>();
+        if (combatState.Enemies.Any(c => c.Monster is DeLeon) && slots.All(s => s.Id != GoldBarDevice.Key))
+            slots.Add(new BlackFlowSpireBattleDeviceSlot(GoldBarDevice.Key, 1, 1, 0));
+        if (slots.Count == 0) return;
+        __result = HarmonyAsyncTaskBridge.After(__result, async () =>
         {
-            if (Active.TryGetValue(combatState, out _)) return Task.CompletedTask;
+            if (Active.TryGetValue(combatState, out _)) return;
             var devices = slots.Select(slot => BattleDeviceRegistry.Create(slot.Id)).ToArray();
             Active.Add(combatState, devices);
             for (var i = 0; i < devices.Length; i++)
+            {
                 devices[i].Start(slots[i], NCombatRoom.Instance?.SceneContainer, combatState.RoundNumber);
-            return Task.CompletedTask;
+                await devices[i].Deploy(combatState);
+            }
         });
     }
 

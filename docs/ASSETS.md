@@ -32,6 +32,19 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 光荣远征的敌人与赤金条
+
+读取本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 的 `prefab.json`、`spine/1` 骨骼和图集，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。
+
+| 原始 ID | 动作与实现 |
+| --- | --- |
+| `enemy_2140_shsgzd` | `DeLeon` 按 Fly 和 DownAnim 的动画键映射 Change_a、Change_b。空中使用 Idle_b、Attack_b、Die_b，轰炸取 Attack_b 第 14 帧 OnAttack。满载而归按 Exit 的 Skill_a 和飞行形态映射 Skill_b 播放，共 65 帧。 |
+| `enemy_2142_shsggd` | `GoldBarDevice` 使用 `GoldBarTarget` 承接原生选牌目标与状态提示，静态 Idle 保留一帧。装置无攻击动作，不按回合自动离场。 |
+| `enemy_10043_sailor` | `AdventureSailor` 以 Start_B 入场，刀击、冲刺与传送后的追击均在 Attack 第 15 帧命中。 |
+| `enemy_10044_wintun` | `BrinePromoter` 首次砸桶取 Attack 第 21 帧，之后切换 B_Idle、B_Die 和第 14 帧命中的 B_Attack。水手与推荐者均可由空植体伪装，独立记录行动。 |
+| `enemy_10047_shrknt` | `BlastSeeker` 将 1_Skill_1 拆成蓄力和爆破。前 120 帧以四倍速播放，停在蓄力姿势；后 63 帧从第 120 帧继续，原始第 150 帧 OnAttack 对应爆破第 30 帧。失衡取消时播放 1_Skill_2。 |
+| `enemy_10048_prtsld`、`enemy_10048_prtsld_2` | `BloodyChef` 和 `HorrificChef` 使用各自的图集和骨骼，每段切割均取 Attack 第 26 帧。 |
+
 ### 铁腕迷思的敌人
 
 从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各自的 `prefab.json`（`Graphic._animations`、缩放、`HeadPoint`、`HitPoint`）及 Spine 骨骼和图集，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。除反装甲步兵组长外均使用各自的 `spine/1`。命中帧取自 OnAttack 事件。

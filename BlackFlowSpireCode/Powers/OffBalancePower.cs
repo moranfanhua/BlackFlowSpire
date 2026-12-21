@@ -33,7 +33,12 @@ public sealed class OffBalancePower : ModPowerTemplate
     {
         get
         {
-            var key = IsMutable && Owner?.Monster is Glutton ? "fall" : "description";
+            var key = (IsMutable ? Owner?.Monster : null) switch
+            {
+                Glutton => "fall",
+                BlastSeeker => "interrupt",
+                _ => "description"
+            };
             var text = ModLocalization.CreateLocString("POWERS.OFF_BALANCE." + key);
             text.Add("Remaining", DisplayAmount);
             return text;
@@ -73,6 +78,12 @@ public sealed class OffBalancePower : ModPowerTemplate
         var move = enemy.Monster!.NextMove.Id;
         // Consume before dealing splash damage. The falling enemy is never a player damage source.
         await PowerCmd.Remove(this);
+        if (enemy.Monster is BlastSeeker)
+        {
+            body?.SetForm("", "1_Skill_2");
+            await CreatureCmd.Stun(enemy, BlastSeeker.Charge);
+            return;
+        }
         if (enemy.Monster is OveractingChild)
         {
             body?.SetForm("B_", "A_Trans");

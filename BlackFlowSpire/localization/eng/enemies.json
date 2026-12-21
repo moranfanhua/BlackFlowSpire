@@ -1,4 +1,13 @@
 {
+  "BLACK_FLOW_SPIRE.ENEMIES.ADVENTURE_SAILOR.name": "Adventure-Seeking Sailor",
+  "BLACK_FLOW_SPIRE.ENEMIES.BRINE_PROMOTER.name": "Saltscale Juice Promoter",
+  "BLACK_FLOW_SPIRE.ENEMIES.BLAST_SEEKER.name": "Blast Seeker",
+  "BLACK_FLOW_SPIRE.ENEMIES.BLOODY_CHEF.name": "Bloody Chef",
+  "BLACK_FLOW_SPIRE.ENEMIES.HORRIFIC_CHEF.name": "Horrific Chef",
+  "BLACK_FLOW_SPIRE.ENEMIES.GOLD_BAR.name": "Gold Bar",
+  "BLACK_FLOW_SPIRE.ENEMIES.DE_LEON.name": "De León",
+  "BLACK_FLOW_SPIRE.ENEMIES.DE_LEON.launch": "Takes flight and prepares to bomb all players on the next action.",
+  "BLACK_FLOW_SPIRE.ENEMIES.DE_LEON.exit": "Full Haul. De León will take the Gold Bar and leave when he acts. Secure it first to cancel this intent.",
   "BLACK_FLOW_SPIRE.ENEMIES.TACTICAL_HOUND.name": "Tactical Hound",
   "BLACK_FLOW_SPIRE.ENEMIES.TACTICAL_CROSSBOWMAN.name": "Tactical Crossbowman",
   "BLACK_FLOW_SPIRE.ENEMIES.ANTI_ARMOR_INFANTRY.name": "Anti-Armor Infantry",
