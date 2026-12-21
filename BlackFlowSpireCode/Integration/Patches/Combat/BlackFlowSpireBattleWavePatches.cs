@@ -104,8 +104,7 @@ internal static class BattleWaves
         enemy.IsAlive && enemy.Monster is BlackFlowSpireEnemyModel { RetreatWhenAlone: true };
 
     internal static bool NeedsCheck(ICombatState combat) =>
-        For(combat)?.HasPending == true || GreatCloak.ReturnDue(combat) ||
-        combat.Enemies.Any(e => HollowPlant.IsCivilian(e) || Retreats(e));
+        For(combat)?.HasPending == true || combat.Enemies.Any(e => HollowPlant.IsCivilian(e) || Retreats(e));
 
     internal static bool NeedsLayout(ICombatState combat) =>
         Battles.TryGetValue(combat, out var progress) && progress.IsSpawning &&
@@ -138,11 +137,6 @@ internal static class BattleWaves
         if (!CanSpawn()) return false;
         var progress = For(combat);
         if (progress?.IsSpawning == true) return false;
-        if (GreatCloak.ReturnDue(combat))
-        {
-            await GreatCloak.Reinforce(combat);
-            return CanSpawn() && await manager.CheckWinCondition();
-        }
         // A weather finale is separate from the stage. Resolve escapes before its clear gate.
         if (progress == null || progress.NextWave == progress.Waves.Count && progress.Spawns.Count == 0)
         {
