@@ -3,6 +3,7 @@ using BlackFlowSpire.Combat;
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui.Common;
 using Godot;
+using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -26,7 +27,10 @@ public sealed class SarkazLancer : BlackFlowSpireDisguiseTarget
     protected internal override Task LeaveDisguise(BlackFlowSpireEnemyModel actor) =>
         PowerCmd.Remove<LancerChargePower>(actor.Creature);
 
-    protected internal override MonsterMoveStateMachine BuildDisguiseMoves(BlackFlowSpireEnemyModel actor)
+    protected internal override MonsterMoveStateMachine BuildDisguiseMoves(BlackFlowSpireEnemyModel actor) =>
+        ChargeMoves(actor, leader: false);
+
+    internal static MonsterMoveStateMachine ChargeMoves(BlackFlowSpireEnemyModel actor, bool leader)
     {
         var run = new MoveState("RUN_UP_MOVE", async _ =>
         {
@@ -35,7 +39,7 @@ public sealed class SarkazLancer : BlackFlowSpireDisguiseTarget
             charge?.StartRun();
         }, new BuffIntent());
         var thrust = new TargetedAttack(actor, "LANCER_THRUST_MOVE",
-            () => 8 + 4 * actor.Creature.GetPowerAmount<LancerChargePower>(),
+            () => ChargeDamage(actor.Creature.GetPowerAmount<LancerChargePower>(), leader),
             BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, attack =>
             {
                 attack.WithAttackerAnim("Attack", 4f / 30f);
@@ -49,7 +53,18 @@ public sealed class SarkazLancer : BlackFlowSpireDisguiseTarget
                 tween.TweenProperty(body, "position", home, 0.3);
             }, afterSequence: () => PowerCmd.Remove<LancerChargePower>(actor.Creature));
         run.FollowUpState = thrust;
+        if (leader)
+        {
+            var recover = new MoveState("RECOVER_MOVE", _ =>
+                CreatureCmd.GainBlock(actor.Creature, 8, ValueProp.Unpowered, null), new DefendIntent());
+            thrust.FollowUpState = recover;
+            recover.FollowUpState = run;
+            return new MonsterMoveStateMachine([run, thrust, recover], run);
+        }
         thrust.FollowUpState = run;
         return new MonsterMoveStateMachine([run, thrust], run);
     }
+
+    private static int ChargeDamage(int stacks, bool leader) =>
+        leader ? stacks switch { 0 => 11, 1 => 16, _ => 22 } : 8 + 4 * stacks;
 }
