@@ -296,6 +296,20 @@
 
 `enemy_shdopl_skill_01_buff` 随宿主循环，使用原七张贴图。将 `baodian_add_01` 和 `an_02` 的重叠粒子合成为流动材质与光晕，四组碎片使用原颜色曲线和 Godot CPU 粒子。材质混合、噪声运动及三维发射范围按二维画面近似。平民的 `NeutralTag` 身份标记不在此特效中。
 
+### 狂热敬虔
+
+以下五个敌人沿用上文的 Spine 采样与播放流程。攻击帧取自各自的 `OnAttack` 事件。
+
+| 预制体 | 敌人定义 | 攻击帧 |
+| --- | --- | ---: |
+| `enemy_2143_shwksc` | `Elbert`，闪现另播 `Skill_Begin` 和 `Appear` | 23 |
+| `enemy_1098_cchmpn` | `TiacauhChallenger`，与旧关卡的 `enemy_1093_ccsbr` 分开注册 | 32 |
+| `enemy_1098_cchmpn_2` | `TiacauhChampion` | 32 |
+| `enemy_1270_nhstlk` | `CarrionStalker` | 23 |
+| `enemy_1335_bldrat` | `BloodRat` | 13 |
+
+`enemy_2154_shdfb` 使用 `EmptyAnimator`。[火种表现](../BlackFlowSpireCode/Enemies/FirebrandVisuals.cs) 取 `enemy_shdfb_attack_01_trail_01` 和 `enemy_shdfb_attack_01_hit_01` 引用的纹理，用 [Godot 着色器](../BlackFlowSpire/Animations/Enemies/Elbert/Firebrand.gdshader) 和补间近似移动与爆炸。遗杖截取 `shwksc_weapon_01` 左侧图块。[火种能力](../BlackFlowSpireCode/Powers/FirebrandPower.cs) 负责目标、伤害和清理，特效节点不参与敌人编队。
+
 ## 动画与音效
 
 | 界面 | 原资源与运行入口 | Mod 实现 |

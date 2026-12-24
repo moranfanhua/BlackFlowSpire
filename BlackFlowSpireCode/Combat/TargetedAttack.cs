@@ -34,6 +34,7 @@ internal sealed class TargetedAttack : MoveState
 
     // Retaliation can override the initial lock, including with another enemy.
     internal Func<Creature?>? PriorityTarget { init => _intent.PriorityTarget = value; }
+    internal Func<Task>? BeforeSequence { init => _intent.BeforeSequence = value; }
 
     internal static StableRandom TargetRandom(ICombatState combat, uint attackerId, string moveId, int sequence)
     {
@@ -148,6 +149,7 @@ internal sealed class TargetedAttack : MoveState
         }
 
         internal Func<Creature?>? PriorityTarget { get; set; }
+        internal Func<Task>? BeforeSequence { get; set; }
 
         private Creature? Resolve(Creature owner) =>
             PriorityTarget?.Invoke() is { IsHittable: true } target && target != owner && target.CombatState == owner.CombatState
@@ -207,6 +209,7 @@ internal sealed class TargetedAttack : MoveState
 
         internal async Task Execute(IReadOnlyList<Creature> _)
         {
+            if (BeforeSequence != null) await BeforeSequence();
             LockTarget();
             if (_targetCount > 1)
             {
