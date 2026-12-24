@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Combat;
@@ -17,6 +19,19 @@ namespace BlackFlowSpire.Powers;
 [RegisterPower]
 public sealed class ColdPower : ModPowerTemplate
 {
+    internal sealed class ChillIntent : DebuffIntent
+    {
+        protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner) =>
+            ModLocalization.CreateLocString("ENEMIES.YETI_CASTER.chill");
+    }
+
+    internal static Task ChillTargets(PlayerChoiceContext context, AttackCommand command, Creature source)
+    {
+        var victims = command.Results.SelectMany(hit => hit).Select(r => r.Receiver)
+            .Where(c => c.IsAlive && c.IsPlayer && !c.HasPower<FrozenPower>()).Distinct().OrderBy(c => c.CombatId);
+        return PowerCmd.Apply<ColdPower>(context, victims, 1, source, null);
+    }
+
     private ColdDuration _duration;
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;

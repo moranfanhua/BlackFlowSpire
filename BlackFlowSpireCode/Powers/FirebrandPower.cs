@@ -1,3 +1,4 @@
+using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Enemies;
 using BlackFlowSpire.Ui.Common;
@@ -22,15 +23,16 @@ public sealed class FirebrandPower : ModPowerTemplate
     public override PowerStackType StackType => PowerStackType.Single;
     public override string CustomIconPath => ModelDb.Power<FlameBarrierPower>().PackedIconPath;
     public override string CustomBigIconPath => ModelDb.Power<FlameBarrierPower>().ResolvedBigIconPath;
-    public override LocString Title => ModLocalization.CreateLocString("POWERS.FIREBRAND.title");
-    public override LocString Description => ModLocalization.CreateLocString("POWERS.FIREBRAND.description");
+    private bool Increasing => IsMutable && Owner?.Monster is Elbert { IncreasingFirebrand: true };
+    public override LocString Title => ModLocalization.CreateLocString(Increasing ? "POWERS.GROWING_FIREBRAND.title" : "POWERS.FIREBRAND.title");
+    public override LocString Description => ModLocalization.CreateLocString(Increasing ? "POWERS.GROWING_FIREBRAND.description" : "POWERS.FIREBRAND.description");
 
     private uint? _target;
     private int _sequence;
     private int _skills;
     private FirebrandVisuals? _visual;
     private Creature? Victim => Owner.CombatState?.GetCreature(_target) is { IsHittable: true } target ? target : null;
-    public override int DisplayAmount => _target.HasValue ? FirebrandRules.Damage(_skills, increasing: false) : 0;
+    public override int DisplayAmount => _target.HasValue ? FirebrandRules.Damage(_skills, Increasing) : 0;
 
     internal async Task Advance()
     {

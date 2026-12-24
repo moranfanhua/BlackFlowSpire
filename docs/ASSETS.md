@@ -310,6 +310,21 @@
 
 `enemy_2154_shdfb` 使用 `EmptyAnimator`。[火种表现](../BlackFlowSpireCode/Enemies/FirebrandVisuals.cs) 取 `enemy_shdfb_attack_01_trail_01` 和 `enemy_shdfb_attack_01_hit_01` 引用的纹理，用 [Godot 着色器](../BlackFlowSpire/Animations/Enemies/Elbert/Firebrand.gdshader) 和补间近似移动与爆炸。遗杖截取 `shwksc_weapon_01` 左侧图块。[火种能力](../BlackFlowSpireCode/Powers/FirebrandPower.cs) 负责目标、伤害和清理，特效节点不参与敌人编队。
 
+### 冰冷流亡
+
+沿用上文的 Spine 采样流程，按各预制体的 `Graphic._animations` 和骨骼事件 `OnAttack` 绑定动作。下表帧号从 0 起，每秒 30 帧。
+
+| 预制体 | 敌人定义 | 动作与结算 |
+| --- | --- | --- |
+| `enemy_2144_shwks2` | `HereticElbert` | 攻击第 23 帧，闪现播放 20 帧 `Skill_Begin` 接 `Appear`。增幅火种复用上节特效。 |
+| `enemy_1064_snsbr` | `YetiSquad` | 斩击第 12 帧。 |
+| `enemy_1068_snmage` | `YetiCaster` | 冰弹与冰爆均在第 20 帧结算。 |
+| `enemy_1191_krgrg` | `IcefieldGuard` | 寒击第 29 帧，殉爆取 `Die` 第 37 帧。 |
+| `enemy_1193_krgbsk` | `IcefieldBerserker` | 重劈第 27 帧。 |
+| `enemy_10144_xdelk_2` | `BlackhornLulu` | 蓄力由 `Skill_Begin` 转入 `Skill_Idle`，角力取 `Skill_End` 第 15 帧，打断使用 `Skill_Break`。 |
+
+冰爆源石虫沿用 `FrostSlug`。角力推离在原生 `CombatManager` 的 `CardPileCmd.Draw` 后通过 [DisplacedPower.AfterPlayerTurnStartEarly](../BlackFlowSpireCode/Powers/DisplacedPower.cs) 结算。
+
 ## 动画与音效
 
 | 界面 | 原资源与运行入口 | Mod 实现 |

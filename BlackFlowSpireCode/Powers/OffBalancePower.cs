@@ -28,13 +28,16 @@ public sealed class OffBalancePower : ModPowerTemplate
     internal const int Threshold = 20;
     private int _round = -1;
     private int _damage;
-    public override int DisplayAmount => Threshold - _damage;
+    private int Limit => IsMutable && Owner?.Monster is BlackhornLulu ? BlackhornLulu.BreakThreshold : Threshold;
+    public override int DisplayAmount => Math.Max(0, Limit - _damage);
     public override LocString Description
     {
         get
         {
             var key = (IsMutable ? Owner?.Monster : null) switch
             {
+                BlackhornLulu => "wrestle",
+                IcefieldGuard => "icefield",
                 Glutton => "fall",
                 BlastSeeker => "interrupt",
                 _ => "description"
@@ -54,7 +57,7 @@ public sealed class OffBalancePower : ModPowerTemplate
 
     private void ResetRound(int round)
     {
-        if (_round == round) return;
+        if (_round == round || Owner.Monster is BlackhornLulu) return;
         _round = round;
         _damage = 0;
         InvokeDisplayAmountChanged();
@@ -66,14 +69,26 @@ public sealed class OffBalancePower : ModPowerTemplate
         if (target != Owner || result.Receiver != Owner || !Owner.IsAlive || result.UnblockedDamage <= 0 ||
             (dealer ?? cardSource?.Owner.Creature)?.Side != CombatSide.Player) return;
         ResetRound(CombatState.RoundNumber);
+        if (_damage >= Limit) return;
         _damage += result.UnblockedDamage;
-        if (_damage < Threshold)
+        if (_damage < Limit)
         {
             InvokeDisplayAmountChanged();
             return;
         }
 
         var enemy = Owner;
+        if (enemy.Monster is IcefieldGuard)
+        {
+            InvokeDisplayAmountChanged();
+            await CreatureCmd.Damage(choiceContext, enemy, 8, ValueProp.Unpowered | ValueProp.Unblockable, null, null);
+            return;
+        }
+        if (enemy.Monster is BlackhornLulu lulu)
+        {
+            await lulu.Interrupt();
+            return;
+        }
         var body = enemy.GetCreatureNode()?.Visuals.Body as EnemyBody;
         var move = enemy.Monster!.NextMove.Id;
         // Consume before dealing splash damage. The falling enemy is never a player damage source.
