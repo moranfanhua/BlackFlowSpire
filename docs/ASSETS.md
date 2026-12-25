@@ -11,6 +11,7 @@
 | 预制体 | 待机 | 攻击及 OnAttack 帧（从 0 起） | 死亡 |
 | --- | --- | --- | --- |
 | [开天汽水瓶·酸辣味](../BlackFlowSpireCode/Enemies/Definitions/SpicyCola.cs) `enemy_10146_nscola_2` | Idle，`spine/1` 网格和挂点同步上移 90 像素模拟悬浮 | Attack 17 | Die，25 帧 |
+| [遮天面包机·果酱款](../BlackFlowSpireCode/Enemies/Definitions/JamToaster.cs) `enemy_10147_nsbomb_2` | Idle，`spine/1` 网格和挂点同步上移 90 像素模拟悬浮 | Attack 17，直击和溅射共用 | Die，25 帧 |
 | `enemy_10126_rkbomb` | A_Idle / B_Idle | A_Attack / B_Attack 16，Trans 切换形态 | A_Die / B_Die |
 | `enemy_1108_uterer` | Idle | Attack 12，啃咬连续播放两次 | Die |
 | `enemy_1024_mortar`、`enemy_1024_mortar_2` | Idle_1 | Attack 16 | Die |
