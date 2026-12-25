@@ -62,6 +62,22 @@ public sealed class ThirdFloorStageTests
     }
 
     [Theory]
+    [InlineData(BlackFlowSpireBattleVariant.Normal, "URSUS_RAIDER", "DEMOLITIONIST", 3)]
+    [InlineData(BlackFlowSpireBattleVariant.Emergency, "DEMOLITIONIST", "IMPERIAL_STRIKER", 2)]
+    public void PathbreakingPreservesOpeningAndWaveTiming(BlackFlowSpireBattleVariant variant,
+        string partner, string reinforcement, int round)
+    {
+        var setup = RoundTrip("PATHBREAKING", variant, 42);
+        Assert.Equal([Monster + "URSUS_BEAST", Monster + partner], setup.Enemies.Select(e => e.MonsterId));
+        var wave = Assert.Single(setup.Stage!.Waves);
+        Assert.Equal(Monster + reinforcement, Assert.Single(wave.Enemies).MonsterId);
+        var signals = new HashSet<string>();
+        Assert.False(wave.IsReady(round - 1, false, signals));
+        Assert.True(wave.IsReady(round, false, signals));
+        Assert.True(wave.IsReady(1, true, signals));
+    }
+
+    [Theory]
     [InlineData(BlackFlowSpireBattleVariant.Normal)]
     [InlineData(BlackFlowSpireBattleVariant.Emergency)]
     public void SurvivalHabitsPreservesDisguiseOrderAndThirdRoundWave(BlackFlowSpireBattleVariant variant)
