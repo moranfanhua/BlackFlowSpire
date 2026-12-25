@@ -280,6 +280,15 @@ internal static class GreatCloakTurnStartPatch
     }
 }
 
+[HarmonyPatch(typeof(CombatState), nameof(CombatState.CreatureEscaped))]
+internal static class HeavyCrossbowHunterEscapePatch
+{
+    private static void Postfix(CombatState __instance, Creature creature)
+    {
+        if (creature.IsEnemy) HeavyCrossbowHunter.RevealIfAlone(__instance);
+    }
+}
+
 [HarmonyPatch(typeof(Hook), nameof(Hook.AfterDeath))]
 internal static class BlackFlowSpireWaveDeathPatch
 {

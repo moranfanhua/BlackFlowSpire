@@ -2,6 +2,7 @@ using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Ui.Common;
 using Godot;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -40,11 +41,11 @@ public class HeavyCrossbowHunter : BlackFlowSpireEnemyModel
         if (Body is { } body) body.Modulate = new Color(body.Modulate, hidden ? 0.35f : 1f);
     }
 
-    private void RevealIfAlone()
+    internal static void RevealIfAlone(ICombatState combat)
     {
-        if (!_hidden || !Creature.IsAlive || CombatState.Enemies.Any(c =>
+        if (combat.Enemies.Any(c =>
                 c.IsHittable && c.Monster is not HeavyCrossbowHunter { _hidden: true })) return;
-        foreach (var ally in CombatState.Enemies)
+        foreach (var ally in combat.Enemies)
             if (ally.IsAlive && ally.Monster is HeavyCrossbowHunter { _hidden: true } hunter)
                 hunter.SetHidden(false);
     }
@@ -55,7 +56,7 @@ public class HeavyCrossbowHunter : BlackFlowSpireEnemyModel
         {
             Body?.SetForm("Skill_", "Skill_Begin");
             SetHidden(true);
-            RevealIfAlone();
+            RevealIfAlone(CombatState);
             return Task.CompletedTask;
         }, new BuffIntent());
         var shot = new TargetedAttack(this, "SNIPE_MOVE", () => ShotDamage,
@@ -83,6 +84,7 @@ public class HeavyCrossbowHunter : BlackFlowSpireEnemyModel
 
     public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command) =>
         command.Attacker == Creature && IsPerformingMove && command.SingleTarget is { IsAlive: true } target
+            && (target.Player != null || target.PetOwner != null)
             ? CardPileCmd.AddToCombatAndPreview<Dazed>(target, PileType.Discard, 1, null)
             : Task.CompletedTask;
 
@@ -96,7 +98,7 @@ public class HeavyCrossbowHunter : BlackFlowSpireEnemyModel
     public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source,
         bool wasRemovalPrevented, float deathAnimLength)
     {
-        if (!wasRemovalPrevented && creature != Creature) RevealIfAlone();
+        if (_hidden && Creature.IsAlive && !wasRemovalPrevented && creature != Creature) RevealIfAlone(CombatState);
         return Task.CompletedTask;
     }
 }
