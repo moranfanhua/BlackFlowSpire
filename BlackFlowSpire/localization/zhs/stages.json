@@ -165,6 +165,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.GOLD_MISFORTUNE.description": "从这片土地被探险者发现起，这里一直在发生同样的事：失去所谓的“无用之物”，得到短暂繁荣，等待夜晚降临——夜里的蝴蝶不会带来厄运，但赤金可以。\\n<@rolv.rem>哨兵组长首次受伤时拉响警报，唤醒待命的敌人。德莱昂在场时，第3轮会有萨卡兹援军入场。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FANATICAL_DEVOTION.title": "狂热敬虔",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FANATICAL_DEVOTION.description": "这位辛嘉斯的学者倾尽自己在这片土地上撷取来的一切财富，只为研究源石的秘密。他愿把实验成果以虔诚的姿态呈给赫尔昏佐伦，却连觐见的阶梯也未能得见。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.COLD_EXILE.title": "冰冷流亡",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.COLD_EXILE.description": "这位学者不是玻利瓦尔人，更不是莱塔尼亚人。他带着自己的研究成果一路漂泊到哥伦比亚，却意外启发了另一位天才。由此，他的名字才得以回归故土。\\n<@rolv.rem>被火种标记的玩家每打出一张技能牌，火种伤害增加3点，从3点起，最高12点。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_MANS_LAND.title": "无主地",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_MANS_LAND.description": "文明总是从生火开始，而生火总是从砍伐开始，所以文明总是从砍伐开始。有些人将从不够文明的家伙手中夺取生存空间视为一种道德。\\n<@rolv.rem>食虫花中混有空植体，揭露伪装可以救回尚未消化的牌。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_MANS_LAND.emergency": "文明总是从生火开始，而生火总是从砍伐开始，所以文明总是从砍伐开始。有些人将从不够文明的家伙手中夺取生存空间视为一种道德。\\n<@rolv.rem>食虫花中混有空植体，揭露伪装可以救回尚未消化的牌。后续增援中还有伪装成食虫花的空植体。</>",

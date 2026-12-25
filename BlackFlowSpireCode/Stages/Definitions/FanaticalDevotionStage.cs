@@ -6,6 +6,7 @@ namespace BlackFlowSpire.Stages.Definitions;
 public sealed class FanaticalDevotionStage : BlackFlowSpireBossStageDefinition
 {
     public override string Id => "FANATICAL_DEVOTION";
+    public override string HuntStageId => "COLD_EXILE";
     public override string Region => "RO6_3";
     public override BlackFlowSpireStageVersionDefinition Boss { get; } = new FanaticalDevotionBattle();
 }

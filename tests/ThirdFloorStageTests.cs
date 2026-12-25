@@ -406,7 +406,7 @@ public sealed class ThirdFloorStageTests
             Enemies = [.. version.BuildFormation([], (ulong)seed)]
         };
         var loaded = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map));
-        Assert.Null(BlackFlowSpireStageAssignments.BuildHunt(loaded));
+        Assert.Equal("COLD_EXILE", BlackFlowSpireStageAssignments.BuildHunt(loaded)!.Stage.StageId);
         var setup = loaded.GetNode(loaded.BossNodeId).CombatSetup!;
         Assert.Equal([Monster + "ELBERT", Monster + escort], setup.Enemies.Select(e => e.MonsterId));
         var wave = Assert.Single(setup.Stage!.Waves);
@@ -415,5 +415,38 @@ public sealed class ThirdFloorStageTests
         var signals = new HashSet<string>();
         Assert.False(wave.IsReady(round - 1, true, signals));
         Assert.True(wave.IsReady(round, false, signals));
+    }
+
+    [Theory]
+    [InlineData(0, false, "YETI_SQUAD")]
+    [InlineData(1, true, "ICEFIELD_BERSERKER")]
+    [InlineData(2, false, "YETI_SQUAD")]
+    [InlineData(3, true, "BLACKHORN_LULU")]
+    public void ColdExileKeepsExplosiveEscortsSeparateAndSavesReinforcement(int seed, bool guard, string reinforcement)
+    {
+        var map = BlackFlowSpireMapGenerator.Generate("BFS-TEST", 2);
+        var stage = BlackFlowSpireStageCatalog.Get("COLD_EXILE");
+        Assert.DoesNotContain(stage, BlackFlowSpireStageCatalog.ForRegion("RO6_3"));
+        var version = stage.GetVersion(BlackFlowSpireBattleVariant.Normal);
+        var snapshot = stage.CreateSnapshot(BlackFlowSpireBattleVariant.Normal);
+        snapshot.UsesCustomFormation = true;
+        snapshot.Waves = [.. version.BuildWaves((ulong)seed)];
+        map.HuntSetup = new()
+        {
+            Stage = snapshot, Seed = (ulong)seed, EncounterId = snapshot.SourceEncounterId,
+            Special = BlackFlowSpireSpecialEncounter.Hunt, Enemies = [.. version.BuildFormation([], (ulong)seed)]
+        };
+        var setup = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map)).HuntSetup!;
+        Assert.Equal(BlackFlowSpireSpecialEncounter.Hunt, setup.Special);
+        string[] opening = guard
+            ? ["HERETIC_ELBERT", "ICEFIELD_GUARD"]
+            : ["HERETIC_ELBERT", "FROST_SLUG", "YETI_CASTER"];
+        Assert.Equal(opening.Select(id => Monster + id), setup.Enemies.Select(e => e.MonsterId));
+        var wave = Assert.Single(setup.Stage!.Waves);
+        Assert.Equal(Monster + "HERETIC_ELBERT", wave.WhileAlive);
+        Assert.Equal(Monster + reinforcement, Assert.Single(wave.Enemies).MonsterId);
+        var signals = new HashSet<string>();
+        Assert.False(wave.IsReady(2, true, signals));
+        Assert.True(wave.IsReady(3, false, signals));
     }
 }
