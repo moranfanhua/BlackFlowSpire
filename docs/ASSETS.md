@@ -262,6 +262,7 @@
 | [灰烬造物](../BlackFlowSpireCode/Enemies/Definitions/AshConstruct.cs) | `enemy_10070_ftkbtt` | 16 | 取 `spine/1`。潜伏时按预制体 `Modes/Cute._replaceAnimPairs` 使用 A_Idle、A_Die。受攻击或首次射击前切回 Idle、Attack、Die，双目标射击共用一次 Attack |
 | [帝国炮火中枢先兆者](../BlackFlowSpireCode/Enemies/Definitions/ImperialArtilleryHerald.cs) | `enemy_1112_emppnt_2` | 10 | 复用 `enemy_1112_emppnt/spine/2` 的 Idle、Attack、Die，网格和挂点同步上移 65 像素模拟悬浮。标记时保持待机，炮击和群攻共用 Attack |
 | [恶狡兽](../BlackFlowSpireCode/Enemies/Definitions/ViciousBeast.cs) | `enemy_1311_mhkryk_2` | 18 | 复用 `enemy_1311_mhkryk/spine/2`。四层没有甲爪兽，按预制体 `Modes/Default` 使用 Idle_A、Attack_A、Die_A。首动与后续撕咬共用 Attack_A |
+| [圣堂射手](../BlackFlowSpireCode/Enemies/Definitions/SanctumSniper.cs) | `enemy_10088_hlsnip` | 19 | 取 `spine/1` 的 Idle、Attack、Die。自行装填依次播放 Skill_Start、Skill_Loop、Skill_End。外部补弹只刷新待执行的装填意图。弹药状态复用 ArsenalPower 图标 |
 | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs) | `enemy_2135_shkrbt` | 13 | `Skills/Blink` 对应 `Blink`。播放 `Disappear` 和 `Appear`，以攻击者的战斗 ID 锁定强化攻击。只移动角色模型，保留战场席位 |
 
 受击次数、成长轮数、闪现增伤和灼燃数值为回合制适配。能力图标复用尖塔的 `ThornsPower`、`ExplosivePower`、`RegenPower`、`FlameBarrierPower`、`DemonFormPower` 和 `EnragePower`。

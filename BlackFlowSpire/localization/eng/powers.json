@@ -119,6 +119,8 @@
   "BLACK_FLOW_SPIRE.POWERS.HERD_REST.description": "When attacked, wake all Hornbeasts, even if the hit is fully blocked or lethal. Wakes automatically at the start of round 4.",
   "BLACK_FLOW_SPIRE.POWERS.ARMOR_PIERCING_AMMO.title": "Armor-Piercing Rounds",
   "BLACK_FLOW_SPIRE.POWERS.ARMOR_PIERCING_AMMO.description": "Each shot consumes 1 round and applies 1 Frail to each player hit.",
+  "BLACK_FLOW_SPIRE.POWERS.ENEMY_AMMO.title": "Ammunition",
+  "BLACK_FLOW_SPIRE.POWERS.ENEMY_AMMO.description": "Each shot consumes 1 round. Magazine capacity: {Capacity}.",
   "BLACK_FLOW_SPIRE.POWERS.DEBT_COLLECTOR.title": "Debt Collector",
   "BLACK_FLOW_SPIRE.POWERS.DEBT_COLLECTOR.description": "Add 1 Blood Debt after each shot. During the Reckoning, attack all players and stop accruing Blood Debt.",
   "BLACK_FLOW_SPIRE.POWERS.COLLAPSE.title": "Collapse",

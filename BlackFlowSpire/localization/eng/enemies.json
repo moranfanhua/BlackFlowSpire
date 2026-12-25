@@ -120,6 +120,8 @@
   "BLACK_FLOW_SPIRE.ENEMIES.IMPERIAL_ARTILLERY_HERALD.name": "Imperial Artillery Herald",
   "BLACK_FLOW_SPIRE.ENEMIES.IMPERIAL_ARTILLERY_HERALD.mark": "Mark the player with the most HP (currently {Target}). Next turn, shell the marked player and adjacent seats. If the target leaves, the shell misses.",
   "BLACK_FLOW_SPIRE.ENEMIES.VICIOUS_BEAST.name": "Vicious Beast",
+  "BLACK_FLOW_SPIRE.ENEMIES.SANCTUM_SNIPER.name": "Sanctum Sniper",
+  "BLACK_FLOW_SPIRE.ENEMIES.SANCTUM_SNIPER.reload": "Reload 1 round. If resupplied before acting, this enemy will snipe instead.",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "Wind Hunter",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "Tiacauh Spearthrower",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "Tiacauh Destroyer",
