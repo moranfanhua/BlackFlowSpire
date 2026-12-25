@@ -125,6 +125,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SANCTUM_CARETAKER.name": "Sanctum Caretaker",
   "BLACK_FLOW_SPIRE.ENEMIES.SANCTUM_CARETAKER.support": "Heal up to 3 other allies with the lowest current HP for 6 HP each. Each of them with a magazine also receives 1 round, up to capacity.",
   "BLACK_FLOW_SPIRE.ENEMIES.PATHFINDER_WARRIOR.name": "Pathfinder Warrior",
+  "BLACK_FLOW_SPIRE.ENEMIES.PATHFINDER_DEMOLISHER.name": "Pathfinder Demolisher",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "Wind Hunter",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "Tiacauh Spearthrower",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "Tiacauh Destroyer",

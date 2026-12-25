@@ -265,6 +265,7 @@
 | [圣堂射手](../BlackFlowSpireCode/Enemies/Definitions/SanctumSniper.cs) | `enemy_10088_hlsnip` | 19 | 取 `spine/1` 的 Idle、Attack、Die。自行装填依次播放 Skill_Start、Skill_Loop、Skill_End。外部补弹只刷新待执行的装填意图。弹药状态复用 ArsenalPower 图标 |
 | [圣堂保育员](../BlackFlowSpireCode/Enemies/Definitions/SanctumCaretaker.cs) | `enemy_10089_hlsprt` | 20 | 取 `spine/1` 的 Idle、Attack、Die、Skill。治疗与补弹共用 Skill，按第 25 帧的 OnAttack 事件结算 |
 | [寻路者战士](../BlackFlowSpireCode/Enemies/Definitions/PathfinderWarrior.cs) | `enemy_1212_mtrfol` | 12 | 取 `spine/1` 的 Idle、Attack、Die。斩击与防御攻击共用 Attack，防御攻击在伤害结算前获得格挡 |
+| [寻路者阵地破坏者](../BlackFlowSpireCode/Enemies/Definitions/PathfinderDemolisher.cs) | `enemy_1216_cansld` | 炮击 40，近战 25 | 取 `spine/1` 的 Idle、Attack_A、Attack_B、Die。炮击用 Attack_B，空弹近战用 Attack_A |
 | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs) | `enemy_2135_shkrbt` | 13 | `Skills/Blink` 对应 `Blink`。播放 `Disappear` 和 `Appear`，以攻击者的战斗 ID 锁定强化攻击。只移动角色模型，保留战场席位 |
 
 受击次数、成长轮数、闪现增伤和灼燃数值为回合制适配。能力图标复用尖塔的 `ThornsPower`、`ExplosivePower`、`RegenPower`、`FlameBarrierPower`、`DemonFormPower` 和 `EnragePower`。
