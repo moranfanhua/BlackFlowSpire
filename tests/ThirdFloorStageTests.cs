@@ -223,8 +223,9 @@ public sealed class ThirdFloorStageTests
     }
 
     [Theory]
+    [InlineData("BFS-TEST", "FANATICAL_DEVOTION")]
     [InlineData("forest-exit", "GLORIOUS_EXPEDITION")]
-    [InlineData("hanko-hunt", "IRON_FIST_MYTH")]
+    [InlineData("BFS-DEMO", "IRON_FIST_MYTH")]
     public void ThirdFloorExitUsesSeededBossAndRefreshLeavesItAlone(string seed, string expected)
     {
         var map = BlackFlowSpireMapGenerator.Generate(seed, 2);
@@ -284,7 +285,7 @@ public sealed class ThirdFloorStageTests
     [InlineData(3, "WATER_SAGE", false)]
     public void MourningIronFistPairsWithHankoAndFreezesBothChoices(int seed, string escort, bool realArmor)
     {
-        var map = BlackFlowSpireMapGenerator.Generate("hanko-hunt", 2);
+        var map = BlackFlowSpireMapGenerator.Generate("BFS-DEMO", 2);
         var boss = BlackFlowSpireStageAssignments.Build(map, "HIVE", null)[map.BossNodeId];
         map.GetNode(map.BossNodeId).CombatSetup = new()
         {
@@ -386,5 +387,33 @@ public sealed class ThirdFloorStageTests
         var signals = new HashSet<string>();
         Assert.False(wave.IsReady(2, true, signals));
         Assert.True(wave.IsReady(3, false, signals));
+    }
+
+    [Theory]
+    [InlineData(42, "BLOOD_RAT", "TIACAUH_CHALLENGER", 2)]
+    [InlineData(43, "CARRION_STALKER", "TIACAUH_CHAMPION", 3)]
+    public void FanaticalDevotionPreservesEscortAndDuelTiming(int seed, string escort, string challenger, int round)
+    {
+        var map = BlackFlowSpireMapGenerator.Generate("BFS-TEST", 2);
+        var stage = BlackFlowSpireStageCatalog.Get("FANATICAL_DEVOTION");
+        var version = stage.GetVersion(BlackFlowSpireBattleVariant.Boss);
+        var snapshot = stage.CreateSnapshot(BlackFlowSpireBattleVariant.Boss);
+        snapshot.UsesCustomFormation = true;
+        snapshot.Waves = [.. version.BuildWaves((ulong)seed)];
+        map.GetNode(map.BossNodeId).CombatSetup = new()
+        {
+            Stage = snapshot, Seed = (ulong)seed, EncounterId = snapshot.SourceEncounterId,
+            Enemies = [.. version.BuildFormation([], (ulong)seed)]
+        };
+        var loaded = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map));
+        Assert.Null(BlackFlowSpireStageAssignments.BuildHunt(loaded));
+        var setup = loaded.GetNode(loaded.BossNodeId).CombatSetup!;
+        Assert.Equal([Monster + "ELBERT", Monster + escort], setup.Enemies.Select(e => e.MonsterId));
+        var wave = Assert.Single(setup.Stage!.Waves);
+        Assert.Equal(Monster + "ELBERT", wave.WhileAlive);
+        Assert.Equal(Monster + challenger, Assert.Single(wave.Enemies).MonsterId);
+        var signals = new HashSet<string>();
+        Assert.False(wave.IsReady(round - 1, true, signals));
+        Assert.True(wave.IsReady(round, false, signals));
     }
 }
