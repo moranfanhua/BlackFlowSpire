@@ -28,7 +28,9 @@ public sealed class GreatCloak : BlackFlowSpireEnemyModel
     private static async Task Replace(ICombatState combat)
     {
         if (!combat.PlayerCreatures.Any(c => c.IsAlive) ||
-            combat.Enemies.Any(c => c.IsAlive && c.Monster is GreatCloak) ||
+            combat.Enemies.Any(c => c.IsAlive && c.Monster is GreatCloak))
+            return;
+        if (!BattleWaves.HasStageReinforcements(combat) &&
             !combat.Enemies.Any(c => c.IsAlive && c.IsPrimaryEnemy &&
                 c.Monster is not BlackFlowSpireEnemyModel { RetreatWhenAlone: true } && !HollowPlant.IsCivilian(c)))
             return;

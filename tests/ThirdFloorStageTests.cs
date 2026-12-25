@@ -189,4 +189,36 @@ public sealed class ThirdFloorStageTests
         Assert.True(wave.IsReady(3, false, signals));
         Assert.True(wave.IsReady(1, true, signals));
     }
+
+    [Theory]
+    [InlineData(BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireBattleVariant.Emergency)]
+    public void BoulderArtsPreservesOrderedReinforcementsAndCapacity(BlackFlowSpireBattleVariant variant)
+    {
+        var setup = RoundTrip("BOULDER_ARTS", variant, 42);
+        var emergency = variant == BlackFlowSpireBattleVariant.Emergency;
+        string[] opening = emergency
+            ? ["GUERRILLA_HERALD_LEADER", "FLASHING_CHEF", "OVERACTING_CHILD", "GREAT_CLOAK"]
+            : ["OVERACTING_CHILD", "FLASHING_CHEF", "GREAT_CLOAK"];
+        Assert.Equal(opening.Select(id => Monster + id), setup.Enemies.Select(e => e.MonsterId));
+
+        string[][] expected = emergency
+            ? [["HOLLOW_PLANT", "WIND_HUNTER"], ["GLUTTON"], ["WIND_HUNTER", "WIND_HUNTER"],
+                ["GUERRILLA_HERALD_LEADER"], ["GLUTTON"]]
+            : [["WIND_HUNTER", "WIND_HUNTER"], ["OVERACTING_CHILD"], ["GLUTTON", "WIND_HUNTER"], ["FLASHING_CHEF"]];
+        var waves = setup.Stage!.Waves;
+        Assert.Equal(expected.Length, waves.Count);
+        var signals = new HashSet<string>();
+        for (int i = 0; i < waves.Count; i++)
+        {
+            var wave = waves[i];
+            Assert.Equal(6, wave.MaxActiveMainEnemies);
+            Assert.Equal(expected[i].Select(id => Monster + id), wave.Enemies.Select(e => e.MonsterId));
+            Assert.False(wave.IsReady(i + 1, false, signals));
+            Assert.True(wave.IsReady(i + 2, false, signals));
+            Assert.True(wave.IsReady(1, true, signals));
+        }
+        if (emergency)
+            Assert.Equal(Monster + "FLASHING_CHEF", waves[0].Enemies[0].DisguiseMonsterId);
+    }
 }

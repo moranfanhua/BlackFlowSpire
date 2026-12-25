@@ -29,7 +29,7 @@ internal static class BattleWaves
             .Where(w => w.RepeatOnGauge != null).SelectMany(w => w.Enemies.Select(slot => (Key: w.RepeatOnGauge!, slot)))
             .ToLookup(pair => pair.Key, pair => pair.slot);
         public HashSet<string> Signals { get; } = new(StringComparer.Ordinal);
-        public Queue<BlackFlowSpireEnemySlot> Spawns { get; } = new();
+        public Queue<(BlackFlowSpireEnemySlot Enemy, int? Limit)> Spawns { get; } = new();
         public int? FirstDeathRound { get; set; }
         public int NextWave { get; set; }
         public bool IsSpawning { get; set; }
@@ -40,6 +40,7 @@ internal static class BattleWaves
         public int TotalWaves => 1 + Waves.Count + (HoundsRemaining > 0 || InFinale ? 1 : 0);
         public int AnnouncedWave { get; set; }
         public NActBanner? Banner { get; set; }
+        public bool HasStageEnemies => NextWave < Waves.Count || !InFinale && Spawns.Count > 0;
         public bool HasPending => HoundsRemaining > 0 || NextWave < Waves.Count || Spawns.Count > 0 || IsSpawning;
     }
 
@@ -103,6 +104,12 @@ internal static class BattleWaves
     private static bool Retreats(Creature enemy) =>
         enemy.IsAlive && enemy.Monster is BlackFlowSpireEnemyModel { RetreatWhenAlone: true };
 
+    internal static bool HasStageReinforcements(ICombatState combat) => For(combat)?.HasStageEnemies == true;
+
+    private static bool AtCapacity(ICombatState combat, int? maximum) =>
+        maximum is int limit &&
+        combat.Enemies.Count(e => e.IsAlive && e.IsPrimaryEnemy && !Retreats(e)) >= limit;
+
     internal static bool NeedsCheck(ICombatState combat) =>
         For(combat)?.HasPending == true || combat.Enemies.Any(e => HollowPlant.IsCivilian(e) || Retreats(e));
 
@@ -114,7 +121,7 @@ internal static class BattleWaves
     internal static void GaugeActivated(ICombatState combat, string id)
     {
         if (For(combat) is not { } progress) return;
-        foreach (var slot in progress.Reinforcements[id]) progress.Spawns.Enqueue(slot);
+        foreach (var slot in progress.Reinforcements[id]) progress.Spawns.Enqueue((slot, null));
     }
 
     internal static void Signal(ICombatState combat, string signal)
@@ -173,7 +180,9 @@ internal static class BattleWaves
                     await Cmd.CustomScaledWait(0.8f, 1.5f, cancellationToken: cancellation);
                     if (!CanSpawn()) break;
                 }
-                var enemy = progress.Spawns.Peek();
+                // Leave the rest of a partially deployed wave at the head of the queue.
+                var (enemy, limit) = progress.Spawns.Peek();
+                if (AtCapacity(combat, limit)) break;
                 var monster = EncounterFactory.CreateFormationMonster(enemy);
                 // Own the entry before any native spawn hook can reenter the victory check.
                 var creature = combat.CreateCreature(monster, CombatSide.Enemy, enemy.Slot);
@@ -203,13 +212,14 @@ internal static class BattleWaves
             if (!battlefieldClear || progress.HoundsRemaining == 0) return false;
             // Use the native floor layout even when the previous encounter has fewer markers than hounds.
             var hound = new BlackFlowSpireEnemySlot(ModelDb.Monster<HoundProto>().Id.ToString(), null);
-            for (var i = 0; i < progress.HoundsRemaining; i++) progress.Spawns.Enqueue(hound);
+            for (var i = 0; i < progress.HoundsRemaining; i++) progress.Spawns.Enqueue((hound, null));
             progress.HoundsRemaining = 0;
             progress.InFinale = true;
             return true;
         }
         var wave = progress.Waves[progress.NextWave];
-        if (!wave.IsReady(combat.RoundNumber, battlefieldClear, progress.Signals, progress.FirstDeathRound)) return false;
+        if (AtCapacity(combat, wave.MaxActiveMainEnemies)
+            || !wave.IsReady(combat.RoundNumber, battlefieldClear, progress.Signals, progress.FirstDeathRound)) return false;
 
         var enemies = wave.Enemies;
         if (combat.Encounter is { HasScene: true } encounter)
@@ -219,7 +229,7 @@ internal static class BattleWaves
             if (placed == null) return false;
             enemies = placed;
         }
-        foreach (var enemy in enemies) progress.Spawns.Enqueue(enemy);
+        foreach (var enemy in enemies) progress.Spawns.Enqueue((enemy, wave.MaxActiveMainEnemies));
         progress.NextWave++;
         return true;
     }
