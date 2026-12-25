@@ -62,6 +62,34 @@ public sealed class ThirdFloorStageTests
     }
 
     [Theory]
+    [InlineData(BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireBattleVariant.Emergency)]
+    public void OpportunisticRaidUsesDisguisedShooterOnlyInEmergency(BlackFlowSpireBattleVariant variant)
+    {
+        var setup = RoundTrip("OPPORTUNISTIC_RAID", variant, 42);
+        var emergency = variant == BlackFlowSpireBattleVariant.Emergency;
+        Assert.Equal(emergency ? 3 : 2, setup.Enemies.Count);
+        Assert.Equal(Monster + "GANG_THUG", setup.Enemies[0].MonsterId);
+        Assert.Equal(Monster + "GANG_AXEMAN", setup.Enemies[1].MonsterId);
+        Assert.All(setup.Enemies.Take(2), enemy => Assert.Null(enemy.DisguiseMonsterId));
+        if (emergency)
+        {
+            var plant = setup.Enemies[2];
+            Assert.Equal(Monster + "HOLLOW_PLANT", plant.MonsterId);
+            Assert.Equal(Monster + "GANG_SHOOTER", plant.DisguiseMonsterId);
+        }
+
+        var wave = Assert.Single(setup.Stage!.Waves);
+        var hunter = Assert.Single(wave.Enemies);
+        Assert.Equal(Monster + "WIND_HUNTER", hunter.MonsterId);
+        Assert.Null(hunter.DisguiseMonsterId);
+        var signals = new HashSet<string>();
+        Assert.False(wave.IsReady(2, false, signals));
+        Assert.True(wave.IsReady(3, false, signals));
+        Assert.True(wave.IsReady(1, true, signals));
+    }
+
+    [Theory]
     [InlineData(BlackFlowSpireBattleVariant.Normal, "URSUS_RAIDER", "DEMOLITIONIST", 3)]
     [InlineData(BlackFlowSpireBattleVariant.Emergency, "DEMOLITIONIST", "IMPERIAL_STRIKER", 2)]
     public void PathbreakingPreservesOpeningAndWaveTiming(BlackFlowSpireBattleVariant variant,
