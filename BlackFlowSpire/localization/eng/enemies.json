@@ -122,6 +122,8 @@
   "BLACK_FLOW_SPIRE.ENEMIES.VICIOUS_BEAST.name": "Vicious Beast",
   "BLACK_FLOW_SPIRE.ENEMIES.SANCTUM_SNIPER.name": "Sanctum Sniper",
   "BLACK_FLOW_SPIRE.ENEMIES.SANCTUM_SNIPER.reload": "Reload 1 round. If resupplied before acting, this enemy will snipe instead.",
+  "BLACK_FLOW_SPIRE.ENEMIES.SANCTUM_CARETAKER.name": "Sanctum Caretaker",
+  "BLACK_FLOW_SPIRE.ENEMIES.SANCTUM_CARETAKER.support": "Heal up to 3 other allies with the lowest current HP for 6 HP each. Each of them with a magazine also receives 1 round, up to capacity.",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "Wind Hunter",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "Tiacauh Spearthrower",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "Tiacauh Destroyer",
