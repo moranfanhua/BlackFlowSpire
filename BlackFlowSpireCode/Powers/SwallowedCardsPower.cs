@@ -1,6 +1,7 @@
 using BlackFlowSpire.Enemies;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Ui.Common;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -68,8 +69,16 @@ public sealed class SwallowedCardsPower : ModPowerTemplate
         var cards = _cards;
         _cards = [];
         foreach (var card in cards)
-            if (card.Owner.Creature.IsAlive && card.Pile == null)
+        {
+            if (!card.Owner.Creature.IsAlive || card.Pile != null || card.Owner.PlayerCombatState is not { } state)
+                continue;
+            // CardPileCmd rejects combat piles once the final enemy dies. Restore ownership
+            // silently for cleanup without triggering card effects during settlement.
+            if (CombatManager.Instance.IsEnding)
+                (_returnPile == PileType.Hand ? state.Hand : state.DiscardPile).AddInternal(card, silent: true);
+            else
                 await CardPileCmd.Add(card, _returnPile);
+        }
     }
 
     public override Task AfterRemoved(Creature oldOwner)

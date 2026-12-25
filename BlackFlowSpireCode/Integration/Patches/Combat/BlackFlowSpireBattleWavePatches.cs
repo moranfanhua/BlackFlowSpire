@@ -158,6 +158,12 @@ internal static class BattleWaves
         progress.IsSpawning = true;
         try
         {
+            // Check after death effects have deployed the heirs' successors, before reserving wave slots.
+            if (progress.Spawns.Count == 0 && !progress.NativeBlocksClear
+                && progress.NextWave < progress.Waves.Count && progress.Waves[progress.NextWave].WaitForClear
+                && combat.Enemies.Where(e => e.IsAlive).ToArray() is [{ Monster: SarkazSupplyTruck } truck])
+                await CreatureCmd.Escape(truck);
+
             while (CanSpawn())
             {
                 if (progress.Spawns.Count == 0)

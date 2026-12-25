@@ -137,4 +137,29 @@ public sealed class ThirdFloorStageTests
             Assert.True(wave.IsReady(1, true, signals));
         }
     }
+
+    [Theory]
+    [InlineData(BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireBattleVariant.Emergency)]
+    public void ScorchedHomeWaitsForTheFirstWaveToClear(BlackFlowSpireBattleVariant variant)
+    {
+        var setup = RoundTrip("SCORCHED_HOME", variant, 42);
+        var wave = Assert.Single(setup.Stage!.Waves);
+        var opening = setup.Enemies.Select(e => e.MonsterId);
+        var reinforcements = wave.Enemies.Select(e => e.MonsterId);
+        if (variant == BlackFlowSpireBattleVariant.Normal)
+        {
+            Assert.Equal([Monster + "SARKAZ_HEIR_LEADER", Monster + "SARKAZ_SUPPLY_TRUCK"], opening);
+            Assert.Equal([Monster + "WITHERED_CASTER_LEADER", Monster + "WITHERED_DEVOURER"], reinforcements);
+        }
+        else
+        {
+            Assert.Equal([Monster + "SARKAZ_WRATH_BEARER", Monster + "SARKAZ_HEIR_LEADER",
+                Monster + "SARKAZ_SUPPLY_TRUCK"], opening);
+            Assert.Equal([Monster + "WITHERED_ABSORBER"], reinforcements);
+        }
+        var signals = new HashSet<string>();
+        Assert.False(wave.IsReady(10, false, signals));
+        Assert.True(wave.IsReady(1, true, signals));
+    }
 }
