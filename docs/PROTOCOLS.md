@@ -158,14 +158,14 @@
 3. `BlackFlowSpireStageRegistry` 会自动发现当前程序集内所有非抽象关卡子类并校验家族 `Id` 与版本 `Id` 唯一性，无需手动维护列表。
 4. 外部扩展或测试程序集仍可通过 `BlackFlowSpireStageCatalog.Register(...)` 在初始化阶段显式注册额外关卡。
 
-一层和二层共用原生第一幕（`OVERGROWTH` 或 `UNDERDOCKS`）。常规池按地图楼层选取 `RO6_{ActIndex + 1}`，该层没有常规关卡时才回退到原生区域池。新关卡将 `Region` 设为对应楼层的池编号，可继承 `BlackFlowSpireForestStageVersion` 复用自由排布、双语键名和敌人编号规则。节点生成与刷新均按该池抽取，前两层以「险路尽头」离开，允许生成「险路小径」，使用「小八界」时有机会进入「安眠一隅」（每局最多一次）。第三层的 45 个节点中，出口为「险路恶敌」，当前固定为「铁腕迷思」。第四、五层首领按原生遭遇编号匹配。
+一层和二层共用原生第一幕（`OVERGROWTH` 或 `UNDERDOCKS`）。常规池按地图楼层选取 `RO6_{ActIndex + 1}`，该层没有常规关卡时才回退到原生区域池。新关卡将 `Region` 设为对应楼层的池编号，可继承 `BlackFlowSpireForestStageVersion` 复用自由排布、双语键名和敌人编号规则。节点生成与刷新均按该池抽取，前两层以「险路尽头」离开，允许生成「险路小径」，使用「小八界」时有机会进入「安眠一隅」（每局最多一次）。第三层的 45 个节点中，出口为「险路恶敌」，通过独立种子从 `RO6_3` 的首领池抽取「铁腕迷思」或「光荣远征」。第四、五层首领按原生遭遇编号匹配。
 
 关卡中文正文直接使用解包 `cn_roguelike_topic_table.json` 中 `details.rogue_6.stages[关卡ID].description`。紧急版同样读取对应正文，`eliteDesc` 是独立字段。保留数据中的换行转义与颜色标记，由 `BlackFlowSpireText.Get` 转成可显示的纯文本。
 
 ### 追猎关卡
 
 - 每关继承 `BlackFlowSpireHuntStageDefinition`，定义一个 `Hunt` 版本。追猎复用普通战斗房间，使用 `Special = Hunt` 识别结算和奖励。追猎定义不参与普通、紧急和首领抽取。
-- 主地图生成时，`BlackFlowSpireStageAssignments.BuildHunt` 读取已保存的出口首领。首领指定 `HuntStageId` 时，固定使用本层对应追猎，例如「铁腕迷思」配对「哀悼铁腕」。未指定时，用独立种子从本层 `RO6_{ActIndex + 1}` 追猎池按编号排序后抽取一关。楼层由投放表决定，不能从原关卡编号推断。未接入的楼层保留占位战斗和通用追猎提示。`EncounterService.Populate` 将编成、增援和共享计量条保存到 `map.HuntSetup`。详情、敌情、进战和读档共用这份快照。传送门地图不抽取追猎。
+- 主地图生成时，`BlackFlowSpireStageAssignments.BuildHunt` 读取已保存的出口首领。首领指定 `HuntStageId` 时，固定使用本层对应追猎，例如「铁腕迷思」配对「哀悼铁腕」。三层首领尚未配对时使用通用追猎。其他楼层未指定时，用独立种子从本层 `RO6_{ActIndex + 1}` 追猎池按编号排序后抽取一关。楼层由投放表决定，不能从原关卡编号推断。未接入的楼层保留占位战斗和通用追猎提示。`EncounterService.Populate` 将编成、增援和共享计量条保存到 `map.HuntSetup`。详情、敌情、进战和读档共用这份快照。传送门地图不抽取追猎。
 - `level_rogue6_c-1`、`level_rogue6_c-1-b`、`level_rogue6_c-1-c` 分别对应 `BloodNightStage`、`WoolGameStage`、`NoEscapeStage`。血债由关卡启用，蒸汽与死亡增援由敌人触发。实托邦猎犬仍在关卡清空后独立出场。
 
 ### 增援波次

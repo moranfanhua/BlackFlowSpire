@@ -222,13 +222,18 @@ public sealed class ThirdFloorStageTests
             Assert.Equal(Monster + "FLASHING_CHEF", waves[0].Enemies[0].DisguiseMonsterId);
     }
 
-    [Fact]
-    public void ThirdFloorExitUsesIronFistMythAndRefreshLeavesItAlone()
+    [Theory]
+    [InlineData("forest-exit", "GLORIOUS_EXPEDITION")]
+    [InlineData("hanko-hunt", "IRON_FIST_MYTH")]
+    public void ThirdFloorExitUsesSeededBossAndRefreshLeavesItAlone(string seed, string expected)
     {
-        var map = BlackFlowSpireMapGenerator.Generate("forest-exit", 2);
+        var map = BlackFlowSpireMapGenerator.Generate(seed, 2);
         var initial = BlackFlowSpireStageAssignments.Build(map, "HIVE", "ENCOUNTER.VANTOM_BOSS");
         var boss = initial[map.BossNodeId];
-        Assert.Equal("IRON_FIST_MYTH", boss.Stage.StageId);
+        Assert.Equal(expected, boss.Stage.StageId);
+        var repeated = BlackFlowSpireStageAssignments.Build(map, "HIVE", null)[map.BossNodeId];
+        Assert.Equal(expected, repeated.Stage.StageId);
+        Assert.Equal(boss.Seed, repeated.Seed);
         Assert.Equal(BlackFlowSpireBattleVariant.Boss, boss.Stage.Variant);
         Assert.DoesNotContain(BlackFlowSpireStageCatalog.ForRegion("RO6_3"), stage => stage.IsBoss);
         var refreshed = BlackFlowSpireStageAssignments.BuildRefreshed(map, "HIVE", new StableRandom(map.Seed, 2, "refresh"));
@@ -316,5 +321,39 @@ public sealed class ThirdFloorStageTests
             Assert.Equal([Monster + "MORTAR_GUNNER", Monster + "HOLLOW_PLANT"], wave.Enemies.Select(e => e.MonsterId));
             Assert.Equal(Monster + "R11_ASSAULT_ARMOR", wave.Enemies[1].DisguiseMonsterId);
         }
+    }
+
+    [Theory]
+    [InlineData(0, "ADVENTURE_SAILOR", "HOLLOW_PLANT", "BRINE_PROMOTER")]
+    [InlineData(1, "BRINE_PROMOTER", "HOLLOW_PLANT", "ADVENTURE_SAILOR")]
+    [InlineData(4, "ADVENTURE_SAILOR", "BLAST_SEEKER", null)]
+    [InlineData(7, "BRINE_PROMOTER", "BLOODY_CHEF", null)]
+    public void GloriousExpeditionSavesGoldAndOneReinforcement(int seed, string escort, string reinforcement, string? disguise)
+    {
+        var map = BlackFlowSpireMapGenerator.Generate("forest-exit", 2);
+        var stage = BlackFlowSpireStageCatalog.Get("GLORIOUS_EXPEDITION");
+        var version = stage.GetVersion(BlackFlowSpireBattleVariant.Boss);
+        var snapshot = stage.CreateSnapshot(BlackFlowSpireBattleVariant.Boss);
+        snapshot.UsesCustomFormation = true;
+        snapshot.Devices = [.. version.BuildDevices((ulong)seed)];
+        snapshot.Waves = [.. version.BuildWaves((ulong)seed)];
+        map.GetNode(map.BossNodeId).CombatSetup = new()
+        {
+            Stage = snapshot, Seed = (ulong)seed, EncounterId = snapshot.SourceEncounterId,
+            Enemies = [.. version.BuildFormation([], (ulong)seed)]
+        };
+        var loaded = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map));
+        Assert.Null(BlackFlowSpireStageAssignments.BuildHunt(loaded));
+        var setup = loaded.GetNode(loaded.BossNodeId).CombatSetup!;
+        Assert.Equal([Monster + "DE_LEON", Monster + escort], setup.Enemies.Select(e => e.MonsterId));
+        Assert.Equal("GOLD_BAR", Assert.Single(setup.Stage!.Devices).Id);
+        var wave = Assert.Single(setup.Stage.Waves);
+        var slot = Assert.Single(wave.Enemies);
+        Assert.Equal(Monster + reinforcement, slot.MonsterId);
+        Assert.Equal(disguise == null ? null : Monster + disguise, slot.DisguiseMonsterId);
+        Assert.Equal(Monster + "DE_LEON", wave.WhileAlive);
+        var signals = new HashSet<string>();
+        Assert.False(wave.IsReady(1, true, signals));
+        Assert.True(wave.IsReady(2, false, signals));
     }
 }

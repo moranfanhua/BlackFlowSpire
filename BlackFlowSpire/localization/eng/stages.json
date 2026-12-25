@@ -159,6 +159,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.IRON_FIST_MYTH.description": "The Black Forest remembers the general’s iron fist and swift decisions. Only his midnight musings have vanished, fragments of futures Bolívar could never have.\\n<@rolv.rem>While present, Hanko calls for reinforcements on round 2 and summons a War Ghost at half health.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.MOURNING_IRON_FIST.title": "Mourning the Iron Fist",
   "BLACK_FLOW_SPIRE.MAP.STAGE.MOURNING_IRON_FIST.description": "The mourners form a long procession. They see a true unifier, a falsely accused traitor, a man beyond judgment, a… Bolívarian.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.GLORIOUS_EXPEDITION.title": "Glorious Expedition",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.GLORIOUS_EXPEDITION.description": "At first the great explorer simply found a fertile land where he and its people could each take what they needed. As for how he opened up the land, cover your ears to silence the cannons and close your eyes to hide the slaughter.\\n<@rolv.rem>Apply debuffs to the Gold Bar 5 times to secure it and earn a Brilliant Truffle upon victory. De León takes any unclaimed gold when he acts on round 4.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_MANS_LAND.title": "No Man’s Land",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_MANS_LAND.description": "<@rolv.rem>Expose a disguised flower to recover a card before digestion ends.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_MANS_LAND.emergency": "<@rolv.rem>Expose a disguised flower to recover a card before digestion ends. Another disguised flower arrives with the reinforcements.</>",
