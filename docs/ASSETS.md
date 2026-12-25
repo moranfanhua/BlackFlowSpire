@@ -255,6 +255,7 @@
 |---|---|---:|---|
 | [巡游草叶](../BlackFlowSpireCode/Enemies/Definitions/RoamingLeaf.cs) | `enemy_10064_ftyzss` | 17 | 出场使用 `Attack` 意图。第三次受击后若存活，`Split` 播放 `Skill`，按天赋配置延迟 0.7 秒生成三只卷心籽并移除本体 |
 | [卷心籽](../BlackFlowSpireCode/Enemies/Definitions/CabbageSeed.cs) | `enemy_10065_ftzlc` | 18 | 预制体 `Modes/OnFire` 对应 `Ignite`。用 `EnemyBody.SetForm` 播放 `Skill` 并切换至 `2_Idle`、`2_Attack` 和 `2_Die`，复用死亡爆破 |
+| [卷心草](../BlackFlowSpireCode/Enemies/Definitions/CabbageGrass.cs) | `enemy_10065_ftzlc_2` | 18 | 取 `spine/1`，点燃时播放 `Skill`（`1to2`，20 帧），切换至 `2_Idle`、`2_Attack` 和 `2_Die`。两种形态的攻击命中帧相同，点燃后死亡爆破附加灼燃损伤 |
 | [“襁褓”](../BlackFlowSpireCode/Enemies/Definitions/Swaddling.cs) | `enemy_10066_ftxjl_2` | 18 | [生长](../BlackFlowSpireCode/Powers/UnhinderedGrowthPower.cs) 在玩家回合结束时检查受击记录，成长时播放 `Bigger` |
 | [灼藤](../BlackFlowSpireCode/Enemies/Definitions/ScorchVine.cs) | `enemy_10067_ftsjc` | 22 | `IgniteSeed` 选择未点燃的卷心籽。群攻与抽打共用 `Attack`，按穿透格挡的目标累积灼燃损伤 |
 | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs) | `enemy_2135_shkrbt` | 13 | `Skills/Blink` 对应 `Blink`。播放 `Disappear` 和 `Appear`，以攻击者的战斗 ID 锁定强化攻击。只移动角色模型，保留战场席位 |

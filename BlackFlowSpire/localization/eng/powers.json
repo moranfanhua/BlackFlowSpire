@@ -88,6 +88,7 @@
   "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.title": "Death Burst",
   "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.description": "On death, deal {Damage} blockable damage to all players.",
   "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.frost": "On death, deal {Damage} blockable damage and apply 1 Cold to all players.",
+  "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.grass": "On death, deal {Damage} blockable damage to all players and inflict {Burn} Burn Injury even if fully blocked.",
   "BLACK_FLOW_SPIRE.POWERS.SLUG_EXPLOSION.radiant": "On death, deal {Damage} blockable damage to all players. Other enemies with an energy meter gain 1 energy.",
   "BLACK_FLOW_SPIRE.POWERS.COLD.title": "Cold",
   "BLACK_FLOW_SPIRE.POWERS.COLD.description": "The first non-X Attack you play manually each turn costs 1 more. At 2 stacks, become Frozen and skip your next turn. Full turns left: {Turns}.",

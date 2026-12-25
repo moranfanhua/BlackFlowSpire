@@ -109,6 +109,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.STRESS_RELIEF_HELPER.name": "Stress Relief Helper",
   "BLACK_FLOW_SPIRE.ENEMIES.ROAMING_LEAF.name": "Wandering Leaf",
   "BLACK_FLOW_SPIRE.ENEMIES.CABBAGE_SEED.name": "Cabbage Seed",
+  "BLACK_FLOW_SPIRE.ENEMIES.CABBAGE_GRASS.name": "Cabbage Grass",
   "BLACK_FLOW_SPIRE.ENEMIES.SWADDLING.name": "“Swaddling”",
   "BLACK_FLOW_SPIRE.ENEMIES.SCORCH_VINE.name": "Scorch Vine",
   "BLACK_FLOW_SPIRE.ENEMIES.SCORCH_VINE.heat": "Heat up and ignite an unlit Cabbage Seed if available. Attack all players next turn.",
