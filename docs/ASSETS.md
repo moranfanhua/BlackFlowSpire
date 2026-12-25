@@ -257,7 +257,8 @@
 | [卷心籽](../BlackFlowSpireCode/Enemies/Definitions/CabbageSeed.cs) | `enemy_10065_ftzlc` | 18 | 预制体 `Modes/OnFire` 对应 `Ignite`。用 `EnemyBody.SetForm` 播放 `Skill` 并切换至 `2_Idle`、`2_Attack` 和 `2_Die`，复用死亡爆破 |
 | [卷心草](../BlackFlowSpireCode/Enemies/Definitions/CabbageGrass.cs) | `enemy_10065_ftzlc_2` | 18 | 取 `spine/1`，点燃时播放 `Skill`（`1to2`，20 帧），切换至 `2_Idle`、`2_Attack` 和 `2_Die`。两种形态的攻击命中帧相同，点燃后死亡爆破附加灼燃损伤 |
 | [“襁褓”](../BlackFlowSpireCode/Enemies/Definitions/Swaddling.cs) | `enemy_10066_ftxjl_2` | 18 | [生长](../BlackFlowSpireCode/Powers/UnhinderedGrowthPower.cs) 在玩家回合结束时检查受击记录，成长时播放 `Bigger` |
-| [灼藤](../BlackFlowSpireCode/Enemies/Definitions/ScorchVine.cs) | `enemy_10067_ftsjc` | 22 | `IgniteSeed` 选择未点燃的卷心籽。群攻与抽打共用 `Attack`，按穿透格挡的目标累积灼燃损伤 |
+| [灼藤](../BlackFlowSpireCode/Enemies/Definitions/ScorchVine.cs) | `enemy_10067_ftsjc` | 22 | `IgnitePlants` 选择未点燃的卷心籽。群攻与抽打共用 `Attack`，按穿透格挡的目标累积灼燃损伤 |
+| [灼芯](../BlackFlowSpireCode/Enemies/Definitions/ScorchCore.cs) | `enemy_10067_ftsjc_2` | 22 | 取 `spine/1` 的 Idle、Attack、Die。蓄热时保持待机，由至多两株卷心草各自播放点燃动画。群攻与单攻共用 Attack |
 | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs) | `enemy_2135_shkrbt` | 13 | `Skills/Blink` 对应 `Blink`。播放 `Disappear` 和 `Appear`，以攻击者的战斗 ID 锁定强化攻击。只移动角色模型，保留战场席位 |
 
 受击次数、成长轮数、闪现增伤和灼燃数值为回合制适配。能力图标复用尖塔的 `ThornsPower`、`ExplosivePower`、`RegenPower`、`FlameBarrierPower`、`DemonFormPower` 和 `EnragePower`。
