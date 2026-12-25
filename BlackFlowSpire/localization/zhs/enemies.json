@@ -119,6 +119,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.ASH_CONSTRUCT.hide": "此敌人正在潜伏。受到攻击时立即显形，本次意图改为射击至多 2 名不同的玩家。若未受到攻击，则在首次射击前自行显形。",
   "BLACK_FLOW_SPIRE.ENEMIES.IMPERIAL_ARTILLERY_HERALD.name": "帝国炮火中枢先兆者",
   "BLACK_FLOW_SPIRE.ENEMIES.IMPERIAL_ARTILLERY_HERALD.mark": "标记当前生命最高的玩家（目前为 {Target}）。下次行动炮击标记者及其邻座。标记者离场则炮击落空。",
+  "BLACK_FLOW_SPIRE.ENEMIES.VICIOUS_BEAST.name": "恶狡兽",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "聆风猎手",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "提亚卡乌投矛手",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "提亚卡乌破坏者",
