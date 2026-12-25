@@ -6,7 +6,7 @@ namespace BlackFlowSpire.Stages;
 public sealed record BlackFlowSpireBattleWave(
     IReadOnlyList<BlackFlowSpireEnemySlot> Enemies, int EarliestRound = 0, bool WaitForClear = true, string? Signal = null,
     bool AdvanceAfterFirstDeath = false, bool AdvanceOnClear = false, string? RepeatOnGauge = null, int? MaxActiveMainEnemies = null,
-    string? WhileAlive = null)
+    string? WhileAlive = null, bool WaitOnArrival = false)
 {
     internal bool IsReady(int round, bool battlefieldClear, IReadOnlySet<string> signals, int? firstDeathRound = null) =>
         (round >= EarliestRound || AdvanceAfterFirstDeath && firstDeathRound < round || AdvanceOnClear && battlefieldClear)
@@ -17,7 +17,7 @@ public sealed record BlackFlowSpireBattleWave(
         if (WhileAlive != null && (string.IsNullOrWhiteSpace(WhileAlive) || WaitForClear || RepeatOnGauge != null))
             throw new InvalidDataException("Conditional reinforcements need a living enemy and an independent trigger.");
         if (RepeatOnGauge != null && (string.IsNullOrWhiteSpace(RepeatOnGauge) || WaitForClear ||
-            EarliestRound != 0 || Signal != null || AdvanceAfterFirstDeath || AdvanceOnClear || MaxActiveMainEnemies != null))
+            EarliestRound != 0 || Signal != null || AdvanceAfterFirstDeath || AdvanceOnClear || MaxActiveMainEnemies != null || WaitOnArrival))
             throw new InvalidDataException("Gauge reinforcements cannot have scheduled wave conditions.");
         if (MaxActiveMainEnemies is <= 0 || EarliestRound < 0 || (Signal != null && string.IsNullOrWhiteSpace(Signal)) || Enemies == null || Enemies.Count == 0
             || Enemies.Any(enemy => enemy == null || string.IsNullOrWhiteSpace(enemy.MonsterId)

@@ -6,6 +6,7 @@ namespace BlackFlowSpire.Stages.Definitions;
 public sealed class IronFistMythStage : BlackFlowSpireBossStageDefinition
 {
     public override string Id => "IRON_FIST_MYTH";
+    public override string HuntStageId => "MOURNING_IRON_FIST";
     public override string Region => "RO6_3";
     public override BlackFlowSpireStageVersionDefinition Boss { get; } = new IronFistMythBattle();
 }

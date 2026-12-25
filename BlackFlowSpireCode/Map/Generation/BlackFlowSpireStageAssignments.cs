@@ -31,9 +31,14 @@ public static class BlackFlowSpireStageAssignments
     {
         if (map.IsPortal) return null;
         var region = $"RO6_{map.ActIndex + 1}";
+        var boss = map.GetNode(map.BossNodeId).CombatSetup?.Stage;
+        var pairedHunt = boss == null ? null :
+            (BlackFlowSpireStageCatalog.Get(boss.StageId) as BlackFlowSpireBossStageDefinition)?.HuntStageId;
         var pool = BlackFlowSpireStageCatalog.Definitions.OfType<BlackFlowSpireHuntStageDefinition>()
-            .Where(stage => stage.Region == region)
+            .Where(stage => stage.Region == region && (pairedHunt == null || stage.Id == pairedHunt))
             .OrderBy(stage => stage.Id, StringComparer.Ordinal).ToArray();
+        if (pool.Length == 0 && pairedHunt != null)
+            throw new InvalidDataException($"Missing paired hunt {pairedHunt} in {region}.");
         if (pool.Length == 0) return null;
         var random = new StableRandom(map.Seed, map.ActIndex, "hunt-stage/v1");
         var snapshot = pool[random.Next(pool.Length)].CreateSnapshot(BlackFlowSpireBattleVariant.Normal);

@@ -165,12 +165,14 @@
 ### 追猎关卡
 
 - 每关继承 `BlackFlowSpireHuntStageDefinition`，定义一个 `Hunt` 版本。追猎复用普通战斗房间，使用 `Special = Hunt` 识别结算和奖励。追猎定义不参与普通、紧急和首领抽取。
-- 主地图生成时，`BlackFlowSpireStageAssignments.BuildHunt` 用独立种子从本层 `RO6_{ActIndex + 1}` 追猎池按编号排序后抽取一关。楼层由投放表决定，不能从原关卡编号推断。未接入的楼层保留占位战斗和通用追猎提示。`EncounterService.Populate` 将编成、增援和共享计量条保存到 `map.HuntSetup`。详情、敌情、进战和读档共用这份快照。传送门地图不抽取追猎。
+- 主地图生成时，`BlackFlowSpireStageAssignments.BuildHunt` 读取已保存的出口首领。首领指定 `HuntStageId` 时，固定使用本层对应追猎，例如「铁腕迷思」配对「哀悼铁腕」。未指定时，用独立种子从本层 `RO6_{ActIndex + 1}` 追猎池按编号排序后抽取一关。楼层由投放表决定，不能从原关卡编号推断。未接入的楼层保留占位战斗和通用追猎提示。`EncounterService.Populate` 将编成、增援和共享计量条保存到 `map.HuntSetup`。详情、敌情、进战和读档共用这份快照。传送门地图不抽取追猎。
 - `level_rogue6_c-1`、`level_rogue6_c-1-b`、`level_rogue6_c-1-c` 分别对应 `BloodNightStage`、`WoolGameStage`、`NoEscapeStage`。血债由关卡启用，蒸汽与死亡增援由敌人触发。实托邦猎犬仍在关卡清空后独立出场。
 
 ### 增援波次
 
 - 定时波次可设置 `AdvanceOnClear: true`，在达到指定轮次或提前清空战场时出现。与 `AdvanceAfterFirstDeath` 不同，后者在首次死亡的下一轮提前出场，无需清场。敌情统计开场和所有预定增援，不预估战斗中动态召唤的数量。
+
+- 预定波次设置 `WaitOnArrival: true` 后，该批援军首次行动待机，随后执行原定意图。「哀悼铁腕」仅对真 R-11 启用，炮手与伪装 R-11 正常行动。
 
 - 设置 `WhileAlive`（完整怪物 ID）和 `WaitForClear: false` 可让援军依赖指定敌人。指定敌人阵亡或离场后取消未触发的增援。此类波次可以独立响应信号，例如汉科首轮降至半血时，战争幽灵不必等待第 2 轮的佣兵。
 

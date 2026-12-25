@@ -29,7 +29,7 @@ internal static class BattleWaves
             .Where(w => w.RepeatOnGauge != null).SelectMany(w => w.Enemies.Select(slot => (Key: w.RepeatOnGauge!, slot)))
             .ToLookup(pair => pair.Key, pair => pair.slot);
         public HashSet<string> Signals { get; } = new(StringComparer.Ordinal);
-        public Queue<(BlackFlowSpireEnemySlot Enemy, int? Limit)> Spawns { get; } = new();
+        public Queue<(BlackFlowSpireEnemySlot Enemy, BlackFlowSpireBattleWave? Wave)> Spawns { get; } = new();
         public int? FirstDeathRound { get; set; }
         public int NextWave { get; set; }
         public bool IsSpawning { get; set; }
@@ -194,13 +194,15 @@ internal static class BattleWaves
                     if (!CanSpawn()) break;
                 }
                 // Leave the rest of a partially deployed wave at the head of the queue.
-                var (enemy, limit) = progress.Spawns.Peek();
-                if (AtCapacity(combat, limit)) break;
+                var (enemy, wave) = progress.Spawns.Peek();
+                if (AtCapacity(combat, wave?.MaxActiveMainEnemies)) break;
                 var monster = EncounterFactory.CreateFormationMonster(enemy);
                 // Own the entry before any native spawn hook can reenter the victory check.
                 var creature = combat.CreateCreature(monster, CombatSide.Enemy, enemy.Slot);
                 progress.Spawns.Dequeue();
                 await CreatureCmd.Add(creature);
+                if (wave?.WaitOnArrival == true && creature.IsAlive)
+                    BlackFlowSpireEnemyModel.WaitOnArrival(monster);
                 spawned = true;
             }
         }
@@ -251,7 +253,7 @@ internal static class BattleWaves
             if (placed == null) return false;
             enemies = placed;
         }
-        foreach (var enemy in enemies) progress.Spawns.Enqueue((enemy, wave.MaxActiveMainEnemies));
+        foreach (var enemy in enemies) progress.Spawns.Enqueue((enemy, wave));
         progress.NextWave++;
         return true;
     }

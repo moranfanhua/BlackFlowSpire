@@ -271,4 +271,50 @@ public sealed class ThirdFloorStageTests
         signals.Add("HANKO_HALF_HP");
         Assert.True(waves[1].IsReady(1, false, signals));
     }
+
+    [Theory]
+    [InlineData(0, "MILITARY_HOUND", true)]
+    [InlineData(1, "WATER_SAGE", true)]
+    [InlineData(2, "MILITARY_HOUND", false)]
+    [InlineData(3, "WATER_SAGE", false)]
+    public void MourningIronFistPairsWithHankoAndFreezesBothChoices(int seed, string escort, bool realArmor)
+    {
+        var map = BlackFlowSpireMapGenerator.Generate("hanko-hunt", 2);
+        var boss = BlackFlowSpireStageAssignments.Build(map, "HIVE", null)[map.BossNodeId];
+        map.GetNode(map.BossNodeId).CombatSetup = new()
+        {
+            EncounterId = boss.EncounterId, Seed = boss.Seed, Stage = boss.Stage,
+            Enemies = [.. BlackFlowSpireStageCatalog.Get(boss.Stage.StageId)
+                .GetVersion(BlackFlowSpireBattleVariant.Boss).BuildFormation([], boss.Seed)]
+        };
+        var hunt = BlackFlowSpireStageAssignments.BuildHunt(map)!;
+        Assert.Equal("MOURNING_IRON_FIST", hunt.Stage.StageId);
+        var version = BlackFlowSpireStageCatalog.Get(hunt.Stage.StageId).GetVersion(hunt.Stage.Variant);
+        hunt.Stage.UsesCustomFormation = true;
+        hunt.Stage.Waves = [.. version.BuildWaves((ulong)seed)];
+        map.HuntSetup = new()
+        {
+            EncounterId = hunt.EncounterId, Seed = (ulong)seed, Stage = hunt.Stage,
+            Special = BlackFlowSpireSpecialEncounter.Hunt, Enemies = [.. version.BuildFormation([], (ulong)seed)]
+        };
+        var loaded = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map));
+        var setup = loaded.HuntSetup!;
+        Assert.Equal(BlackFlowSpireSpecialEncounter.Hunt, setup.Special);
+        Assert.Equal([Monster + "PRESIDENT_HANKO", Monster + escort, Monster + "HOLLOW_PLANT"],
+            setup.Enemies.Select(e => e.MonsterId));
+        Assert.Equal(Monster + "MORTAR_LEADER", setup.Enemies[2].DisguiseMonsterId);
+        var wave = Assert.Single(setup.Stage!.Waves);
+        Assert.Equal(Monster + "PRESIDENT_HANKO", wave.WhileAlive);
+        Assert.Equal(realArmor, wave.WaitOnArrival);
+        var signals = new HashSet<string>();
+        Assert.False(wave.IsReady(2, true, signals));
+        Assert.True(wave.IsReady(3, false, signals));
+        if (realArmor)
+            Assert.Equal(Monster + "R11_ASSAULT_ARMOR", Assert.Single(wave.Enemies).MonsterId);
+        else
+        {
+            Assert.Equal([Monster + "MORTAR_GUNNER", Monster + "HOLLOW_PLANT"], wave.Enemies.Select(e => e.MonsterId));
+            Assert.Equal(Monster + "R11_ASSAULT_ARMOR", wave.Enemies[1].DisguiseMonsterId);
+        }
+    }
 }
