@@ -158,26 +158,32 @@
 3. `BlackFlowSpireStageRegistry` 会自动发现当前程序集内所有非抽象关卡子类并校验家族 `Id` 与版本 `Id` 唯一性，无需手动维护列表。
 4. 外部扩展或测试程序集仍可通过 `BlackFlowSpireStageCatalog.Register(...)` 在初始化阶段显式注册额外关卡。
 
-一层和二层共用原生第一幕（`OVERGROWTH` 或 `UNDERDOCKS`）。常规池按地图楼层选取 `RO6_{ActIndex + 1}`，该层没有常规关卡时才回退到原生区域池。新关卡将 `Region` 设为对应楼层的池编号，可继承 `BlackFlowSpireForestStageVersion` 复用自由排布、双语键名和敌人编号规则。节点生成与刷新均按该池抽取，前三层以「险路尽头」离开，允许生成「险路小径」，使用「小八界」时有机会进入「安眠一隅」（每局最多一次）。第四、五层首领按原生遭遇编号匹配。
+一层和二层共用原生第一幕（`OVERGROWTH` 或 `UNDERDOCKS`）。常规池按地图楼层选取 `RO6_{ActIndex + 1}`，该层没有常规关卡时才回退到原生区域池。新关卡将 `Region` 设为对应楼层的池编号，可继承 `BlackFlowSpireForestStageVersion` 复用自由排布、双语键名和敌人编号规则。节点生成与刷新均按该池抽取，前两层以「险路尽头」离开，允许生成「险路小径」，使用「小八界」时有机会进入「安眠一隅」（每局最多一次）。第三层的 45 个节点中，出口为「险路恶敌」，通过独立种子从 `RO6_3` 的首领池抽取「铁腕迷思」「光荣远征」或「狂热敬虔」。第四、五层首领按原生遭遇编号匹配。
 
 关卡中文正文直接使用解包 `cn_roguelike_topic_table.json` 中 `details.rogue_6.stages[关卡ID].description`。紧急版同样读取对应正文，`eliteDesc` 是独立字段。保留数据中的换行转义与颜色标记，由 `BlackFlowSpireText.Get` 转成可显示的纯文本。
 
 ### 追猎关卡
 
 - 每关继承 `BlackFlowSpireHuntStageDefinition`，定义一个 `Hunt` 版本。追猎复用普通战斗房间，使用 `Special = Hunt` 识别结算和奖励。追猎定义不参与普通、紧急和首领抽取。
-- 主地图生成时，`BlackFlowSpireStageAssignments.BuildHunt` 用独立种子从本层 `RO6_{ActIndex + 1}` 追猎池按编号排序后抽取一关。楼层由投放表决定，不能从原关卡编号推断。未接入的楼层保留占位战斗和通用追猎提示。`EncounterService.Populate` 将编成、增援和共享计量条保存到 `map.HuntSetup`。详情、敌情、进战和读档共用这份快照。传送门地图不抽取追猎。
+- 主地图生成时，`BlackFlowSpireStageAssignments.BuildHunt` 读取已保存的出口首领。首领指定 `HuntStageId` 时，固定使用本层对应追猎，例如「铁腕迷思」配对「哀悼铁腕」，「光荣远征」配对「赤金厄运」，「狂热敬虔」配对「冰冷流亡」。其他楼层未指定时，用独立种子从本层 `RO6_{ActIndex + 1}` 追猎池按编号排序后抽取一关。楼层由投放表决定，不能从原关卡编号推断。未接入的楼层保留占位战斗和通用追猎提示。`EncounterService.Populate` 将编成、增援和共享计量条保存到 `map.HuntSetup`。详情、敌情、进战和读档共用这份快照。传送门地图不抽取追猎。
 - `level_rogue6_c-1`、`level_rogue6_c-1-b`、`level_rogue6_c-1-c` 分别对应 `BloodNightStage`、`WoolGameStage`、`NoEscapeStage`。血债由关卡启用，蒸汽与死亡增援由敌人触发。实托邦猎犬仍在关卡清空后独立出场。
 
 ### 增援波次
 
 - 定时波次可设置 `AdvanceOnClear: true`，在达到指定轮次或提前清空战场时出现。与 `AdvanceAfterFirstDeath` 不同，后者在首次死亡的下一轮提前出场，无需清场。敌情统计开场和所有预定增援，不预估战斗中动态召唤的数量。
 
+- 预定波次设置 `WaitOnArrival: true` 后，该批援军首次行动待机，随后执行原定意图。「哀悼铁腕」仅对真 R-11 启用，炮手与伪装 R-11 正常行动。
+
+- 首领死亡或离场不取消关卡增援。三层首领与追猎关使用 `AdvanceOnClear: true`，主力清空时即使未到预定轮次或未收到信号，也会提前补入下一波。带 `Signal` 的波次可以独立响应信号，例如汉科首轮降至半血时，战争幽灵不必等待第 2 轮的佣兵。
+
+- 预定波次可用 `MaxActiveMainEnemies` 限制同时在场的主力数量。按配置顺序逐个补位，满员时尚未入场的敌人继续排队，后续波次不能插队。例如「圆石技艺」上限为 6，独处时撤退的“大披风”不占主力名额。
+
 - 计量条增援仅支持自由布局（原生无专用场景或启用 `UseGenericEnemyLayout`），不能指定敌人槽位。使用 `RepeatOnGauge` 指定关卡已启用的计量条，并设置 `WaitForClear: false`。不能同时设置轮次、信号或提前出场条件。每次进入激活阶段都将该组敌人加入待出场队列。未触发的增援不阻止胜利，敌情单独列出每次触发的数量。例如「外显尖牙」每次进入清算时刻都增援一名家族灭迹人。
 
 - 实托邦 `rogue_6_weather_1` 在战斗开始时按当前等级登记独立尾波，依次为 1、1、2 只猎犬 proto。原编成和脚本波次全部结束、原生胜利条件满足后，`BattleWaves` 才放出这批猎犬。尾波使用自由布局，不占用上一波的固定槽位。击败猎犬后统一结算一次。
 
 - 关卡版本可以重写 `BuildWaves(seed)`，按出场顺序返回 `BlackFlowSpireBattleWave`。开场阵容仍由 `BuildFormation` 决定。随机编成在生图时用传入的种子确定，最终波次随关卡快照保存和同步。
-- 波次默认在清空主要敌人后进入。定时增援设置 `EarliestRound` 和 `WaitForClear: false`。Boss 转阶段等事件可以配置 `Signal`，由敌人在同步的战斗逻辑里调用 `SignalBattleWave`。如果为同一波填写多个条件，需同时满足。后续波次依照声明顺序执行。
+- 波次默认在清空主要敌人后进入。定时增援设置 `EarliestRound` 和 `WaitForClear: false`。Boss 转阶段等事件可以配置 `Signal`，由敌人在同步的战斗逻辑里调用 `SignalBattleWave`。除清场提前触发外，同一波的轮次和信号条件需同时满足。常规波次依照声明顺序执行。
 - 通用布局的增援槽位填写 `null`。全部存活敌人均使用 `EnemyBody` 时，`EnemyFormation` 按战斗编号和待机模型的左右边界沿地面排布，空间不足时先压缩间距再等比缩放。开场、增援、召唤、解除伪装和退场时重新计算站位，飞行偏移由敌人自身控制。专用布局可以写明遭遇槽位，或填写 `null` 让系统按槽位表顺序找空位。当前没有足够的空位时，整波等待下一次战斗检查。
 
 ### 敌人定义（`Enemies`）

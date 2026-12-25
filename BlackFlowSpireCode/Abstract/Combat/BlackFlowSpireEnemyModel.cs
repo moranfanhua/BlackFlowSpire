@@ -73,6 +73,12 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
     protected Task Summon<T>() where T : BlackFlowSpireEnemyModel =>
         Creature.IsAlive ? Deploy(false, ModelDb.Monster<T>()) : Task.CompletedTask;
 
+    // Check the shared slot at resolution, including summons from a player-side HP threshold.
+    protected Task SummonUnique<T>() where T : BlackFlowSpireEnemyModel =>
+        !Creature.IsAlive || CombatState.Enemies.Any(c => c.IsAlive && c.Monster is T)
+            ? Task.CompletedTask
+            : Deploy(CombatState.CurrentSide == CombatSide.Player, ModelDb.Monster<T>());
+
     protected Task DeployOnDeath(params MonsterModel[] reinforcements) =>
         Deploy(CombatState.CurrentSide == CombatSide.Player, reinforcements);
 
@@ -83,18 +89,21 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
         {
             var unit = await CreatureCmd.Add(model.ToMutable(), combat);
             // ExecuteEnemyTurn snapshots its roster. Only player-side spawns would join it immediately.
-            if (waitThisTurn && unit.IsAlive && unit.Monster is { } monster &&
-                monster is not BlackFlowSpireEnemyModel { StartsWithArrivalWait: true })
-            {
-                var arrival = new MoveState("ARRIVAL_MOVE", _ => Task.CompletedTask, new SleepIntent())
-                {
-                    FollowUpState = monster.NextMove,
-                    MustPerformOnceBeforeTransitioning = true
-                };
-                monster.SetMoveImmediate(arrival, forceTransition: true);
-            }
+            if (waitThisTurn && unit.IsAlive && unit.Monster is { } monster)
+                WaitOnArrival(monster);
         }
         BlackFlowSpireBattleWaveLayoutPatch.ArrangeAfterSummon(combat);
+    }
+
+    internal static void WaitOnArrival(MonsterModel monster)
+    {
+        if (monster is BlackFlowSpireEnemyModel { StartsWithArrivalWait: true }) return;
+        var arrival = new MoveState("ARRIVAL_MOVE", _ => Task.CompletedTask, new SleepIntent())
+        {
+            FollowUpState = monster.NextMove,
+            MustPerformOnceBeforeTransitioning = true
+        };
+        monster.SetMoveImmediate(arrival, forceTransition: true);
     }
 
     /// <summary>Releases waves waiting for this event at the next native combat checkpoint.</summary>

@@ -13,9 +13,19 @@ public static class BlackFlowSpireStageAssignments
     {
         var pool = CombatPool(map, region);
         if (pool.Count == 0) throw new ArgumentException("No stages are configured for this region.", nameof(region));
-        var boss = bossEncounterId == null ? null : BlackFlowSpireStageCatalog.FindBossByEncounter(bossEncounterId);
+        var boss = map.ActIndex == 2 && !map.IsPortal
+            ? ThirdFloorBoss(map)
+            : bossEncounterId == null ? null : BlackFlowSpireStageCatalog.FindBossByEncounter(bossEncounterId);
         var random = new StableRandom(map.Seed, map.ActIndex, "stage-assignments/v1");
         return Build(map.Nodes, pool, boss, random, uniformStage: BlackFlowSpirePortalRules.UsesUniformCombatStage(map));
+    }
+
+    private static BlackFlowSpireBossStageDefinition ThirdFloorBoss(BlackFlowSpireMap map)
+    {
+        var pool = BlackFlowSpireStageCatalog.Definitions.OfType<BlackFlowSpireBossStageDefinition>()
+            .Where(stage => stage.Region == "RO6_3").OrderBy(stage => stage.Id, StringComparer.Ordinal).ToArray();
+        var random = new StableRandom(map.Seed, map.ActIndex, "forest-boss/v1");
+        return pool[random.Next(pool.Length)];
     }
 
     // Multiple forest floors share a native act. Use its pool only for unmigrated floors.
@@ -29,9 +39,16 @@ public static class BlackFlowSpireStageAssignments
     {
         if (map.IsPortal) return null;
         var region = $"RO6_{map.ActIndex + 1}";
+        var boss = map.GetNode(map.BossNodeId).CombatSetup?.Stage;
+        var pairedHunt = boss == null ? null :
+            (BlackFlowSpireStageCatalog.Get(boss.StageId) as BlackFlowSpireBossStageDefinition)?.HuntStageId;
+        // An unpaired forest boss uses the fallback hunt, never another boss's paired encounter.
+        if (map.ActIndex == 2 && boss != null && pairedHunt == null) return null;
         var pool = BlackFlowSpireStageCatalog.Definitions.OfType<BlackFlowSpireHuntStageDefinition>()
-            .Where(stage => stage.Region == region)
+            .Where(stage => stage.Region == region && (pairedHunt == null || stage.Id == pairedHunt))
             .OrderBy(stage => stage.Id, StringComparer.Ordinal).ToArray();
+        if (pool.Length == 0 && pairedHunt != null)
+            throw new InvalidDataException($"Missing paired hunt {pairedHunt} in {region}.");
         if (pool.Length == 0) return null;
         var random = new StableRandom(map.Seed, map.ActIndex, "hunt-stage/v1");
         var snapshot = pool[random.Next(pool.Length)].CreateSnapshot(BlackFlowSpireBattleVariant.Normal);

@@ -42,6 +42,7 @@ public abstract class BlackFlowSpireBattleDevice
     }
 
     protected virtual void BuildVisual(Control view) { }
+    internal virtual Task Deploy(ICombatState combat) => Task.CompletedTask;
     protected virtual void UpdatePreview(int roundsUntil) { }
     protected abstract Task Activate(ICombatState combat);
 }

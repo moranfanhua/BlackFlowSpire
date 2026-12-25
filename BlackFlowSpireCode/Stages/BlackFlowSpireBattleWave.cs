@@ -5,18 +5,20 @@ namespace BlackFlowSpire.Stages;
 /// <summary>A group of reinforcements in authored spawn order.</summary>
 public sealed record BlackFlowSpireBattleWave(
     IReadOnlyList<BlackFlowSpireEnemySlot> Enemies, int EarliestRound = 0, bool WaitForClear = true, string? Signal = null,
-    bool AdvanceAfterFirstDeath = false, bool AdvanceOnClear = false, string? RepeatOnGauge = null)
+    bool AdvanceAfterFirstDeath = false, bool AdvanceOnClear = false, string? RepeatOnGauge = null, int? MaxActiveMainEnemies = null,
+    bool WaitOnArrival = false)
 {
     internal bool IsReady(int round, bool battlefieldClear, IReadOnlySet<string> signals, int? firstDeathRound = null) =>
-        (round >= EarliestRound || AdvanceAfterFirstDeath && firstDeathRound < round || AdvanceOnClear && battlefieldClear)
+        AdvanceOnClear && battlefieldClear
+        || (round >= EarliestRound || AdvanceAfterFirstDeath && firstDeathRound < round)
         && (!WaitForClear || battlefieldClear) && (Signal == null || signals.Contains(Signal));
 
     internal void Validate()
     {
         if (RepeatOnGauge != null && (string.IsNullOrWhiteSpace(RepeatOnGauge) || WaitForClear ||
-            EarliestRound != 0 || Signal != null || AdvanceAfterFirstDeath || AdvanceOnClear))
+            EarliestRound != 0 || Signal != null || AdvanceAfterFirstDeath || AdvanceOnClear || MaxActiveMainEnemies != null || WaitOnArrival))
             throw new InvalidDataException("Gauge reinforcements cannot have scheduled wave conditions.");
-        if (EarliestRound < 0 || (Signal != null && string.IsNullOrWhiteSpace(Signal)) || Enemies == null || Enemies.Count == 0
+        if (MaxActiveMainEnemies is <= 0 || EarliestRound < 0 || (Signal != null && string.IsNullOrWhiteSpace(Signal)) || Enemies == null || Enemies.Count == 0
             || Enemies.Any(enemy => enemy == null || string.IsNullOrWhiteSpace(enemy.MonsterId)
                 || (enemy.Slot != null && string.IsNullOrWhiteSpace(enemy.Slot))))
             throw new InvalidDataException("Invalid stage reinforcement wave.");

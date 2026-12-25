@@ -17,6 +17,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using STS2RitsuLib.Utils.HarmonyIl;
 
 namespace BlackFlowSpire.Integration.Patches.Combat;
 
@@ -24,22 +25,24 @@ internal static class BattleWaves
 {
     private sealed class Progress(IReadOnlyList<BlackFlowSpireBattleWave> waves)
     {
-        public IReadOnlyList<BlackFlowSpireBattleWave> Waves { get; } = waves.Where(w => w.RepeatOnGauge == null).ToArray();
+        public List<BlackFlowSpireBattleWave> Waves { get; } = waves.Where(w => w.RepeatOnGauge == null).ToList();
         public ILookup<string, BlackFlowSpireEnemySlot> Reinforcements { get; } = waves
             .Where(w => w.RepeatOnGauge != null).SelectMany(w => w.Enemies.Select(slot => (Key: w.RepeatOnGauge!, slot)))
             .ToLookup(pair => pair.Key, pair => pair.slot);
         public HashSet<string> Signals { get; } = new(StringComparer.Ordinal);
-        public Queue<BlackFlowSpireEnemySlot> Spawns { get; } = new();
+        public Queue<(BlackFlowSpireEnemySlot Enemy, BlackFlowSpireBattleWave? Wave)> Spawns { get; } = new();
         public int? FirstDeathRound { get; set; }
         public int NextWave { get; set; }
         public bool IsSpawning { get; set; }
         public bool NativeBlocksClear { get; set; }
         public int HoundsRemaining { get; set; }
         public bool InFinale { get; set; }
+        public bool HasGreatCloak { get; set; }
         public int CurrentWave => 1 + NextWave + (InFinale ? 1 : 0);
         public int TotalWaves => 1 + Waves.Count + (HoundsRemaining > 0 || InFinale ? 1 : 0);
         public int AnnouncedWave { get; set; }
         public NActBanner? Banner { get; set; }
+        public bool HasStageEnemies => NextWave < Waves.Count || !InFinale && Spawns.Count > 0;
         public bool HasPending => HoundsRemaining > 0 || NextWave < Waves.Count || Spawns.Count > 0 || IsSpawning;
     }
 
@@ -82,6 +85,15 @@ internal static class BattleWaves
             ? Battles.GetValue(combat, _ => new Progress(setup.Stage.Waves)) : null;
     }
 
+    internal static void TrackGreatCloak(ICombatState combat)
+    {
+        var progress = For(combat) ?? Battles.GetValue(combat, _ => new Progress([]));
+        progress.HasGreatCloak = true;
+    }
+
+    internal static bool CanReplaceGreatCloak(ICombatState combat) =>
+        Battles.TryGetValue(combat, out var progress) && progress.HasGreatCloak && !progress.InFinale;
+
     internal static void ScheduleHoundFinale(ICombatState combat, int count)
     {
         // Keep the weather event local to this battle, including encounters without scripted waves.
@@ -89,13 +101,25 @@ internal static class BattleWaves
         if (!progress.InFinale) progress.HoundsRemaining = count;
     }
 
+    private static readonly ConditionalWeakTable<ICombatState, StrongBox<int>> Deaths = new();
+
+    internal static int PriorDeaths(ICombatState combat) =>
+        Deaths.TryGetValue(combat, out var deaths) ? deaths.Value : 0;
+
     internal static void RecordEnemyDeath(ICombatState combat)
     {
+        if (EncounterFactory.TryGet(combat.Encounter, out _)) Deaths.GetOrCreateValue(combat).Value++;
         if (For(combat) is { HasPending: true } progress) progress.FirstDeathRound ??= combat.RoundNumber;
     }
 
     private static bool Retreats(Creature enemy) =>
         enemy.IsAlive && enemy.Monster is BlackFlowSpireEnemyModel { RetreatWhenAlone: true };
+
+    internal static bool HasStageReinforcements(ICombatState combat) => For(combat)?.HasStageEnemies == true;
+
+    private static bool AtCapacity(ICombatState combat, int? maximum) =>
+        maximum is int limit &&
+        combat.Enemies.Count(e => e.IsAlive && e.IsPrimaryEnemy && !Retreats(e)) >= limit;
 
     internal static bool NeedsCheck(ICombatState combat) =>
         For(combat)?.HasPending == true || combat.Enemies.Any(e => HollowPlant.IsCivilian(e) || Retreats(e));
@@ -108,7 +132,7 @@ internal static class BattleWaves
     internal static void GaugeActivated(ICombatState combat, string id)
     {
         if (For(combat) is not { } progress) return;
-        foreach (var slot in progress.Reinforcements[id]) progress.Spawns.Enqueue(slot);
+        foreach (var slot in progress.Reinforcements[id]) progress.Spawns.Enqueue((slot, null));
     }
 
     internal static void Signal(ICombatState combat, string signal)
@@ -152,6 +176,12 @@ internal static class BattleWaves
         progress.IsSpawning = true;
         try
         {
+            // Check after death effects have deployed the heirs' successors, before reserving wave slots.
+            if (progress.Spawns.Count == 0 && !progress.NativeBlocksClear
+                && progress.NextWave < progress.Waves.Count && progress.Waves[progress.NextWave].WaitForClear
+                && combat.Enemies.Where(e => e.IsAlive).ToArray() is [{ Monster: SarkazSupplyTruck } truck])
+                await CreatureCmd.Escape(truck);
+
             while (CanSpawn())
             {
                 if (progress.Spawns.Count == 0)
@@ -161,12 +191,16 @@ internal static class BattleWaves
                     await Cmd.CustomScaledWait(0.8f, 1.5f, cancellationToken: cancellation);
                     if (!CanSpawn()) break;
                 }
-                var enemy = progress.Spawns.Peek();
+                // Leave the rest of a partially deployed wave at the head of the queue.
+                var (enemy, wave) = progress.Spawns.Peek();
+                if (AtCapacity(combat, wave?.MaxActiveMainEnemies)) break;
                 var monster = EncounterFactory.CreateFormationMonster(enemy);
                 // Own the entry before any native spawn hook can reenter the victory check.
                 var creature = combat.CreateCreature(monster, CombatSide.Enemy, enemy.Slot);
                 progress.Spawns.Dequeue();
                 await CreatureCmd.Add(creature);
+                if (wave?.WaitOnArrival == true && creature.IsAlive)
+                    BlackFlowSpireEnemyModel.WaitOnArrival(monster);
                 spawned = true;
             }
         }
@@ -191,13 +225,23 @@ internal static class BattleWaves
             if (!battlefieldClear || progress.HoundsRemaining == 0) return false;
             // Use the native floor layout even when the previous encounter has fewer markers than hounds.
             var hound = new BlackFlowSpireEnemySlot(ModelDb.Monster<HoundProto>().Id.ToString(), null);
-            for (var i = 0; i < progress.HoundsRemaining; i++) progress.Spawns.Enqueue(hound);
+            for (var i = 0; i < progress.HoundsRemaining; i++) progress.Spawns.Enqueue((hound, null));
             progress.HoundsRemaining = 0;
             progress.InFinale = true;
             return true;
         }
         var wave = progress.Waves[progress.NextWave];
-        if (!wave.IsReady(combat.RoundNumber, battlefieldClear, progress.Signals, progress.FirstDeathRound)) return false;
+        bool Ready(BlackFlowSpireBattleWave candidate) => !AtCapacity(combat, candidate.MaxActiveMainEnemies)
+            && candidate.IsReady(combat.RoundNumber, battlefieldClear, progress.Signals, progress.FirstDeathRound);
+        // A health threshold can be crossed before a scheduled round. Keep regular waves FIFO.
+        if (!Ready(wave))
+        {
+            int index = progress.Waves.FindIndex(progress.NextWave + 1, w => w.Signal != null && Ready(w));
+            if (index < 0) return false;
+            wave = progress.Waves[index];
+            progress.Waves.RemoveAt(index);
+            progress.Waves.Insert(progress.NextWave, wave);
+        }
 
         var enemies = wave.Enemies;
         if (combat.Encounter is { HasScene: true } encounter)
@@ -207,9 +251,28 @@ internal static class BattleWaves
             if (placed == null) return false;
             enemies = placed;
         }
-        foreach (var enemy in enemies) progress.Spawns.Enqueue(enemy);
+        foreach (var enemy in enemies) progress.Spawns.Enqueue((enemy, wave));
         progress.NextWave++;
         return true;
+    }
+}
+
+[HarmonyPatch(typeof(Hook), nameof(Hook.AfterSideTurnStart))]
+internal static class GreatCloakTurnStartPatch
+{
+    private static void Postfix(ICombatState combatState, CombatSide side, ref Task __result)
+    {
+        if (side == CombatSide.Enemy && BattleWaves.CanReplaceGreatCloak(combatState))
+            __result = HarmonyAsyncTaskBridge.After(__result, () => GreatCloak.Replace(combatState));
+    }
+}
+
+[HarmonyPatch(typeof(CombatState), nameof(CombatState.CreatureEscaped))]
+internal static class HeavyCrossbowHunterEscapePatch
+{
+    private static void Postfix(CombatState __instance, Creature creature)
+    {
+        if (creature.IsEnemy) HeavyCrossbowHunter.RevealIfAlone(__instance);
     }
 }
 

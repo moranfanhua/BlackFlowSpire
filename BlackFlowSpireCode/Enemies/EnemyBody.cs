@@ -7,7 +7,7 @@ namespace BlackFlowSpire.Enemies;
 internal partial class EnemyBody : Node2D
 {
     private sealed record Frame(int[] Indices, Vector2[] Points, Vector2[] Uvs, Color[] Colors);
-    private sealed record Clip(Frame[] Frames, float Duration, bool Loop);
+    private sealed record Clip(Frame[] Frames, float Duration, bool Loop, float OffsetY = 0);
 
     private sealed class Motion
     {
@@ -50,6 +50,10 @@ internal partial class EnemyBody : Node2D
                     frames[j] = new Frame(indices, points, uvs, colors);
                 }
             }
+
+            // The pilot has only a grounded shot. Reuse its frames at the flying idle height.
+            if (key == "enemy_1347_fyshp_2")
+                Clips["Attack"] = Clips["B_Attack"] with { OffsetY = -Definitions.StreetPilot.FlightHeight };
         }
     }
 
@@ -136,6 +140,7 @@ internal partial class EnemyBody : Node2D
     {
         var frame = _clip.Frames[_frame];
         if (frame.Indices.Length == 0) return;
+        if (_clip.OffsetY != 0) DrawSetTransform(Vector2.Down * _clip.OffsetY);
         RenderingServer.CanvasItemAddTriangleArray(GetCanvasItem(), frame.Indices, frame.Points,
             frame.Colors, frame.Uvs, texture: _atlas.GetRid());
     }

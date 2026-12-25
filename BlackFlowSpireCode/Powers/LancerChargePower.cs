@@ -1,3 +1,4 @@
+using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Ui.Common;
 using BlackFlowSpire.Enemies;
 using MegaCrit.Sts2.Core.Commands;
@@ -23,7 +24,8 @@ public sealed class LancerChargePower : ModPowerTemplate
     public override string CustomIconPath => ModelDb.Power<VigorPower>().PackedIconPath;
     public override string CustomBigIconPath => ModelDb.Power<VigorPower>().ResolvedBigIconPath;
     public override LocString Title => ModLocalization.CreateLocString("POWERS.LANCER_CHARGE.title");
-    public override LocString Description => ModLocalization.CreateLocString("POWERS.LANCER_CHARGE.description");
+    public override LocString Description => ModLocalization.CreateLocString(IsMutable && Owner?.Monster is SarkazLancerLeader
+        ? "POWERS.LANCER_LEADER_CHARGE.description" : "POWERS.LANCER_CHARGE.description");
 
     protected override object InitInternalData() => new HashSet<CardModel>();
     private HashSet<CardModel> Counted => GetInternalData<HashSet<CardModel>>();

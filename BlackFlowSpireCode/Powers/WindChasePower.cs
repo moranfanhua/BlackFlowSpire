@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Combat;
@@ -24,15 +25,18 @@ public sealed class WindChasePower : ModPowerTemplate
     public override LocString Description => ModLocalization.CreateLocString("POWERS.WIND_CHASE.description");
 
     private int _lastRound = -1;
+    internal uint? Attacker { get; private set; }
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target,
         DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
     {
-        if (target != Owner || Owner.Monster is not WindHunter hunter || !Owner.IsAlive ||
-            !props.IsPoweredAttack() || dealer is not { Side: CombatSide.Player } ||
-            _lastRound == CombatState.RoundNumber || !hunter.TryBlink(dealer)) return;
+        if (target != Owner || Owner.Monster is not BlackFlowSpireEnemyModel actor || !Owner.IsAlive ||
+            !props.IsPoweredAttack() || dealer is not { Side: CombatSide.Player, CombatId: uint id } ||
+            _lastRound == CombatState.RoundNumber) return;
+        Attacker = id;
+        if (!WindHunter.TryBlink(actor)) return;
         _lastRound = CombatState.RoundNumber;
         Flash();
-        await hunter.PlayBlink(dealer);
+        await WindHunter.PlayBlink(Owner, dealer);
     }
 }

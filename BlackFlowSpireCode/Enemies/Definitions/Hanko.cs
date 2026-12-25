@@ -46,6 +46,13 @@ public class Hanko : BlackFlowSpireEnemyModel
     public override Task AfterAddedToRoom() => PowerCmd.Apply<IntangiblePower>(new ThrowingPlayerChoiceContext(),
         LivingInCombatIdOrder(CombatState.Enemies), 1m, Creature, null);
 
+    public override Task AfterCurrentHpChanged(Creature creature, decimal delta)
+    {
+        if (creature == Creature && creature.IsAlive && delta < 0 && creature.CurrentHp * 2 <= creature.MaxHp)
+            SignalBattleWave("HANKO_HALF_HP");
+        return Task.CompletedTask;
+    }
+
     public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState) =>
         UpdateRoundAttack(combatState, HeavyAttackRound, DoubleShotId, HeavyShotId);
 

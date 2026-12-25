@@ -11,7 +11,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../BlackFlowSpireCode/Abstract/**/*.cs"
-             Exclude="../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireBattleDevice.cs;../BlackFlowSpireCode/Abstract/Commands/BlackFlowSpireConsoleCmd.cs;../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireEnemyModel.cs;../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireDisguiseTarget.cs"
+             Exclude="../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireBattleDevice.cs;../BlackFlowSpireCode/Abstract/Commands/BlackFlowSpireConsoleCmd.cs;../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireEnemyModel.cs;../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireDisguiseTarget.cs;../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireGangEnemy.cs"
              Link="Abstract/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/Collectibles/**/*.cs" Exclude="../BlackFlowSpireCode/Collectibles/Runtime/**/*.cs" Link="Collectibles/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/Combat/CombatHealth.cs" Link="Combat/CombatHealth.cs" />
@@ -19,6 +19,7 @@
     <Compile Include="../BlackFlowSpireCode/Combat/HuntRules.cs" Link="Combat/HuntRules.cs" />
     <Compile Include="../BlackFlowSpireCode/Combat/ArcadeRules.cs" Link="Combat/ArcadeRules.cs" />
     <Compile Include="../BlackFlowSpireCode/Combat/ElementalInjuryRules.cs" Link="Combat/ElementalInjuryRules.cs" />
+    <Compile Include="../BlackFlowSpireCode/Combat/FirebrandRules.cs" Link="Combat/FirebrandRules.cs" />
     <Compile Include="../BlackFlowSpireCode/Combat/EnemyTargeting.cs" Link="Combat/EnemyTargeting.cs" />
     <Compile Include="../BlackFlowSpireCode/Incidents/**/*.cs" Link="Incidents/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/Map/**/*.cs" Link="Map/%(RecursiveDir)%(Filename)%(Extension)" />

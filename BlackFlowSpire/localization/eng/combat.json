@@ -1,4 +1,6 @@
 {
+  "BLACK_FLOW_SPIRE.UI.TARGETED_ATTACK.splash_multi": "Attacks {Target} {Repeat} times for {Damage} damage per hit. Each hit splashes {Splash}.",
+  "BLACK_FLOW_SPIRE.UI.TARGETED_ATTACK.splash_preview_multi": "Deals {Damage} splash damage to {Target} {Repeat} times.",
   "BLACK_FLOW_SPIRE.UI.TARGETED_ATTACK.single": "Targets {Target} for {Damage} damage.",
   "BLACK_FLOW_SPIRE.UI.TARGETED_ATTACK.multi": "Targets {Target} for {Damage} damage {Repeat} times.",
   "BLACK_FLOW_SPIRE.UI.TARGETED_ATTACK.lost": "No locked target. This attack will miss.",

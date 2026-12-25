@@ -32,6 +32,111 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 光荣远征的敌人与赤金条
+
+读取本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 的 `prefab.json`、`spine/1` 骨骼和图集，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。
+
+| 原始 ID | 动作与实现 |
+| --- | --- |
+| `enemy_2140_shsgzd` | `DeLeon` 按 Fly 和 DownAnim 的动画键映射 Change_a、Change_b。空中使用 Idle_b、Attack_b、Die_b，轰炸取 Attack_b 第 14 帧 OnAttack。满载而归按 Exit 的 Skill_a 和飞行形态映射 Skill_b 播放，共 65 帧。 |
+| `enemy_2142_shsggd` | `GoldBarDevice` 使用 `GoldBarTarget` 承接原生选牌目标与状态提示，静态 Idle 保留一帧。装置无攻击动作，不按回合自动离场。 |
+| `enemy_10043_sailor` | `AdventureSailor` 以 Start_B 入场，刀击、冲刺与传送后的追击均在 Attack 第 15 帧命中。 |
+| `enemy_10044_wintun` | `BrinePromoter` 首次砸桶取 Attack 第 21 帧，之后切换 B_Idle、B_Die 和第 14 帧命中的 B_Attack。水手与推荐者均可由空植体伪装，独立记录行动。 |
+| `enemy_10047_shrknt` | `BlastSeeker` 将 1_Skill_1 拆成蓄力和爆破。前 120 帧以四倍速播放，停在蓄力姿势；后 63 帧从第 120 帧继续，原始第 150 帧 OnAttack 对应爆破第 30 帧。失衡取消时播放 1_Skill_2。 |
+| `enemy_10048_prtsld`、`enemy_10048_prtsld_2` | `BloodyChef` 和 `HorrificChef` 使用各自的图集和骨骼，每段切割均取 Attack 第 26 帧。 |
+
+### 铁腕迷思的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各自的 `prefab.json`（`Graphic._animations`、缩放、`HeadPoint`、`HitPoint`）及 Spine 骨骼和图集，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。除反装甲步兵组长外均使用各自的 `spine/1`。命中帧取自 OnAttack 事件。
+
+| 原始 ID | 动作与实现 |
+| --- | --- |
+| `enemy_1140_merhd` | `TacticalHound` 撕咬、飞扑第 12 帧。 |
+| `enemy_1141_merbow` | `TacticalCrossbowman` 以 Skill 呼叫破片，射击第 14 帧。 |
+| `enemy_1143_merrpg`、`enemy_1143_merrpg_2` | `AntiArmorInfantry`、`AntiArmorInfantryLeader` 榴弹第 15 帧，发射后切换 Melee_ 形态（Idle_B、Attack_B、Die_B），近击第 12 帧。组长骨骼和贴图来自 `enemy_1143_merrpg/spine/2`。 |
+| `enemy_1144_merlgd` | `WarGhost` 首击和背刺第 24 帧，首次半血呼叫铁砧。 |
+| `enemy_1145_atkspd` | `FragmentDrone` 第 1 帧发射，两段榴弹共用一次 Attack 动画。 |
+| `enemy_1146_defspd` | `AnvilDrone` 资源只提供待机、移动和死亡动作，支援时保持 Idle。 |
+
+### 圆石技艺的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各自的 `prefab.json`（`Graphic._animations`、缩放、`HeadPoint`、`HitPoint`）和 Spine 资源，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。除传令兵组长外均使用各自的 `spine/1`。攻击帧取自 OnAttack 事件。
+
+| 原始 ID | 动作与实现 |
+| --- | --- |
+| `enemy_10221_agporc_2` | `OveractingChild` 攻击第 16 帧，失衡播放 A_Trans，后续使用 B_Idle、B_Attack、B_Die。 |
+| `enemy_10224_agmess_2` | `GreatCloak` 使用 Idle_A、Attack_A、Die_A，全体攻击第 12 帧。攻击结算后立即撤退。撤退或被击杀后，仅在敌方回合开始时补位，主力及其援军耗尽后停止。 |
+| `enemy_10228_agball_2` | `Glutton` 攻击第 13 帧。摔倒播放 Dizzy_Begin、Dizzy_Loop（映射为 Dizzy_Idle），跳过行动后播放 Dizzy_End。 |
+| `enemy_10229_agactr_2` | `FlashingChef` 切割第 22 帧，空植体通过 `HollowPlant.DisguisedAs<FlashingChef>()` 复用外观和行动。 |
+| `enemy_1080_sotidp_2` | `GuerrillaHeraldLeader` 跨目录读取 `enemy_1080_sotidp/spine/2` 骨骼和分离透明通道贴图，攻击第 12 帧。 |
+
+### 黑色逆流的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各自的 `prefab.json`（`Graphic._animations`、缩放、`HeadPoint`、`HitPoint`）和 Spine 资源，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。命中帧取自 OnAttack 事件。
+
+| 原始 ID | 动作与实现 |
+| --- | --- |
+| `enemy_10107_mjcdog_2` | `SlumberCompanion` 使用 `spine/1`，Born 映射到 Start。撕咬第 42 帧，搬运时播放 AtoB 并切换 B_Idle。 |
+| `enemy_1049_eagent` | `SpecialAgent` 使用 `spine/2` 的完整骨骼和分离透明通道贴图。刺击第 16 帧。空植体通过 `HollowPlant.DisguisedAs<SpecialAgent>()` 复用外观与行动。 |
+| `enemy_1404_msnip_2`、`enemy_1404_msnip_2_b` | `HeavyCrossbowHunter` 与 `HeavyCrossbowHunterVariant` 共用前者的 `spine/1`。瞄准播放 Skill_Begin、Skill_Loop（映射为 Skill_Idle），发射在 Skill_End 第 2 帧。 |
+
+### 焦土之家的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各自的 `prefab.json`（`Graphic._animations`、缩放、`HeadPoint`、`HitPoint`）、Spine 骨骼和分离透明通道贴图，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。食腐使徒和枯朽吞噬者取 `spine/1`，其余取 `spine/2`。攻击按 OnAttack 事件结算。
+
+| 原始 ID | 动作与实现 |
+| --- | --- |
+| `enemy_1222_dpvt_2` | `SarkazHeirLeader` 挥击第 35 帧，死亡后生成仁慈之触。 |
+| `enemy_1226_dklord_2` | `SarkazWrathBearer` 怒击、挥斩第 31 帧，死亡后生成慷慨之赐。 |
+| `enemy_1220_dzoms_2`、`enemy_1221_dzomg_2` | `MercifulTouch`、`GenerousGift` 以 Born 入场，触击分别在第 12、21 帧。 |
+| `enemy_1224_dsuply_2` | `SarkazSupplyTruck` 撞击第 13 帧。 |
+| `enemy_1266_nhapos` | `CarrionApostle` 以 Born 入场，喷吐、撕咬第 29 帧。 |
+| `enemy_1268_nhnrs_2` | `WitheredCasterLeader` 咒弹第 16 帧。治疗播放 Skill_Begin、Skill_Loop（映射为 Skill_Idle）、Skill_End。 |
+| `enemy_1271_nhkodo`、`enemy_1271_nhkodo_2` | `WitheredDevourer`、`WitheredAbsorber` 用 Attack_A 吞牌，空腹时用 Attack_A2 攻击。持牌时切换到 Full_ 形态（Idle_B、Attack_B、Die_B），攻击均在第 25 帧。 |
+
+### 趁火打劫的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 下三个敌人的 `prefab.json` 读取 `Graphic._animations`、缩放、`HeadPoint` 和 `HitPoint`，使用各自的 `spine/1` 骨骼与分离透明通道贴图，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。命中帧取自 OnAttack 事件。
+
+| 原始 ID | 动作与实现 |
+|---|---|
+| `enemy_1353_esabr` | [匪帮混混](../BlackFlowSpireCode/Enemies/Definitions/GangThug.cs)的 Attack 第 12 帧命中。过载三连击只播放一次攻击动画。 |
+| `enemy_1357_erob` | [匪帮斧手](../BlackFlowSpireCode/Enemies/Definitions/GangAxeman.cs)的 Attack 第 40 帧命中。普通斧击后按战斗 ID 顺序抽取能量。 |
+| `enemy_1356_egun` | [匪帮射手](../BlackFlowSpireCode/Enemies/Definitions/GangShooter.cs)的 Attack 第 13 帧命中，过载扫射使用 Skill 第 8 帧。空植体沿用射手外观和动作。 |
+
+[匪帮能量](../BlackFlowSpireCode/Powers/GangEnergyPower.cs)复用原生 HighVoltagePower 图标。能量归实际出场单位所有，[匪帮敌人基类](../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireGangEnemy.cs)在伪装揭露时移除该能力。辐能源石虫死亡时可给真身和伪装体分别充能。
+
+### 辟路行进的敌人
+
+三种敌人使用本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 下各自的 `prefab.json` 和 `spine/1`。按 `Graphic._animations` 映射动作，读取 `HeadPoint` 和 `HitPoint` 挂点，合并独立透明通道，以 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。命中时刻取自 OnAttack 事件。
+
+| 原始 ID | 动作与实现 |
+|---|---|
+| `enemy_1076_bsthmr` | [爆破攻坚手](../BlackFlowSpireCode/Enemies/Definitions/Demolitionist.cs)的 Attack 第 48 帧命中。爆破复用邻座溅射，装药时获得格挡。 |
+| `enemy_1111_ucommd` | [乌萨斯突击者](../BlackFlowSpireCode/Enemies/Definitions/UrsusRaider.cs)的 Attack_01 对应 Attack 第 17 帧，Attack_02 对应 Combat 第 18 帧。射击伪装平民与远射共用后者，死亡动作长 27 帧。 |
+| `enemy_1113_empace` | [帝国前锋精锐](../BlackFlowSpireCode/Enemies/Definitions/ImperialStriker.cs)的 Attack_01 对应 Attack_1_Loop 第 15 帧，Attack_02 对应 Attack_2 第 31 帧。生命首次降到一半以下时获得力量。 |
+
+### 生存习性的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 读取各预制体的 `Graphic._animations`、缩放、`HeadPoint` 和 `HitPoint`。合并独立透明通道，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。命中帧取自 Attack 的 OnAttack 事件。
+
+| 骨骼 | 动作与实现 |
+|---|---|
+| `enemy_1303_mhshep/spine/2` | [亢角兽](../BlackFlowSpireCode/Enemies/Definitions/RagingHornbeast.cs)使用实际出场 ID `enemy_1303_mhshep_2b`，预制体键为 `enemy_1303_mhshep_2`。顶撞与防御攻击均在第 11 帧命中。 |
+| `enemy_1307_mhrhcr/spine/2` | [坚岩冠兽](../BlackFlowSpireCode/Enemies/Definitions/StoneCrown.cs)第 15 帧命中。[坚岩冠](../BlackFlowSpireCode/Powers/CrownGuardPower.cs)在首次入场与转身结束后生效。 |
+| `enemy_1309_mhboar/spine/2` | [狂暴凶豕兽](../BlackFlowSpireCode/Enemies/Definitions/RagingBoar.cs)第 7 帧命中。[蓄势](../BlackFlowSpireCode/Powers/BoarChargePower.cs)期间将 12 帧的 Move 作为 Run_Idle 循环播放。空植体在揭露时移除自身的蓄势。 |
+
+### 预算否决的敌人
+
+从本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 的对应 `prefab.json` 读取 `Graphic._animations`、缩放、`HeadPoint` 和 `HitPoint`。按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。两种飞空员共用同一预制体和网格。
+
+| 骨骼 | 动作与实现 |
+|---|---|
+| `enemy_1263_durbus/spine/1`、`enemy_1263_durbus/spine/2` | [全封闭沙滩车](../BlackFlowSpireCode/Enemies/Definitions/BeachBuggy.cs)与[竞赛级沙滩车](../BlackFlowSpireCode/Enemies/Definitions/RacingBuggy.cs)的 Attack 均在第 38 帧命中。死亡分别为 30 帧与 21 帧。 |
+| `enemy_1347_fyshp_2/spine/1` | [满天飞空员](../BlackFlowSpireCode/Enemies/Definitions/StreetPilot.cs)使用 Idle 悬浮，空中射击复用上移 53 像素的 B_Attack，落地射击使用原高度，均在第 15 帧命中，合体后切换 C_Idle、C_Attack（第 16 帧命中）和 C_Die。[独飞变体](../BlackFlowSpireCode/Enemies/Definitions/SoloStreetPilot.cs)使用 Stun 对应的 B_Start 落地，B_Idle 待机。 |
+| `enemy_1345_tplamb_2/spine/1` | [健美操盘手](../BlackFlowSpireCode/Enemies/Definitions/FitnessOperator.cs)的 Attack 在第 16 帧命中。复用普通操盘手的掌击表现、死亡特效和洋红蒸汽。 |
+| `enemy_2135_shkrbt` | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs)与伪装体共用追击动作。锁定目标保存在各自的 [WindChasePower](../BlackFlowSpireCode/Powers/WindChasePower.cs)，揭露时移除。 |
+
 ### 毛绒游戏的敌人与洋红蒸汽
 
 - 温泉“淘气包”、风情街“操盘手”、城市“风行者”分别使用 `enemy_1344_ddlamb`、`enemy_1345_tplamb`、`enemy_1348_rllamb` 的 `spine/1` 骨骼及分离透明通道贴图。按 30 fps 烘焙到 `Animations/Enemies/`，攻击事件分别位于第 10、16、20 帧。命中和死亡表现位于 `Enemies/Wool/`。风行者的 `Talents/Dye` 下两组 Boom 引用对应 [UrbanWindrunner](../BlackFlowSpireCode/Enemies/Definitions/UrbanWindrunner.cs) 死亡时生成的两个单位。
@@ -190,6 +295,35 @@
 [伪装目标基类](../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireDisguiseTarget.cs) 的 `CreateDisguiseVisuals` 在临时外观下挂载[伪装特效](../BlackFlowSpire/Animations/Enemies/HollowPlant/Disguise.tscn)。仅 `HollowPlant.TryCreateCreatureVisuals` 在伪装期间调用。参照 `Torappu.Battle.Entity.AddBuffEffect` 调用 `BattleController.CreateEffect`、`RemoveBuffEffect` 调用 `Effect.FinishMe` 的生命周期，`DisguiseVisuals.Reveal` 隐藏并释放旧外观时同步移除特效。
 
 `enemy_shdopl_skill_01_buff` 随宿主循环，使用原七张贴图。将 `baodian_add_01` 和 `an_02` 的重叠粒子合成为流动材质与光晕，四组碎片使用原颜色曲线和 Godot CPU 粒子。材质混合、噪声运动及三维发射范围按二维画面近似。平民的 `NeutralTag` 身份标记不在此特效中。
+
+### 狂热敬虔
+
+以下五个敌人沿用上文的 Spine 采样与播放流程。攻击帧取自各自的 `OnAttack` 事件。
+
+| 预制体 | 敌人定义 | 攻击帧 |
+| --- | --- | ---: |
+| `enemy_2143_shwksc` | `Elbert`，闪现另播 `Skill_Begin` 和 `Appear` | 23 |
+| `enemy_1098_cchmpn` | `TiacauhChallenger`，与旧关卡的 `enemy_1093_ccsbr` 分开注册 | 32 |
+| `enemy_1098_cchmpn_2` | `TiacauhChampion` | 32 |
+| `enemy_1270_nhstlk` | `CarrionStalker` | 23 |
+| `enemy_1335_bldrat` | `BloodRat` | 13 |
+
+`enemy_2154_shdfb` 使用 `EmptyAnimator`。[火种表现](../BlackFlowSpireCode/Enemies/FirebrandVisuals.cs) 取 `enemy_shdfb_attack_01_trail_01` 和 `enemy_shdfb_attack_01_hit_01` 引用的纹理，用 [Godot 着色器](../BlackFlowSpire/Animations/Enemies/Elbert/Firebrand.gdshader) 和补间近似移动与爆炸。遗杖截取 `shwksc_weapon_01` 左侧图块。[火种能力](../BlackFlowSpireCode/Powers/FirebrandPower.cs) 负责目标、伤害和清理，特效节点不参与敌人编队。
+
+### 冰冷流亡
+
+沿用上文的 Spine 采样流程，按各预制体的 `Graphic._animations` 和骨骼事件 `OnAttack` 绑定动作。下表帧号从 0 起，每秒 30 帧。
+
+| 预制体 | 敌人定义 | 动作与结算 |
+| --- | --- | --- |
+| `enemy_2144_shwks2` | `HereticElbert` | 攻击第 23 帧，闪现播放 20 帧 `Skill_Begin` 接 `Appear`。增幅火种复用上节特效。 |
+| `enemy_1064_snsbr` | `YetiSquad` | 斩击第 12 帧。 |
+| `enemy_1068_snmage` | `YetiCaster` | 冰弹与冰爆均在第 20 帧结算。 |
+| `enemy_1191_krgrg` | `IcefieldGuard` | 寒击第 29 帧，殉爆取 `Die` 第 37 帧。 |
+| `enemy_1193_krgbsk` | `IcefieldBerserker` | 重劈第 27 帧。 |
+| `enemy_10144_xdelk_2` | `BlackhornLulu` | 蓄力由 `Skill_Begin` 转入 `Skill_Idle`，角力取 `Skill_End` 第 15 帧，打断使用 `Skill_Break`。 |
+
+冰爆源石虫沿用 `FrostSlug`。角力推离在原生 `CombatManager` 的 `CardPileCmd.Draw` 后通过 [DisplacedPower.AfterPlayerTurnStartEarly](../BlackFlowSpireCode/Powers/DisplacedPower.cs) 结算。
 
 ## 动画与音效
 
