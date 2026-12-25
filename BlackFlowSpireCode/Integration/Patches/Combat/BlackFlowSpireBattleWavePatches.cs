@@ -17,6 +17,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using STS2RitsuLib.Utils.HarmonyIl;
 
 namespace BlackFlowSpire.Integration.Patches.Combat;
 
@@ -36,6 +37,7 @@ internal static class BattleWaves
         public bool NativeBlocksClear { get; set; }
         public int HoundsRemaining { get; set; }
         public bool InFinale { get; set; }
+        public bool HasGreatCloak { get; set; }
         public int CurrentWave => 1 + NextWave + (InFinale ? 1 : 0);
         public int TotalWaves => 1 + Waves.Count + (HoundsRemaining > 0 || InFinale ? 1 : 0);
         public int AnnouncedWave { get; set; }
@@ -82,6 +84,15 @@ internal static class BattleWaves
         return EncounterFactory.TryGet(combat.Encounter, out var setup) && setup.Stage!.Waves.Count > 0
             ? Battles.GetValue(combat, _ => new Progress(setup.Stage.Waves)) : null;
     }
+
+    internal static void TrackGreatCloak(ICombatState combat)
+    {
+        var progress = For(combat) ?? Battles.GetValue(combat, _ => new Progress([]));
+        progress.HasGreatCloak = true;
+    }
+
+    internal static bool CanReplaceGreatCloak(ICombatState combat) =>
+        Battles.TryGetValue(combat, out var progress) && progress.HasGreatCloak && !progress.InFinale;
 
     internal static void ScheduleHoundFinale(ICombatState combat, int count)
     {
@@ -256,6 +267,16 @@ internal static class BattleWaves
         foreach (var enemy in enemies) progress.Spawns.Enqueue((enemy, wave));
         progress.NextWave++;
         return true;
+    }
+}
+
+[HarmonyPatch(typeof(Hook), nameof(Hook.AfterSideTurnStart))]
+internal static class GreatCloakTurnStartPatch
+{
+    private static void Postfix(ICombatState combatState, CombatSide side, ref Task __result)
+    {
+        if (side == CombatSide.Enemy && BattleWaves.CanReplaceGreatCloak(combatState))
+            __result = HarmonyAsyncTaskBridge.After(__result, () => GreatCloak.Replace(combatState));
     }
 }
 

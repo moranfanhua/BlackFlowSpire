@@ -4,7 +4,6 @@ using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
@@ -25,7 +24,7 @@ public sealed class GreatCloak : BlackFlowSpireEnemyModel
 
     internal override bool RetreatWhenAlone => true;
 
-    private static async Task Replace(ICombatState combat)
+    internal static async Task Replace(ICombatState combat)
     {
         if (!combat.PlayerCreatures.Any(c => c.IsAlive) ||
             combat.Enemies.Any(c => c.IsAlive && c.Monster is GreatCloak))
@@ -35,13 +34,16 @@ public sealed class GreatCloak : BlackFlowSpireEnemyModel
                 c.Monster is not BlackFlowSpireEnemyModel { RetreatWhenAlone: true } && !HollowPlant.IsCivilian(c)))
             return;
 
-        // ExecuteEnemyTurn snapshots the roster, so the replacement shows its intent without acting twice.
+        // The enemy roster is captured after turn-start hooks, so the new cloak can attack now.
         await CreatureCmd.Add(ModelDb.Monster<GreatCloak>().ToMutable(), combat);
         BlackFlowSpireBattleWaveLayoutPatch.ArrangeAfterSummon(combat);
     }
 
-    public override Task AfterAddedToRoom() =>
-        PowerCmd.Apply<FlightPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
+    public override Task AfterAddedToRoom()
+    {
+        BattleWaves.TrackGreatCloak(CombatState);
+        return PowerCmd.Apply<FlightPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
+    }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
@@ -52,13 +54,8 @@ public sealed class GreatCloak : BlackFlowSpireEnemyModel
             await DamageCmd.Attack(damage).FromMonster(this).WithAttackerAnim("Attack", 12f / 30f).Execute(null);
             if (!Creature.IsAlive || !combat.Enemies.Contains(Creature)) return;
             await CreatureCmd.Escape(Creature);
-            await Replace(combat);
         }, new SingleAttackIntent(damage));
         volley.FollowUpState = volley;
         return new MonsterMoveStateMachine([volley], volley);
     }
-
-    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source,
-        bool wasRemovalPrevented, float deathAnimLength) =>
-        creature == Creature && !wasRemovalPrevented ? Replace(CombatState) : Task.CompletedTask;
 }
