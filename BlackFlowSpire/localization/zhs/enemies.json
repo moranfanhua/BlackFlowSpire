@@ -124,6 +124,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SANCTUM_SNIPER.reload": "装填 1 发弹药。若行动前获得补弹，则改为狙击。",
   "BLACK_FLOW_SPIRE.ENEMIES.SANCTUM_CARETAKER.name": "圣堂保育员",
   "BLACK_FLOW_SPIRE.ENEMIES.SANCTUM_CARETAKER.support": "为当前生命最低的至多 3 名其他友军各回复 6 点生命，并为其中有弹仓者各补充 1 发弹药，不超过弹仓上限。",
+  "BLACK_FLOW_SPIRE.ENEMIES.PATHFINDER_WARRIOR.name": "寻路者战士",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "聆风猎手",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "提亚卡乌投矛手",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "提亚卡乌破坏者",
