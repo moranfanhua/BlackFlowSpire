@@ -117,6 +117,8 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SCORCH_CORE.heat": "Heat up and ignite up to 2 unlit Cabbage Grass plants. Attack all players next turn. Attacks that deal unblocked damage inflict 350 Burn Injury.",
   "BLACK_FLOW_SPIRE.ENEMIES.ASH_CONSTRUCT.name": "Ash Construct",
   "BLACK_FLOW_SPIRE.ENEMIES.ASH_CONSTRUCT.hide": "This enemy is lying in wait. Attacking it makes it reveal itself and immediately change its intent to shoot up to 2 different players. Otherwise, it reveals itself before its first shot.",
+  "BLACK_FLOW_SPIRE.ENEMIES.IMPERIAL_ARTILLERY_HERALD.name": "Imperial Artillery Herald",
+  "BLACK_FLOW_SPIRE.ENEMIES.IMPERIAL_ARTILLERY_HERALD.mark": "Mark the player with the most HP (currently {Target}). Next turn, shell the marked player and adjacent seats. If the target leaves, the shell misses.",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "Wind Hunter",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "Tiacauh Spearthrower",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "Tiacauh Destroyer",

@@ -9,6 +9,17 @@ namespace BlackFlowSpire.Tests;
 public sealed class BattleMechanicsTests
 {
     [Fact]
+    public void ArtilleryMarksHighestLivingPlayerAndBreaksTiesBySeat()
+    {
+        Assert.Null(EnemyTargeting.HighestHealthBySeat([]));
+        Assert.Null(EnemyTargeting.HighestHealthBySeat([(7, 0)]));
+        var marked = Assert.IsType<uint>(EnemyTargeting.HighestHealthBySeat([(3, 15), (9, 40), (2, 40)]));
+        Assert.Equal(9u, marked);
+        Assert.Equal(((uint?)3, (uint?)2), EnemyTargeting.AdjacentPlayerSeats([3, 9, 2], marked));
+        Assert.Equal(((uint?)null, (uint?)null), EnemyTargeting.AdjacentPlayerSeats([3, null, 2], marked));
+    }
+
+    [Fact]
     public void SimultaneousTargetsAreDistinctStableAndBoundedByTeamSize()
     {
         uint[] Pick(params uint[] ids) => EnemyTargeting.SelectDistinct(ids, 2, new("test", 0, "sweep"));
