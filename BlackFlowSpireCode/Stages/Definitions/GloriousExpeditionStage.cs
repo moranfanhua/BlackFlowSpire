@@ -6,6 +6,7 @@ namespace BlackFlowSpire.Stages.Definitions;
 public sealed class GloriousExpeditionStage : BlackFlowSpireBossStageDefinition
 {
     public override string Id => "GLORIOUS_EXPEDITION";
+    public override string HuntStageId => "GOLD_MISFORTUNE";
     public override string Region => "RO6_3";
     public override BlackFlowSpireStageVersionDefinition Boss { get; } = new GloriousExpeditionBattle();
 }

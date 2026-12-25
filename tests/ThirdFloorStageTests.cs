@@ -343,7 +343,7 @@ public sealed class ThirdFloorStageTests
             Enemies = [.. version.BuildFormation([], (ulong)seed)]
         };
         var loaded = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map));
-        Assert.Null(BlackFlowSpireStageAssignments.BuildHunt(loaded));
+        Assert.Equal("GOLD_MISFORTUNE", BlackFlowSpireStageAssignments.BuildHunt(loaded)!.Stage.StageId);
         var setup = loaded.GetNode(loaded.BossNodeId).CombatSetup!;
         Assert.Equal([Monster + "DE_LEON", Monster + escort], setup.Enemies.Select(e => e.MonsterId));
         Assert.Equal("GOLD_BAR", Assert.Single(setup.Stage!.Devices).Id);
@@ -355,5 +355,36 @@ public sealed class ThirdFloorStageTests
         var signals = new HashSet<string>();
         Assert.False(wave.IsReady(1, true, signals));
         Assert.True(wave.IsReady(2, false, signals));
+    }
+
+    [Theory]
+    [InlineData(0, "SARKAZ_LANCER")]
+    [InlineData(1, "SARKAZ_MAGIC_SWORDSMAN_LEADER")]
+    public void GoldMisfortuneSavesNoGoldAndOneThirdRoundReinforcement(int seed, string reinforcement)
+    {
+        var map = BlackFlowSpireMapGenerator.Generate("forest-exit", 2);
+        var stage = BlackFlowSpireStageCatalog.Get("GOLD_MISFORTUNE");
+        Assert.DoesNotContain(stage, BlackFlowSpireStageCatalog.ForRegion("RO6_3"));
+        var version = stage.GetVersion(BlackFlowSpireBattleVariant.Normal);
+        var snapshot = stage.CreateSnapshot(BlackFlowSpireBattleVariant.Normal);
+        snapshot.UsesCustomFormation = true;
+        snapshot.Devices = [.. version.BuildDevices((ulong)seed)];
+        snapshot.Waves = [.. version.BuildWaves((ulong)seed)];
+        map.HuntSetup = new()
+        {
+            Stage = snapshot, Seed = (ulong)seed, EncounterId = snapshot.SourceEncounterId,
+            Special = BlackFlowSpireSpecialEncounter.Hunt, Enemies = [.. version.BuildFormation([], (ulong)seed)]
+        };
+        var setup = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map)).HuntSetup!;
+        Assert.Equal(BlackFlowSpireSpecialEncounter.Hunt, setup.Special);
+        Assert.Empty(setup.Stage!.Devices);
+        Assert.Equal([Monster + "DE_LEON_CONQUEROR", Monster + "SARKAZ_SENTINEL_LEADER", Monster + "SARKAZ_HEXER"],
+            setup.Enemies.Select(e => e.MonsterId));
+        var wave = Assert.Single(setup.Stage.Waves);
+        Assert.Equal(Monster + "DE_LEON_CONQUEROR", wave.WhileAlive);
+        Assert.Equal(Monster + reinforcement, Assert.Single(wave.Enemies).MonsterId);
+        var signals = new HashSet<string>();
+        Assert.False(wave.IsReady(2, true, signals));
+        Assert.True(wave.IsReady(3, false, signals));
     }
 }

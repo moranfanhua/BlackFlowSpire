@@ -161,6 +161,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.MOURNING_IRON_FIST.description": "The mourners form a long procession. They see a true unifier, a falsely accused traitor, a man beyond judgment, a… Bolívarian.",
   "BLACK_FLOW_SPIRE.MAP.STAGE.GLORIOUS_EXPEDITION.title": "Glorious Expedition",
   "BLACK_FLOW_SPIRE.MAP.STAGE.GLORIOUS_EXPEDITION.description": "At first the great explorer simply found a fertile land where he and its people could each take what they needed. As for how he opened up the land, cover your ears to silence the cannons and close your eyes to hide the slaughter.\\n<@rolv.rem>Apply debuffs to the Gold Bar 5 times to secure it and earn a Brilliant Truffle upon victory. De León takes any unclaimed gold when he acts on round 4.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.GOLD_MISFORTUNE.title": "The Curse of Gold",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.GOLD_MISFORTUNE.description": "Ever since explorers discovered this land, the same story has played out here. Give up what they call useless, enjoy a brief spell of prosperity, then wait for nightfall. Moths bring no ill fortune, but gold can.\\n<@rolv.rem>The Sentinel Leader sounds the alarm when first hurt, waking all enemies on standby. Sarkaz reinforcements arrive on round 3 if De León is still present.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_MANS_LAND.title": "No Man’s Land",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_MANS_LAND.description": "<@rolv.rem>Expose a disguised flower to recover a card before digestion ends.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_MANS_LAND.emergency": "<@rolv.rem>Expose a disguised flower to recover a card before digestion ends. Another disguised flower arrives with the reinforcements.</>",
