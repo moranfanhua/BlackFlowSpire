@@ -162,4 +162,31 @@ public sealed class ThirdFloorStageTests
         Assert.False(wave.IsReady(10, false, signals));
         Assert.True(wave.IsReady(1, true, signals));
     }
+
+    [Theory]
+    [InlineData(BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireBattleVariant.Emergency)]
+    public void BlackUndertowPreservesAgentsAndCompanionTiming(BlackFlowSpireBattleVariant variant)
+    {
+        var setup = RoundTrip("BLACK_UNDERTOW", variant, 42);
+        var emergency = variant == BlackFlowSpireBattleVariant.Emergency;
+        Assert.Equal(emergency ? 3 : 2, setup.Enemies.Count);
+        Assert.Equal(Monster + "SPECIAL_AGENT", setup.Enemies[0].MonsterId);
+        Assert.Null(setup.Enemies[0].DisguiseMonsterId);
+        if (emergency)
+        {
+            Assert.Equal(Monster + "HOLLOW_PLANT", setup.Enemies[1].MonsterId);
+            Assert.Equal(Monster + "SPECIAL_AGENT", setup.Enemies[1].DisguiseMonsterId);
+        }
+        var hunter = setup.Enemies[^1];
+        Assert.Equal(Monster + (emergency ? "HEAVY_CROSSBOW_HUNTER_VARIANT" : "HEAVY_CROSSBOW_HUNTER"), hunter.MonsterId);
+        Assert.Null(hunter.DisguiseMonsterId);
+
+        var wave = Assert.Single(setup.Stage!.Waves);
+        Assert.Equal(Monster + "SLUMBER_COMPANION", Assert.Single(wave.Enemies).MonsterId);
+        var signals = new HashSet<string>();
+        Assert.False(wave.IsReady(2, false, signals));
+        Assert.True(wave.IsReady(3, false, signals));
+        Assert.True(wave.IsReady(1, true, signals));
+    }
 }
