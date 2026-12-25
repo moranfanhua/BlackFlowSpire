@@ -9,30 +9,38 @@ public sealed class ThirdFloorStageTests
 {
     private const string Monster = "MONSTER.BLACK_FLOW_SPIRE_MONSTER_";
 
-    [Theory]
-    [InlineData(BlackFlowSpireBattleVariant.Normal)]
-    [InlineData(BlackFlowSpireBattleVariant.Emergency)]
-    public void BudgetVetoPreservesOpeningAndReinforcements(BlackFlowSpireBattleVariant variant)
+    private static BlackFlowSpireCombatSetup RoundTrip(string id, BlackFlowSpireBattleVariant variant, ulong seed)
     {
-        var stage = BlackFlowSpireStageCatalog.Get("BUDGET_VETO");
+        var stage = BlackFlowSpireStageCatalog.Get(id);
         Assert.Contains(stage, BlackFlowSpireStageCatalog.ForRegion("RO6_3"));
         var version = stage.GetVersion(variant);
-        var map = BlackFlowSpireMapGenerator.Generate("budget-veto", 2);
+        var map = BlackFlowSpireMapGenerator.Generate("third-floor-formation", 2);
         var content = variant == BlackFlowSpireBattleVariant.Normal
             ? BlackFlowSpireNodeContent.NormalCombat : BlackFlowSpireNodeContent.EliteCombat;
         var node = map.Nodes.First(n => n.Content == content);
         var snapshot = stage.CreateSnapshot(variant);
         snapshot.UsesCustomFormation = true;
-        snapshot.Waves = [.. version.BuildWaves(42)];
+        snapshot.Waves = [.. version.BuildWaves(seed)];
         node.CombatSetup = new()
         {
-            Stage = snapshot, Seed = 42, EncounterId = snapshot.SourceEncounterId,
-            Enemies = [.. version.BuildFormation([], 42)]
+            Stage = snapshot, Seed = seed, EncounterId = snapshot.SourceEncounterId,
+            Enemies = [.. version.BuildFormation([], seed)]
         };
         var loaded = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map));
         var setup = loaded.GetNode(node.Id).CombatSetup!;
+        Assert.Equal(seed, setup.Seed);
+        Assert.Equal(id, setup.Stage!.StageId);
         Assert.Equal(variant, setup.Stage!.Variant);
-        var wave = Assert.Single(setup.Stage.Waves);
+        return setup;
+    }
+
+    [Theory]
+    [InlineData(BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireBattleVariant.Emergency)]
+    public void BudgetVetoPreservesOpeningAndReinforcements(BlackFlowSpireBattleVariant variant)
+    {
+        var setup = RoundTrip("BUDGET_VETO", variant, 42);
+        var wave = Assert.Single(setup.Stage!.Waves);
         var signals = new HashSet<string>();
         if (variant == BlackFlowSpireBattleVariant.Normal)
         {
@@ -49,6 +57,39 @@ public sealed class ThirdFloorStageTests
             Assert.Equal([Monster + "RACING_BUGGY", Monster + "SOLO_STREET_PILOT"], setup.Enemies.Select(e => e.MonsterId));
             Assert.Equal([Monster + "STREET_PILOT", Monster + "FITNESS_OPERATOR"], wave.Enemies.Select(e => e.MonsterId));
             Assert.False(wave.IsReady(10, false, signals));
+            Assert.True(wave.IsReady(1, true, signals));
+        }
+    }
+
+    [Theory]
+    [InlineData(BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireBattleVariant.Emergency)]
+    public void SurvivalHabitsPreservesDisguiseOrderAndThirdRoundWave(BlackFlowSpireBattleVariant variant)
+    {
+        var emergency = variant == BlackFlowSpireBattleVariant.Emergency;
+        var signals = new HashSet<string>();
+        foreach (ulong seed in new ulong[] { 42, 43 })
+        {
+            var setup = RoundTrip("SURVIVAL_HABITS", variant, seed);
+            Assert.Equal(emergency ? 3 : 2, setup.Enemies.Count);
+            Assert.Equal(Monster + "STONE_CROWN", setup.Enemies[0].MonsterId);
+            if (emergency)
+            {
+                var (real, plant) = seed % 2 == 0
+                    ? (setup.Enemies[1], setup.Enemies[2])
+                    : (setup.Enemies[2], setup.Enemies[1]);
+                Assert.Equal(Monster + "RAGING_BOAR", real.MonsterId);
+                Assert.Equal(Monster + "HOLLOW_PLANT", plant.MonsterId);
+                Assert.Equal(real.MonsterId, plant.DisguiseMonsterId);
+            }
+            else Assert.Equal(Monster + "RAGING_HORNBEAST", setup.Enemies[1].MonsterId);
+
+            var wave = Assert.Single(setup.Stage!.Waves);
+            var reinforcement = Assert.Single(wave.Enemies);
+            Assert.Equal(Monster + (emergency ? "RAGING_HORNBEAST" : "RAGING_BOAR"), reinforcement.MonsterId);
+            Assert.Null(reinforcement.DisguiseMonsterId);
+            Assert.False(wave.IsReady(2, false, signals));
+            Assert.True(wave.IsReady(3, false, signals));
             Assert.True(wave.IsReady(1, true, signals));
         }
     }
