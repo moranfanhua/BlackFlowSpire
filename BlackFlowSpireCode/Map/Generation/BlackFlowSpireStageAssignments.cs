@@ -13,7 +13,9 @@ public static class BlackFlowSpireStageAssignments
     {
         var pool = CombatPool(map, region);
         if (pool.Count == 0) throw new ArgumentException("No stages are configured for this region.", nameof(region));
-        var boss = bossEncounterId == null ? null : BlackFlowSpireStageCatalog.FindBossByEncounter(bossEncounterId);
+        var boss = map.ActIndex == 2 && !map.IsPortal
+            ? BlackFlowSpireStageCatalog.Get("IRON_FIST_MYTH")
+            : bossEncounterId == null ? null : BlackFlowSpireStageCatalog.FindBossByEncounter(bossEncounterId);
         var random = new StableRandom(map.Seed, map.ActIndex, "stage-assignments/v1");
         return Build(map.Nodes, pool, boss, random, uniformStage: BlackFlowSpirePortalRules.UsesUniformCombatStage(map));
     }

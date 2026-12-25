@@ -452,6 +452,12 @@ public static class BlackFlowSpireMapUi
         var root = new Control { Size = Vector2.One * size, MouseFilter = Control.MouseFilterEnum.Ignore };
         if (key == BlackFlowSpireNodeVisuals.BATTLE_BOSS)
         {
+            // Floor three has a forest boss, unrelated to the native act's boss portrait.
+            if (state.CurrentActIndex == 2)
+            {
+                root.AddChild(MapAssets.Image(MapAssets.Icon(key), root.Size));
+                return root;
+            }
             // Keep native Spine/static boss rendering, but disable every native input target.
             // Movement is handled exclusively by the enclosing Forest button.
             var boss = NBossMapPoint.Create(state.Map.BossMapPoint, screen, state.Act.BossEncounter, state);

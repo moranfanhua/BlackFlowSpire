@@ -28,7 +28,6 @@ public sealed class SecondFloorStageTests
     [InlineData(0, "OVERGROWTH", "RO6_1")]
     [InlineData(1, "OVERGROWTH", "RO6_2")]
     [InlineData(1, "UNDERDOCKS", "RO6_2")]
-    [InlineData(2, "HIVE", "RO6_3")]
     public void InitialAndRefreshedNodesUseForestFloor(int act, string region, string expected)
     {
         var map = BlackFlowSpireMapGenerator.Generate("forest-exit", act);

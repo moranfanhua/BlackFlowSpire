@@ -24,7 +24,7 @@ internal static class BattleWaves
 {
     private sealed class Progress(IReadOnlyList<BlackFlowSpireBattleWave> waves)
     {
-        public IReadOnlyList<BlackFlowSpireBattleWave> Waves { get; } = waves.Where(w => w.RepeatOnGauge == null).ToArray();
+        public List<BlackFlowSpireBattleWave> Waves { get; } = waves.Where(w => w.RepeatOnGauge == null).ToList();
         public ILookup<string, BlackFlowSpireEnemySlot> Reinforcements { get; } = waves
             .Where(w => w.RepeatOnGauge != null).SelectMany(w => w.Enemies.Select(slot => (Key: w.RepeatOnGauge!, slot)))
             .ToLookup(pair => pair.Key, pair => pair.slot);
@@ -144,6 +144,19 @@ internal static class BattleWaves
         if (!CanSpawn()) return false;
         var progress = For(combat);
         if (progress?.IsSpawning == true) return false;
+        // A dead or escaped commander cannot hold victory for reinforcements that never arrived.
+        if (progress != null && progress.NextWave < progress.Waves.Count)
+        {
+            var removed = false;
+            for (int i = progress.Waves.Count - 1; i >= progress.NextWave; i--)
+            {
+                if (progress.Waves[i].WhileAlive is not { } id ||
+                    combat.Enemies.Any(e => e.IsAlive && e.Monster?.Id.ToString() == id)) continue;
+                progress.Waves.RemoveAt(i);
+                removed = true;
+            }
+            if (removed && !progress.HasPending) return await manager.CheckWinCondition();
+        }
         // A weather finale is separate from the stage. Resolve escapes before its clear gate.
         if (progress == null || progress.NextWave == progress.Waves.Count && progress.Spawns.Count == 0)
         {
@@ -218,8 +231,17 @@ internal static class BattleWaves
             return true;
         }
         var wave = progress.Waves[progress.NextWave];
-        if (AtCapacity(combat, wave.MaxActiveMainEnemies)
-            || !wave.IsReady(combat.RoundNumber, battlefieldClear, progress.Signals, progress.FirstDeathRound)) return false;
+        bool Ready(BlackFlowSpireBattleWave candidate) => !AtCapacity(combat, candidate.MaxActiveMainEnemies)
+            && candidate.IsReady(combat.RoundNumber, battlefieldClear, progress.Signals, progress.FirstDeathRound);
+        // A health threshold can be crossed before a scheduled round. Keep regular waves FIFO.
+        if (!Ready(wave))
+        {
+            int index = progress.Waves.FindIndex(progress.NextWave + 1, w => w.WhileAlive != null && Ready(w));
+            if (index < 0) return false;
+            wave = progress.Waves[index];
+            progress.Waves.RemoveAt(index);
+            progress.Waves.Insert(progress.NextWave, wave);
+        }
 
         var enemies = wave.Enemies;
         if (combat.Encounter is { HasScene: true } encounter)

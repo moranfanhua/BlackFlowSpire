@@ -221,4 +221,54 @@ public sealed class ThirdFloorStageTests
         if (emergency)
             Assert.Equal(Monster + "FLASHING_CHEF", waves[0].Enemies[0].DisguiseMonsterId);
     }
+
+    [Fact]
+    public void ThirdFloorExitUsesIronFistMythAndRefreshLeavesItAlone()
+    {
+        var map = BlackFlowSpireMapGenerator.Generate("forest-exit", 2);
+        var initial = BlackFlowSpireStageAssignments.Build(map, "HIVE", "ENCOUNTER.VANTOM_BOSS");
+        var boss = initial[map.BossNodeId];
+        Assert.Equal("IRON_FIST_MYTH", boss.Stage.StageId);
+        Assert.Equal(BlackFlowSpireBattleVariant.Boss, boss.Stage.Variant);
+        Assert.DoesNotContain(BlackFlowSpireStageCatalog.ForRegion("RO6_3"), stage => stage.IsBoss);
+        var refreshed = BlackFlowSpireStageAssignments.BuildRefreshed(map, "HIVE", new StableRandom(map.Seed, 2, "refresh"));
+        Assert.DoesNotContain(map.BossNodeId, refreshed.Keys);
+        Assert.NotEmpty(refreshed);
+        foreach (int id in refreshed.Keys)
+        {
+            Assert.Equal("RO6_3", BlackFlowSpireStageCatalog.Get(initial[id].Stage.StageId).Region);
+            Assert.Equal("RO6_3", BlackFlowSpireStageCatalog.Get(refreshed[id].Stage.StageId).Region);
+        }
+    }
+
+    [Theory]
+    [InlineData(42, "TACTICAL_CROSSBOWMAN")]
+    [InlineData(43, "ANTI_ARMOR_INFANTRY")]
+    public void IronFistMythSavesBothConditionalReinforcements(int seed, string reinforcement)
+    {
+        var map = BlackFlowSpireMapGenerator.Generate("hanko", 2);
+        var stage = BlackFlowSpireStageCatalog.Get("IRON_FIST_MYTH");
+        var version = stage.GetVersion(BlackFlowSpireBattleVariant.Boss);
+        var snapshot = stage.CreateSnapshot(BlackFlowSpireBattleVariant.Boss);
+        snapshot.UsesCustomFormation = true;
+        snapshot.Waves = [.. version.BuildWaves((ulong)seed)];
+        map.GetNode(map.BossNodeId).CombatSetup = new()
+        {
+            Stage = snapshot, Seed = (ulong)seed, EncounterId = snapshot.SourceEncounterId,
+            Enemies = [.. version.BuildFormation([], (ulong)seed)]
+        };
+        var saved = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map)).GetNode(map.BossNodeId).CombatSetup!;
+        Assert.Equal([Monster + "HANKO", Monster + "TACTICAL_HOUND"], saved.Enemies.Select(e => e.MonsterId));
+        var waves = saved.Stage!.Waves;
+        Assert.Equal(2, waves.Count);
+        Assert.All(waves, wave => Assert.Equal(Monster + "HANKO", wave.WhileAlive));
+        Assert.Equal(Monster + reinforcement, Assert.Single(waves[0].Enemies).MonsterId);
+        Assert.Equal(Monster + "WAR_GHOST", Assert.Single(waves[1].Enemies).MonsterId);
+        var signals = new HashSet<string>();
+        Assert.False(waves[0].IsReady(1, false, signals));
+        Assert.True(waves[0].IsReady(2, false, signals));
+        Assert.False(waves[1].IsReady(8, false, signals));
+        signals.Add("HANKO_HALF_HP");
+        Assert.True(waves[1].IsReady(1, false, signals));
+    }
 }

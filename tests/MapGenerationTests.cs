@@ -12,7 +12,7 @@ public sealed class MapGenerationTests
     [Theory]
     [InlineData(0, 25, BlackFlowSpireNodeContent.Final)]
     [InlineData(1, 35, BlackFlowSpireNodeContent.Final)]
-    [InlineData(2, 45, BlackFlowSpireNodeContent.Final)]
+    [InlineData(2, 45, BlackFlowSpireNodeContent.Boss)]
     [InlineData(3, 49, BlackFlowSpireNodeContent.Boss)]
     [InlineData(4, 49, BlackFlowSpireNodeContent.Boss)]
     public void FloorHasExpectedNodeCountAndReachableTerminalExit(
@@ -49,7 +49,7 @@ public sealed class MapGenerationTests
     [Theory]
     [InlineData(0, true)]
     [InlineData(1, true)]
-    [InlineData(2, true)]
+    [InlineData(2, false)]
     [InlineData(3, false)]
     [InlineData(4, false)]
     public void ShortcutAndXiaoBajieSurpriseShareExitFloors(int floor, bool enabled)
