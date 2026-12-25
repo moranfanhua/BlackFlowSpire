@@ -133,7 +133,7 @@
 | 骨骼 | 动作与实现 |
 |---|---|
 | `enemy_1263_durbus/spine/1`、`enemy_1263_durbus/spine/2` | [全封闭沙滩车](../BlackFlowSpireCode/Enemies/Definitions/BeachBuggy.cs)与[竞赛级沙滩车](../BlackFlowSpireCode/Enemies/Definitions/RacingBuggy.cs)的 Attack 均在第 38 帧命中。死亡分别为 30 帧与 21 帧。 |
-| `enemy_1347_fyshp_2/spine/1` | [满天飞空员](../BlackFlowSpireCode/Enemies/Definitions/StreetPilot.cs)使用 Idle 悬浮，B_Attack 第 15 帧命中，合体后切换 C_Idle、C_Attack（第 16 帧命中）和 C_Die。[独飞变体](../BlackFlowSpireCode/Enemies/Definitions/SoloStreetPilot.cs)使用 Stun 对应的 B_Start 落地，B_Idle 待机。 |
+| `enemy_1347_fyshp_2/spine/1` | [满天飞空员](../BlackFlowSpireCode/Enemies/Definitions/StreetPilot.cs)使用 Idle 悬浮，空中射击复用上移 53 像素的 B_Attack，落地射击使用原高度，均在第 15 帧命中，合体后切换 C_Idle、C_Attack（第 16 帧命中）和 C_Die。[独飞变体](../BlackFlowSpireCode/Enemies/Definitions/SoloStreetPilot.cs)使用 Stun 对应的 B_Start 落地，B_Idle 待机。 |
 | `enemy_1345_tplamb_2/spine/1` | [健美操盘手](../BlackFlowSpireCode/Enemies/Definitions/FitnessOperator.cs)的 Attack 在第 16 帧命中。复用普通操盘手的掌击表现、死亡特效和洋红蒸汽。 |
 | `enemy_2135_shkrbt` | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs)与伪装体共用追击动作。锁定目标保存在各自的 [WindChasePower](../BlackFlowSpireCode/Powers/WindChasePower.cs)，揭露时移除。 |
 

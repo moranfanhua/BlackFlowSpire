@@ -19,7 +19,7 @@ public sealed class SoloStreetPilot : StreetPilot
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         var shot = new TargetedAttack(this, "SHOT_MOVE", () => 9, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1,
-            attack => attack.WithAttackerAnim("B_Attack", 15f / 30f), afterSequence: async () =>
+            attack => attack.WithAttackerAnim("Attack", 15f / 30f), afterSequence: async () =>
             {
                 if (!Creature.IsAlive || Creature.GetPower<FlightPower>() != null) return;
                 await TakeOff();
@@ -30,7 +30,7 @@ public sealed class SoloStreetPilot : StreetPilot
             {
                 if (!Creature.IsAlive) return;
                 await PowerCmd.Remove<FlightPower>(Creature);
-                SetForm("B_", -53);
+                SetForm("B_", -FlightHeight);
             });
         shot.FollowUpState = dive;
         dive.FollowUpState = shot;

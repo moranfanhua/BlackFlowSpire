@@ -17,6 +17,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 [RegisterMonster]
 public class StreetPilot : BlackFlowSpireEnemyModel
 {
+    internal const float FlightHeight = 53;
     private const string Bomb = "BOMB_MOVE", Join = "JOIN_MOVE", Volley = "VOLLEY_MOVE";
     private Creature? _partner;
 
@@ -48,7 +49,7 @@ public class StreetPilot : BlackFlowSpireEnemyModel
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         var bomb = SingleTargetAttack(Bomb, () => 8,
-            presentation: attack => attack.WithAttackerAnim("B_Attack", 15f / 30f));
+            presentation: attack => attack.WithAttackerAnim("Attack", 15f / 30f));
         var join = new MoveState(Join, _ =>
         {
             _partner = AvailablePartner;
