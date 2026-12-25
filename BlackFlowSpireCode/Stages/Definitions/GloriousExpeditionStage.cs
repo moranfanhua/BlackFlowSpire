@@ -30,6 +30,6 @@ internal sealed class GloriousExpeditionBattle() : BlackFlowSpireForestStageVers
             3 => Enemy("BLOODY_CHEF"),
             _ => Disguise((seed & 1) == 0 ? "BRINE_PROMOTER" : "ADVENTURE_SAILOR")
         };
-        return [new([reinforcement], EarliestRound: 2, WaitForClear: false, WhileAlive: Enemy("DE_LEON").MonsterId)];
+        return [new([reinforcement], EarliestRound: 2, WaitForClear: false, AdvanceOnClear: true)];
     }
 }

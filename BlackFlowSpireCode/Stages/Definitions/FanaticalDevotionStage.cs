@@ -26,7 +26,7 @@ internal sealed class FanaticalDevotionBattle() : BlackFlowSpireForestStageVersi
         bool champion = HasChampion(seed);
         return [
             new([Enemy(champion ? "TIACAUH_CHAMPION" : "TIACAUH_CHALLENGER")],
-                EarliestRound: champion ? 3 : 2, WaitForClear: false, WhileAlive: Enemy("ELBERT").MonsterId)
+                EarliestRound: champion ? 3 : 2, WaitForClear: false, AdvanceOnClear: true)
         ];
     }
 }

@@ -19,6 +19,6 @@ internal sealed class GoldMisfortuneVersion() : BlackFlowSpireForestStageVersion
     public override IReadOnlyList<BlackFlowSpireBattleWave> BuildWaves(ulong seed) =>
     [
         new([Enemy((seed & 1) == 0 ? "SARKAZ_LANCER" : "SARKAZ_MAGIC_SWORDSMAN_LEADER")],
-            EarliestRound: 3, WaitForClear: false, WhileAlive: Enemy("DE_LEON_CONQUEROR").MonsterId)
+            EarliestRound: 3, WaitForClear: false, AdvanceOnClear: true)
     ];
 }

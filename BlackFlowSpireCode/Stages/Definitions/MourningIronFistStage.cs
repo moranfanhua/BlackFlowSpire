@@ -21,7 +21,7 @@ internal sealed class MourningIronFistVersion() : BlackFlowSpireForestStageVersi
         bool realArmor = (seed & 2) == 0;
         return [
             new(realArmor ? [Enemy("R11_ASSAULT_ARMOR")] : [Enemy("MORTAR_GUNNER"), Disguise("R11_ASSAULT_ARMOR")],
-                EarliestRound: 3, WaitForClear: false, WhileAlive: Enemy("PRESIDENT_HANKO").MonsterId,
+                EarliestRound: 3, WaitForClear: false, AdvanceOnClear: true,
                 WaitOnArrival: realArmor)
         ];
     }

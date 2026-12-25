@@ -22,8 +22,8 @@ internal sealed class IronFistMythBattle() : BlackFlowSpireForestStageVersion("I
     public override IReadOnlyList<BlackFlowSpireBattleWave> BuildWaves(ulong seed) =>
     [
         new([Enemy((seed & 1) == 0 ? "TACTICAL_CROSSBOWMAN" : "ANTI_ARMOR_INFANTRY")],
-            EarliestRound: 2, WaitForClear: false, WhileAlive: Enemy("HANKO").MonsterId),
+            EarliestRound: 2, WaitForClear: false, AdvanceOnClear: true),
         new([Enemy("WAR_GHOST")], WaitForClear: false, Signal: "HANKO_HALF_HP",
-            WhileAlive: Enemy("HANKO").MonsterId)
+            AdvanceOnClear: true)
     ];
 }

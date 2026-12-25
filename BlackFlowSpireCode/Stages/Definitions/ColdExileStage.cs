@@ -26,7 +26,7 @@ internal sealed class ColdExileVersion() : BlackFlowSpireForestStageVersion("COL
             : (seed & 2) == 0 ? "ICEFIELD_BERSERKER" : "BLACKHORN_LULU";
         return [
             new([Enemy(reinforcement)], EarliestRound: 3, WaitForClear: false,
-                WhileAlive: Enemy("HERETIC_ELBERT").MonsterId)
+                AdvanceOnClear: true)
         ];
     }
 }

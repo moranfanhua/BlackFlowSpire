@@ -267,7 +267,7 @@ public sealed class ThirdFloorStageTests
         Assert.Equal([Monster + "HANKO", Monster + "TACTICAL_HOUND"], saved.Enemies.Select(e => e.MonsterId));
         var waves = saved.Stage!.Waves;
         Assert.Equal(2, waves.Count);
-        Assert.All(waves, wave => Assert.Equal(Monster + "HANKO", wave.WhileAlive));
+        Assert.All(waves, wave => Assert.True(wave.IsReady(1, true, new HashSet<string>())));
         Assert.Equal(Monster + reinforcement, Assert.Single(waves[0].Enemies).MonsterId);
         Assert.Equal(Monster + "WAR_GHOST", Assert.Single(waves[1].Enemies).MonsterId);
         var signals = new HashSet<string>();
@@ -310,10 +310,10 @@ public sealed class ThirdFloorStageTests
             setup.Enemies.Select(e => e.MonsterId));
         Assert.Equal(Monster + "MORTAR_LEADER", setup.Enemies[2].DisguiseMonsterId);
         var wave = Assert.Single(setup.Stage!.Waves);
-        Assert.Equal(Monster + "PRESIDENT_HANKO", wave.WhileAlive);
         Assert.Equal(realArmor, wave.WaitOnArrival);
         var signals = new HashSet<string>();
-        Assert.False(wave.IsReady(2, true, signals));
+        Assert.False(wave.IsReady(2, false, signals));
+        Assert.True(wave.IsReady(1, true, signals));
         Assert.True(wave.IsReady(3, false, signals));
         if (realArmor)
             Assert.Equal(Monster + "R11_ASSAULT_ARMOR", Assert.Single(wave.Enemies).MonsterId);
@@ -352,9 +352,9 @@ public sealed class ThirdFloorStageTests
         var slot = Assert.Single(wave.Enemies);
         Assert.Equal(Monster + reinforcement, slot.MonsterId);
         Assert.Equal(disguise == null ? null : Monster + disguise, slot.DisguiseMonsterId);
-        Assert.Equal(Monster + "DE_LEON", wave.WhileAlive);
         var signals = new HashSet<string>();
-        Assert.False(wave.IsReady(1, true, signals));
+        Assert.False(wave.IsReady(1, false, signals));
+        Assert.True(wave.IsReady(1, true, signals));
         Assert.True(wave.IsReady(2, false, signals));
     }
 
@@ -382,10 +382,10 @@ public sealed class ThirdFloorStageTests
         Assert.Equal([Monster + "DE_LEON_CONQUEROR", Monster + "SARKAZ_SENTINEL_LEADER", Monster + "SARKAZ_HEXER"],
             setup.Enemies.Select(e => e.MonsterId));
         var wave = Assert.Single(setup.Stage.Waves);
-        Assert.Equal(Monster + "DE_LEON_CONQUEROR", wave.WhileAlive);
         Assert.Equal(Monster + reinforcement, Assert.Single(wave.Enemies).MonsterId);
         var signals = new HashSet<string>();
-        Assert.False(wave.IsReady(2, true, signals));
+        Assert.False(wave.IsReady(2, false, signals));
+        Assert.True(wave.IsReady(1, true, signals));
         Assert.True(wave.IsReady(3, false, signals));
     }
 
@@ -410,10 +410,10 @@ public sealed class ThirdFloorStageTests
         var setup = loaded.GetNode(loaded.BossNodeId).CombatSetup!;
         Assert.Equal([Monster + "ELBERT", Monster + escort], setup.Enemies.Select(e => e.MonsterId));
         var wave = Assert.Single(setup.Stage!.Waves);
-        Assert.Equal(Monster + "ELBERT", wave.WhileAlive);
         Assert.Equal(Monster + challenger, Assert.Single(wave.Enemies).MonsterId);
         var signals = new HashSet<string>();
-        Assert.False(wave.IsReady(round - 1, true, signals));
+        Assert.False(wave.IsReady(round - 1, false, signals));
+        Assert.True(wave.IsReady(1, true, signals));
         Assert.True(wave.IsReady(round, false, signals));
     }
 
@@ -443,10 +443,10 @@ public sealed class ThirdFloorStageTests
             : ["HERETIC_ELBERT", "FROST_SLUG", "YETI_CASTER"];
         Assert.Equal(opening.Select(id => Monster + id), setup.Enemies.Select(e => e.MonsterId));
         var wave = Assert.Single(setup.Stage!.Waves);
-        Assert.Equal(Monster + "HERETIC_ELBERT", wave.WhileAlive);
         Assert.Equal(Monster + reinforcement, Assert.Single(wave.Enemies).MonsterId);
         var signals = new HashSet<string>();
-        Assert.False(wave.IsReady(2, true, signals));
+        Assert.False(wave.IsReady(2, false, signals));
+        Assert.True(wave.IsReady(1, true, signals));
         Assert.True(wave.IsReady(3, false, signals));
     }
 }
