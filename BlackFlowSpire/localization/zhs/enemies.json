@@ -263,5 +263,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.IRIDESCENT_TIDECALLER.devour": "吞噬 1 个赘生甲壳，获得 15 点最大生命并回复等量生命，获得 4 点力量。",
   "BLACK_FLOW_SPIRE.ENEMIES.RABID_HOUND_PRO.name": "狂暴的猎狗pro",
   "BLACK_FLOW_SPIRE.ENEMIES.PAIN_INCARNATION.name": "痛楚化身",
-  "BLACK_FLOW_SPIRE.ENEMIES.PAIN_INCARNATION.howl": "痛吼由所有存活玩家平分 {Total} 点基础伤害，余数按座次分配。"
+  "BLACK_FLOW_SPIRE.ENEMIES.PAIN_INCARNATION.howl": "痛吼由所有存活玩家平分 {Total} 点基础伤害，余数按座次分配。",
+  "BLACK_FLOW_SPIRE.ENEMIES.CADEJO.name": "卡德霍，黑流之源",
+  "BLACK_FLOW_SPIRE.ENEMIES.CADEJO.annihilate": "湮灭，离场并扣除 30 点目标生命。探索护盾可抵消。"
 }

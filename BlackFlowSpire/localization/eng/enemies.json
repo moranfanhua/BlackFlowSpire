@@ -263,5 +263,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.IRIDESCENT_TIDECALLER.devour": "Consume a shell to gain 15 Max HP, heal 15 HP and gain 4 Strength.",
   "BLACK_FLOW_SPIRE.ENEMIES.RABID_HOUND_PRO.name": "Rabid Hound Pro",
   "BLACK_FLOW_SPIRE.ENEMIES.PAIN_INCARNATION.name": "Incarnation of Pain",
-  "BLACK_FLOW_SPIRE.ENEMIES.PAIN_INCARNATION.howl": "Split {Total} base damage among living players, assigning the remainder in seat order."
+  "BLACK_FLOW_SPIRE.ENEMIES.PAIN_INCARNATION.howl": "Split {Total} base damage among living players, assigning the remainder in seat order.",
+  "BLACK_FLOW_SPIRE.ENEMIES.CADEJO.name": "Cadejo, Source of the Black Flow",
+  "BLACK_FLOW_SPIRE.ENEMIES.CADEJO.annihilate": "Annihilation. Escape and deal 30 damage to Target Life. Exploration Shield absorbs this damage."
 }
