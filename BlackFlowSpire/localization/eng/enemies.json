@@ -234,5 +234,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.GIANT_MUTANT_ROCK_SPIDER.name": "Giant Mutant Rock Spider",
   "BLACK_FLOW_SPIRE.ENEMIES.TACTICAL_DEFENDER.name": "Tactical Defender",
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_ASCENDANT.name": "Sankta Ascendant",
-  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_ASCENDANT.pray": "Replenish 1 round for up to 2 allies missing ammo."
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_ASCENDANT.pray": "Replenish 1 round for up to 2 allies missing ammo.",
+  "BLACK_FLOW_SPIRE.ENEMIES.SET_DESIGNER.name": "Set Designer"
 }
