@@ -1,3 +1,5 @@
+using BlackFlowSpire.Combat;
+using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Enemies;
 using BlackFlowSpire.Ui.Common;
 using Godot;
@@ -39,6 +41,8 @@ public abstract class TransportedAllyPower : ModPowerTemplate
     {
         var monster = Owner.Monster!;
         _resume = monster.NextMove;
+        if (monster is FrostEdge && _resume is TargetedAttack attack)
+            attack.PreserveLockOnExit = true;
         var ride = new MoveState(Riding, _ => Task.CompletedTask, new SleepIntent());
         ride.FollowUpState = ride;
         // RollMove resolves even a self-loop through the registered state dictionary.
@@ -58,7 +62,13 @@ public abstract class TransportedAllyPower : ModPowerTemplate
         if (monster.MoveStateMachine is { } machine)
         {
             if (oldOwner.IsAlive && monster.NextMove.Id == Riding && _resume != null)
-                monster.SetMoveImmediate(_resume, forceTransition: true);
+            {
+                // Wait out the release round. The next RollMove returns to the suspended attack.
+                var resume = monster is FrostEdge
+                    ? new MoveState("DISEMBARK_MOVE", _ => Task.CompletedTask, new SleepIntent()) { FollowUpState = _resume }
+                    : _resume;
+                monster.SetMoveImmediate(resume, forceTransition: true);
+            }
             machine.States.Remove(Riding);
         }
         if (oldOwner.GetCreatureNode()?.Visuals.Body is EnemyBody body) body.Modulate = _color;
