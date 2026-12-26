@@ -137,4 +137,27 @@ public sealed class FifthFloorStageTests
         Roster(emergency.Enemies, "MUTANT_ROCK_SPIDER", "TACTICAL_DEFENDER");
         CheckWave(Assert.Single(emergency.Stage!.Waves), 0, "GIANT_MUTANT_ROCK_SPIDER", "WAR_GHOST");
     }
+
+    [Theory]
+    [InlineData(0, "LEGENDARY_CONVICT", "DANGEROUS_CASTER_PRISONER", "WOODSPLITTER", 3)]
+    [InlineData(1, "R11A_ASSAULT_ARMOR", "SET_DESIGNER", "GANG_BOMBARDIER_LEADER", 0)]
+    [InlineData(2, "BRAVE_PALADIRUS", "ARCLIGHT_CAPTAIN", "WATER_MASTER", 3)]
+    [InlineData(3, "TIACAUH_CHAMPION", "BLOODTHIRSTY_CASTER", "SUN_CHASING_TREE", 3)]
+    [InlineData(4, "EARTHSHAKER", "NOURISHED_CRAWLER", "URSUS_WAR_CASTER", 0)]
+    [InlineData(5, "BLACKHORN_LULU", "GLUTTON", "SANKTA_ASCENDANT", 0)]
+    [InlineData(6, "ENRAGED_HOST_LEADER", "SET_DESIGNER", "SUN_CHASING_TREE", 3)]
+    [InlineData(7, "MATTEO_GUARD", "WOODSPLITTER", "URSUS_WAR_CASTER", 0)]
+    public void SoulRestKeepsThePairAndItsReinforcementAcrossReloads(int group, string first, string second,
+        string reinforcement, int round)
+    {
+        var normal = RoundTrip("SOUL_REST", false, (ulong)group);
+        var emergency = RoundTrip("SOUL_REST", true, (ulong)group + 8);
+        Roster(normal.Enemies, first, second);
+        Assert.Empty(normal.Stage!.Waves);
+        Assert.Equal(normal.Enemies, emergency.Enemies);
+        var wave = Assert.Single(emergency.Stage!.Waves);
+        CheckWave(wave, round, reinforcement);
+        if (round > 0) Assert.Equal(3, wave.MaxActiveMainEnemies);
+        else Assert.Null(wave.MaxActiveMainEnemies);
+    }
 }

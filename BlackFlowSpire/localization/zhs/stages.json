@@ -237,5 +237,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.JUNGLE_LAW.emergency": "<@rolv.rem>田鼷猛士首次受伤后会冲撞。清场后坚岩冠兽和乌萨斯战争术师入场，咒爆会波及相邻玩家。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.OVERBREEDING.title": "过度繁殖",
   "BLACK_FLOW_SPIRE.MAP.STAGE.OVERBREEDING.description": "<@rolv.rem>变异沙地兽和变异岩蛛死亡后分别分裂出2只和3只畸变赘生物。及时消灭它们，防止突破。</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.OVERBREEDING.emergency": "<@rolv.rem>变异岩蛛死亡后分裂出3只畸变赘生物。清场后，变异巨岩蛛和战争幽灵入场。巨岩蛛会主动产出赘生物，死亡后再分裂出4只。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.OVERBREEDING.emergency": "<@rolv.rem>变异岩蛛死亡后分裂出3只畸变赘生物。清场后，变异巨岩蛛和战争幽灵入场。巨岩蛛会主动产出赘生物，死亡后再分裂出4只。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.SOUL_REST.title": "灵魂归宿",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.SOUL_REST.description": "<@rolv.rem>两名敌人结伴而来。本场组合已确定，可在敌情中查看。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.SOUL_REST.emergency": "<@rolv.rem>两名敌人开场，另有一名援军。根据组合，援军会在第3轮或清场后入场。提前清场会让援军提前出现。</>"
 }
