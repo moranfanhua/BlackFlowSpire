@@ -35,7 +35,7 @@ public sealed class MaterialAntagonist : BlackFlowSpireEnemyModel
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, MegaCrit.Sts2.Core.Entities.Cards.CardPlay? cardPlay) =>
         Creature.IsAlive && props.IsPoweredAttack() && dealer?.Side == Creature.Side &&
-        dealer?.Monster is SwampSearchlight or AnvilDrone or FragmentDrone or FrostDrone or R11AssaultArmor &&
+        dealer?.Monster is SwampSearchlight or AnvilDrone or FragmentDrone or FrostDrone or R11AssaultArmor or R11aAssaultArmor &&
         CombatState.Enemies.FirstOrDefault(c => c.IsAlive && c.Monster is MaterialAntagonist) == Creature ? 2 : 0;
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
