@@ -270,5 +270,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.ELITE_SANCTUM_SWORDSMAN.growth": "After slashing, spend 1 round if available to gain 2 Strength.",
   "BLACK_FLOW_SPIRE.ENEMIES.SENIOR_SANCTUM_CARETAKER.name": "Senior Sanctum Caretaker",
   "BLACK_FLOW_SPIRE.ENEMIES.SENIOR_SANCTUM_CARETAKER.support": "Heal up to 5 other wounded allies with the lowest HP for 8 each. Replenish 1 round for each of them that uses ammo.",
-  "BLACK_FLOW_SPIRE.ENEMIES.ENRAGED_HOST_LEADER.name": "Enraged Host Leader"
+  "BLACK_FLOW_SPIRE.ENEMIES.ENRAGED_HOST_LEADER.name": "Enraged Host Leader",
+  "BLACK_FLOW_SPIRE.ENEMIES.MATTEO_GUARD.name": "Matteo's Guard",
+  "BLACK_FLOW_SPIRE.ENEMIES.MATTEO_GUARD.mark": "Mark a player. Next move, attack them twice for 8 damage, dealing 3 damage to each adjacent player per hit."
 }

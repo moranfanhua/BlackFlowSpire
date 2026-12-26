@@ -270,5 +270,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.ELITE_SANCTUM_SWORDSMAN.growth": "斩击后若有弹药，消耗 1 发并获得 2 点力量。",
   "BLACK_FLOW_SPIRE.ENEMIES.SENIOR_SANCTUM_CARETAKER.name": "资深圣堂保育员",
   "BLACK_FLOW_SPIRE.ENEMIES.SENIOR_SANCTUM_CARETAKER.support": "为当前生命最低的至多 5 名其他受伤友军各回复 8 点生命，并为其中有弹仓者各补充 1 发弹药。",
-  "BLACK_FLOW_SPIRE.ENEMIES.ENRAGED_HOST_LEADER.name": "狂暴宿主组长"
+  "BLACK_FLOW_SPIRE.ENEMIES.ENRAGED_HOST_LEADER.name": "狂暴宿主组长",
+  "BLACK_FLOW_SPIRE.ENEMIES.MATTEO_GUARD.name": "马特奥的近卫",
+  "BLACK_FLOW_SPIRE.ENEMIES.MATTEO_GUARD.mark": "标记一名玩家。下一动对其发动两次 8 点伤害的攻击，每次对相邻玩家各造成 3 点伤害。"
 }
