@@ -40,7 +40,7 @@ public sealed class OffBalancePower : ModPowerTemplate
                 IcefieldGuard => "icefield",
                 ArclightVanguard => "vanguard",
                 Glutton => "fall",
-                BlastSeeker => "interrupt",
+                BlastSeeker or BlastDevotee => "interrupt",
                 _ => "description"
             };
             var text = ModLocalization.CreateLocString("POWERS.OFF_BALANCE." + key);
@@ -97,6 +97,13 @@ public sealed class OffBalancePower : ModPowerTemplate
         var move = enemy.Monster!.NextMove.Id;
         // Consume before dealing splash damage. The falling enemy is never a player damage source.
         await PowerCmd.Remove(this);
+        if (enemy.Monster is BlastDevotee)
+        {
+            body?.SetForm("", "Cancel");
+            await CreatureCmd.Stun(enemy, "CHARGE_MOVE");
+            await CreatureCmd.Damage(choiceContext, enemy, 10, ValueProp.Unpowered | ValueProp.Unblockable, null, null);
+            return;
+        }
         if (enemy.Monster is BlastSeeker)
         {
             body?.SetForm("", "1_Skill_2");
