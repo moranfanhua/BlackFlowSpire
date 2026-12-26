@@ -13,9 +13,12 @@ public static class BlackFlowSpireStageAssignments
     {
         var pool = CombatPool(map, region);
         if (pool.Count == 0) throw new ArgumentException("No stages are configured for this region.", nameof(region));
-        var boss = map.ActIndex == 2 && !map.IsPortal
-            ? ThirdFloorBoss(map)
-            : bossEncounterId == null ? null : BlackFlowSpireStageCatalog.FindBossByEncounter(bossEncounterId);
+        var boss = map.ActIndex switch
+        {
+            2 when !map.IsPortal => ThirdFloorBoss(map),
+            4 when !map.IsPortal => BlackFlowSpireStageCatalog.Get("NO_PEACE"),
+            _ => bossEncounterId == null ? null : BlackFlowSpireStageCatalog.FindBossByEncounter(bossEncounterId)
+        };
         var random = new StableRandom(map.Seed, map.ActIndex, "stage-assignments/v1");
         return Build(map.Nodes, pool, boss, random, uniformStage: BlackFlowSpirePortalRules.UsesUniformCombatStage(map));
     }

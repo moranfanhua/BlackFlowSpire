@@ -49,10 +49,18 @@ internal static class CombatHealthRuntime
         public int ShieldUsed { get; set; }
         public Settlement? Result { get; set; }
         public bool SpecialVictoryRecorded { get; set; }
+        public bool BossEscaped { get; set; }
         public bool TargetDefeat { get; set; }
     }
 
     private static readonly ConditionalWeakTable<CombatState, Battle> Battles = new();
+    internal static void RecordAnnihilation(ICombatState combat, bool bossEscape)
+    {
+        if (combat is not CombatState state || !Battles.TryGetValue(state, out var battle) || battle.Settled) return;
+        battle.BossEscaped |= bossEscape;
+        for (int point = 0; point < 30; point++) battle.Health.RecordBreach();
+    }
+
     internal static void RecordBreach(ICombatState combat)
     {
         if (combat is CombatState state && Battles.TryGetValue(state, out var battle) && !battle.Settled)
@@ -260,7 +268,7 @@ internal static class CombatHealthRuntime
         battle.Damage = life - lifeRemaining + shieldUsed;
         battle.ShieldUsed = shieldUsed;
         battle.Settled = true;
-        battle.TargetDefeat = won && lifeRemaining == 0;
+        battle.TargetDefeat = won && (lifeRemaining == 0 || battle.BossEscaped);
         return battle.TargetDefeat;
     }
 

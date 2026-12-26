@@ -184,4 +184,46 @@ public sealed class FifthFloorStageTests
             Assert.Equal("ENCOUNTER.INKLETS_NORMAL", stage.GetVersion(BlackFlowSpireBattleVariant.Emergency).SourceEncounterId);
         }
     }
+
+    [Fact]
+    public void FifthFloorBossRequiresCadejoDefeatBeforeHoundsAndThreeSeparateIncarnations()
+    {
+        var map = MapFixture.Create();
+        map.ActIndex = 4;
+        var entry = BlackFlowSpireStageAssignments.Build(map, "GLORY", null)[map.BossNodeId];
+        Assert.Equal("NO_PEACE", entry.Stage.StageId);
+        Assert.Equal(BlackFlowSpireBattleVariant.Boss, entry.Stage.Variant);
+        var boss = BlackFlowSpireStageCatalog.Get(entry.Stage.StageId).GetVersion(entry.Stage.Variant);
+        entry.Stage.UsesCustomFormation = true;
+        entry.Stage.Waves = [.. boss.BuildWaves(entry.Seed)];
+        map.GetNode(map.BossNodeId).CombatSetup = new()
+        {
+            Stage = entry.Stage, Seed = entry.Seed, EncounterId = entry.EncounterId,
+            Enemies = [.. boss.BuildFormation([], entry.Seed)]
+        };
+        var setup = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map))
+            .GetNode(map.BossNodeId).CombatSetup!;
+        Roster(setup.Enemies, "CADEJO", "RABID_HOUND_PRO");
+        var waves = setup.Stage!.Waves;
+        Assert.Equal(4, waves.Count);
+        Roster(waves[0].Enemies, "HOUND_PROTO", "HOUND_PROTO");
+        var signals = new HashSet<string>();
+        Assert.False(waves[0].IsReady(10, true, signals));
+        Assert.False(waves[0].IsReady(10, false, signals));
+        signals.Add("CADEJO_DEFEATED");
+        Assert.True(waves[0].IsReady(9, false, signals));
+        Assert.True(waves[0].IsReady(9, true, signals));
+        foreach (var wave in waves.Skip(1)) CheckWave(wave, 0, "PAIN_INCARNATION");
+
+        map.IsPortal = true;
+        var portal = BlackFlowSpireStageAssignments.Build(map, "GLORY", "ENCOUNTER.QUEEN_BOSS");
+        Assert.Equal("QUEEN", portal[map.BossNodeId].Stage.StageId);
+    }
+
+    [Fact]
+    public void HowlGivesRemainderToFirstLivingSeats()
+    {
+        Assert.Equal(new[] { 6, 5, 5 }, Enumerable.Range(0, 3)
+            .Select(i => Stages.Definitions.NoPeaceStage.HowlShare(16, 3, i)));
+    }
 }

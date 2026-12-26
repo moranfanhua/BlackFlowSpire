@@ -1,4 +1,5 @@
 using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Stages.Definitions;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui.Common;
@@ -33,10 +34,9 @@ public abstract class CadejoBeast : BlackFlowSpireEnemyModel
         var players = TargetedAttack.PlayerSeats(CombatState).Where(c => c.IsHittable).ToArray();
         if (players.Length == 0) return;
         await CreatureCmd.TriggerAnim(Creature, "Attack", 0.8f);
-        int share = Math.DivRem(total, players.Length, out int remainder);
         var context = new ThrowingPlayerChoiceContext();
         for (int i = 0; i < players.Length && Creature.IsAlive; i++)
-            await CreatureCmd.Damage(context, players[i], share + (i < remainder ? 1 : 0),
+            await CreatureCmd.Damage(context, players[i], NoPeaceStage.HowlShare(total, players.Length, i),
                 ValueProp.Move, Creature, null, null);
     }, new HowlIntent(total));
 

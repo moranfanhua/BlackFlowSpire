@@ -243,5 +243,7 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.SOUL_REST.emergency": "<@rolv.rem>Two enemies start the fight. Depending on the pair, a third arrives on round 3 or after you clear the field. An early clear brings the reinforcement forward.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.SPINY_DISASTER.title": "Spiny Disaster",
   "BLACK_FLOW_SPIRE.MAP.STAGE.SPINY_DISASTER.description": "<@rolv.rem>The Nourished Crawler bursts as its HP drops past thresholds. In the second wave, the Tidecaller can consume the shell left by the Microcore Depositor.</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.SPINY_DISASTER.emergency": "<@rolv.rem>The Senior Sanctum Caretaker heals and reloads the wounded Elite Sanctum Sniper. The Microcore Depositor, Tidecaller and Wind Hunter follow.</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.SPINY_DISASTER.emergency": "<@rolv.rem>The Senior Sanctum Caretaker heals and reloads the wounded Elite Sanctum Sniper. The Microcore Depositor, Tidecaller and Wind Hunter follow.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.NO_PEACE.title": "No Peace",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.NO_PEACE.description": "<@rolv.rem>On its tenth action, Cadejo deals 30 damage to Target Life and ends the battle in defeat, even if Exploration Shield absorbs the damage. Defeat Cadejo, clear the hounds, then defeat three incarnations of pain in succession.</>"
 }

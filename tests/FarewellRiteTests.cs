@@ -47,7 +47,7 @@ public sealed class FarewellRiteTests
     }
 
     [Fact]
-    public void FifthFloorCanRollBothVersionsWithoutReplacingNativeBoss()
+    public void FifthFloorCanRollBothFarewellRiteVersions()
     {
         var map = MapFixture.Create();
         map.ActIndex = 4;
@@ -59,7 +59,7 @@ public sealed class FarewellRiteTests
         {
             map.Seed = $"farewell-{i}";
             var assignments = BlackFlowSpireStageAssignments.Build(map, "GLORY", "ENCOUNTER.QUEEN_BOSS");
-            Assert.Equal("QUEEN", assignments[map.BossNodeId].Stage.StageId);
+            Assert.Equal("NO_PEACE", assignments[map.BossNodeId].Stage.StageId);
             foreach (var entry in assignments.Values.Where(a => a.Stage.StageId == Id))
                 variants.Add(entry.Stage.Variant);
             foreach (var entry in BlackFlowSpireStageAssignments.BuildRefreshed(map, "GLORY",

@@ -1,6 +1,9 @@
 using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Combat;
+using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Powers;
+using BlackFlowSpire.Stages.Definitions;
+using BlackFlowSpire.Stages.Runtime;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -46,8 +49,15 @@ public sealed class Cadejo : CadejoBeast
         var annihilate = new MoveState("ANNIHILATE_MOVE", async _ =>
         {
             if (!Creature.IsAlive) return;
-            for (int point = 0; point < 30; point++)
-                BlackFlowSpire.Integration.Patches.Combat.CombatHealthRuntime.RecordBreach(CombatState);
+            bool bossEscape = EncounterFactory.TryGet(CombatState.Encounter, out var setup)
+                && setup.Stage?.StageId == "NO_PEACE";
+            CombatHealthRuntime.RecordAnnihilation(CombatState, bossEscape);
+            if (bossEscape)
+            {
+                BattleWaves.CancelPending(CombatState);
+                foreach (var enemy in CombatState.Enemies.Where(e => e != Creature && e.IsAlive).ToArray())
+                    await CreatureCmd.Escape(enemy);
+            }
             await CreatureCmd.Escape(Creature);
         }, new AnnihilateIntent());
         moves.Add(annihilate);
@@ -59,7 +69,7 @@ public sealed class Cadejo : CadejoBeast
     public override Task AfterDeath(PlayerChoiceContext context, Creature creature, CardModel? source,
         bool wasRemovalPrevented, float deathAnimLength)
     {
-        if (creature == Creature && !wasRemovalPrevented) SignalBattleWave("CADEJO_DEFEATED");
+        if (creature == Creature && !wasRemovalPrevented) SignalBattleWave(NoPeaceStage.DefeatedSignal);
         return Task.CompletedTask;
     }
 

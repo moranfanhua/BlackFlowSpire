@@ -138,6 +138,16 @@ internal static class BattleWaves
         foreach (var slot in progress.Reinforcements[id]) progress.Spawns.Enqueue((slot, null));
     }
 
+    internal static void CancelPending(ICombatState combat)
+    {
+        if (For(combat) is not { } progress) return;
+        // Keep the exhausted progress attached so For() cannot rebuild it from the snapshot.
+        progress.NextWave = progress.Waves.Count;
+        progress.Spawns.Clear();
+        progress.HoundsRemaining = 0;
+        progress.HasGreatCloak = false;
+    }
+
     internal static void Signal(ICombatState combat, string signal)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(signal);
