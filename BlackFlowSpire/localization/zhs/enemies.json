@@ -274,5 +274,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.MATTEO_GUARD.name": "马特奥的近卫",
   "BLACK_FLOW_SPIRE.ENEMIES.MATTEO_GUARD.mark": "标记一名玩家。下一动对其发动两次 8 点伤害的攻击，每次对相邻玩家各造成 3 点伤害。",
   "BLACK_FLOW_SPIRE.ENEMIES.FRENZIED_CARRION_STALKER.name": "疯狂的逐腐兽",
-  "BLACK_FLOW_SPIRE.ENEMIES.FRENZIED_CARRION_STALKER.bite": "造成未格挡伤害时施加 3 层腐蚀，并恢复等量生命，最多恢复 4 点。"
+  "BLACK_FLOW_SPIRE.ENEMIES.FRENZIED_CARRION_STALKER.bite": "造成未格挡伤害时施加 3 层腐蚀，并恢复等量生命，最多恢复 4 点。",
+  "BLACK_FLOW_SPIRE.ENEMIES.LONDINIUM_CANNON.name": "伦蒂尼姆城防自行炮"
 }
