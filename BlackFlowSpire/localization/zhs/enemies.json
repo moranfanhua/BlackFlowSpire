@@ -194,5 +194,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.WANDERING_DEADWOOD.hide": "此敌人正在隐藏待机，仍可选为目标。首次挥枝前若受到攻击，将在该次攻击结束后显形并获得12点格挡。自行显形时不获得格挡。",
   "BLACK_FLOW_SPIRE.ENEMIES.TREE_WALL.name": "树墙",
   "BLACK_FLOW_SPIRE.ENEMIES.TREE_WALL.protect": "为其他友军各提供 12 点格挡。独自作战时改为撞击。",
-  "BLACK_FLOW_SPIRE.ENEMIES.TREE_WALL.brace": "获得 18 点格挡。独自作战时改为撞击。"
+  "BLACK_FLOW_SPIRE.ENEMIES.TREE_WALL.brace": "获得 18 点格挡。独自作战时改为撞击。",
+  "BLACK_FLOW_SPIRE.ENEMIES.ASH_ARTWORK.name": "灰烬艺术品",
+  "BLACK_FLOW_SPIRE.ENEMIES.ASH_ARTWORK.hide": "潜伏期间受到攻击时立即显形，对攻击者施加 1 层易伤，并改为射击至多 2 名不同玩家。若未受攻击，则在首次射击前自行显形。"
 }

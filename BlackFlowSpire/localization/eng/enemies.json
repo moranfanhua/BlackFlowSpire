@@ -194,5 +194,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.WANDERING_DEADWOOD.hide": "This enemy is waiting and can be targeted. If attacked before its first swing, it reveals itself and gains 12 Block after the attack. Otherwise, it reveals itself without gaining Block.",
   "BLACK_FLOW_SPIRE.ENEMIES.TREE_WALL.name": "Tree Wall",
   "BLACK_FLOW_SPIRE.ENEMIES.TREE_WALL.protect": "Give each other ally 12 Block. Ram instead when alone.",
-  "BLACK_FLOW_SPIRE.ENEMIES.TREE_WALL.brace": "Gain 18 Block. Ram instead when alone."
+  "BLACK_FLOW_SPIRE.ENEMIES.TREE_WALL.brace": "Gain 18 Block. Ram instead when alone.",
+  "BLACK_FLOW_SPIRE.ENEMIES.ASH_ARTWORK.name": "Ash Artwork",
+  "BLACK_FLOW_SPIRE.ENEMIES.ASH_ARTWORK.hide": "While hiding, this enemy reveals itself when attacked, applies 1 Vulnerable to the attacker and switches to shooting up to 2 distinct players. Otherwise it reveals itself before its first shot."
 }
