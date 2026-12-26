@@ -279,6 +279,7 @@
 | [执拗的收音师](../BlackFlowSpireCode/Enemies/Definitions/StubbornSoundRecordist.cs) | `enemy_10094_crstf_2` | 11 | 取 `spine/1` 的 Idle、Attack、Die。收音与放大共用 Attack |
 | [意识自由的假人](../BlackFlowSpireCode/Enemies/Definitions/FreeSpiritedDummy.cs) | `enemy_10100_crrol_2` | 无 | 取 `spine/1` 的 Idle、Freeze、Die。入镜用 Freeze（Frozen_Idle）替换待机。原素材没有攻击动作，群攻不播放起手动画 |
 | [顺从内心的设计师](../BlackFlowSpireCode/Enemies/Definitions/IntuitiveDesigner.cs) | `enemy_10097_crshd_2` | 正面 25，转身 27（自定） | 取 `spine/1` 的 Idle、Move、Turn、Die。原素材无攻击事件，正面单次播放 Move（Advance），转身播放 Turn，均在动作中段结算 |
+| [主角阵营角色](../BlackFlowSpireCode/Enemies/Definitions/ProtagonistActor.cs) | `enemy_10098_crhro` | 镜头外 13，入镜 20 | 取 `spine/1` 的 Idle、Attack、Attack_2、Die。镜头外使用 Default 模式的 Attack，入镜使用 Shooting 模式的 Attack_2 |
 | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs) | `enemy_2135_shkrbt` | 13 | `Skills/Blink` 对应 `Blink`。播放 `Disappear` 和 `Appear`，以攻击者的战斗 ID 锁定强化攻击。只移动角色模型，保留战场席位 |
 
 受击次数、成长轮数、闪现增伤和灼燃数值为回合制适配。能力图标复用尖塔的 `ThornsPower`、`ExplosivePower`、`RegenPower`、`FlameBarrierPower`、`DemonFormPower` 和 `EnragePower`。

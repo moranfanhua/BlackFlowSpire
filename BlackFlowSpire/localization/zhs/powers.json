@@ -25,6 +25,7 @@
   "BLACK_FLOW_SPIRE.POWERS.CAMERA_FOCUS.recordist": "本轮入镜：{Current}。下一席：{Next}。镜头外，收音师的攻击对每名受到未格挡伤害的玩家施加 1 层神经损伤，每次行动对每人至多触发一次。",
   "BLACK_FLOW_SPIRE.POWERS.CAMERA_FOCUS.dummy": "本轮入镜：{Current}。下一席：{Next}。假人入镜时跳过攻击并获得 1 层易伤。出镜时仅移除镜头赋予且尚未消耗的易伤。",
   "BLACK_FLOW_SPIRE.POWERS.CAMERA_FOCUS.designer": "本轮入镜：{Current}。下一席：{Next}。仅在镜头外准备正面攻击时，每段攻击伤害减少 6 点。当前每段减伤 {Reduction} 点。",
+  "BLACK_FLOW_SPIRE.POWERS.CAMERA_FOCUS.protagonist": "本轮入镜：{Current}。下一席：{Next}。镜头外挥击造成未格挡伤害时施加 1 层神经损伤。入镜时优先攻击反派，无反派则攻击至多 2 名玩家。锁定的反派死亡后，该次攻击落空。",
   "BLACK_FLOW_SPIRE.POWERS.NERVOUS_BURST.title": "神经损伤爆发",
   "BLACK_FLOW_SPIRE.POWERS.NERVOUS_BURST.description": "已将 1 张晕眩洗入抽牌堆。下个己方回合结束前免疫元素损伤。",
   "BLACK_FLOW_SPIRE.POWERS.NECROSIS_INJURY.title": "凋亡损伤",
