@@ -195,5 +195,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.emergency": "有人在玻利瓦尔分享他在哥伦比亚科技展会上的见闻。一位记者听说后提笔写下：“在哥伦比亚，被剥夺了土地的人们只能生活在天上。”\\n<@rolv.rem>螺旋桨每次行动对全队造成350点灼燃损伤。清场后，面包机与救护车入场。救护车会治疗受伤的面包机，坠毁后的残骸无需击败。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.title": "种植园惊魂",
   "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.description": "十个壮劳工，下地去干活；一个变黑影，还剩九个人。九个壮劳工，牵手去施肥；一个沉黑流，还剩八个人......\\n<@rolv.rem>灼芯首动点燃卷心草。点燃后，卷心草死亡时会爆炸。第3轮或提前清场后，巡游枯木入场。</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.emergency": "十个壮劳工，下地去干活；一个变黑影，还剩九个人。九个壮劳工，牵手去施肥；一个沉黑流，还剩八个人......\\n<@rolv.rem>灼芯首动点燃两株卷心草。即使灼芯死亡，两株卷心草仍会在死亡时分别爆炸。第2轮或提前清场后，两只灰烬造物入场。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.emergency": "十个壮劳工，下地去干活；一个变黑影，还剩九个人。九个壮劳工，牵手去施肥；一个沉黑流，还剩八个人......\\n<@rolv.rem>灼芯首动点燃两株卷心草。即使灼芯死亡，两株卷心草仍会在死亡时分别爆炸。第2轮或提前清场后，两只灰烬造物入场。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.title": "选边站",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.description": "“居民”们正在投票表决一些事情，你并不理解它们的语言，也没打算干涉，但当你从旁边经过的时候，它们齐刷刷地看向了你。\\n<@rolv.rem>击败恶狡兽和飞空员后，帝国炮火中枢先兆者入场。它会标记生命值最高的玩家，下一轮炮击该玩家并波及邻座。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.emergency": "“居民”们正在投票表决一些事情，你并不理解它们的语言，也没打算干涉，但当你从旁边经过的时候，它们齐刷刷地看向了你。\\n<@rolv.rem>帝国炮火中枢先兆者首轮标记生命值最高的玩家，下一轮炮击该玩家并波及邻座。第3轮或提前清场后，飞空员入场。</>"
 }

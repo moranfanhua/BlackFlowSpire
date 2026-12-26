@@ -195,5 +195,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.emergency": "<@rolv.rem>The rotor inflicts 350 Burn Injury on the party each turn. After the first wave, the ambulance arrives with the toaster and heals it when injured. Its wreck can be ignored.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.title": "Plantation Horror",
   "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.description": "<@rolv.rem>Scorch Core ignites Cabbage Grass on its first turn. Ignited grass explodes on death. Wandering Deadwood arrives on round 3 or when the first wave is cleared.</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.emergency": "<@rolv.rem>Scorch Core ignites both Cabbage Grass plants on its first turn. Each explodes on death even if Scorch Core dies first. Two Ash Constructs arrive on round 2 or when the first wave is cleared.</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.emergency": "<@rolv.rem>Scorch Core ignites both Cabbage Grass plants on its first turn. Each explodes on death even if Scorch Core dies first. Two Ash Constructs arrive on round 2 or when the first wave is cleared.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.title": "Taking Sides",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.description": "<@rolv.rem>Defeat the Vicious Beast and Street Aviator to bring in the Imperial Artillery Herald. It marks the player with the most HP and shells that player and adjacent seats next round.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.emergency": "<@rolv.rem>The Imperial Artillery Herald marks the player with the most HP on round 1 and shells that player and adjacent seats next round. The Street Aviator arrives on round 3 or when the first wave is cleared.</>"
 }

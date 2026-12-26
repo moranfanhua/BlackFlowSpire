@@ -90,4 +90,25 @@ public sealed class FourthFloorStageTests
         Assert.True(wave.IsReady(3, false, signals));
         Assert.True(wave.IsReady(1, true, signals));
     }
+
+    [Theory]
+    [InlineData(BlackFlowSpireNodeContent.NormalCombat, BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireNodeContent.EliteCombat, BlackFlowSpireBattleVariant.Emergency)]
+    public void TakingSidesStartsWithHeraldOnlyInEmergency(BlackFlowSpireNodeContent content,
+        BlackFlowSpireBattleVariant variant)
+    {
+        var setup = RoundTrip("TAKING_SIDES", content, variant);
+        var emergency = variant == BlackFlowSpireBattleVariant.Emergency;
+        const string herald = Monster + "IMPERIAL_ARTILLERY_HERALD";
+        const string beast = Monster + "VICIOUS_BEAST";
+        const string pilot = Monster + "STREET_PILOT";
+        string[] opening = emergency ? [herald, beast] : [beast, pilot];
+        Assert.Equal(opening, setup.Enemies.Select(e => e.MonsterId));
+        var wave = Assert.Single(setup.Stage!.Waves);
+        Assert.Equal(emergency ? pilot : herald, Assert.Single(wave.Enemies).MonsterId);
+        var signals = new HashSet<string>();
+        Assert.False(wave.IsReady(2, false, signals));
+        Assert.Equal(emergency, wave.IsReady(3, false, signals));
+        Assert.True(wave.IsReady(1, true, signals));
+    }
 }
