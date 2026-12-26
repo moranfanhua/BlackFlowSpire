@@ -4,6 +4,8 @@ using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Enemies;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Powers;
+using BlackFlowSpire.Stages.Definitions;
 using BlackFlowSpire.Stages.Runtime;
 using BlackFlowSpire.Stages;
 using Godot;
@@ -176,6 +178,13 @@ internal static class BattleWaves
         progress.IsSpawning = true;
         try
         {
+            // In Home Invasion a calm shield leaves with its wave, before the next pair enters.
+            if (progress.Spawns.Count == 0 && !progress.NativeBlocksClear &&
+                combat.Enemies.Where(e => e.IsAlive).ToArray() is [{ Monster: TreeShield } shield] &&
+                Retreats(shield) && EncounterFactory.TryGet(combat.Encounter, out var setup) &&
+                setup.Stage!.StageId == HomeInvasionStage.Key)
+                await CreatureCmd.Escape(shield);
+
             // Check after death effects have deployed the heirs' successors, before reserving wave slots.
             if (progress.Spawns.Count == 0 && !progress.NativeBlocksClear
                 && progress.NextWave < progress.Waves.Count && progress.Waves[progress.NextWave].WaitForClear
@@ -254,6 +263,17 @@ internal static class BattleWaves
         foreach (var enemy in enemies) progress.Spawns.Enqueue((enemy, wave));
         progress.NextWave++;
         return true;
+    }
+}
+
+// PerformMove finishes death processing before ExecuteEnemyTurn checks for the next wave.
+[HarmonyPatch(typeof(MonsterModel), nameof(MonsterModel.PerformMove))]
+internal static class HomeInvasionMovePatch
+{
+    private static void Postfix(MonsterModel __instance, ref Task __result)
+    {
+        if (__instance.Creature.GetPower<EndpointPower>() is { } march)
+            __result = HarmonyAsyncTaskBridge.After(__result, march.Advance);
     }
 }
 

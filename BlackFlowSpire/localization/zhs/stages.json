@@ -207,5 +207,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.VIOLENT_ESCORT.emergency": "大批的器材与设备正被运往黑流树海深处。你不该看见这些的，至少不该让那些押运人员知道你看见了。\\n<@rolv.rem>弧光镜卫每受到一段攻击，减伤就降低2点。清场后，莱茵生命防卫科成员与“肇事者”量产型入场。主目标全额格挡碾压可使“肇事者”停机一回合。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.COLD_NIGHT_LONG_KNIVES.title": "长刀寒夜",
   "BLACK_FLOW_SPIRE.MAP.STAGE.COLD_NIGHT_LONG_KNIVES.description": "在那场失败行动的前夜，辛嘉斯的叛军余部做足了准备，势要清算所有的碍事者，更迭这个愚蠢的王朝。\\n<@rolv.rem>沙滩车每次装载1人，乘客下车后下一轮才行动。第3轮或提前清场后，冰原御法者入场。其死亡爆炸不会波及车内乘客。</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.COLD_NIGHT_LONG_KNIVES.emergency": "在那场失败行动的前夜，辛嘉斯的叛军余部做足了准备，势要清算所有的碍事者，更迭这个愚蠢的王朝。\\n<@rolv.rem>“越长尘”每次装载至多2人。击败载具和乘客后，破冰者、撼地遗众与另一名冰原御法者入场。霜锐和破冰者对冻结目标造成额外伤害。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.COLD_NIGHT_LONG_KNIVES.emergency": "在那场失败行动的前夜，辛嘉斯的叛军余部做足了准备，势要清算所有的碍事者，更迭这个愚蠢的王朝。\\n<@rolv.rem>“越长尘”每次装载至多2人。击败载具和乘客后，破冰者、撼地遗众与另一名冰原御法者入场。霜锐和破冰者对冻结目标造成额外伤害。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.HOME_INVASION.title": "侵占家园",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.HOME_INVASION.description": "为什么似乎只有人类会在丛林中迷路？因为在学会如何认路之前，人类就会砍光丛林——反正这里也不是他们的家园。你说丛林中本来有居民？真的吗？\\n<@rolv.rem>四路共用3点耐久。敌人完成第3次行动后若仍存活，将抵达终点并离场，扣除1点耐久。耐久归零时，全体玩家受到12点可格挡伤害，耐久恢复至3点。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.HOME_INVASION.emergency": "为什么似乎只有人类会在丛林中迷路？因为在学会如何认路之前，人类就会砍光丛林——反正这里也不是他们的家园。你说丛林中本来有居民？真的吗？\\n<@rolv.rem>四路共用3点耐久。敌人完成第3次行动后若仍存活，将抵达终点并离场，扣除1点耐久。耐久归零时，全体玩家受到12点可格挡伤害，耐久恢复至3点。树盾不计步数，未激怒时独存会撤离。</>"
 }

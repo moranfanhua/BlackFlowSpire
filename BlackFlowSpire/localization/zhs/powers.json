@@ -152,5 +152,7 @@
   "BLACK_FLOW_SPIRE.POWERS.LAVA_BURN.description": "自身回合结束时受到 3 点无视格挡的伤害。再次受到灼烧时，持续时间刷新至 2 回合。",
   "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.title": "熔岩沸腾",
   "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.description": "熔岩喷射造成未被格挡的伤害时施加 2 回合熔岩灼烧。生命首次降至一半或以下时，改为交替使用双重喷射和岩浆爆发。",
-  "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.active": "交替使用双重喷射和岩浆爆发。双重喷射造成未被格挡的伤害时施加 2 回合熔岩灼烧。"
+  "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.active": "交替使用双重喷射和岩浆爆发。双重喷射造成未被格挡的伤害时施加 2 回合熔岩灼烧。",
+  "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.title": "前往终点",
+  "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.description": "{Route}路还需{Steps}次行动抵达终点。四路共用耐久{Life}/3。抵达后离场并扣除1点耐久，归零时全体玩家受到12点可格挡伤害，耐久恢复至3点。"
 }

@@ -152,5 +152,7 @@
   "BLACK_FLOW_SPIRE.POWERS.LAVA_BURN.description": "Take 3 damage through Block at the end of your turn. Reapplying Lava Burn refreshes its duration to 2 turns.",
   "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.title": "Boiling Magma",
   "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.description": "Unblocked spray damage applies 2 turns of Lava Burn. At half HP or less, permanently switch to alternating double sprays and eruptions.",
-  "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.active": "Alternates double sprays and eruptions. Unblocked spray damage applies 2 turns of Lava Burn."
+  "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.active": "Alternates double sprays and eruptions. Unblocked spray damage applies 2 turns of Lava Burn.",
+  "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.title": "Approaching the Exit",
+  "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.description": "Route {Route} has {Steps} actions left. Shared Durability is {Life}/3. Reaching the exit costs 1 Durability and removes this enemy. At zero, all players take 12 blockable damage and Durability resets to 3."
 }

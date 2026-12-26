@@ -182,4 +182,29 @@ public sealed class FourthFloorStageTests
         Assert.Equal(!emergency, wave.IsReady(3, false, signals));
         Assert.True(wave.IsReady(1, true, signals));
     }
+
+    [Theory]
+    [InlineData(BlackFlowSpireNodeContent.NormalCombat, BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireNodeContent.EliteCombat, BlackFlowSpireBattleVariant.Emergency)]
+    public void HomeInvasionTracksOnlyFourMarchersAcrossBothWaves(
+        BlackFlowSpireNodeContent content, BlackFlowSpireBattleVariant variant)
+    {
+        var setup = RoundTrip("HOME_INVASION", content, variant);
+        var emergency = variant == BlackFlowSpireBattleVariant.Emergency;
+        var opening = new List<string> { Monster + "CABBAGE_SEED", Monster + "WIND_HUNTER" };
+        if (emergency) opening.Add(Monster + "TREE_SHIELD");
+        Assert.Equal(opening, setup.Enemies.Select(e => e.MonsterId));
+        var wave = Assert.Single(setup.Stage!.Waves);
+        string[] second = [Monster + (emergency ? "SARKAZ_LANCER_LEADER" : "SARKAZ_LANCER"), Monster + "WATER_SAGE"];
+        Assert.Equal(second, wave.Enemies.Select(e => e.MonsterId));
+        Assert.False(wave.IsReady(4, false, new HashSet<string>()));
+        Assert.True(wave.IsReady(1, true, new HashSet<string>()));
+        Assert.Equal(opening.Take(2).Concat(second), setup.Stage.MonsterRules.Select(r => r.MonsterId));
+        foreach (var rule in setup.Stage.MonsterRules)
+        {
+            Assert.False(rule.InitialOnly);
+            Assert.Equal(new BlackFlowSpireStartingPower("POWER.BLACK_FLOW_SPIRE_POWER_ENDPOINT_POWER", 3),
+                Assert.Single(rule.StartingPowers));
+        }
+    }
 }
