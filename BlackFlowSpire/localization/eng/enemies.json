@@ -207,5 +207,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SAINT_STATUE.ward": "Each other ally gains 10% of its Max HP as Block, up to 10. Leaves when alone.",
   "BLACK_FLOW_SPIRE.ENEMIES.SWAMP_SEARCHLIGHT.name": "Swamp Searchlight",
   "BLACK_FLOW_SPIRE.ENEMIES.SWAMP_SEARCHLIGHT.light": "Illuminate the first target, removing Dodge and applying 1 Vulnerable.",
-  "BLACK_FLOW_SPIRE.ENEMIES.MATERIAL_ANTAGONIST.name": "Material Antagonist"
+  "BLACK_FLOW_SPIRE.ENEMIES.MATERIAL_ANTAGONIST.name": "Material Antagonist",
+  "BLACK_FLOW_SPIRE.ENEMIES.NAMELESS_ELITE_KNIGHT.name": "Nameless Elite Knight"
 }
