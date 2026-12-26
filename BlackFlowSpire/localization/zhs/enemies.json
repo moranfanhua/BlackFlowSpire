@@ -138,6 +138,8 @@
   "BLACK_FLOW_SPIRE.ENEMIES.FROST_EDGE.name": "霜锐",
   "BLACK_FLOW_SPIRE.ENEMIES.ICEFIELD_WARDEN.name": "冰原御法者",
   "BLACK_FLOW_SPIRE.ENEMIES.ICEFIELD_WARDEN.bolt": "冰箭即使被完全格挡，也会施加 1 层寒冷。死亡时对场上其余所有单位造成 6 点伤害，并对玩家施加 1 层寒冷。车内乘客不受影响。",
+  "BLACK_FLOW_SPIRE.ENEMIES.YUE_CHANGCHEN.name": "“越长尘”",
+  "BLACK_FLOW_SPIRE.ENEMIES.YUE_CHANGCHEN.board": "装载至多 2 名霜锐或冰原御法者，最多载 4 人。下回合碾压时，每名乘客使伤害增加 2 点。",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "聆风猎手",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "提亚卡乌投矛手",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "提亚卡乌破坏者",

@@ -41,6 +41,7 @@
   "BLACK_FLOW_SPIRE.POWERS.BOAR_CHARGE.description": "Rush deals 17 base damage. Lose 1 stack per HP lost. At 0 stacks, this Rush deals 8 base damage instead.",
   "BLACK_FLOW_SPIRE.POWERS.BUGGY_PASSENGER.title": "On Board",
   "BLACK_FLOW_SPIRE.POWERS.BUGGY_PASSENGER.description": "Cannot act, be targeted, or be hit. Each passenger adds 3 damage to the buggy’s ram. Passengers disembark when the buggy is destroyed.",
+  "BLACK_FLOW_SPIRE.POWERS.BUGGY_PASSENGER.yue": "Cannot act, be targeted, or be hit. Each passenger adds 2 damage to the ram. When the vehicle is destroyed, disembark and resume the previous move next round.",
   "BLACK_FLOW_SPIRE.POWERS.BEAST_SHELL.title": "Heterogeneous Shell",
   "BLACK_FLOW_SPIRE.POWERS.BEAST_SHELL.description": "Take 50% less attack damage. At the start of each round, have a 20% chance to Taunt a random player.",
   "BLACK_FLOW_SPIRE.POWERS.FLIGHT.title": "Flight",
