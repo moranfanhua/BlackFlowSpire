@@ -249,5 +249,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.R11A_ASSAULT_ARMOR.name": "R-11a Assault Armor",
   "BLACK_FLOW_SPIRE.ENEMIES.ARCLIGHT_CAPTAIN.name": "Arclight Captain",
   "BLACK_FLOW_SPIRE.ENEMIES.ARCLIGHT_CAPTAIN.balance": "Deal {Remaining} more HP damage this round to make this enemy lose 12 HP. Once per round.",
-  "BLACK_FLOW_SPIRE.ENEMIES.GANG_BOMBARDIER_LEADER.name": "Gang Bombardier Leader"
+  "BLACK_FLOW_SPIRE.ENEMIES.GANG_BOMBARDIER_LEADER.name": "Gang Bombardier Leader",
+  "BLACK_FLOW_SPIRE.ENEMIES.WOODSPLITTER.name": "Woodsplitter"
 }
