@@ -239,5 +239,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.WATER_MASTER.name": "水遁宗师",
   "BLACK_FLOW_SPIRE.ENEMIES.WATER_MASTER.balance": "本轮玩家再使其失去 {Remaining} 点生命时，停止旋转一动。",
   "BLACK_FLOW_SPIRE.ENEMIES.SUN_CHASING_TREE.name": "“逐日的树”",
-  "BLACK_FLOW_SPIRE.ENEMIES.SUN_CHASING_TREE.guard": "给生命最低的其他友军 8 点格挡。连续两动独存且无飞行目标则离场。"
+  "BLACK_FLOW_SPIRE.ENEMIES.SUN_CHASING_TREE.guard": "给生命最低的其他友军 8 点格挡。连续两动独存且无飞行目标则离场。",
+  "BLACK_FLOW_SPIRE.ENEMIES.BRAVE_PALADIRUS.name": "神勇的帕拉杜利斯",
+  "BLACK_FLOW_SPIRE.ENEMIES.BRAVE_PALADIRUS.mark": "锁定格挡最低的玩家。冲锋命中前目标至少有 15 点格挡时，自身失衡一动。"
 }
