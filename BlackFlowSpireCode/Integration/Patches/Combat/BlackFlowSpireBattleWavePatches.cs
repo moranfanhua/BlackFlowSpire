@@ -200,7 +200,7 @@ internal static class BattleWaves
                 encounter.Stage!.StageId == "OVERBREEDING")
             {
                 var survivors = combat.Enemies.Where(e => e.IsAlive).ToArray();
-                if (survivors.All(e => e.Monster is FragmentDrone or AnvilDrone))
+                if (survivors.Length > 0 && survivors.All(e => e.Monster is FragmentDrone or AnvilDrone))
                     foreach (var drone in survivors) await CreatureCmd.Escape(drone);
             }
 
