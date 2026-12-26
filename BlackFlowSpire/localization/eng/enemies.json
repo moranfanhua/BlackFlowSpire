@@ -128,6 +128,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.PATHFINDER_DEMOLISHER.name": "Pathfinder Demolisher",
   "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_PARADOX_AGENT.name": "Sarkaz Paradox Agent",
   "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_PARADOX_AGENT.lock": "If this shot deals unblocked damage, the target recharges 1 less Energy next turn. Does not stack within the same turn.",
+  "BLACK_FLOW_SPIRE.ENEMIES.RHINE_LAB_DEFENSE_MEMBER.name": "Rhine Lab Defense Division Member",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "Wind Hunter",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "Tiacauh Spearthrower",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "Tiacauh Destroyer",
