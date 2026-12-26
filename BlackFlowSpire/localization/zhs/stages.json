@@ -222,5 +222,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.FAREWELL_RITE.emergency": "<@rolv.rem>资深圣堂保育员能治疗受伤友军并补弹。第3轮或提前清场后，撼地遗众入场，震击也会伤及友军。清场后再出现一名精锐圣堂剑士。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.ONE_STEP_AWAY.title": "一步之遥",
   "BLACK_FLOW_SPIRE.MAP.STAGE.ONE_STEP_AWAY.description": "<@rolv.rem>攻击潜伏的灰烬艺术品会使攻击者易伤。树墙第3轮入场，提前清场则提前出现。</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.ONE_STEP_AWAY.emergency": "<@rolv.rem>巡游枯木和灰烬艺术品潜伏在前方。第2轮树墙入场，第4轮卷心草入场。提前清场会提前迎来下一批敌人。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.ONE_STEP_AWAY.emergency": "<@rolv.rem>巡游枯木和灰烬艺术品潜伏在前方。第2轮树墙入场，第4轮卷心草入场。提前清场会提前迎来下一批敌人。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.MATERIAL_DESIRES.title": "物欲遮天",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.MATERIAL_DESIRES.description": "<@rolv.rem>萨科塔之鳍会为眼补弹。首次降至半血时，萨科塔兽会恐惧一动。清场后，爪与翼入场。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.MATERIAL_DESIRES.emergency": "<@rolv.rem>圣徒像为其他敌人提供格挡。清场后，物欲拮抗者和沼泽探照车入场。物欲拮抗者半血落地，改用重击。</>"
 }

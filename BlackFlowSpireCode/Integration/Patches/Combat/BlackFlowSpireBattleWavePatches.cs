@@ -179,6 +179,11 @@ internal static class BattleWaves
         progress.IsSpawning = true;
         try
         {
+            // The statue belongs to the first group only. Do not let it shield the next wave.
+            if (progress.Spawns.Count == 0 && !progress.NativeBlocksClear &&
+                combat.Enemies.Where(e => e.IsAlive).ToArray() is [{ Monster: SaintStatue } statue])
+                await CreatureCmd.Escape(statue);
+
             // In Home Invasion a calm shield leaves with its wave, before the next pair enters.
             if (progress.Spawns.Count == 0 && !progress.NativeBlocksClear &&
                 combat.Enemies.Where(e => e.IsAlive).ToArray() is [{ Monster: TreeShield } shield] &&

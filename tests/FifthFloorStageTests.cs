@@ -59,4 +59,15 @@ public sealed class FifthFloorStageTests
         CheckWave(waves[1], 4, "CABBAGE_GRASS");
         Assert.All(waves, w => Assert.Equal(3, w.MaxActiveMainEnemies));
     }
+
+    [Fact]
+    public void MaterialDesiresReservesTheStatueAndMachinesForEmergency()
+    {
+        var normal = RoundTrip("MATERIAL_DESIRES", false);
+        Roster(normal.Enemies, "SANKTA_EYE", "SANKTA_FIN");
+        CheckWave(Assert.Single(normal.Stage!.Waves), 0, "SANKTA_CLAW", "SANKTA_WING");
+        var emergency = RoundTrip("MATERIAL_DESIRES", true);
+        Roster(emergency.Enemies, "SANKTA_EYE", "SANKTA_FIN", "SAINT_STATUE");
+        CheckWave(Assert.Single(emergency.Stage!.Waves), 0, "MATERIAL_ANTAGONIST", "SWAMP_SEARCHLIGHT");
+    }
 }
