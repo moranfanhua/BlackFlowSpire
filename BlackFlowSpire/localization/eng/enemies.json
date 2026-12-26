@@ -278,5 +278,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.LONDINIUM_CANNON.name": "Londinium Defense Cannon",
   "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_EVOCATOR_LEADER.name": "Dublinn Evocator Leader",
   "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_EVOCATOR_LEADER.kindle": "Gains 6 Block. Next action attacks all players with Purifying Flame. Unblocked hits inflict 500 Burn Injury and 1 Weak.",
-  "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_FLAME_GUARD_ELITE.name": "Elite Dublinn Flame Guard"
+  "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_FLAME_GUARD_ELITE.name": "Elite Dublinn Flame Guard",
+  "BLACK_FLOW_SPIRE.ENEMIES.RUNAWAY_REPAIR_ASSISTANT.name": "Runaway Repair Assistant"
 }
