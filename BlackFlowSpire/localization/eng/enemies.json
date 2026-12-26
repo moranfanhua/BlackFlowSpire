@@ -213,5 +213,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.BLOODBOIL_ELITE_KNIGHT.name": "Bloodboil Elite Knight",
   "BLACK_FLOW_SPIRE.ENEMIES.BLADEHELM_ELITE_KNIGHT.name": "Bladehelm Elite Knight",
   "BLACK_FLOW_SPIRE.ENEMIES.BLADEHELM_ELITE_KNIGHT.weaken": "Apply 2 Weak to the player with the most Strength.",
-  "BLACK_FLOW_SPIRE.ENEMIES.CORRUPTED_KNIGHT.name": "Corrupted Knight"
+  "BLACK_FLOW_SPIRE.ENEMIES.CORRUPTED_KNIGHT.name": "Corrupted Knight",
+  "BLACK_FLOW_SPIRE.ENEMIES.WITHERED_KNIGHT.name": "Withered Knight",
+  "BLACK_FLOW_SPIRE.ENEMIES.WITHERED_KNIGHT.mark": "Mark the first 3 living players. Attack each for 16 next turn."
 }
