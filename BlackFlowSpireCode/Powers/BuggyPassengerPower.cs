@@ -25,8 +25,12 @@ public sealed class BuggyPassengerPower : TransportedAllyPower
     public override string CustomIconPath => ModelDb.Power<IntangiblePower>().PackedIconPath;
     public override string CustomBigIconPath => ModelDb.Power<IntangiblePower>().ResolvedBigIconPath;
     public override LocString Title => ModLocalization.CreateLocString("POWERS.BUGGY_PASSENGER.title");
-    public override LocString Description => ModLocalization.CreateLocString(IsMutable && Applier?.Monster is YueChangchen
-        ? "POWERS.BUGGY_PASSENGER.yue" : "POWERS.BUGGY_PASSENGER.description");
+    public override LocString Description => ModLocalization.CreateLocString(this switch
+    {
+        { IsMutable: true, Applier.Monster: YueChangchen } => "POWERS.BUGGY_PASSENGER.yue",
+        { IsMutable: true, Owner: { } rider } when IsIcefieldPassenger(rider) => "POWERS.BUGGY_PASSENGER.icefield",
+        _ => "POWERS.BUGGY_PASSENGER.description"
+    });
 }
 
 public abstract class TransportedAllyPower : ModPowerTemplate

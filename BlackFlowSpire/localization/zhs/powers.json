@@ -49,6 +49,7 @@
   "BLACK_FLOW_SPIRE.POWERS.BOAR_CHARGE.description": "冲撞的基础伤害为 17。每损失 1 点生命，蓄势减少 1 层。蓄势耗尽时，本次冲撞的基础伤害降至 8。",
   "BLACK_FLOW_SPIRE.POWERS.BUGGY_PASSENGER.title": "搭乘",
   "BLACK_FLOW_SPIRE.POWERS.BUGGY_PASSENGER.description": "无法行动，也无法被选中或击中。每名乘客使沙滩车的冲撞伤害增加 3。沙滩车被击毁后下车。",
+  "BLACK_FLOW_SPIRE.POWERS.BUGGY_PASSENGER.icefield": "无法行动，也无法被选中或击中。每名乘客使沙滩车的冲撞伤害增加 3。车毁后下车，下一轮恢复原行动。",
   "BLACK_FLOW_SPIRE.POWERS.BUGGY_PASSENGER.yue": "无法行动，也无法被选中或击中。每名乘客使碾压伤害增加 2 点。车毁后下车，下一轮恢复原行动。",
   "BLACK_FLOW_SPIRE.POWERS.BEAST_SHELL.title": "异质外壳",
   "BLACK_FLOW_SPIRE.POWERS.BEAST_SHELL.description": "受到的攻击伤害降低 50%。每轮开始时有 20% 的概率嘲讽一名随机玩家。",
