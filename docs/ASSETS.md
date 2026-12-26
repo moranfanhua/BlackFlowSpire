@@ -275,6 +275,7 @@
 | [霜锐](../BlackFlowSpireCode/Enemies/Definitions/FrostEdge.cs) | `enemy_1065_snwolf_2` | 16 | 取 `enemy_1065_snwolf/spine/2` 的 Idle、Attack、Die。冰刃与斩击共用 Attack |
 | [冰原御法者](../BlackFlowSpireCode/Enemies/Definitions/IcefieldWarden.cs) | `enemy_1191_krgrg_2` | 冰箭 29，死亡爆炸 37 | 取 `enemy_1191_krgrg/spine/2` 的 Idle、Attack、Die。自护保持待机 |
 | [“越长尘”](../BlackFlowSpireCode/Enemies/Definitions/YueChangchen.cs) | `enemy_1302_ymtro_2` | 17 | 取 `spine/1` 的 Idle、Attack、Die。装载时保持待机，碾压用 Attack |
+| [雪怪小队破冰者](../BlackFlowSpireCode/Enemies/Definitions/YetiIcebreaker.cs) | `enemy_1069_icebrk_2` | 29 | 取 `enemy_1069_icebrk/spine/2` 的 Idle、Attack、Die。挥斧和破冰共用 Attack，蓄势保持待机 |
 | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs) | `enemy_2135_shkrbt` | 13 | `Skills/Blink` 对应 `Blink`。播放 `Disappear` 和 `Appear`，以攻击者的战斗 ID 锁定强化攻击。只移动角色模型，保留战场席位 |
 
 受击次数、成长轮数、闪现增伤和灼燃数值为回合制适配。能力图标复用尖塔的 `ThornsPower`、`ExplosivePower`、`RegenPower`、`FlameBarrierPower`、`DemonFormPower` 和 `EnragePower`。
