@@ -234,5 +234,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.WINE_LIKE_WATER.emergency": "<@rolv.rem>The Horrific Chef taunts to protect the Blast Devotee. Clear the field to face the Singing Boatswain, who summons sailors and adds Erosion to their attacks.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.JUNGLE_LAW.title": "Law of the Jungle",
   "BLACK_FLOW_SPIRE.MAP.STAGE.JUNGLE_LAW.description": "<@rolv.rem>Fully block the Fierce Boar’s charge to hurt it. The Ursus War Caster joins on round 3 or earlier if the field is clear. A Field Mouse Warrior follows after the field is cleared.</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.JUNGLE_LAW.emergency": "<@rolv.rem>The Field Mouse Warrior charges after first losing HP. Stone Crown and the Ursus War Caster follow. The caster’s hex also hits adjacent players.</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.JUNGLE_LAW.emergency": "<@rolv.rem>The Field Mouse Warrior charges after first losing HP. Stone Crown and the Ursus War Caster follow. The caster’s hex also hits adjacent players.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.OVERBREEDING.title": "Overbreeding",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.OVERBREEDING.description": "<@rolv.rem>The Mutant Sand Beast splits into 2 growths on death. The Mutant Rock Spider in the next wave splits into 3. Destroy them before they break through.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.OVERBREEDING.emergency": "<@rolv.rem>The Mutant Rock Spider splits into 3 growths. The Giant Mutant Rock Spider arrives with a War Ghost, spawns growths and splits into 4 more on death.</>"
 }

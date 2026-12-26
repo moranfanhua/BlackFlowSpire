@@ -234,5 +234,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.WINE_LIKE_WATER.emergency": "<@rolv.rem>恐怖厨子会嘲讽，保护蓄爆的爆炸信奉者。清场后美声水手长入场，召唤历险水手，使水手的攻击附带侵蚀损伤。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.JUNGLE_LAW.title": "丛林法则",
   "BLACK_FLOW_SPIRE.MAP.STAGE.JUNGLE_LAW.description": "<@rolv.rem>完全格挡凶豕兽的冲撞可使其受伤。乌萨斯战争术师第3轮或提前清场后入场。清场后还有田鼷猛士。</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.JUNGLE_LAW.emergency": "<@rolv.rem>田鼷猛士首次受伤后会冲撞。清场后坚岩冠兽和乌萨斯战争术师入场，咒爆会波及相邻玩家。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.JUNGLE_LAW.emergency": "<@rolv.rem>田鼷猛士首次受伤后会冲撞。清场后坚岩冠兽和乌萨斯战争术师入场，咒爆会波及相邻玩家。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.OVERBREEDING.title": "过度繁殖",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.OVERBREEDING.description": "<@rolv.rem>变异沙地兽和变异岩蛛死亡后分别分裂出2只和3只畸变赘生物。及时消灭它们，防止突破。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.OVERBREEDING.emergency": "<@rolv.rem>变异岩蛛死亡后分裂出3只畸变赘生物。清场后，变异巨岩蛛和战争幽灵入场。巨岩蛛会主动产出赘生物，死亡后再分裂出4只。</>"
 }

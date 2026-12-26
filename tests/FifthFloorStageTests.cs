@@ -126,4 +126,15 @@ public sealed class FifthFloorStageTests
         Roster(emergency.Enemies, "FIELD_MOUSE_WARRIOR", "RAGING_BOAR");
         CheckWave(Assert.Single(emergency.Stage!.Waves), 0, "STONE_CROWN", "URSUS_WAR_CASTER");
     }
+
+    [Fact]
+    public void OverbreedingLeavesGrowthsAndDronesToTheirSummoners()
+    {
+        var normal = RoundTrip("OVERBREEDING", false);
+        Roster(normal.Enemies, "MUTANT_SAND_BEAST", "TACTICAL_CROSSBOWMAN");
+        CheckWave(Assert.Single(normal.Stage!.Waves), 0, "MUTANT_ROCK_SPIDER", "ANTI_ARMOR_INFANTRY");
+        var emergency = RoundTrip("OVERBREEDING", true);
+        Roster(emergency.Enemies, "MUTANT_ROCK_SPIDER", "TACTICAL_DEFENDER");
+        CheckWave(Assert.Single(emergency.Stage!.Waves), 0, "GIANT_MUTANT_ROCK_SPIDER", "WAR_GHOST");
+    }
 }

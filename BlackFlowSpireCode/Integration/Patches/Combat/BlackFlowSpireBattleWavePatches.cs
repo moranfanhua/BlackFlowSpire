@@ -184,6 +184,16 @@ internal static class BattleWaves
                 combat.Enemies.Where(e => e.IsAlive).ToArray() is [{ Monster: SaintStatue } statue])
                 await CreatureCmd.Escape(statue);
 
+            // Growths must finish their run, but drones must not carry over to the next summoner.
+            if (progress.Spawns.Count == 0 && !progress.NativeBlocksClear &&
+                EncounterFactory.TryGet(combat.Encounter, out var encounter) &&
+                encounter.Stage!.StageId == "OVERBREEDING")
+            {
+                var survivors = combat.Enemies.Where(e => e.IsAlive).ToArray();
+                if (survivors.All(e => e.Monster is FragmentDrone or AnvilDrone))
+                    foreach (var drone in survivors) await CreatureCmd.Escape(drone);
+            }
+
             // In Home Invasion a calm shield leaves with its wave, before the next pair enters.
             if (progress.Spawns.Count == 0 && !progress.NativeBlocksClear &&
                 combat.Enemies.Where(e => e.IsAlive).ToArray() is [{ Monster: TreeShield } shield] &&
