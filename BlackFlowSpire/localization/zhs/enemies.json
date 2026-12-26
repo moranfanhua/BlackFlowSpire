@@ -204,5 +204,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_FIN.pray": "己方全体获得 6 点格挡，持有弹药的单位各补充 1 发。",
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_CLAW.name": "“萨科塔之爪”",
   "BLACK_FLOW_SPIRE.ENEMIES.SAINT_STATUE.name": "圣徒像",
-  "BLACK_FLOW_SPIRE.ENEMIES.SAINT_STATUE.ward": "其他友军获得相当于其最大生命 10% 的格挡，最多 10 点。独存时离场。"
+  "BLACK_FLOW_SPIRE.ENEMIES.SAINT_STATUE.ward": "其他友军获得相当于其最大生命 10% 的格挡，最多 10 点。独存时离场。",
+  "BLACK_FLOW_SPIRE.ENEMIES.SWAMP_SEARCHLIGHT.name": "沼泽探照车",
+  "BLACK_FLOW_SPIRE.ENEMIES.SWAMP_SEARCHLIGHT.light": "照明，移除首名目标的闪避并施加 1 层易伤。"
 }
