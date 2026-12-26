@@ -1,4 +1,5 @@
 using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Combat;
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
@@ -28,8 +29,18 @@ public sealed class JamToaster : BlackFlowSpireEnemyModel
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         static void Fire(AttackCommand attack) => attack.WithAttackerAnim("Attack", 17f / 30f);
-        var spray = AdjacentSplashAttack("SPRAY_MOVE", () => 10, () => 4, Fire);
-        var direct = SingleTargetAttack("DIRECT_MOVE", () => 10, presentation: Fire);
+        TargetedAttack Shot(string id, Func<decimal>? splash = null) =>
+            new(this, id, () => 10, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, Fire, splash)
+            {
+                // An invalid lock skips AfterAttack and must not carry over the previous block.
+                BeforeSequence = () =>
+                {
+                    _primaryFullyBlocked = false;
+                    return Task.CompletedTask;
+                }
+            };
+        var spray = Shot("SPRAY_MOVE", () => 4);
+        var direct = Shot("DIRECT_MOVE");
         var choose = new ConditionalBranchState("CHECK_BLOCK");
         choose.AddState(direct, () => _primaryFullyBlocked);
         choose.AddState(spray, () => true);
