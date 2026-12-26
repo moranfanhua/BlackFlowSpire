@@ -36,6 +36,12 @@ internal sealed class TargetedAttack : MoveState
     internal Func<Creature?>? PriorityTarget { init => _intent.PriorityTarget = value; }
     internal Func<Task>? BeforeSequence { init => _intent.BeforeSequence = value; }
 
+    // Local visual order differs between clients. Both marking and splash use replicated run seats.
+    internal static IEnumerable<Creature> PlayerSeats(ICombatState combat) =>
+        combat.RunState.Players.Count > 0
+            ? combat.RunState.Players.Select(player => player.Creature)
+            : combat.PlayerCreatures.OrderBy(player => player.CombatId);
+
     internal static StableRandom TargetRandom(ICombatState combat, uint attackerId, string moveId, int sequence)
     {
         var seed = EncounterFactory.TryGetFixedSetup(combat.Encounter, out var setup)
@@ -66,10 +72,13 @@ internal sealed class TargetedAttack : MoveState
     // Forced moves enter here before the native intent refresh. The initial move is also prepared after RollMove.
     public override void OnEnterState() => _intent.LockTarget();
 
+    internal bool PreserveLockOnExit { get; set; }
+
     public override void OnExitState()
     {
         base.OnExitState();
-        _intent.ClearLock();
+        if (!PreserveLockOnExit) _intent.ClearLock();
+        PreserveLockOnExit = false;
     }
 
     internal IEnumerable<AbstractIntent> ExtraPreviews() => _intent.ExtraPreviews();
@@ -124,6 +133,7 @@ internal sealed class TargetedAttack : MoveState
             {
                 // A missing follow-up target cancels this attack, even if other players remain.
                 _lockedId = _fixedTarget();
+                LockNeighbors(combat);
                 return;
             }
             var random = TargetRandom(combat, attackerId, _moveId, _lockNumber++);
@@ -139,12 +149,14 @@ internal sealed class TargetedAttack : MoveState
                 .Concat(combat.Enemies.Where(HollowPlant.IsCivilian)).Where(candidate => candidate.CombatId.HasValue)
                 .Select(candidate => (candidate.CombatId!.Value, candidate.CurrentHp)), _rule, random);
 
+            LockNeighbors(combat);
+        }
+
+        private void LockNeighbors(ICombatState combat)
+        {
             if (_splashDamage == null || _lockedId is not uint targetId) return;
-            // The local client reorders the player visuals. Run seats are shared among all peers.
-            IEnumerable<Creature> seats = combat.RunState.Players.Count > 0
-                ? combat.RunState.Players.Select(player => player.Creature)
-                : combat.PlayerCreatures.OrderBy(player => player.CombatId);
-            var seatIds = seats.Select(player => player.CombatState == combat && player.IsHittable ? player.CombatId : null).ToArray();
+            var seatIds = PlayerSeats(combat).Select(player =>
+                player.CombatState == combat && player.IsHittable ? player.CombatId : null).ToArray();
             _lockedNeighbors = EnemyTargeting.AdjacentPlayerSeats(seatIds, targetId);
         }
 

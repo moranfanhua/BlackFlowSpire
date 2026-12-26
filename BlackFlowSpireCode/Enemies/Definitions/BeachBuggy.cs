@@ -22,27 +22,37 @@ public class BeachBuggy : BlackFlowSpireEnemyModel
     public override bool HasDeathSfx => false;
     protected virtual int BaseDamage => 14;
 
+    protected virtual int PassengerBonus => 3;
+    protected virtual int Capacity => 3;
+    protected virtual int BoardingLimit => 1;
+    protected virtual int AttackFrame => 38;
+    protected virtual BuffIntent BoardingIntent => new();
+
     private IEnumerable<Creature> Passengers => CombatState.Enemies
         .Where(c => c.IsAlive && c.GetPower<BuggyPassengerPower>()?.Applier == Creature);
 
     // Only transport units whose move sets support suspension. Never board another vehicle or a boss.
+    protected virtual bool CanBoard(Creature ally) =>
+        ally.Monster is WindHunter or HollowPlant { ActiveDisguise: WindHunter } or SoloStreetPilot ||
+        this is not RacingBuggy && BuggyPassengerPower.IsIcefieldPassenger(ally) ||
+        ally.Monster is FitnessOperator && StreetPilot.PartnerOf(ally) == null;
+
     private Creature? NextPassenger() => CombatState.Enemies
-        .Where(c => c.IsHittable && c.GetPower<FlightPower>() == null &&
-            (c.Monster is WindHunter or HollowPlant { ActiveDisguise: WindHunter } or SoloStreetPilot ||
-             c.Monster is FitnessOperator && StreetPilot.PartnerOf(c) == null))
+        .Where(c => c.IsHittable && !c.HasPower<FlightPower>() && CanBoard(c))
         .OrderBy(c => c.CombatId).FirstOrDefault();
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         var load = new MoveState("BOARD_MOVE", async _ =>
         {
-            if (Passengers.Count() < 3 && NextPassenger() is { } passenger)
+            var seats = Math.Min(BoardingLimit, Capacity - Passengers.Count());
+            for (var i = 0; i < seats && NextPassenger() is { } passenger; i++)
                 await PowerCmd.Apply<BuggyPassengerPower>(new ThrowingPlayerChoiceContext(), passenger, 1, Creature, null);
-        }, new BuffIntent());
-        var ram = SingleTargetAttack("RAM_MOVE", () => BaseDamage + 3 * Passengers.Count(),
-            presentation: attack => attack.WithAttackerAnim("Attack", 38f / 30f));
+        }, BoardingIntent);
+        var ram = SingleTargetAttack("RAM_MOVE", () => BaseDamage + PassengerBonus * Passengers.Count(),
+            presentation: attack => attack.WithAttackerAnim("Attack", AttackFrame / 30f));
         var choose = new ConditionalBranchState("CHECK_PASSENGERS");
-        choose.AddState(load, () => Passengers.Count() < 3 && NextPassenger() != null);
+        choose.AddState(load, () => Passengers.Count() < Capacity && NextPassenger() != null);
         choose.AddState(ram, () => true);
         load.FollowUpState = ram;
         ram.FollowUpState = choose;
@@ -52,7 +62,15 @@ public class BeachBuggy : BlackFlowSpireEnemyModel
     public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source,
         bool wasRemovalPrevented, float deathAnimLength)
     {
-        if (creature != Creature || wasRemovalPrevented) return;
+        if (wasRemovalPrevented) return;
+        if (creature != Creature)
+        {
+            if (BuggyPassengerPower.IsIcefieldPassenger(creature) && Creature.IsAlive &&
+                NextMove.Id == "BOARD_MOVE" && NextPassenger() == null &&
+                MoveStateMachine?.States["RAM_MOVE"] is MoveState ram)
+                SetMoveImmediate(ram, forceTransition: true);
+            return;
+        }
         foreach (var passenger in Passengers.OrderBy(c => c.CombatId).ToArray())
             await PowerCmd.Remove<BuggyPassengerPower>(passenger);
     }

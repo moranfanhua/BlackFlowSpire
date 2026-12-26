@@ -10,6 +10,11 @@
 
 | 预制体 | 待机 | 攻击及 OnAttack 帧（从 0 起） | 死亡 |
 | --- | --- | --- | --- |
+| [开天汽水瓶·酸辣味](../BlackFlowSpireCode/Enemies/Definitions/SpicyCola.cs) `enemy_10146_nscola_2` | Idle，`spine/1` 网格和挂点同步上移 90 像素模拟悬浮 | Attack 17 | Die，25 帧 |
+| [遮天面包机·果酱款](../BlackFlowSpireCode/Enemies/Definitions/JamToaster.cs) `enemy_10147_nsbomb_2` | Idle，`spine/1` 网格和挂点同步上移 90 像素模拟悬浮 | Attack 17，直击和溅射共用 | Die，25 帧 |
+| [焦香螺旋桨](../BlackFlowSpireCode/Enemies/Definitions/ToastedRotor.cs) `enemy_10150_nsheat_2` | Idle，`spine/1` 网格和挂点同步上移 90 像素模拟悬浮 | Attack 11，两段旋切只播放一次动画 | Die，40 帧 |
+| [行天救护车](../BlackFlowSpireCode/Enemies/Definitions/AirAmbulance.cs) `enemy_10151_nspace_2` | `spine/1` 的 Idle，残骸用 Die_Idle（Wreck_Idle） | Attack 15，治疗与撞击共用 | 首次坠毁用 Die（Crash），残骸销毁用 Die_2（Wreck_Die），各 30 帧 |
+| [巡游枯木](../BlackFlowSpireCode/Enemies/Definitions/WanderingDeadwood.cs) `enemy_10064_ftyzss_2` | `spine/1` 的 Idle，隐藏时不透明度 35%，显形播放 Skill（34 帧） | Attack 17 | Die，30 帧 |
 | `enemy_10126_rkbomb` | A_Idle / B_Idle | A_Attack / B_Attack 16，Trans 切换形态 | A_Die / B_Die |
 | `enemy_1108_uterer` | Idle | Attack 12，啃咬连续播放两次 | Die |
 | `enemy_1024_mortar`、`enemy_1024_mortar_2` | Idle_1 | Attack 16 | Die |
@@ -250,8 +255,36 @@
 |---|---|---:|---|
 | [巡游草叶](../BlackFlowSpireCode/Enemies/Definitions/RoamingLeaf.cs) | `enemy_10064_ftyzss` | 17 | 出场使用 `Attack` 意图。第三次受击后若存活，`Split` 播放 `Skill`，按天赋配置延迟 0.7 秒生成三只卷心籽并移除本体 |
 | [卷心籽](../BlackFlowSpireCode/Enemies/Definitions/CabbageSeed.cs) | `enemy_10065_ftzlc` | 18 | 预制体 `Modes/OnFire` 对应 `Ignite`。用 `EnemyBody.SetForm` 播放 `Skill` 并切换至 `2_Idle`、`2_Attack` 和 `2_Die`，复用死亡爆破 |
+| [卷心草](../BlackFlowSpireCode/Enemies/Definitions/CabbageGrass.cs) | `enemy_10065_ftzlc_2` | 18 | 取 `spine/1`，点燃时播放 `Skill`（`1to2`，20 帧），切换至 `2_Idle`、`2_Attack` 和 `2_Die`。两种形态的攻击命中帧相同，点燃后死亡爆破附加灼燃损伤 |
 | [“襁褓”](../BlackFlowSpireCode/Enemies/Definitions/Swaddling.cs) | `enemy_10066_ftxjl_2` | 18 | [生长](../BlackFlowSpireCode/Powers/UnhinderedGrowthPower.cs) 在玩家回合结束时检查受击记录，成长时播放 `Bigger` |
-| [灼藤](../BlackFlowSpireCode/Enemies/Definitions/ScorchVine.cs) | `enemy_10067_ftsjc` | 22 | `IgniteSeed` 选择未点燃的卷心籽。群攻与抽打共用 `Attack`，按穿透格挡的目标累积灼燃损伤 |
+| [灼藤](../BlackFlowSpireCode/Enemies/Definitions/ScorchVine.cs) | `enemy_10067_ftsjc` | 22 | `IgnitePlants` 选择未点燃的卷心籽。群攻与抽打共用 `Attack`，按穿透格挡的目标累积灼燃损伤 |
+| [灼芯](../BlackFlowSpireCode/Enemies/Definitions/ScorchCore.cs) | `enemy_10067_ftsjc_2` | 22 | 取 `spine/1` 的 Idle、Attack、Die。蓄热时保持待机，由至多两株卷心草各自播放点燃动画。群攻与单攻共用 Attack |
+| [灰烬造物](../BlackFlowSpireCode/Enemies/Definitions/AshConstruct.cs) | `enemy_10070_ftkbtt` | 16 | 取 `spine/1`。潜伏时按预制体 `Modes/Cute._replaceAnimPairs` 使用 A_Idle、A_Die。受攻击或首次射击前切回 Idle、Attack、Die，双目标射击共用一次 Attack |
+| [帝国炮火中枢先兆者](../BlackFlowSpireCode/Enemies/Definitions/ImperialArtilleryHerald.cs) | `enemy_1112_emppnt_2` | 10 | 复用 `enemy_1112_emppnt/spine/2` 的 Idle、Attack、Die，网格和挂点同步上移 65 像素模拟悬浮。标记时保持待机，炮击和群攻共用 Attack |
+| [恶狡兽](../BlackFlowSpireCode/Enemies/Definitions/ViciousBeast.cs) | `enemy_1311_mhkryk_2` | 18 | 复用 `enemy_1311_mhkryk/spine/2`。四层没有甲爪兽，按预制体 `Modes/Default` 使用 Idle_A、Attack_A、Die_A。首动与后续撕咬共用 Attack_A |
+| [圣堂射手](../BlackFlowSpireCode/Enemies/Definitions/SanctumSniper.cs) | `enemy_10088_hlsnip` | 19 | 取 `spine/1` 的 Idle、Attack、Die。自行装填依次播放 Skill_Start、Skill_Loop、Skill_End。外部补弹只刷新待执行的装填意图。弹药状态复用 ArsenalPower 图标 |
+| [圣堂保育员](../BlackFlowSpireCode/Enemies/Definitions/SanctumCaretaker.cs) | `enemy_10089_hlsprt` | 20 | 取 `spine/1` 的 Idle、Attack、Die、Skill。治疗与补弹共用 Skill，按第 25 帧的 OnAttack 事件结算 |
+| [寻路者战士](../BlackFlowSpireCode/Enemies/Definitions/PathfinderWarrior.cs) | `enemy_1212_mtrfol` | 12 | 取 `spine/1` 的 Idle、Attack、Die。斩击与防御攻击共用 Attack，防御攻击在伤害结算前获得格挡 |
+| [寻路者阵地破坏者](../BlackFlowSpireCode/Enemies/Definitions/PathfinderDemolisher.cs) | `enemy_1216_cansld` | 炮击 40，近战 25 | 取 `spine/1` 的 Idle、Attack_A、Attack_B、Die。炮击用 Attack_B，空弹近战用 Attack_A |
+| [萨卡兹悖谬谍报官](../BlackFlowSpireCode/Enemies/Definitions/SarkazParadoxAgent.cs) | `enemy_1317_wdexg` | 11 | 取 `spine/1` 的 Idle、Attack_1、Die。有弹和空弹均用远程射击 Attack_1 |
+| [莱茵生命防卫科成员](../BlackFlowSpireCode/Enemies/Definitions/RhineLabDefenseMember.cs) | `enemy_1249_lysdb` | 10 | 取 `spine/1` 的 Idle、Attack、Die。连击逐段播放 Attack |
+| [特里蒙城防军](../BlackFlowSpireCode/Enemies/Definitions/TrimountsCityGuard.cs) | `enemy_1326_cbagen` | 15 | 取 `spine/1` 的 Idle、Attack、Die。攻击命中前按重力机关标记移除格挡 |
+| [弧光锋卫](../BlackFlowSpireCode/Enemies/Definitions/ArclightVanguard.cs) | `enemy_1328_cbjedi` | 29 | 取 `spine/1` 的 Idle、Attack、Die。斩击用 Attack，自护保持待机，失衡用原版眩晕表现 |
+| [弧光镜卫](../BlackFlowSpireCode/Enemies/Definitions/ArclightMirrorGuard.cs) | `enemy_1329_cbshld` | 27 | 取 `spine/1` 的 Idle、Attack、Die。每回合使用 Attack |
+| [“肇事者”量产型](../BlackFlowSpireCode/Enemies/Definitions/MassProducedRoadroller.cs) | `enemy_1330_cbrush` | 32 | 取 `spine/1` 的 Idle、Move_2、Attack、Die。加速后循环 Fast 模式的 Move_2（Rush_Idle），碾压用 Attack，停机恢复 Idle |
+| [霜锐](../BlackFlowSpireCode/Enemies/Definitions/FrostEdge.cs) | `enemy_1065_snwolf_2` | 16 | 取 `enemy_1065_snwolf/spine/2` 的 Idle、Attack、Die。冰刃与斩击共用 Attack |
+| [冰原御法者](../BlackFlowSpireCode/Enemies/Definitions/IcefieldWarden.cs) | `enemy_1191_krgrg_2` | 冰箭 29，死亡爆炸 37 | 取 `enemy_1191_krgrg/spine/2` 的 Idle、Attack、Die。自护保持待机 |
+| [“越长尘”](../BlackFlowSpireCode/Enemies/Definitions/YueChangchen.cs) | `enemy_1302_ymtro_2` | 17 | 取 `spine/1` 的 Idle、Attack、Die。装载时保持待机，碾压用 Attack |
+| [雪怪小队破冰者](../BlackFlowSpireCode/Enemies/Definitions/YetiIcebreaker.cs) | `enemy_1069_icebrk_2` | 29 | 取 `enemy_1069_icebrk/spine/2` 的 Idle、Attack、Die。挥斧和破冰共用 Attack，蓄势保持待机 |
+| [执拗的收音师](../BlackFlowSpireCode/Enemies/Definitions/StubbornSoundRecordist.cs) | `enemy_10094_crstf_2` | 11 | 取 `spine/1` 的 Idle、Attack、Die。收音与放大共用 Attack |
+| [意识自由的假人](../BlackFlowSpireCode/Enemies/Definitions/FreeSpiritedDummy.cs) | `enemy_10100_crrol_2` | 无 | 取 `spine/1` 的 Idle、Freeze、Die。入镜用 Freeze（Frozen_Idle）替换待机。原素材没有攻击动作，群攻不播放起手动画 |
+| [顺从内心的设计师](../BlackFlowSpireCode/Enemies/Definitions/IntuitiveDesigner.cs) | `enemy_10097_crshd_2` | 正面 25，转身 27（自定） | 取 `spine/1` 的 Idle、Move、Turn、Die。原素材无攻击事件，正面单次播放 Move（Advance），转身播放 Turn，均在动作中段结算 |
+| [主角阵营角色](../BlackFlowSpireCode/Enemies/Definitions/ProtagonistActor.cs) | `enemy_10098_crhro` | 镜头外 13，入镜 20 | 取 `spine/1` 的 Idle、Attack、Attack_2、Die。镜头外使用 Default 模式的 Attack，入镜使用 Shooting 模式的 Attack_2 |
+| [反派阵营角色](../BlackFlowSpireCode/Enemies/Definitions/AntagonistActor.cs) | `enemy_10099_crvln` | 18 | 取 `spine/1` 的 Idle、Attack、Die。Default 和 Shooting 模式共用 Attack，连射逐段播放 |
+| [寒霜](../BlackFlowSpireCode/Enemies/Definitions/FrostDrone.cs) | `enemy_1042_frostd` | 10（自定） | 取 `spine/1` 的 Idle、Move_Begin、Move_End、Die，升空 90 像素。原素材无攻击动作，施寒和冰锥均在 Move_Begin 结束时结算，随后播放 Move_End |
+| [烈酒级醒酒助手](../BlackFlowSpireCode/Enemies/Definitions/StrongLiquorAssistant.cs) | `enemy_1264_durgrd_2` | 13 | 取 `enemy_1264_durgrd/spine/2` 的 Idle、Attack、Die。拍击和连击共用 Attack，连击逐段播放 |
+| [深池伙友卫队精英](../BlackFlowSpireCode/Enemies/Definitions/DublinnGuardElite.cs) | `enemy_1174_duholy_2` | 18 | 取 `enemy_1174_duholy/spine/2` 的 Idle、Attack、Die。嘲讽自护保持待机，挥击用 Attack |
+| [深池伙友影刃精英](../BlackFlowSpireCode/Enemies/Definitions/DublinnShadowbladeElite.cs) | `enemy_1175_dushdo_2` | 17 | 取 `enemy_1175_dushdo/spine/2` 的 Idle、Attack、Die。隐匿时降低不透明度，背刺前显形，连击逐段播放 Attack |
 | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs) | `enemy_2135_shkrbt` | 13 | `Skills/Blink` 对应 `Blink`。播放 `Disappear` 和 `Appear`，以攻击者的战斗 ID 锁定强化攻击。只移动角色模型，保留战场席位 |
 
 受击次数、成长轮数、闪现增伤和灼燃数值为回合制适配。能力图标复用尖塔的 `ThornsPower`、`ExplosivePower`、`RegenPower`、`FlameBarrierPower`、`DemonFormPower` 和 `EnragePower`。

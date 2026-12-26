@@ -1,3 +1,5 @@
+using BlackFlowSpire.Combat;
+using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Enemies;
 using BlackFlowSpire.Ui.Common;
 using Godot;
@@ -17,11 +19,18 @@ namespace BlackFlowSpire.Powers;
 [RegisterPower]
 public sealed class BuggyPassengerPower : TransportedAllyPower
 {
+    internal static bool IsIcefieldPassenger(Creature creature) => creature.Monster is FrostEdge or IcefieldWarden;
+
     protected override string Riding => "BUGGY_PASSENGER_MOVE";
     public override string CustomIconPath => ModelDb.Power<IntangiblePower>().PackedIconPath;
     public override string CustomBigIconPath => ModelDb.Power<IntangiblePower>().ResolvedBigIconPath;
     public override LocString Title => ModLocalization.CreateLocString("POWERS.BUGGY_PASSENGER.title");
-    public override LocString Description => ModLocalization.CreateLocString("POWERS.BUGGY_PASSENGER.description");
+    public override LocString Description => ModLocalization.CreateLocString(this switch
+    {
+        { IsMutable: true, Applier.Monster: YueChangchen } => "POWERS.BUGGY_PASSENGER.yue",
+        { IsMutable: true, Owner: { } rider } when IsIcefieldPassenger(rider) => "POWERS.BUGGY_PASSENGER.icefield",
+        _ => "POWERS.BUGGY_PASSENGER.description"
+    });
 }
 
 public abstract class TransportedAllyPower : ModPowerTemplate
@@ -39,6 +48,8 @@ public abstract class TransportedAllyPower : ModPowerTemplate
     {
         var monster = Owner.Monster!;
         _resume = monster.NextMove;
+        if (BuggyPassengerPower.IsIcefieldPassenger(Owner) && _resume is TargetedAttack attack)
+            attack.PreserveLockOnExit = true;
         var ride = new MoveState(Riding, _ => Task.CompletedTask, new SleepIntent());
         ride.FollowUpState = ride;
         // RollMove resolves even a self-loop through the registered state dictionary.
@@ -58,7 +69,13 @@ public abstract class TransportedAllyPower : ModPowerTemplate
         if (monster.MoveStateMachine is { } machine)
         {
             if (oldOwner.IsAlive && monster.NextMove.Id == Riding && _resume != null)
-                monster.SetMoveImmediate(_resume, forceTransition: true);
+            {
+                // Wait out the release round. The next RollMove returns to the suspended attack.
+                var resume = BuggyPassengerPower.IsIcefieldPassenger(oldOwner)
+                    ? new MoveState("DISEMBARK_MOVE", _ => Task.CompletedTask, new SleepIntent()) { FollowUpState = _resume }
+                    : _resume;
+                monster.SetMoveImmediate(resume, forceTransition: true);
+            }
             machine.States.Remove(Riding);
         }
         if (oldOwner.GetCreatureNode()?.Visuals.Body is EnemyBody body) body.Modulate = _color;

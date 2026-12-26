@@ -33,12 +33,14 @@ public sealed class SlugExplosionPower : ModPowerTemplate
         {
             var key = (IsMutable ? Owner?.Monster : null) switch
             {
+                CabbageGrass => "grass",
                 FrostSlug => "frost",
                 RadiantSlug => "radiant",
                 _ => "description"
             };
             var text = ModLocalization.CreateLocString("POWERS.SLUG_EXPLOSION." + key);
             text.Add("Damage", IsMutable ? Amount : 0);
+            if (key == "grass") text.Add("Burn", CabbageGrass.BurnInjury);
             return text;
         }
     }
@@ -58,7 +60,14 @@ public sealed class SlugExplosionPower : ModPowerTemplate
 
         // As in ExplosivePower, a dead dealer would cause CreatureCmd to skip all damage.
         await CreatureCmd.Damage(choiceContext, targets, Amount, ValueProp.Unpowered, null, null, null);
-        if (creature.Monster is FrostSlug)
+        if (creature.Monster is CabbageGrass)
+        {
+            // Ignited grass burns the party even when the explosion is fully blocked.
+            foreach (var target in targets.Where(c => c.IsAlive).OrderBy(c => c.CombatId))
+                await BlackFlowSpireElementalInjuryPower.Inflict<BurnInjuryPower>(
+                    choiceContext, target, CabbageGrass.BurnInjury, creature);
+        }
+        else if (creature.Monster is FrostSlug)
         {
             foreach (var target in targets)
                 if (target.IsAlive && target.GetPower<FrozenPower>() == null)

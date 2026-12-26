@@ -38,6 +38,7 @@ public sealed class OffBalancePower : ModPowerTemplate
             {
                 BlackhornLulu => "wrestle",
                 IcefieldGuard => "icefield",
+                ArclightVanguard => "vanguard",
                 Glutton => "fall",
                 BlastSeeker => "interrupt",
                 _ => "description"
@@ -78,10 +79,13 @@ public sealed class OffBalancePower : ModPowerTemplate
         }
 
         var enemy = Owner;
-        if (enemy.Monster is IcefieldGuard)
+        if (enemy.Monster is IcefieldGuard or ArclightVanguard)
         {
             InvokeDisplayAmountChanged();
             await CreatureCmd.Damage(choiceContext, enemy, 8, ValueProp.Unpowered | ValueProp.Unblockable, null, null);
+            // Skip the pending move and resume the cycle at its successor.
+            if (enemy.IsAlive && enemy.Monster is ArclightVanguard guard && guard.NextMove.FollowUpState is { } next)
+                await CreatureCmd.Stun(enemy, next.Id);
             return;
         }
         if (enemy.Monster is BlackhornLulu lulu)

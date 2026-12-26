@@ -24,6 +24,19 @@ internal static class EnemyTargeting
             ? ordered.MinBy(candidate => candidate.Health).Id : ordered[random.Next(ordered.Length)].Id;
     }
 
+    internal static uint? HighestHealthBySeat(IEnumerable<(uint Id, int Health)> seats)
+    {
+        uint? target = null;
+        int highest = 0;
+        foreach (var (id, health) in seats)
+        {
+            if (health <= highest) continue;
+            highest = health;
+            target = id;
+        }
+        return target;
+    }
+
     internal static uint[] SelectDistinct(IEnumerable<uint> candidates, int count, StableRandom random)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(count);

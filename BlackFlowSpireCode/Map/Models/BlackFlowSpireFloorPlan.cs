@@ -11,7 +11,7 @@ public static class BlackFlowSpireFloorPlan
         new(25, 0, BlackFlowSpireNodeContent.Final, AllowPassages: false, AllowVantagePoints: false),
         new(35, 0, BlackFlowSpireNodeContent.Final),
         new(45, 1, BlackFlowSpireNodeContent.Boss),
-        new(49, 1, BlackFlowSpireNodeContent.Boss),
+        new(49, 1, BlackFlowSpireNodeContent.Final),
         new(49, 2, BlackFlowSpireNodeContent.Boss)
     ]);
 

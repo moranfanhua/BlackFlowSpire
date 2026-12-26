@@ -12,7 +12,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace BlackFlowSpire.Enemies.Definitions;
 
 [RegisterMonster]
-public sealed class CabbageSeed : BlackFlowSpireEnemyModel
+public class CabbageSeed : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10065_ftzlc";
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.CABBAGE_SEED.name");
@@ -20,6 +20,8 @@ public sealed class CabbageSeed : BlackFlowSpireEnemyModel
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;
 
+    protected virtual int RamDamage => 4;
+    protected virtual int ExplosionDamage => 7;
     internal bool Ignited { get; private set; }
 
     internal async Task Ignite(Creature source)
@@ -27,19 +29,19 @@ public sealed class CabbageSeed : BlackFlowSpireEnemyModel
         if (Ignited || !Creature.IsAlive) return;
         Ignited = true;
         (Creature.GetCreatureNode()?.Visuals.Body as EnemyBody)?.SetForm("2_", "Skill");
-        await PowerCmd.Apply<SlugExplosionPower>(new ThrowingPlayerChoiceContext(), Creature, 7, source, null);
+        await PowerCmd.Apply<SlugExplosionPower>(new ThrowingPlayerChoiceContext(), Creature, ExplosionDamage, source, null);
     }
 
     protected override NCreatureVisuals TryCreateCreatureVisuals()
     {
         var visuals = base.TryCreateCreatureVisuals();
-        if (Ignited && visuals.Body is EnemyBody body) body.SetForm("2_");
+        if (Ignited) visuals.GetNode<EnemyBody>("Visuals").SetForm("2_");
         return visuals;
     }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
-        var ram = SingleTargetAttack("RAM_MOVE", () => 4,
+        var ram = SingleTargetAttack("RAM_MOVE", () => RamDamage,
             presentation: attack => attack.WithAttackerAnim("Attack", 18f / 30f));
         ram.FollowUpState = ram;
         return new MonsterMoveStateMachine([ram], ram);

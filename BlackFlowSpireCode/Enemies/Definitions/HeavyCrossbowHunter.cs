@@ -44,10 +44,13 @@ public class HeavyCrossbowHunter : BlackFlowSpireEnemyModel
     internal static void RevealIfAlone(ICombatState combat)
     {
         if (combat.Enemies.Any(c =>
-                c.IsHittable && c.Monster is not HeavyCrossbowHunter { _hidden: true })) return;
+                c.IsHittable && c.Monster is not (HeavyCrossbowHunter { _hidden: true } or DublinnShadowbladeElite { Hidden: true }))) return;
         foreach (var ally in combat.Enemies)
-            if (ally.IsAlive && ally.Monster is HeavyCrossbowHunter { _hidden: true } hunter)
-                hunter.SetHidden(false);
+        {
+            if (!ally.IsAlive) continue;
+            if (ally.Monster is HeavyCrossbowHunter { _hidden: true } hunter) hunter.SetHidden(false);
+            if (ally.Monster is DublinnShadowbladeElite { Hidden: true } blade) blade.SetHidden(false);
+        }
     }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
