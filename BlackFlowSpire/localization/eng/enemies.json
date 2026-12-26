@@ -199,5 +199,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.ASH_ARTWORK.hide": "While hiding, this enemy reveals itself when attacked, applies 1 Vulnerable to the attacker and switches to shooting up to 2 distinct players. Otherwise it reveals itself before its first shot.",
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_WING.name": "Sankta's Wing",
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_EYE.name": "Sankta's Eye",
-  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_EYE.pray": "Pray to refill both rounds."
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_EYE.pray": "Pray to refill both rounds.",
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_FIN.name": "Sankta's Fin",
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_FIN.pray": "Give all allies 6 Block and replenish 1 round for each ammo user."
 }

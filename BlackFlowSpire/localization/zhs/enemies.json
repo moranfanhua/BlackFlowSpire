@@ -199,5 +199,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.ASH_ARTWORK.hide": "潜伏期间受到攻击时立即显形，对攻击者施加 1 层易伤，并改为射击至多 2 名不同玩家。若未受攻击，则在首次射击前自行显形。",
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_WING.name": "“萨科塔之翼”",
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_EYE.name": "“萨科塔之眼”",
-  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_EYE.pray": "祈祷，将弹药补至 2 发。"
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_EYE.pray": "祈祷，将弹药补至 2 发。",
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_FIN.name": "“萨科塔之鳍”",
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_FIN.pray": "己方全体获得 6 点格挡，持有弹药的单位各补充 1 发。"
 }
