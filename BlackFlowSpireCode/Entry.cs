@@ -48,6 +48,8 @@ public static class Entry
         {
             try
             {
+                // Match Harmony.PatchAll so ordinary Prepare methods are not treated as patch hooks.
+                if (!type.HasHarmonyAttribute()) continue;
                 harmony.CreateClassProcessor(type).Patch();
             }
             catch (Exception ex)
