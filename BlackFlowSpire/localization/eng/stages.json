@@ -201,5 +201,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.emergency": "<@rolv.rem>The Imperial Artillery Herald marks the player with the most HP on round 1 and shells that player and adjacent seats next round. The Street Aviator arrives on round 3 or when the first wave is cleared.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.BIRTH_RITE.title": "Birth Rite",
   "BLACK_FLOW_SPIRE.MAP.STAGE.BIRTH_RITE.description": "<@rolv.rem>The Sanctum Caretaker arrives on round 2 or when the first wave is cleared. It heals allies and reloads the Sanctum Sniper.</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.BIRTH_RITE.emergency": "<@rolv.rem>The Sanctum Caretaker can reload the Sanctum Sniper after it fires. Clearing the first wave brings in a Pathfinder Demolisher and a Sarkaz Paradox Agent. An unblocked hit from the Agent’s loaded shot costs the target 1 Energy next turn.</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.BIRTH_RITE.emergency": "<@rolv.rem>The Sanctum Caretaker can reload the Sanctum Sniper after it fires. Clearing the first wave brings in a Pathfinder Demolisher and a Sarkaz Paradox Agent. An unblocked hit from the Agent’s loaded shot costs the target 1 Energy next turn.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.VIOLENT_ESCORT.title": "Violent Escort",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.VIOLENT_ESCORT.description": "<@rolv.rem>Deal 20 damage to the Arclight Vanguard in one round to stagger it. The Trimounts City Guard arrives on round 3 or when the first wave is cleared. It removes up to 8 Block before hitting a gravity-marked target.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.VIOLENT_ESCORT.emergency": "<@rolv.rem>Each hit reduces the Arclight Mirror Guard’s damage reduction by 2. A Rhine Lab Defense Division Member and a Mass-Produced “Roadroller” arrive when the first wave is cleared. If the primary target fully blocks Crush, the Roadroller stalls for one turn.</>"
 }
