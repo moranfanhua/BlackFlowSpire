@@ -237,5 +237,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_ASCENDANT.pray": "Replenish 1 round for up to 2 allies missing ammo.",
   "BLACK_FLOW_SPIRE.ENEMIES.SET_DESIGNER.name": "Set Designer",
   "BLACK_FLOW_SPIRE.ENEMIES.WATER_MASTER.name": "Water Arts Master",
-  "BLACK_FLOW_SPIRE.ENEMIES.WATER_MASTER.balance": "Deal {Remaining} more HP damage this round to interrupt the spin for one move."
+  "BLACK_FLOW_SPIRE.ENEMIES.WATER_MASTER.balance": "Deal {Remaining} more HP damage this round to interrupt the spin for one move.",
+  "BLACK_FLOW_SPIRE.ENEMIES.SUN_CHASING_TREE.name": "Sun-Chasing Tree",
+  "BLACK_FLOW_SPIRE.ENEMIES.SUN_CHASING_TREE.guard": "Give the weakest ally 8 Block. Leave after two moves alone without a flying target."
 }
