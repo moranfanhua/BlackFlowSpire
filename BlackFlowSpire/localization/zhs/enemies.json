@@ -136,6 +136,8 @@
   "BLACK_FLOW_SPIRE.ENEMIES.MASS_PRODUCED_ROADROLLER.name": "“肇事者”量产型",
   "BLACK_FLOW_SPIRE.ENEMIES.MASS_PRODUCED_ROADROLLER.accelerate": "加速，下回合碾压主目标并波及邻座。若主目标完全格挡碾压，停机一回合后重新加速。",
   "BLACK_FLOW_SPIRE.ENEMIES.FROST_EDGE.name": "霜锐",
+  "BLACK_FLOW_SPIRE.ENEMIES.ICEFIELD_WARDEN.name": "冰原御法者",
+  "BLACK_FLOW_SPIRE.ENEMIES.ICEFIELD_WARDEN.bolt": "冰箭即使被完全格挡，也会施加 1 层寒冷。死亡时对场上其余所有单位造成 6 点伤害，并对玩家施加 1 层寒冷。车内乘客不受影响。",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "聆风猎手",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "提亚卡乌投矛手",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "提亚卡乌破坏者",

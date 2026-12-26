@@ -136,6 +136,8 @@
   "BLACK_FLOW_SPIRE.ENEMIES.MASS_PRODUCED_ROADROLLER.name": "Mass-Produced “Roadroller”",
   "BLACK_FLOW_SPIRE.ENEMIES.MASS_PRODUCED_ROADROLLER.accelerate": "Accelerates to run over a target and hit adjacent players next turn. If the primary target fully blocks the attack, this enemy stalls for one turn before accelerating again.",
   "BLACK_FLOW_SPIRE.ENEMIES.FROST_EDGE.name": "Frost Edge",
+  "BLACK_FLOW_SPIRE.ENEMIES.ICEFIELD_WARDEN.name": "Icefield Warden",
+  "BLACK_FLOW_SPIRE.ENEMIES.ICEFIELD_WARDEN.bolt": "Inflicts 1 Cold even if fully blocked. On death, deals 6 damage to all other creatures on the field and inflicts 1 Cold on players. Passengers are unaffected.",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "Wind Hunter",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "Tiacauh Spearthrower",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "Tiacauh Destroyer",

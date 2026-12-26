@@ -19,6 +19,8 @@ namespace BlackFlowSpire.Powers;
 [RegisterPower]
 public sealed class BuggyPassengerPower : TransportedAllyPower
 {
+    internal static bool IsIcefieldPassenger(Creature creature) => creature.Monster is FrostEdge or IcefieldWarden;
+
     protected override string Riding => "BUGGY_PASSENGER_MOVE";
     public override string CustomIconPath => ModelDb.Power<IntangiblePower>().PackedIconPath;
     public override string CustomBigIconPath => ModelDb.Power<IntangiblePower>().ResolvedBigIconPath;
@@ -41,7 +43,7 @@ public abstract class TransportedAllyPower : ModPowerTemplate
     {
         var monster = Owner.Monster!;
         _resume = monster.NextMove;
-        if (monster is FrostEdge && _resume is TargetedAttack attack)
+        if (BuggyPassengerPower.IsIcefieldPassenger(Owner) && _resume is TargetedAttack attack)
             attack.PreserveLockOnExit = true;
         var ride = new MoveState(Riding, _ => Task.CompletedTask, new SleepIntent());
         ride.FollowUpState = ride;
@@ -64,7 +66,7 @@ public abstract class TransportedAllyPower : ModPowerTemplate
             if (oldOwner.IsAlive && monster.NextMove.Id == Riding && _resume != null)
             {
                 // Wait out the release round. The next RollMove returns to the suspended attack.
-                var resume = monster is FrostEdge
+                var resume = BuggyPassengerPower.IsIcefieldPassenger(oldOwner)
                     ? new MoveState("DISEMBARK_MOVE", _ => Task.CompletedTask, new SleepIntent()) { FollowUpState = _resume }
                     : _resume;
                 monster.SetMoveImmediate(resume, forceTransition: true);

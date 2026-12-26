@@ -29,7 +29,7 @@ public class BeachBuggy : BlackFlowSpireEnemyModel
     private Creature? NextPassenger() => CombatState.Enemies
         .Where(c => c.IsHittable && c.GetPower<FlightPower>() == null &&
             (c.Monster is WindHunter or HollowPlant { ActiveDisguise: WindHunter } or SoloStreetPilot ||
-             c.Monster is FrostEdge && this is not RacingBuggy ||
+             this is not RacingBuggy && BuggyPassengerPower.IsIcefieldPassenger(c) ||
              c.Monster is FitnessOperator && StreetPilot.PartnerOf(c) == null))
         .OrderBy(c => c.CombatId).FirstOrDefault();
 
