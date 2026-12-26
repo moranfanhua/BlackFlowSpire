@@ -197,5 +197,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.TREE_WALL.brace": "获得 18 点格挡。独自作战时改为撞击。",
   "BLACK_FLOW_SPIRE.ENEMIES.ASH_ARTWORK.name": "灰烬艺术品",
   "BLACK_FLOW_SPIRE.ENEMIES.ASH_ARTWORK.hide": "潜伏期间受到攻击时立即显形，对攻击者施加 1 层易伤，并改为射击至多 2 名不同玩家。若未受攻击，则在首次射击前自行显形。",
-  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_WING.name": "“萨科塔之翼”"
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_WING.name": "“萨科塔之翼”",
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_EYE.name": "“萨科塔之眼”",
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_EYE.pray": "祈祷，将弹药补至 2 发。"
 }
