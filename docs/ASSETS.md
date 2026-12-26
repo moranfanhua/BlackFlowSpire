@@ -281,6 +281,7 @@
 | [顺从内心的设计师](../BlackFlowSpireCode/Enemies/Definitions/IntuitiveDesigner.cs) | `enemy_10097_crshd_2` | 正面 25，转身 27（自定） | 取 `spine/1` 的 Idle、Move、Turn、Die。原素材无攻击事件，正面单次播放 Move（Advance），转身播放 Turn，均在动作中段结算 |
 | [主角阵营角色](../BlackFlowSpireCode/Enemies/Definitions/ProtagonistActor.cs) | `enemy_10098_crhro` | 镜头外 13，入镜 20 | 取 `spine/1` 的 Idle、Attack、Attack_2、Die。镜头外使用 Default 模式的 Attack，入镜使用 Shooting 模式的 Attack_2 |
 | [反派阵营角色](../BlackFlowSpireCode/Enemies/Definitions/AntagonistActor.cs) | `enemy_10099_crvln` | 18 | 取 `spine/1` 的 Idle、Attack、Die。Default 和 Shooting 模式共用 Attack，连射逐段播放 |
+| [寒霜](../BlackFlowSpireCode/Enemies/Definitions/FrostDrone.cs) | `enemy_1042_frostd` | 10（自定） | 取 `spine/1` 的 Idle、Move_Begin、Move_End、Die，升空 90 像素。原素材无攻击动作，施寒和冰锥均在 Move_Begin 结束时结算，随后播放 Move_End |
 | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs) | `enemy_2135_shkrbt` | 13 | `Skills/Blink` 对应 `Blink`。播放 `Disappear` 和 `Appear`，以攻击者的战斗 ID 锁定强化攻击。只移动角色模型，保留战场席位 |
 
 受击次数、成长轮数、闪现增伤和灼燃数值为回合制适配。能力图标复用尖塔的 `ThornsPower`、`ExplosivePower`、`RegenPower`、`FlameBarrierPower`、`DemonFormPower` 和 `EnragePower`。

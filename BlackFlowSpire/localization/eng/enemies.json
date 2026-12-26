@@ -147,6 +147,8 @@
   "BLACK_FLOW_SPIRE.ENEMIES.INTUITIVE_DESIGNER.name": "Intuitive Designer",
   "BLACK_FLOW_SPIRE.ENEMIES.PROTAGONIST_ACTOR.name": "Protagonist Faction Actor",
   "BLACK_FLOW_SPIRE.ENEMIES.ANTAGONIST_ACTOR.name": "Antagonist Faction Actor",
+  "BLACK_FLOW_SPIRE.ENEMIES.FROST_DRONE.name": "Frost Drone",
+  "BLACK_FLOW_SPIRE.ENEMIES.FROST_DRONE.chill": "Inflict 1 Cold on all players. The next Icicle attack does not inflict Cold.",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "Wind Hunter",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "Tiacauh Spearthrower",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "Tiacauh Destroyer",
