@@ -269,5 +269,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.ELITE_SANCTUM_SWORDSMAN.name": "Elite Sanctum Swordsman",
   "BLACK_FLOW_SPIRE.ENEMIES.ELITE_SANCTUM_SWORDSMAN.growth": "After slashing, spend 1 round if available to gain 2 Strength.",
   "BLACK_FLOW_SPIRE.ENEMIES.SENIOR_SANCTUM_CARETAKER.name": "Senior Sanctum Caretaker",
-  "BLACK_FLOW_SPIRE.ENEMIES.SENIOR_SANCTUM_CARETAKER.support": "Heal up to 5 other wounded allies with the lowest HP for 8 each. Replenish 1 round for each of them that uses ammo."
+  "BLACK_FLOW_SPIRE.ENEMIES.SENIOR_SANCTUM_CARETAKER.support": "Heal up to 5 other wounded allies with the lowest HP for 8 each. Replenish 1 round for each of them that uses ammo.",
+  "BLACK_FLOW_SPIRE.ENEMIES.ENRAGED_HOST_LEADER.name": "Enraged Host Leader"
 }
