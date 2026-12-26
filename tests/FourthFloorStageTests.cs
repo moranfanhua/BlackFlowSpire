@@ -207,4 +207,29 @@ public sealed class FourthFloorStageTests
                 Assert.Single(rule.StartingPowers));
         }
     }
+
+    [Theory]
+    [InlineData(BlackFlowSpireNodeContent.NormalCombat, BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireNodeContent.EliteCombat, BlackFlowSpireBattleVariant.Emergency)]
+    public void FilmingLocationPreservesCameraSeatsAndOnlyPairsRivalsInEmergency(
+        BlackFlowSpireNodeContent content, BlackFlowSpireBattleVariant variant)
+    {
+        var setup = RoundTrip("FILMING_LOCATION", content, variant);
+        const string sound = Monster + "STUBBORN_SOUND_RECORDIST";
+        const string dummy = Monster + "FREE_SPIRITED_DUMMY";
+        const string designer = Monster + "INTUITIVE_DESIGNER";
+        if (variant == BlackFlowSpireBattleVariant.Normal)
+        {
+            Assert.Equal([sound, dummy, designer], setup.Enemies.Select(e => e.MonsterId));
+            Assert.Empty(setup.Stage!.Waves);
+            return;
+        }
+
+        Assert.Equal([Monster + "PROTAGONIST_ACTOR", Monster + "ANTAGONIST_ACTOR", sound],
+            setup.Enemies.Select(e => e.MonsterId));
+        var wave = Assert.Single(setup.Stage!.Waves);
+        Assert.Equal([designer, dummy], wave.Enemies.Select(e => e.MonsterId));
+        Assert.False(wave.IsReady(4, false, new HashSet<string>()));
+        Assert.True(wave.IsReady(1, true, new HashSet<string>()));
+    }
 }
