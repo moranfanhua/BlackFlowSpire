@@ -240,5 +240,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.OVERBREEDING.emergency": "<@rolv.rem>The Mutant Rock Spider splits into 3 growths. The Giant Mutant Rock Spider arrives with a War Ghost, spawns growths and splits into 4 more on death.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.SOUL_REST.title": "Resting Place of Souls",
   "BLACK_FLOW_SPIRE.MAP.STAGE.SOUL_REST.description": "<@rolv.rem>Two enemies stand together. Inspect the encounter to see which pair awaits.</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.SOUL_REST.emergency": "<@rolv.rem>Two enemies start the fight. Depending on the pair, a third arrives on round 3 or after you clear the field. An early clear brings the reinforcement forward.</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.SOUL_REST.emergency": "<@rolv.rem>Two enemies start the fight. Depending on the pair, a third arrives on round 3 or after you clear the field. An early clear brings the reinforcement forward.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.SPINY_DISASTER.title": "Spiny Disaster",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.SPINY_DISASTER.description": "<@rolv.rem>The Nourished Crawler bursts as its HP drops past thresholds. In the second wave, the Tidecaller can consume the shell left by the Microcore Depositor.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.SPINY_DISASTER.emergency": "<@rolv.rem>The Senior Sanctum Caretaker heals and reloads the wounded Elite Sanctum Sniper. The Microcore Depositor, Tidecaller and Wind Hunter follow.</>"
 }

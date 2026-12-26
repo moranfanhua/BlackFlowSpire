@@ -160,4 +160,28 @@ public sealed class FifthFloorStageTests
         if (round > 0) Assert.Equal(3, wave.MaxActiveMainEnemies);
         else Assert.Null(wave.MaxActiveMainEnemies);
     }
+
+    [Fact]
+    public void SpinyDisasterKeepsTheShellPairTogetherAndReloadsAfterTheSniper()
+    {
+        var normal = RoundTrip("SPINY_DISASTER", false);
+        Roster(normal.Enemies, "NOURISHED_RUNNER", "NOURISHED_CRAWLER");
+        CheckWave(Assert.Single(normal.Stage!.Waves), 0, "MICROCORE_DEPOSITOR", "IRIDESCENT_TIDECALLER");
+        var emergency = RoundTrip("SPINY_DISASTER", true);
+        Roster(emergency.Enemies, "ELITE_SANCTUM_SNIPER", "SENIOR_SANCTUM_CARETAKER", "NOURISHED_CRAWLER");
+        CheckWave(Assert.Single(emergency.Stage!.Waves), 0,
+            "MICROCORE_DEPOSITOR", "IRIDESCENT_TIDECALLER", "WIND_HUNTER");
+    }
+
+    [Fact]
+    public void FifthFloorRegularPoolContainsAllNinePairs()
+    {
+        var pool = BlackFlowSpireStageCatalog.ForRegion("RO6_5");
+        Assert.Equal(9, pool.Count);
+        foreach (var stage in pool)
+        {
+            Assert.Equal("ENCOUNTER.INKLETS_NORMAL", stage.GetVersion(BlackFlowSpireBattleVariant.Normal).SourceEncounterId);
+            Assert.Equal("ENCOUNTER.INKLETS_NORMAL", stage.GetVersion(BlackFlowSpireBattleVariant.Emergency).SourceEncounterId);
+        }
+    }
 }
