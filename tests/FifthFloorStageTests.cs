@@ -113,4 +113,17 @@ public sealed class FifthFloorStageTests
         Roster(emergency.Enemies, "HORRIFIC_CHEF", "BLAST_DEVOTEE");
         CheckWave(Assert.Single(emergency.Stage!.Waves), 0, "SINGING_BOATSWAIN");
     }
+
+    [Fact]
+    public void JungleLawSeparatesTheTwoBoarsAndDelaysTheLastMouse()
+    {
+        var normal = RoundTrip("JUNGLE_LAW", false);
+        Roster(normal.Enemies, "FIELD_MOUSE", "FIERCE_BOAR");
+        Assert.Collection(normal.Stage!.Waves,
+            w => CheckWave(w, 3, "URSUS_WAR_CASTER"),
+            w => CheckWave(w, 0, "FIELD_MOUSE_WARRIOR"));
+        var emergency = RoundTrip("JUNGLE_LAW", true);
+        Roster(emergency.Enemies, "FIELD_MOUSE_WARRIOR", "RAGING_BOAR");
+        CheckWave(Assert.Single(emergency.Stage!.Waves), 0, "STONE_CROWN", "URSUS_WAR_CASTER");
+    }
 }
