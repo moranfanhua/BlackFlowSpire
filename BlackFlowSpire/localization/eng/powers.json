@@ -5,6 +5,7 @@
   "BLACK_FLOW_SPIRE.POWERS.BLAST_BURN.description": "At the end of your turn, take 2 blockable damage per stack, then lose 1 stack. Maximum 3 stacks.",
   "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.interrupt": "Deal {Remaining} more HP damage this round to interrupt the blast. This enemy skips its next move, then charges again.",
   "BLACK_FLOW_SPIRE.POWERS.TAUNTED.chef": "Single-target attack cards must target a taunting enemy this turn. Break the chef’s Block to reduce its next attack by one hit.",
+  "BLACK_FLOW_SPIRE.POWERS.TAUNTED.guard": "Until the guard swings or dies, single-target Attack cards can only target enemies taunting you.",
   "BLACK_FLOW_SPIRE.POWERS.GOLD_BAR.title": "Secure the Gold Bar",
   "BLACK_FLOW_SPIRE.POWERS.GOLD_BAR.description": "Targetable device. Cannot lose HP. Your team has applied debuffs to it {Count}/{Required} times. Each application counts once regardless of stacks. Secure it to earn a Brilliant Truffle on victory. De León will try to take it on turn 4.",
   "BLACK_FLOW_SPIRE.POWERS.PLUNDER.title": "Plunder",

@@ -5,6 +5,7 @@
   "BLACK_FLOW_SPIRE.POWERS.BLAST_BURN.description": "回合结束时，每层受到 2 点可格挡的伤害，随后减少 1 层。上限 3 层。",
   "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.interrupt": "本轮玩家再使其失去 {Remaining} 点生命即可打断爆破，使其跳过下一动。恢复后重新蓄力。",
   "BLACK_FLOW_SPIRE.POWERS.TAUNTED.chef": "本回合，单体攻击牌只能选择嘲讽你的敌人。击破厨子的格挡可使其下一次连击减少一段。",
+  "BLACK_FLOW_SPIRE.POWERS.TAUNTED.guard": "卫队挥击前或阵亡前，单体攻击牌只能选择嘲讽你的敌人。",
   "BLACK_FLOW_SPIRE.POWERS.GOLD_BAR.title": "夺取赤金",
   "BLACK_FLOW_SPIRE.POWERS.GOLD_BAR.description": "可选中的装置，不损失生命。全队对它成功施加负面效果 {Count}/{Required} 次，每次不计层数。完成后赤金离场，战斗胜利时获得光彩松露。第 4 回合德莱昂会尝试将它带走。",
   "BLACK_FLOW_SPIRE.POWERS.PLUNDER.title": "劫掠增益",

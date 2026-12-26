@@ -23,11 +23,15 @@ public sealed class TauntedPower : ModPowerTemplate
     public override string CustomIconPath => "res://BlackFlowSpire/Images/Collectibles/rogue_6_relic_fight_18.png";
     public override string CustomBigIconPath => CustomIconPath;
     public override LocString Title => ModLocalization.CreateLocString("POWERS.TAUNTED.title");
-    public override LocString Description => ModLocalization.CreateLocString(IsMutable && Applier?.Monster is BloodyChef
-        ? "POWERS.TAUNTED.chef" : "POWERS.TAUNTED.description");
+    public override LocString Description => ModLocalization.CreateLocString((IsMutable ? Applier?.Monster : null) switch
+    {
+        BloodyChef => "POWERS.TAUNTED.chef",
+        DublinnGuardElite => "POWERS.TAUNTED.guard",
+        _ => "POWERS.TAUNTED.description"
+    });
 
     public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants) =>
-        side == Owner.Side ? PowerCmd.Remove(this) : Task.CompletedTask;
+        side == Owner.Side && Applier?.Monster is not DublinnGuardElite ? PowerCmd.Remove(this) : Task.CompletedTask;
 
     public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source,
         bool wasRemovalPrevented, float deathAnimLength) =>

@@ -283,6 +283,7 @@
 | [反派阵营角色](../BlackFlowSpireCode/Enemies/Definitions/AntagonistActor.cs) | `enemy_10099_crvln` | 18 | 取 `spine/1` 的 Idle、Attack、Die。Default 和 Shooting 模式共用 Attack，连射逐段播放 |
 | [寒霜](../BlackFlowSpireCode/Enemies/Definitions/FrostDrone.cs) | `enemy_1042_frostd` | 10（自定） | 取 `spine/1` 的 Idle、Move_Begin、Move_End、Die，升空 90 像素。原素材无攻击动作，施寒和冰锥均在 Move_Begin 结束时结算，随后播放 Move_End |
 | [烈酒级醒酒助手](../BlackFlowSpireCode/Enemies/Definitions/StrongLiquorAssistant.cs) | `enemy_1264_durgrd_2` | 13 | 取 `enemy_1264_durgrd/spine/2` 的 Idle、Attack、Die。拍击和连击共用 Attack，连击逐段播放 |
+| [深池伙友卫队精英](../BlackFlowSpireCode/Enemies/Definitions/DublinnGuardElite.cs) | `enemy_1174_duholy_2` | 18 | 取 `enemy_1174_duholy/spine/2` 的 Idle、Attack、Die。嘲讽自护保持待机，挥击用 Attack |
 | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs) | `enemy_2135_shkrbt` | 13 | `Skills/Blink` 对应 `Blink`。播放 `Disappear` 和 `Appear`，以攻击者的战斗 ID 锁定强化攻击。只移动角色模型，保留战场席位 |
 
 受击次数、成长轮数、闪现增伤和灼燃数值为回合制适配。能力图标复用尖塔的 `ThornsPower`、`ExplosivePower`、`RegenPower`、`FlameBarrierPower`、`DemonFormPower` 和 `EnragePower`。
