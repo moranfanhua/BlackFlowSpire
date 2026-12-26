@@ -27,24 +27,43 @@ public sealed class FieldMouseWarrior : ValveHunter
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;
 
-    private bool _charged;
+    private enum RushState { Unhurt, Pending, Spent }
+    private RushState _rush;
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         var bash = Strike("BASH_MOVE", 11, 11, 18);
-        var rush = Strike("RUSH_MOVE", 18, 18, 18);
+        var rush = Strike("RUSH_MOVE", 18, 18, 18, () =>
+        {
+            _rush = RushState.Spent;
+            return Task.CompletedTask;
+        });
         bash.FollowUpState = rush.FollowUpState = bash;
         return new MonsterMoveStateMachine([bash, rush], bash);
     }
 
     public override Task AfterCurrentHpChanged(Creature creature, decimal delta)
     {
-        if (!_charged && creature == Creature && delta < 0 && Creature.IsAlive &&
-            MoveStateMachine?.States["RUSH_MOVE"] is MoveState rush)
+        if (_rush == RushState.Unhurt && creature == Creature && delta < 0 && Creature.IsAlive)
         {
-            _charged = true;
-            SetMoveImmediate(rush, forceTransition: true);
+            _rush = RushState.Pending;
+            TryQueueRush();
         }
         return Task.CompletedTask;
+    }
+
+    public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+    {
+        // Retaliation, arrival waits and stuns can defer the rush until the next intent roll.
+        if (side == CombatSide.Player) TryQueueRush();
+        return Task.CompletedTask;
+    }
+
+    private void TryQueueRush()
+    {
+        if (_rush == RushState.Pending && Creature.IsAlive && !IsPerformingMove &&
+            NextMove is { Id: "BASH_MOVE", CanTransitionAway: true } &&
+            MoveStateMachine?.States["RUSH_MOVE"] is MoveState rush)
+            SetMoveImmediate(rush);
     }
 }

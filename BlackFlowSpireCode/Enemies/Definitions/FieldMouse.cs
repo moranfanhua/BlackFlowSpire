@@ -24,9 +24,10 @@ public abstract class ValveHunter : BlackFlowSpireEnemyModel
     internal Func<Creature?>? FindValve { get; set; }
     private Creature? Valve => FindValve?.Invoke() is { IsHittable: true } c && c.CombatState == CombatState ? c : null;
 
-    protected MoveState Strike(string id, int damage, int valveDamage, int frame) =>
+    protected MoveState Strike(string id, int damage, int valveDamage, int frame, Func<Task>? afterSequence = null) =>
         new TargetedAttack(this, id, () => Valve == null ? damage : valveDamage,
-            BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, a => a.WithAttackerAnim("Attack", frame / 30f))
+            BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, a => a.WithAttackerAnim("Attack", frame / 30f),
+            afterSequence: afterSequence)
         {
             PriorityTarget = () => Valve
         };
