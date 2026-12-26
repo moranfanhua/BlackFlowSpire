@@ -201,5 +201,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_EYE.name": "“萨科塔之眼”",
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_EYE.pray": "祈祷，将弹药补至 2 发。",
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_FIN.name": "“萨科塔之鳍”",
-  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_FIN.pray": "己方全体获得 6 点格挡，持有弹药的单位各补充 1 发。"
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_FIN.pray": "己方全体获得 6 点格挡，持有弹药的单位各补充 1 发。",
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_CLAW.name": "“萨科塔之爪”"
 }
