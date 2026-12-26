@@ -272,5 +272,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SENIOR_SANCTUM_CARETAKER.support": "Heal up to 5 other wounded allies with the lowest HP for 8 each. Replenish 1 round for each of them that uses ammo.",
   "BLACK_FLOW_SPIRE.ENEMIES.ENRAGED_HOST_LEADER.name": "Enraged Host Leader",
   "BLACK_FLOW_SPIRE.ENEMIES.MATTEO_GUARD.name": "Matteo's Guard",
-  "BLACK_FLOW_SPIRE.ENEMIES.MATTEO_GUARD.mark": "Mark a player. Next move, attack them twice for 8 damage, dealing 3 damage to each adjacent player per hit."
+  "BLACK_FLOW_SPIRE.ENEMIES.MATTEO_GUARD.mark": "Mark a player. Next move, attack them twice for 8 damage, dealing 3 damage to each adjacent player per hit.",
+  "BLACK_FLOW_SPIRE.ENEMIES.FRENZIED_CARRION_STALKER.name": "Frenzied Carrion Stalker",
+  "BLACK_FLOW_SPIRE.ENEMIES.FRENZIED_CARRION_STALKER.bite": "Unblocked damage inflicts 3 Rot and heals the attacker for the damage dealt, up to 4 HP."
 }
