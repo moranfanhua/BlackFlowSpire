@@ -32,10 +32,6 @@ public static class BlackFlowSpireStageAssignments
     private static IReadOnlyList<BlackFlowSpireStageDefinition> CombatPool(BlackFlowSpireMap map, string region)
     {
         var pool = BlackFlowSpireStageCatalog.ForRegion($"RO6_{map.ActIndex + 1}");
-        // Keep the native variety while Farewell Rite is the only fifth-floor encounter.
-        if (map.ActIndex == 4 && pool.Count == 1 &&
-            string.Equals(region, "GLORY", StringComparison.OrdinalIgnoreCase))
-            return [.. pool, .. BlackFlowSpireStageCatalog.ForRegion(region)];
         return pool.Count > 0 ? pool : BlackFlowSpireStageCatalog.ForRegion(region);
     }
 

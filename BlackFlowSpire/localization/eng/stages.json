@@ -219,5 +219,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.REQUIEM_UPRISING.emergency": "<@rolv.rem>The Shadowblade backstabs twice while the Guard is alive. Clear the first wave to face a Frost Drone, a Sarkaz Lancer Leader and a Hollow Plant disguised as an ordinary lancer.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FAREWELL_RITE.title": "Farewell Rite",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FAREWELL_RITE.description": "<@rolv.rem>The Elite Sanctum Swordsman spends ammo after slashing to gain Strength. The Senior Sanctum Caretaker heals and reloads wounded allies. The Earthshaker arrives when the field is clear.</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.FAREWELL_RITE.emergency": "<@rolv.rem>The Senior Sanctum Caretaker heals and reloads wounded allies. The Earthshaker arrives on round 3 or earlier if the field is clear. Its shockwaves also hit allies. Clear the field to face one more Elite Sanctum Swordsman.</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FAREWELL_RITE.emergency": "<@rolv.rem>The Senior Sanctum Caretaker heals and reloads wounded allies. The Earthshaker arrives on round 3 or earlier if the field is clear. Its shockwaves also hit allies. Clear the field to face one more Elite Sanctum Swordsman.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.ONE_STEP_AWAY.title": "One Step Away",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.ONE_STEP_AWAY.description": "<@rolv.rem>Attacking the hidden Ash Artwork makes the attacker Vulnerable. The Tree Wall arrives on round 3 or earlier if you clear the field.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.ONE_STEP_AWAY.emergency": "<@rolv.rem>Wandering Deadwood and Ash Artwork lie in wait. The Tree Wall arrives on round 2 and Cabbage Grass on round 4. Clearing the field brings the next wave forward.</>"
 }
