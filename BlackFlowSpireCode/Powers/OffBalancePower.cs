@@ -34,6 +34,12 @@ public sealed class OffBalancePower : ModPowerTemplate
     {
         get
         {
+            if (IsMutable && Owner?.Monster is WaterMaster)
+            {
+                var hint = ModLocalization.CreateLocString("ENEMIES.WATER_MASTER.balance");
+                hint.Add("Remaining", DisplayAmount);
+                return hint;
+            }
             var key = (IsMutable ? Owner?.Monster : null) switch
             {
                 BlackhornLulu => "wrestle",
@@ -79,6 +85,12 @@ public sealed class OffBalancePower : ModPowerTemplate
         }
 
         var enemy = Owner;
+        if (enemy.Monster is WaterMaster)
+        {
+            InvokeDisplayAmountChanged();
+            await CreatureCmd.Stun(enemy, "SPIN_MOVE");
+            return;
+        }
         if (enemy.Monster is IcefieldGuard or ArclightVanguard)
         {
             InvokeDisplayAmountChanged();
