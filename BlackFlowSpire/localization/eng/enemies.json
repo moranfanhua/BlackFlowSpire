@@ -265,5 +265,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.PAIN_INCARNATION.name": "Incarnation of Pain",
   "BLACK_FLOW_SPIRE.ENEMIES.PAIN_INCARNATION.howl": "Split {Total} base damage among living players, assigning the remainder in seat order.",
   "BLACK_FLOW_SPIRE.ENEMIES.CADEJO.name": "Cadejo, Source of the Black Flow",
-  "BLACK_FLOW_SPIRE.ENEMIES.CADEJO.annihilate": "Annihilation. Escape and deal 30 damage to Target Life. Exploration Shield absorbs this damage."
+  "BLACK_FLOW_SPIRE.ENEMIES.CADEJO.annihilate": "Annihilation. Escape and deal 30 damage to Target Life. Exploration Shield absorbs this damage.",
+  "BLACK_FLOW_SPIRE.ENEMIES.ELITE_SANCTUM_SWORDSMAN.name": "Elite Sanctum Swordsman",
+  "BLACK_FLOW_SPIRE.ENEMIES.ELITE_SANCTUM_SWORDSMAN.growth": "After slashing, spend 1 round if available to gain 2 Strength."
 }

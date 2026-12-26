@@ -265,5 +265,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.PAIN_INCARNATION.name": "痛楚化身",
   "BLACK_FLOW_SPIRE.ENEMIES.PAIN_INCARNATION.howl": "痛吼由所有存活玩家平分 {Total} 点基础伤害，余数按座次分配。",
   "BLACK_FLOW_SPIRE.ENEMIES.CADEJO.name": "卡德霍，黑流之源",
-  "BLACK_FLOW_SPIRE.ENEMIES.CADEJO.annihilate": "湮灭，离场并扣除 30 点目标生命。探索护盾可抵消。"
+  "BLACK_FLOW_SPIRE.ENEMIES.CADEJO.annihilate": "湮灭，离场并扣除 30 点目标生命。探索护盾可抵消。",
+  "BLACK_FLOW_SPIRE.ENEMIES.ELITE_SANCTUM_SWORDSMAN.name": "精锐圣堂剑士",
+  "BLACK_FLOW_SPIRE.ENEMIES.ELITE_SANCTUM_SWORDSMAN.growth": "斩击后若有弹药，消耗 1 发并获得 2 点力量。"
 }
