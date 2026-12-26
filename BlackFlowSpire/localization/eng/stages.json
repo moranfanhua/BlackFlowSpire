@@ -198,5 +198,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.emergency": "<@rolv.rem>Scorch Core ignites both Cabbage Grass plants on its first turn. Each explodes on death even if Scorch Core dies first. Two Ash Constructs arrive on round 2 or when the first wave is cleared.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.title": "Taking Sides",
   "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.description": "<@rolv.rem>Defeat the Vicious Beast and Street Aviator to bring in the Imperial Artillery Herald. It marks the player with the most HP and shells that player and adjacent seats next round.</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.emergency": "<@rolv.rem>The Imperial Artillery Herald marks the player with the most HP on round 1 and shells that player and adjacent seats next round. The Street Aviator arrives on round 3 or when the first wave is cleared.</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.emergency": "<@rolv.rem>The Imperial Artillery Herald marks the player with the most HP on round 1 and shells that player and adjacent seats next round. The Street Aviator arrives on round 3 or when the first wave is cleared.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.BIRTH_RITE.title": "Birth Rite",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.BIRTH_RITE.description": "<@rolv.rem>The Sanctum Caretaker arrives on round 2 or when the first wave is cleared. It heals allies and reloads the Sanctum Sniper.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.BIRTH_RITE.emergency": "<@rolv.rem>The Sanctum Caretaker can reload the Sanctum Sniper after it fires. Clearing the first wave brings in a Pathfinder Demolisher and a Sarkaz Paradox Agent. An unblocked hit from the Agent’s loaded shot costs the target 1 Energy next turn.</>"
 }

@@ -111,4 +111,27 @@ public sealed class FourthFloorStageTests
         Assert.Equal(emergency, wave.IsReady(3, false, signals));
         Assert.True(wave.IsReady(1, true, signals));
     }
+
+    [Theory]
+    [InlineData(BlackFlowSpireNodeContent.NormalCombat, BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireNodeContent.EliteCombat, BlackFlowSpireBattleVariant.Emergency)]
+    public void BirthRiteOrdersSniperBeforeCaretakerAndKeepsSecondWaveSeparate(
+        BlackFlowSpireNodeContent content, BlackFlowSpireBattleVariant variant)
+    {
+        var setup = RoundTrip("BIRTH_RITE", content, variant);
+        var emergency = variant == BlackFlowSpireBattleVariant.Emergency;
+        const string sniper = Monster + "SANCTUM_SNIPER";
+        const string caretaker = Monster + "SANCTUM_CARETAKER";
+        string[] opening = emergency ? [sniper, caretaker] : [Monster + "PATHFINDER_WARRIOR", sniper];
+        Assert.Equal(opening, setup.Enemies.Select(e => e.MonsterId));
+        var wave = Assert.Single(setup.Stage!.Waves);
+        string[] reinforcements = emergency
+            ? [Monster + "PATHFINDER_DEMOLISHER", Monster + "SARKAZ_PARADOX_AGENT"]
+            : [caretaker];
+        Assert.Equal(reinforcements, wave.Enemies.Select(e => e.MonsterId));
+        var signals = new HashSet<string>();
+        Assert.False(wave.IsReady(1, false, signals));
+        Assert.Equal(!emergency, wave.IsReady(2, false, signals));
+        Assert.True(wave.IsReady(1, true, signals));
+    }
 }

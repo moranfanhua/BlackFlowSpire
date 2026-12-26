@@ -198,5 +198,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.emergency": "十个壮劳工，下地去干活；一个变黑影，还剩九个人。九个壮劳工，牵手去施肥；一个沉黑流，还剩八个人......\\n<@rolv.rem>灼芯首动点燃两株卷心草。即使灼芯死亡，两株卷心草仍会在死亡时分别爆炸。第2轮或提前清场后，两只灰烬造物入场。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.title": "选边站",
   "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.description": "“居民”们正在投票表决一些事情，你并不理解它们的语言，也没打算干涉，但当你从旁边经过的时候，它们齐刷刷地看向了你。\\n<@rolv.rem>击败恶狡兽和飞空员后，帝国炮火中枢先兆者入场。它会标记生命值最高的玩家，下一轮炮击该玩家并波及邻座。</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.emergency": "“居民”们正在投票表决一些事情，你并不理解它们的语言，也没打算干涉，但当你从旁边经过的时候，它们齐刷刷地看向了你。\\n<@rolv.rem>帝国炮火中枢先兆者首轮标记生命值最高的玩家，下一轮炮击该玩家并波及邻座。第3轮或提前清场后，飞空员入场。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.TAKING_SIDES.emergency": "“居民”们正在投票表决一些事情，你并不理解它们的语言，也没打算干涉，但当你从旁边经过的时候，它们齐刷刷地看向了你。\\n<@rolv.rem>帝国炮火中枢先兆者首轮标记生命值最高的玩家，下一轮炮击该玩家并波及邻座。第3轮或提前清场后，飞空员入场。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.BIRTH_RITE.title": "诞生礼",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.BIRTH_RITE.description": "“不得惊扰神圣的诞生礼！”司仪们厉声呵止住你，并尝试从黑流中抱起一个个“婴孩”。可你看得真切，那些躺在襁褓中的分明是一条条猎犬。\\n<@rolv.rem>第2轮或提前清场后，圣堂保育员入场。它能治疗友军，并为圣堂射手补弹。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.BIRTH_RITE.emergency": "“不得惊扰神圣的诞生礼！”司仪们厉声呵止住你，并尝试从黑流中抱起一个个“婴孩”。可你看得真切，那些躺在襁褓中的分明是一条条猎犬。\\n<@rolv.rem>圣堂射手行动后，圣堂保育员可为其补弹。清场后，寻路者阵地破坏者和萨卡兹悖谬谍报官入场。谍报官有弹时，射击穿透格挡会使目标下回合少1点能量。</>"
 }
