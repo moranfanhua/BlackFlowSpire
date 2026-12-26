@@ -13,7 +13,7 @@ public sealed class FourthFloorStageTests
         BlackFlowSpireBattleVariant variant)
     {
         var map = BlackFlowSpireMapGenerator.Generate(id, 3);
-        var assignments = BlackFlowSpireStageAssignments.Build(map, "HIVE", "ENCOUNTER.VANTOM_BOSS");
+        var assignments = BlackFlowSpireStageAssignments.Build(map, "HIVE", null);
         var node = map.Nodes.First(n => n.Content == content);
         Assert.Equal(variant, assignments[node.Id].Stage.Variant);
         Assert.Equal("RO6_4", BlackFlowSpireStageCatalog.Get(assignments[node.Id].Stage.StageId).Region);
