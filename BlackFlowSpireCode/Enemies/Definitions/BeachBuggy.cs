@@ -37,7 +37,7 @@ public class BeachBuggy : BlackFlowSpireEnemyModel
         this is not RacingBuggy && BuggyPassengerPower.IsIcefieldPassenger(ally) ||
         ally.Monster is FitnessOperator && StreetPilot.PartnerOf(ally) == null;
 
-    protected Creature? NextPassenger() => CombatState.Enemies
+    private Creature? NextPassenger() => CombatState.Enemies
         .Where(c => c.IsHittable && !c.HasPower<FlightPower>() && CanBoard(c))
         .OrderBy(c => c.CombatId).FirstOrDefault();
 
@@ -62,7 +62,15 @@ public class BeachBuggy : BlackFlowSpireEnemyModel
     public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source,
         bool wasRemovalPrevented, float deathAnimLength)
     {
-        if (creature != Creature || wasRemovalPrevented) return;
+        if (wasRemovalPrevented) return;
+        if (creature != Creature)
+        {
+            if (BuggyPassengerPower.IsIcefieldPassenger(creature) && Creature.IsAlive &&
+                NextMove.Id == "BOARD_MOVE" && NextPassenger() == null &&
+                MoveStateMachine?.States["RAM_MOVE"] is MoveState ram)
+                SetMoveImmediate(ram, forceTransition: true);
+            return;
+        }
         foreach (var passenger in Passengers.OrderBy(c => c.CombatId).ToArray())
             await PowerCmd.Remove<BuggyPassengerPower>(passenger);
     }

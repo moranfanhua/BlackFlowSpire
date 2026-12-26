@@ -1,11 +1,8 @@
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
-using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace BlackFlowSpire.Enemies.Definitions;
@@ -25,15 +22,6 @@ public sealed class YueChangchen : BeachBuggy
     protected override int AttackFrame => 17;
     protected override BuffIntent BoardingIntent => new LoadIntent();
     protected override bool CanBoard(Creature ally) => BuggyPassengerPower.IsIcefieldPassenger(ally);
-
-    public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source,
-        bool wasRemovalPrevented, float deathAnimLength)
-    {
-        await base.AfterDeath(choiceContext, creature, source, wasRemovalPrevented, deathAnimLength);
-        if (!wasRemovalPrevented && Creature.IsAlive && NextMove?.Id == "BOARD_MOVE" &&
-            NextPassenger() == null && MoveStateMachine?.States["RAM_MOVE"] is MoveState ram)
-            SetMoveImmediate(ram, forceTransition: true);
-    }
 
     private sealed class LoadIntent : BuffIntent
     {
