@@ -213,5 +213,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.HOME_INVASION.emergency": "<@rolv.rem>All four routes share 3 Durability. Each surviving enemy leaves after its third action, costing 1 Durability. At zero, all players take 12 blockable damage and Durability resets to 3. The Tree Shield does not advance and retreats if left alone while calm.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FILMING_LOCATION.title": "Filming Location",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FILMING_LOCATION.description": "<@rolv.rem>The camera starts on the recordist and moves to the next living enemy each round. In frame, the recordist deals no Nervous Injury, the dummy skips its attack and gains 1 Vulnerable, and the designer loses frontal protection.</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.FILMING_LOCATION.emergency": "<@rolv.rem>The camera starts on the protagonist and moves to the next living enemy each round. Actors in frame prioritize their rival. If that rival dies after being targeted, the attack misses. Wave two starts with the designer in frame.</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FILMING_LOCATION.emergency": "<@rolv.rem>The camera starts on the protagonist and moves to the next living enemy each round. Actors in frame prioritize their rival. If that rival dies after being targeted, the attack misses. Wave two starts with the designer in frame.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REQUIEM_UPRISING.title": "Requiem Uprising",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REQUIEM_UPRISING.description": "<@rolv.rem>The Frost Drone alternates between applying Cold and firing an icicle. The Sobering Assistant strikes twice on each of its next two turns after first losing HP. In wave two, the ordinary lancer is a disguised Hollow Plant. The leader is genuine.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REQUIEM_UPRISING.emergency": "<@rolv.rem>The Shadowblade backstabs twice while the Guard is alive. Clear the first wave to face a Frost Drone, a Sarkaz Lancer Leader and a Hollow Plant disguised as an ordinary lancer.</>"
 }

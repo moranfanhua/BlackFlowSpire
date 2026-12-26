@@ -213,5 +213,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.HOME_INVASION.emergency": "为什么似乎只有人类会在丛林中迷路？因为在学会如何认路之前，人类就会砍光丛林——反正这里也不是他们的家园。你说丛林中本来有居民？真的吗？\\n<@rolv.rem>四路共用3点耐久。敌人完成第3次行动后若仍存活，将抵达终点并离场，扣除1点耐久。耐久归零时，全体玩家受到12点可格挡伤害，耐久恢复至3点。树盾不计步数，未激怒时独存会撤离。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FILMING_LOCATION.title": "取景胜地",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FILMING_LOCATION.description": "面对如此独特的自然生态，谁不想记录并保存下来呢？只需破坏掉其中一些会妨碍拍摄的部分，蓝卡坞的工作人员们就可以开始布置机位啦。\\n<@rolv.rem>镜头从收音师开始，每轮转向下一名存活的敌人。入镜时，收音师不附加神经损伤，假人暂停攻击并获得1层易伤，设计师失去正面减伤。</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.FILMING_LOCATION.emergency": "面对如此独特的自然生态，谁不想记录并保存下来呢？只需破坏掉其中一些会妨碍拍摄的部分，蓝卡坞的工作人员们就可以开始布置机位啦。\\n<@rolv.rem>镜头从主角开始，每轮转向下一名存活的敌人。入镜的阵营角色优先攻击对方阵营，锁定的对手死亡后攻击落空。清场后，镜头从第二波的设计师开始。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FILMING_LOCATION.emergency": "面对如此独特的自然生态，谁不想记录并保存下来呢？只需破坏掉其中一些会妨碍拍摄的部分，蓝卡坞的工作人员们就可以开始布置机位啦。\\n<@rolv.rem>镜头从主角开始，每轮转向下一名存活的敌人。入镜的阵营角色优先攻击对方阵营，锁定的对手死亡后攻击落空。清场后，镜头从第二波的设计师开始。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REQUIEM_UPRISING.title": "安魂节起义",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REQUIEM_UPRISING.description": "曾有一支深池军队，试图悄悄地将扮作安魂节游行队伍的重型装备和押运人员送进城，但这支队伍根本没能瞒过开斯特公爵和她布置的猎犬。\\n<@rolv.rem>寒霜交替施加寒冷和发射冰锥。醒酒助手首次损失生命后连续两次行动改为连击。第二波的普通穿刺手是空植体，组长是真身。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REQUIEM_UPRISING.emergency": "曾有一支深池军队，试图悄悄地将扮作安魂节游行队伍的重型装备和押运人员送进城，但这支队伍根本没能瞒过开斯特公爵和她布置的猎犬。\\n<@rolv.rem>卫队存活时，影刃会连续背刺两次。清场后，寒霜、穿刺手组长和伪装成普通穿刺手的空植体入场。</>"
 }

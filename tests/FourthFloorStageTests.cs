@@ -232,4 +232,27 @@ public sealed class FourthFloorStageTests
         Assert.False(wave.IsReady(4, false, new HashSet<string>()));
         Assert.True(wave.IsReady(1, true, new HashSet<string>()));
     }
+
+    [Theory]
+    [InlineData(BlackFlowSpireNodeContent.NormalCombat, BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireNodeContent.EliteCombat, BlackFlowSpireBattleVariant.Emergency)]
+    public void RequiemUprisingOnlyUsesOrdinaryLancerAsDisguise(
+        BlackFlowSpireNodeContent content, BlackFlowSpireBattleVariant variant)
+    {
+        var setup = RoundTrip("REQUIEM_UPRISING", content, variant);
+        var emergency = variant == BlackFlowSpireBattleVariant.Emergency;
+        const string drone = Monster + "FROST_DRONE";
+        string[] opening = emergency
+            ? [Monster + "DUBLINN_GUARD_ELITE", Monster + "DUBLINN_SHADOWBLADE_ELITE"]
+            : [drone, Monster + "STRONG_LIQUOR_ASSISTANT"];
+        Assert.Equal(opening, setup.Enemies.Select(e => e.MonsterId));
+        var wave = Assert.Single(setup.Stage!.Waves);
+        var expected = new List<BlackFlowSpireEnemySlot>();
+        if (emergency) expected.Add(new(drone, null));
+        expected.Add(new(Monster + "SARKAZ_LANCER_LEADER", null));
+        expected.Add(new(Monster + "HOLLOW_PLANT", null, Monster + "SARKAZ_LANCER"));
+        Assert.Equal(expected, wave.Enemies);
+        Assert.False(wave.IsReady(4, false, new HashSet<string>()));
+        Assert.True(wave.IsReady(1, true, new HashSet<string>()));
+    }
 }
