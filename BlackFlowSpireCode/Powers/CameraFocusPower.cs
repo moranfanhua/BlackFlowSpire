@@ -74,7 +74,7 @@ public sealed class CameraFocusPower : ModPowerTemplate
     {
         private readonly List<Creature> _seats = [];
         private int _index;
-        private int _round;
+        private int? _round;
 
         private static bool Active(Creature actor) => actor.IsAlive && actor.CombatState != null;
         public Creature? Current => _seats.Count > 0 && Active(_seats[_index]) ? _seats[_index] : null;
@@ -86,7 +86,8 @@ public sealed class CameraFocusPower : ModPowerTemplate
             {
                 _seats.Clear();
                 _index = 0;
-                _round = state.RoundNumber;
+                // A wave arriving during the enemy turn has not shown its first seat to players yet.
+                _round = state.CurrentSide == CombatSide.Player ? state.RoundNumber : null;
             }
             foreach (var enemy in state.Enemies.Where(Active))
                 if (!_seats.Contains(enemy)) _seats.Add(enemy);
@@ -95,9 +96,9 @@ public sealed class CameraFocusPower : ModPowerTemplate
         public void Advance(ICombatState state)
         {
             Refresh(state);
-            if (_round == state.RoundNumber) return;
+            if (_round.HasValue && _round != state.RoundNumber && Next is { } next)
+                _index = _seats.IndexOf(next);
             _round = state.RoundNumber;
-            if (Next is { } next) _index = _seats.IndexOf(next);
         }
     }
 }
