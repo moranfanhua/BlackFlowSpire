@@ -31,6 +31,7 @@ public sealed class CameraFocusPower : ModPowerTemplate
             var text = ModLocalization.CreateLocString(actor switch
             {
                 FreeSpiritedDummy => "POWERS.CAMERA_FOCUS.dummy",
+                AntagonistActor => "POWERS.CAMERA_FOCUS.antagonist",
                 ProtagonistActor => "POWERS.CAMERA_FOCUS.protagonist",
                 IntuitiveDesigner => "POWERS.CAMERA_FOCUS.designer",
                 _ => "POWERS.CAMERA_FOCUS.recordist"
