@@ -216,5 +216,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.FILMING_LOCATION.emergency": "面对如此独特的自然生态，谁不想记录并保存下来呢？只需破坏掉其中一些会妨碍拍摄的部分，蓝卡坞的工作人员们就可以开始布置机位啦。\\n<@rolv.rem>镜头从主角开始，每轮转向下一名存活的敌人。入镜的阵营角色优先攻击对方阵营，锁定的对手死亡后攻击落空。清场后，镜头从第二波的设计师开始。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.REQUIEM_UPRISING.title": "安魂节起义",
   "BLACK_FLOW_SPIRE.MAP.STAGE.REQUIEM_UPRISING.description": "曾有一支深池军队，试图悄悄地将扮作安魂节游行队伍的重型装备和押运人员送进城，但这支队伍根本没能瞒过开斯特公爵和她布置的猎犬。\\n<@rolv.rem>寒霜交替施加寒冷和发射冰锥。醒酒助手首次损失生命后连续两次行动改为连击。第二波的普通穿刺手是空植体，组长是真身。</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.REQUIEM_UPRISING.emergency": "曾有一支深池军队，试图悄悄地将扮作安魂节游行队伍的重型装备和押运人员送进城，但这支队伍根本没能瞒过开斯特公爵和她布置的猎犬。\\n<@rolv.rem>卫队存活时，影刃会连续背刺两次。清场后，寒霜、穿刺手组长和伪装成普通穿刺手的空植体入场。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REQUIEM_UPRISING.emergency": "曾有一支深池军队，试图悄悄地将扮作安魂节游行队伍的重型装备和押运人员送进城，但这支队伍根本没能瞒过开斯特公爵和她布置的猎犬。\\n<@rolv.rem>卫队存活时，影刃会连续背刺两次。清场后，寒霜、穿刺手组长和伪装成普通穿刺手的空植体入场。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FAREWELL_RITE.title": "送别仪式",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FAREWELL_RITE.description": "<@rolv.rem>精锐圣堂剑士斩击后消耗弹药获得力量。资深圣堂保育员能治疗受伤友军并补弹。清场后撼地遗众入场。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FAREWELL_RITE.emergency": "<@rolv.rem>资深圣堂保育员能治疗受伤友军并补弹。第3轮或提前清场后，撼地遗众入场，震击也会伤及友军。清场后再出现一名精锐圣堂剑士。</>"
 }
