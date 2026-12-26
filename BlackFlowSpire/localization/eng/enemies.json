@@ -250,5 +250,8 @@
   "BLACK_FLOW_SPIRE.ENEMIES.ARCLIGHT_CAPTAIN.name": "Arclight Captain",
   "BLACK_FLOW_SPIRE.ENEMIES.ARCLIGHT_CAPTAIN.balance": "Deal {Remaining} more HP damage this round to make this enemy lose 12 HP. Once per round.",
   "BLACK_FLOW_SPIRE.ENEMIES.GANG_BOMBARDIER_LEADER.name": "Gang Bombardier Leader",
-  "BLACK_FLOW_SPIRE.ENEMIES.WOODSPLITTER.name": "Woodsplitter"
+  "BLACK_FLOW_SPIRE.ENEMIES.WOODSPLITTER.name": "Woodsplitter",
+  "BLACK_FLOW_SPIRE.ENEMIES.BLOODTHIRSTY_CASTER.name": "Sarkaz Bloodthirsty Caster",
+  "BLACK_FLOW_SPIRE.ENEMIES.BLOODTHIRSTY_CASTER.pact": "Blood Pact",
+  "BLACK_FLOW_SPIRE.ENEMIES.BLOODTHIRSTY_CASTER.desc": "Gain 3 Strength. Lose 4 HP at the end of each allied turn."
 }
