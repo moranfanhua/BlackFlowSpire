@@ -212,5 +212,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.ROARING_ELITE_KNIGHT.name": "Roaring Elite Knight",
   "BLACK_FLOW_SPIRE.ENEMIES.BLOODBOIL_ELITE_KNIGHT.name": "Bloodboil Elite Knight",
   "BLACK_FLOW_SPIRE.ENEMIES.BLADEHELM_ELITE_KNIGHT.name": "Bladehelm Elite Knight",
-  "BLACK_FLOW_SPIRE.ENEMIES.BLADEHELM_ELITE_KNIGHT.weaken": "Apply 2 Weak to the player with the most Strength."
+  "BLACK_FLOW_SPIRE.ENEMIES.BLADEHELM_ELITE_KNIGHT.weaken": "Apply 2 Weak to the player with the most Strength.",
+  "BLACK_FLOW_SPIRE.ENEMIES.CORRUPTED_KNIGHT.name": "Corrupted Knight"
 }
