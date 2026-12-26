@@ -217,5 +217,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.WITHERED_KNIGHT.name": "Withered Knight",
   "BLACK_FLOW_SPIRE.ENEMIES.WITHERED_KNIGHT.mark": "Mark the first 3 living players. Attack each for 16 next turn.",
   "BLACK_FLOW_SPIRE.ENEMIES.VETERAN_SAILOR.name": "Veteran Sailor",
-  "BLACK_FLOW_SPIRE.ENEMIES.OMEN_FIN.name": "Omen Fin"
+  "BLACK_FLOW_SPIRE.ENEMIES.OMEN_FIN.name": "Omen Fin",
+  "BLACK_FLOW_SPIRE.ENEMIES.SALTFIN.name": "Saltfin"
 }
