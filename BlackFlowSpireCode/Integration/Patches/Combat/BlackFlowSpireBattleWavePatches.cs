@@ -138,6 +138,16 @@ internal static class BattleWaves
         foreach (var slot in progress.Reinforcements[id]) progress.Spawns.Enqueue((slot, null));
     }
 
+    internal static void CancelPending(ICombatState combat)
+    {
+        if (For(combat) is not { } progress) return;
+        // Keep the exhausted progress attached so For() cannot rebuild it from the snapshot.
+        progress.NextWave = progress.Waves.Count;
+        progress.Spawns.Clear();
+        progress.HoundsRemaining = 0;
+        progress.HasGreatCloak = false;
+    }
+
     internal static void Signal(ICombatState combat, string signal)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(signal);
@@ -179,6 +189,21 @@ internal static class BattleWaves
         progress.IsSpawning = true;
         try
         {
+            // The statue belongs to the first group only. Do not let it shield the next wave.
+            if (progress.Spawns.Count == 0 && !progress.NativeBlocksClear &&
+                combat.Enemies.Where(e => e.IsAlive).ToArray() is [{ Monster: SaintStatue } statue])
+                await CreatureCmd.Escape(statue);
+
+            // Growths must finish their run, but drones must not carry over to the next summoner.
+            if (progress.Spawns.Count == 0 && !progress.NativeBlocksClear &&
+                EncounterFactory.TryGet(combat.Encounter, out var encounter) &&
+                encounter.Stage!.StageId == "OVERBREEDING")
+            {
+                var survivors = combat.Enemies.Where(e => e.IsAlive).ToArray();
+                if (survivors.Length > 0 && survivors.All(e => e.Monster is FragmentDrone or AnvilDrone))
+                    foreach (var drone in survivors) await CreatureCmd.Escape(drone);
+            }
+
             // In Home Invasion a calm shield leaves with its wave, before the next pair enters.
             if (progress.Spawns.Count == 0 && !progress.NativeBlocksClear &&
                 combat.Enemies.Where(e => e.IsAlive).ToArray() is [{ Monster: TreeShield } shield] &&

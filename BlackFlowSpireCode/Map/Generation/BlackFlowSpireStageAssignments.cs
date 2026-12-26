@@ -13,9 +13,12 @@ public static class BlackFlowSpireStageAssignments
     {
         var pool = CombatPool(map, region);
         if (pool.Count == 0) throw new ArgumentException("No stages are configured for this region.", nameof(region));
-        var boss = map.ActIndex == 2 && !map.IsPortal
-            ? ThirdFloorBoss(map)
-            : bossEncounterId == null ? null : BlackFlowSpireStageCatalog.FindBossByEncounter(bossEncounterId);
+        var boss = map.ActIndex switch
+        {
+            2 when !map.IsPortal => ThirdFloorBoss(map),
+            4 when !map.IsPortal => BlackFlowSpireStageCatalog.Get("NO_PEACE"),
+            _ => bossEncounterId == null ? null : BlackFlowSpireStageCatalog.FindBossByEncounter(bossEncounterId)
+        };
         var random = new StableRandom(map.Seed, map.ActIndex, "stage-assignments/v1");
         return Build(map.Nodes, pool, boss, random, uniformStage: BlackFlowSpirePortalRules.UsesUniformCombatStage(map));
     }
@@ -28,7 +31,7 @@ public static class BlackFlowSpireStageAssignments
         return pool[random.Next(pool.Length)];
     }
 
-    // Multiple forest floors share a native act. Use its pool only for unmigrated floors.
+    // Multiple forest floors share a native act. Prefer the pool of the actual forest floor.
     private static IReadOnlyList<BlackFlowSpireStageDefinition> CombatPool(BlackFlowSpireMap map, string region)
     {
         var pool = BlackFlowSpireStageCatalog.ForRegion($"RO6_{map.ActIndex + 1}");

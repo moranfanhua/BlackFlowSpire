@@ -34,13 +34,25 @@ public sealed class OffBalancePower : ModPowerTemplate
     {
         get
         {
+            if (IsMutable && Owner?.Monster is ArclightCaptain)
+            {
+                var hint = ModLocalization.CreateLocString("ENEMIES.ARCLIGHT_CAPTAIN.balance");
+                hint.Add("Remaining", DisplayAmount);
+                return hint;
+            }
+            if (IsMutable && Owner?.Monster is WaterMaster)
+            {
+                var hint = ModLocalization.CreateLocString("ENEMIES.WATER_MASTER.balance");
+                hint.Add("Remaining", DisplayAmount);
+                return hint;
+            }
             var key = (IsMutable ? Owner?.Monster : null) switch
             {
                 BlackhornLulu => "wrestle",
                 IcefieldGuard => "icefield",
                 ArclightVanguard => "vanguard",
                 Glutton => "fall",
-                BlastSeeker => "interrupt",
+                BlastSeeker or BlastDevotee => "interrupt",
                 _ => "description"
             };
             var text = ModLocalization.CreateLocString("POWERS.OFF_BALANCE." + key);
@@ -79,10 +91,16 @@ public sealed class OffBalancePower : ModPowerTemplate
         }
 
         var enemy = Owner;
-        if (enemy.Monster is IcefieldGuard or ArclightVanguard)
+        if (enemy.Monster is WaterMaster)
         {
             InvokeDisplayAmountChanged();
-            await CreatureCmd.Damage(choiceContext, enemy, 8, ValueProp.Unpowered | ValueProp.Unblockable, null, null);
+            await CreatureCmd.Stun(enemy, "SPIN_MOVE");
+            return;
+        }
+        if (enemy.Monster is IcefieldGuard or ArclightVanguard or ArclightCaptain)
+        {
+            InvokeDisplayAmountChanged();
+            await CreatureCmd.Damage(choiceContext, enemy, enemy.Monster is ArclightCaptain ? 12 : 8, ValueProp.Unpowered | ValueProp.Unblockable, null, null);
             // Skip the pending move and resume the cycle at its successor.
             if (enemy.IsAlive && enemy.Monster is ArclightVanguard guard && guard.NextMove.FollowUpState is { } next)
                 await CreatureCmd.Stun(enemy, next.Id);
@@ -97,6 +115,13 @@ public sealed class OffBalancePower : ModPowerTemplate
         var move = enemy.Monster!.NextMove.Id;
         // Consume before dealing splash damage. The falling enemy is never a player damage source.
         await PowerCmd.Remove(this);
+        if (enemy.Monster is BlastDevotee)
+        {
+            body?.SetForm("", "Cancel");
+            await CreatureCmd.Stun(enemy, "CHARGE_MOVE");
+            await CreatureCmd.Damage(choiceContext, enemy, 10, ValueProp.Unpowered | ValueProp.Unblockable, null, null);
+            return;
+        }
         if (enemy.Monster is BlastSeeker)
         {
             body?.SetForm("", "1_Skill_2");
