@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -26,7 +27,8 @@ public sealed class CameraFocusPower : ModPowerTemplate
     {
         get
         {
-            var text = ModLocalization.CreateLocString("POWERS.CAMERA_FOCUS.recordist");
+            var text = ModLocalization.CreateLocString(IsMutable && Owner?.Monster is FreeSpiritedDummy
+                ? "POWERS.CAMERA_FOCUS.dummy" : "POWERS.CAMERA_FOCUS.recordist");
             var camera = IsMutable && Owner?.CombatState is { } state ? Cameras.GetOrCreateValue(state) : null;
             text.Add("Current", Seat(camera?.Current));
             text.Add("Next", Seat(camera?.Next));
@@ -54,8 +56,9 @@ public sealed class CameraFocusPower : ModPowerTemplate
     public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side,
         IReadOnlyList<Creature> participants, ICombatState combatState)
     {
-        if (side == CombatSide.Player) Cameras.GetOrCreateValue(combatState).Advance(combatState);
-        return Task.CompletedTask;
+        if (side != CombatSide.Player) return Task.CompletedTask;
+        Cameras.GetOrCreateValue(combatState).Advance(combatState);
+        return Owner.Monster is FreeSpiritedDummy dummy ? dummy.UpdateFocus(choiceContext) : Task.CompletedTask;
     }
 
     // All actors in a wave share one cursor. Keep the old seat until the next round even if it dies.

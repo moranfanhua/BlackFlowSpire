@@ -23,6 +23,7 @@
   "BLACK_FLOW_SPIRE.POWERS.CAMERA_FOCUS.title": "镜头",
   "BLACK_FLOW_SPIRE.POWERS.CAMERA_FOCUS.empty": "空席",
   "BLACK_FLOW_SPIRE.POWERS.CAMERA_FOCUS.recordist": "本轮入镜：{Current}。下一席：{Next}。镜头外，收音师的攻击对每名受到未格挡伤害的玩家施加 1 层神经损伤，每次行动对每人至多触发一次。",
+  "BLACK_FLOW_SPIRE.POWERS.CAMERA_FOCUS.dummy": "本轮入镜：{Current}。下一席：{Next}。假人入镜时跳过攻击并获得 1 层易伤。出镜时仅移除镜头赋予且尚未消耗的易伤。",
   "BLACK_FLOW_SPIRE.POWERS.NERVOUS_BURST.title": "神经损伤爆发",
   "BLACK_FLOW_SPIRE.POWERS.NERVOUS_BURST.description": "已将 1 张晕眩洗入抽牌堆。下个己方回合结束前免疫元素损伤。",
   "BLACK_FLOW_SPIRE.POWERS.NECROSIS_INJURY.title": "凋亡损伤",
