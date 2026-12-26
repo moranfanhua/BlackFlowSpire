@@ -138,6 +138,7 @@
   "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.calm": "狂怒已结束。落石瞄准累计造成伤害最多的玩家并使其眩晕 1 回合。",
   "BLACK_FLOW_SPIRE.POWERS.HARD_CARAPACE.title": "坚硬甲壳",
   "BLACK_FLOW_SPIRE.POWERS.HARD_CARAPACE.description": "每段攻击造成的伤害减少 {Reduction} 点，最低降至 0 点。",
+  "BLACK_FLOW_SPIRE.POWERS.HARD_CARAPACE.mirror": "每段攻击造成的伤害减少 {Reduction} 点，最低降至 0 点。每段攻击结算后失去 2 层，即使未受到伤害也会失去。层数不会恢复。",
   "BLACK_FLOW_SPIRE.POWERS.LAVA_BURN.title": "熔岩灼烧",
   "BLACK_FLOW_SPIRE.POWERS.LAVA_BURN.description": "自身回合结束时受到 3 点无视格挡的伤害。再次受到灼烧时，持续时间刷新至 2 回合。",
   "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.title": "熔岩沸腾",

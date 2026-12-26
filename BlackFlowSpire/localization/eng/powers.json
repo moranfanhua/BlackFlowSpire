@@ -138,6 +138,7 @@
   "BLACK_FLOW_SPIRE.POWERS.BEAST_RAGE.calm": "Frenzy has ended. Rockfall stuns the player who dealt the most damage for 1 turn.",
   "BLACK_FLOW_SPIRE.POWERS.HARD_CARAPACE.title": "Hard Carapace",
   "BLACK_FLOW_SPIRE.POWERS.HARD_CARAPACE.description": "Reduce each incoming attack hit by {Reduction} damage, to a minimum of 0.",
+  "BLACK_FLOW_SPIRE.POWERS.HARD_CARAPACE.mirror": "Reduce each incoming attack hit by {Reduction} damage, to a minimum of 0. Lose 2 stacks after each hit, even if it deals no damage. Stacks do not replenish.",
   "BLACK_FLOW_SPIRE.POWERS.LAVA_BURN.title": "Lava Burn",
   "BLACK_FLOW_SPIRE.POWERS.LAVA_BURN.description": "Take 3 damage through Block at the end of your turn. Reapplying Lava Burn refreshes its duration to 2 turns.",
   "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.title": "Boiling Magma",

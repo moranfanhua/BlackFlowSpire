@@ -132,6 +132,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.TRIMOUNTS_CITY_GUARD.name": "Trimounts City Guard",
   "BLACK_FLOW_SPIRE.ENEMIES.TRIMOUNTS_CITY_GUARD.gravity": "The gravity device marks {Marked}. Before attacking, remove up to 8 Block if the target is marked. Against {Target}, expect to remove {Loss} Block and deal {Damage} unblocked damage. Apply 1 Frail after attacking.",
   "BLACK_FLOW_SPIRE.ENEMIES.ARCLIGHT_VANGUARD.name": "Arclight Vanguard",
+  "BLACK_FLOW_SPIRE.ENEMIES.ARCLIGHT_MIRROR_GUARD.name": "Arclight Mirror Guard",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "Wind Hunter",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "Tiacauh Spearthrower",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "Tiacauh Destroyer",

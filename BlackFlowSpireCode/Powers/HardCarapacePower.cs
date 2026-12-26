@@ -1,3 +1,4 @@
+using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -23,7 +24,8 @@ public sealed class HardCarapacePower : ModPowerTemplate
     {
         get
         {
-            var text = ModLocalization.CreateLocString("POWERS.HARD_CARAPACE.description");
+            var text = ModLocalization.CreateLocString(IsMutable && Owner?.Monster is ArclightMirrorGuard
+                ? "POWERS.HARD_CARAPACE.mirror" : "POWERS.HARD_CARAPACE.description");
             text.Add("Reduction", IsMutable ? Amount : 3);
             return text;
         }
