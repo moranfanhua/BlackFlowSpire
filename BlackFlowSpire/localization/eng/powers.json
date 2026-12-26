@@ -24,6 +24,7 @@
   "BLACK_FLOW_SPIRE.POWERS.CAMERA_FOCUS.empty": "Empty",
   "BLACK_FLOW_SPIRE.POWERS.CAMERA_FOCUS.recordist": "In frame this round: {Current}. Next: {Next}. While out of frame, this enemy inflicts 1 Nervous Impairment on each player who takes unblocked damage from its attack, once per action.",
   "BLACK_FLOW_SPIRE.POWERS.CAMERA_FOCUS.dummy": "In frame this round: {Current}. Next: {Next}. In frame, skip the attack and gain 1 Vulnerable. On leaving the frame, remove only the remaining camera-granted stack.",
+  "BLACK_FLOW_SPIRE.POWERS.CAMERA_FOCUS.designer": "In frame this round: {Current}. Next: {Next}. While preparing a frontal attack out of frame, reduce each incoming attack hit by 6. Current reduction: {Reduction}.",
   "BLACK_FLOW_SPIRE.POWERS.NERVOUS_BURST.title": "Nervous Impairment Burst",
   "BLACK_FLOW_SPIRE.POWERS.NERVOUS_BURST.description": "Shuffled 1 Dazed into the draw pile. Immune to elemental injuries until the end of your next turn.",
   "BLACK_FLOW_SPIRE.POWERS.NECROSIS_INJURY.title": "Necrosis Injury",

@@ -27,8 +27,14 @@ public sealed class CameraFocusPower : ModPowerTemplate
     {
         get
         {
-            var text = ModLocalization.CreateLocString(IsMutable && Owner?.Monster is FreeSpiritedDummy
-                ? "POWERS.CAMERA_FOCUS.dummy" : "POWERS.CAMERA_FOCUS.recordist");
+            var actor = IsMutable ? Owner?.Monster : null;
+            var text = ModLocalization.CreateLocString(actor switch
+            {
+                FreeSpiritedDummy => "POWERS.CAMERA_FOCUS.dummy",
+                IntuitiveDesigner => "POWERS.CAMERA_FOCUS.designer",
+                _ => "POWERS.CAMERA_FOCUS.recordist"
+            });
+            if (actor is IntuitiveDesigner designer) text.Add("Reduction", designer.Reduction);
             var camera = IsMutable && Owner?.CombatState is { } state ? Cameras.GetOrCreateValue(state) : null;
             text.Add("Current", Seat(camera?.Current));
             text.Add("Next", Seat(camera?.Next));
