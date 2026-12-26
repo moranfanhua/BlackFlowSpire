@@ -131,6 +131,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.RHINE_LAB_DEFENSE_MEMBER.name": "莱茵生命防卫科成员",
   "BLACK_FLOW_SPIRE.ENEMIES.TRIMOUNTS_CITY_GUARD.name": "特里蒙城防军",
   "BLACK_FLOW_SPIRE.ENEMIES.TRIMOUNTS_CITY_GUARD.gravity": "重力机关标记了 {Marked}。攻击前，若目标被标记，移除其至多 8 点格挡。预计移除 {Target} 的 {Loss} 点格挡，造成 {Damage} 点未被格挡的伤害。攻击后施加 1 层脆弱。",
+  "BLACK_FLOW_SPIRE.ENEMIES.ARCLIGHT_VANGUARD.name": "弧光锋卫",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "聆风猎手",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "提亚卡乌投矛手",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "提亚卡乌破坏者",

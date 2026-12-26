@@ -269,6 +269,7 @@
 | [萨卡兹悖谬谍报官](../BlackFlowSpireCode/Enemies/Definitions/SarkazParadoxAgent.cs) | `enemy_1317_wdexg` | 11 | 取 `spine/1` 的 Idle、Attack_1、Die。有弹和空弹均用远程射击 Attack_1 |
 | [莱茵生命防卫科成员](../BlackFlowSpireCode/Enemies/Definitions/RhineLabDefenseMember.cs) | `enemy_1249_lysdb` | 10 | 取 `spine/1` 的 Idle、Attack、Die。连击逐段播放 Attack |
 | [特里蒙城防军](../BlackFlowSpireCode/Enemies/Definitions/TrimountsCityGuard.cs) | `enemy_1326_cbagen` | 15 | 取 `spine/1` 的 Idle、Attack、Die。攻击命中前按重力机关标记移除格挡 |
+| [弧光锋卫](../BlackFlowSpireCode/Enemies/Definitions/ArclightVanguard.cs) | `enemy_1328_cbjedi` | 29 | 取 `spine/1` 的 Idle、Attack、Die。斩击用 Attack，自护保持待机，失衡用原版眩晕表现 |
 | [聆风猎手](../BlackFlowSpireCode/Enemies/Definitions/WindHunter.cs) | `enemy_2135_shkrbt` | 13 | `Skills/Blink` 对应 `Blink`。播放 `Disappear` 和 `Appear`，以攻击者的战斗 ID 锁定强化攻击。只移动角色模型，保留战场席位 |
 
 受击次数、成长轮数、闪现增伤和灼燃数值为回合制适配。能力图标复用尖塔的 `ThornsPower`、`ExplosivePower`、`RegenPower`、`FlameBarrierPower`、`DemonFormPower` 和 `EnragePower`。

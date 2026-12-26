@@ -51,6 +51,7 @@
   "BLACK_FLOW_SPIRE.POWERS.GROWING_FIREBRAND.title": "增幅火种",
   "BLACK_FLOW_SPIRE.POWERS.GROWING_FIREBRAND.description": "行动前引爆旧火种，再锁定一名玩家投放新火种。初始伤害 3，目标每打出一张技能牌增加 3，最高 12。未完全格挡时施加 1 层凋亡损伤。死亡时取消火种，其他敌人获得 3 点力量。",
   "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.icefield": "本轮玩家再使其失去 {Remaining} 点生命时，自身额外失去 8 点生命。每轮限一次。死亡时对其余所有单位造成 8 点伤害，并对所有玩家施加 1 层寒冷。",
+  "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.vanguard": "本轮玩家再使其失去 {Remaining} 点生命时，自身额外失去 8 点生命并跳过下一次行动。每轮限一次。",
   "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.wrestle": "蓄力期间玩家再使其失去 {Remaining} 点生命，或使其晕眩、冻结、恐惧，即可打断角力。被打断时失去 10 点生命，跳过下一动后重新蓄力。",
   "BLACK_FLOW_SPIRE.POWERS.POLAR_RESISTANCE.title": "抵抗",
   "BLACK_FLOW_SPIRE.POWERS.POLAR_RESISTANCE.description": "抵消下一次晕眩、冻结或恐惧。",

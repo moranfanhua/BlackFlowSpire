@@ -51,6 +51,7 @@
   "BLACK_FLOW_SPIRE.POWERS.GROWING_FIREBRAND.title": "Growing Firebrand",
   "BLACK_FLOW_SPIRE.POWERS.GROWING_FIREBRAND.description": "Before each action, detonate the previous firebrand and launch another. Each Skill played by the target raises its damage by 3, from 3 to 12. Inflicts 1 Necrosis Injury unless fully blocked. On death, cancel the firebrand and grant other enemies 3 Strength.",
   "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.icefield": "After losing {Remaining} more HP to players this round, lose 8 HP. Once per round. On death, deal 8 damage to all other creatures and inflict 1 Cold on all players.",
+  "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.vanguard": "After losing {Remaining} more HP to players this round, lose 8 HP and skip the next action. Once per round.",
   "BLACK_FLOW_SPIRE.POWERS.OFF_BALANCE.wrestle": "While charging, losing {Remaining} more HP to players or being stunned, frozen or frightened interrupts the charge. Lose 10 HP, skip the next action, then charge again.",
   "BLACK_FLOW_SPIRE.POWERS.POLAR_RESISTANCE.title": "Resistance",
   "BLACK_FLOW_SPIRE.POWERS.POLAR_RESISTANCE.description": "Negate the next stun, freeze or fear.",
