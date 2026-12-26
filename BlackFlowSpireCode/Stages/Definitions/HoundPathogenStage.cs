@@ -18,9 +18,7 @@ internal sealed class HoundPathogenVersion(bool emergency) : BlackFlowSpireStage
     public override string Id => emergency ? "HOUND_PATHOGEN.EMERGENCY" : "HOUND_PATHOGEN.NORMAL";
     public override string SourceEncounterId => "ENCOUNTER.INKLETS_NORMAL";
     public override string TitleKey => "BLACK_FLOW_SPIRE.MAP.STAGE.HOUND_PATHOGEN.title";
-    public override string DescriptionKey => emergency
-        ? "BLACK_FLOW_SPIRE.MAP.STAGE.HOUND_PATHOGEN.emergency"
-        : "BLACK_FLOW_SPIRE.MAP.STAGE.HOUND_PATHOGEN.description";
+    public override string DescriptionKey => "BLACK_FLOW_SPIRE.MAP.STAGE.HOUND_PATHOGEN.description";
 
 
     public override IReadOnlyList<BlackFlowSpireEnemySlot> BuildFormation(

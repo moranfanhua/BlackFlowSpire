@@ -11,8 +11,7 @@ public abstract class BlackFlowSpireForestStageVersion(string stageId, bool emer
     public override string Id => stageId + (emergency ? ".EMERGENCY" : ".NORMAL");
     public override string SourceEncounterId => "ENCOUNTER.INKLETS_NORMAL";
     public override string TitleKey => $"BLACK_FLOW_SPIRE.MAP.STAGE.{stageId}.title";
-    public override string DescriptionKey => $"BLACK_FLOW_SPIRE.MAP.STAGE.{stageId}."
-        + (emergency ? "emergency" : "description");
+    public override string DescriptionKey => $"BLACK_FLOW_SPIRE.MAP.STAGE.{stageId}.description";
 
     protected static BlackFlowSpireEnemySlot Enemy(string id) =>
         new("MONSTER.BLACK_FLOW_SPIRE_MONSTER_" + id, null);
