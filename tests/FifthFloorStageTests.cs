@@ -70,4 +70,36 @@ public sealed class FifthFloorStageTests
         Roster(emergency.Enemies, "SANKTA_EYE", "SANKTA_FIN", "SAINT_STATUE");
         CheckWave(Assert.Single(emergency.Stage!.Waves), 0, "MATERIAL_ANTAGONIST", "SWAMP_SEARCHLIGHT");
     }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void UnpaidWagesKeepsDisguisesAndOrdersIndependent(bool emergency)
+    {
+        for (ulong seed = 0; seed < 8; seed++)
+        {
+            var setup = RoundTrip("UNPAID_WAGES", emergency, seed);
+            bool groupB = (seed & 1) != 0;
+            string template = groupB ? "BLADEHELM_ELITE_KNIGHT" : "NAMELESS_ELITE_KNIGHT";
+            int fake = (seed & 2) == 0 ? 1 : 0;
+            Assert.Equal(Prefix + "HOLLOW_PLANT", setup.Enemies[fake].MonsterId);
+            Assert.Equal(Prefix + template, setup.Enemies[fake].DisguiseMonsterId);
+            string real = emergency ? (groupB ? "ROARING_ELITE_KNIGHT" : "BLOODBOIL_ELITE_KNIGHT") : template;
+            Assert.Equal(Prefix + real, setup.Enemies[1 - fake].MonsterId);
+            var wave = Assert.Single(setup.Stage!.Waves);
+            Assert.True(wave.WaitForClear);
+            int first = (seed & 4) == 0 ? 0 : 1;
+            if (emergency)
+            {
+                Assert.Equal(Prefix + "CORRUPTED_KNIGHT", wave.Enemies[first].MonsterId);
+                Assert.Equal(Prefix + "WITHERED_KNIGHT", wave.Enemies[1 - first].MonsterId);
+                Assert.All(wave.Enemies, slot => Assert.Null(slot.DisguiseMonsterId));
+            }
+            else
+            {
+                Assert.Equal(Prefix + (groupB ? "CORRUPTED_KNIGHT" : "WITHERED_KNIGHT"), wave.Enemies[first].MonsterId);
+                Assert.Equal(Prefix + (groupB ? "WITHERED_KNIGHT" : "CORRUPTED_KNIGHT"), wave.Enemies[1 - first].DisguiseMonsterId);
+            }
+        }
+    }
 }

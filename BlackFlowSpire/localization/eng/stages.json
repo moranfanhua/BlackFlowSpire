@@ -225,5 +225,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.ONE_STEP_AWAY.emergency": "<@rolv.rem>Wandering Deadwood and Ash Artwork lie in wait. The Tree Wall arrives on round 2 and Cabbage Grass on round 4. Clearing the field brings the next wave forward.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.MATERIAL_DESIRES.title": "Overwhelming Desire",
   "BLACK_FLOW_SPIRE.MAP.STAGE.MATERIAL_DESIRES.description": "<@rolv.rem>The Fin reloads the Eye. Each Sankta beast skips a move the first time it reaches half HP. Clear the field to face the Claw and Wing.</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.MATERIAL_DESIRES.emergency": "<@rolv.rem>The Saint Statue protects its allies. Clear the field to face the Material Antagonist and Swamp Searchlight. At half HP the Antagonist lands and starts using heavy strikes.</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.MATERIAL_DESIRES.emergency": "<@rolv.rem>The Saint Statue protects its allies. Clear the field to face the Material Antagonist and Swamp Searchlight. At half HP the Antagonist lands and starts using heavy strikes.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.UNPAID_WAGES.title": "Unpaid Wages",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.UNPAID_WAGES.description": "<@rolv.rem>Some knights are Hollow Plants. They negate the first hit that would cost them HP and reveal themselves. One of the two knights in the next wave is also an impostor.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.UNPAID_WAGES.emergency": "<@rolv.rem>A Hollow Plant hides in the first wave. The real Corrupted Knight and Withered Knight follow. Defeat either and the survivor gains 4 Strength.</>"
 }

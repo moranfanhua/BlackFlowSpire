@@ -225,5 +225,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.ONE_STEP_AWAY.emergency": "<@rolv.rem>巡游枯木和灰烬艺术品潜伏在前方。第2轮树墙入场，第4轮卷心草入场。提前清场会提前迎来下一批敌人。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.MATERIAL_DESIRES.title": "物欲遮天",
   "BLACK_FLOW_SPIRE.MAP.STAGE.MATERIAL_DESIRES.description": "<@rolv.rem>萨科塔之鳍会为眼补弹。首次降至半血时，萨科塔兽会恐惧一动。清场后，爪与翼入场。</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.MATERIAL_DESIRES.emergency": "<@rolv.rem>圣徒像为其他敌人提供格挡。清场后，物欲拮抗者和沼泽探照车入场。物欲拮抗者半血落地，改用重击。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.MATERIAL_DESIRES.emergency": "<@rolv.rem>圣徒像为其他敌人提供格挡。清场后，物欲拮抗者和沼泽探照车入场。物欲拮抗者半血落地，改用重击。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.UNPAID_WAGES.title": "恶意讨薪",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.UNPAID_WAGES.description": "<@rolv.rem>有些骑士是空植体。首次即将损失生命时，空植体会抵消该次伤害并显形。清场后出现的双骑士中也有一名冒牌货。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.UNPAID_WAGES.emergency": "<@rolv.rem>第一波混有空植体。清场后，腐败骑士与凋零骑士同时入场。击败其中一名，另一名获得4点力量。</>"
 }
