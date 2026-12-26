@@ -260,5 +260,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.MICROCORE_DEPOSITOR.name": "Microcore Depositor",
   "BLACK_FLOW_SPIRE.ENEMIES.MICROCORE_DEPOSITOR.taunt": "Taunt all players. Leave a shell for two rounds upon defeat.",
   "BLACK_FLOW_SPIRE.ENEMIES.IRIDESCENT_TIDECALLER.name": "Iridescent Tidecaller",
-  "BLACK_FLOW_SPIRE.ENEMIES.IRIDESCENT_TIDECALLER.devour": "Consume a shell to gain 15 Max HP, heal 15 HP and gain 4 Strength."
+  "BLACK_FLOW_SPIRE.ENEMIES.IRIDESCENT_TIDECALLER.devour": "Consume a shell to gain 15 Max HP, heal 15 HP and gain 4 Strength.",
+  "BLACK_FLOW_SPIRE.ENEMIES.RABID_HOUND_PRO.name": "Rabid Hound Pro"
 }
