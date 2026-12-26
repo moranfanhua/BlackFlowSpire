@@ -226,4 +226,67 @@ public sealed class FifthFloorStageTests
         Assert.Equal(new[] { 6, 5, 5 }, Enumerable.Range(0, 3)
             .Select(i => Stages.Definitions.NoPeaceStage.HowlShare(16, 3, i)));
     }
+
+    [Fact]
+    public void NoPeacePairsWithPainSubsidesOutsideTheRegularPool()
+    {
+        var map = BlackFlowSpireMapGenerator.Generate("fifth-hunt", 4);
+        var boss = BlackFlowSpireStageAssignments.Build(map, "GLORY", null)[map.BossNodeId];
+        var definition = Assert.IsAssignableFrom<Abstract.Stages.BlackFlowSpireBossStageDefinition>(
+            BlackFlowSpireStageCatalog.Get(boss.Stage.StageId));
+        Assert.Equal("PAIN_SUBSIDES", definition.HuntStageId);
+        map.GetNode(map.BossNodeId).CombatSetup = new()
+        {
+            EncounterId = boss.EncounterId, Seed = boss.Seed, Stage = boss.Stage,
+            Enemies = [.. definition.Boss.BuildFormation([], boss.Seed)]
+        };
+        var hunt = BlackFlowSpireStageAssignments.BuildHunt(map)!;
+        Assert.Equal("PAIN_SUBSIDES", hunt.Stage.StageId);
+        Assert.Equal(BlackFlowSpireBattleVariant.Normal, hunt.Stage.Variant);
+        Assert.Equal(hunt.Seed, BlackFlowSpireStageAssignments.BuildHunt(map)!.Seed);
+        Assert.DoesNotContain(BlackFlowSpireStageCatalog.Get(hunt.Stage.StageId),
+            BlackFlowSpireStageCatalog.ForRegion("RO6_5"));
+        map.IsPortal = true;
+        Assert.Null(BlackFlowSpireStageAssignments.BuildHunt(map));
+    }
+
+    [Fact]
+    public void PainSubsidesFreezesEveryEscortSupportAndDisguiseAcrossSaves()
+    {
+        string[] escorts = ["FRENZIED_CARRION_STALKER", "DUBLINN_EVOCATOR_LEADER",
+            "DUBLINN_FLAME_GUARD_ELITE", "MEAL_TERMINAL_PROTOTYPE"];
+        string[] supports = ["LONDINIUM_CANNON", "HOUND_PROTO", "DUBLINN_EVOCATOR_LEADER"];
+        var map = MapFixture.Create();
+        map.ActIndex = 4;
+        for (int seed = 0; seed < 24; seed++)
+        {
+            var stage = BlackFlowSpireStageAssignments.BuildHunt(map)!.Stage;
+            var version = BlackFlowSpireStageCatalog.Get(stage.StageId).GetVersion(stage.Variant);
+            stage.UsesCustomFormation = true;
+            stage.Waves = [.. version.BuildWaves((ulong)seed)];
+            map.HuntSetup = new()
+            {
+                EncounterId = stage.SourceEncounterId, Seed = (ulong)seed, Stage = stage,
+                Special = BlackFlowSpireSpecialEncounter.Hunt,
+                Enemies = [.. version.BuildFormation([], (ulong)seed)]
+            };
+            var setup = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map)).HuntSetup!;
+            Assert.Equal(BlackFlowSpireSpecialEncounter.Hunt, setup.Special);
+            Assert.Equal((ulong)seed, setup.Seed);
+            Roster(setup.Enemies, "CADEJO", escorts[seed % 4], "HOLLOW_PLANT");
+            Assert.Equal(Prefix + "LONDINIUM_CANNON", setup.Enemies[2].DisguiseMonsterId);
+            var waves = setup.Stage!.Waves;
+            Assert.Equal(4, waves.Count);
+            Roster(waves[0].Enemies, "HOUND_PROTO", supports[seed / 8]);
+            Assert.Equal(4, waves[0].MaxActiveMainEnemies);
+            var signals = new HashSet<string>();
+            Assert.False(waves[0].IsReady(10, true, signals));
+            signals.Add("CADEJO_DEFEATED");
+            Assert.True(waves[0].IsReady(1, false, signals));
+            bool disguised = (seed & 4) != 0;
+            CheckWave(waves[1], 0, "PAIN_INCARNATION", disguised ? "HOLLOW_PLANT" : "SANKTA_ASCENDANT");
+            Assert.Equal(disguised ? Prefix + "RUNAWAY_REPAIR_ASSISTANT" : null, waves[1].Enemies[1].DisguiseMonsterId);
+            foreach (var wave in waves.Skip(2)) CheckWave(wave, 0, "PAIN_INCARNATION");
+        }
+    }
 }

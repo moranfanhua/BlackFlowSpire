@@ -50,7 +50,7 @@ public sealed class Cadejo : CadejoBeast
         {
             if (!Creature.IsAlive) return;
             bool bossEscape = EncounterFactory.TryGet(CombatState.Encounter, out var setup)
-                && setup.Stage?.StageId == "NO_PEACE";
+                && setup.Stage?.StageId is "NO_PEACE" or PainSubsidesStage.StageId;
             CombatHealthRuntime.RecordAnnihilation(CombatState, bossEscape);
             if (bossEscape)
             {

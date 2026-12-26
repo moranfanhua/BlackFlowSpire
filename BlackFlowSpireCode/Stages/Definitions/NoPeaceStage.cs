@@ -7,6 +7,7 @@ public sealed class NoPeaceStage : BlackFlowSpireBossStageDefinition
 {
     internal const string DefeatedSignal = "CADEJO_DEFEATED";
     public override string Id => "NO_PEACE";
+    public override string HuntStageId => PainSubsidesStage.StageId;
     public override string Region => "RO6_5";
     public override BlackFlowSpireStageVersionDefinition Boss { get; } = new NoPeaceBattle();
 

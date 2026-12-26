@@ -245,5 +245,7 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.SPINY_DISASTER.description": "<@rolv.rem>富营养的爬行者跨过生命阈值时会爆炸。第二波微核沉积者死亡后会留下甲壳，异光体洋流使者可将其吞噬。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.SPINY_DISASTER.emergency": "<@rolv.rem>资深圣堂保育员会给受伤的精锐圣堂射手治疗并补弹。清场后，微核沉积者、异光体洋流使者与聆风猎手一同入场。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_PEACE.title": "永无安宁",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.NO_PEACE.description": "<@rolv.rem>卡德霍在第十次行动时发动湮灭，造成 30 点可由探索护盾抵消的目标生命损失，并使作战失败。击倒卡德霍后，清除猎犬，再依次击倒三个痛楚化身。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.NO_PEACE.description": "<@rolv.rem>卡德霍在第十次行动时发动湮灭，造成 30 点可由探索护盾抵消的目标生命损失，并使作战失败。击倒卡德霍后，清除猎犬，再依次击倒三个痛楚化身。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PAIN_SUBSIDES.title": "痛苦将息",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PAIN_SUBSIDES.description": "<@rolv.rem>留意伪装的自行炮。在卡德霍第十次行动前将其击倒，否则湮灭会造成 30 点目标生命损失并使作战失败。击倒后猎犬立即增援，清场后依次迎战三个痛楚化身。</>"
 }

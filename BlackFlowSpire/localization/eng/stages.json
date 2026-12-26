@@ -245,5 +245,7 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.SPINY_DISASTER.description": "<@rolv.rem>The Nourished Crawler bursts as its HP drops past thresholds. In the second wave, the Tidecaller can consume the shell left by the Microcore Depositor.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.SPINY_DISASTER.emergency": "<@rolv.rem>The Senior Sanctum Caretaker heals and reloads the wounded Elite Sanctum Sniper. The Microcore Depositor, Tidecaller and Wind Hunter follow.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_PEACE.title": "No Peace",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.NO_PEACE.description": "<@rolv.rem>On its tenth action, Cadejo deals 30 damage to Target Life and ends the battle in defeat, even if Exploration Shield absorbs the damage. Defeat Cadejo, clear the hounds, then defeat three incarnations of pain in succession.</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.NO_PEACE.description": "<@rolv.rem>On its tenth action, Cadejo deals 30 damage to Target Life and ends the battle in defeat, even if Exploration Shield absorbs the damage. Defeat Cadejo, clear the hounds, then defeat three incarnations of pain in succession.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PAIN_SUBSIDES.title": "Pain Subsides",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PAIN_SUBSIDES.description": "<@rolv.rem>Beware the disguised cannon. Defeat Cadejo before its tenth action or Annihilation will deal 30 damage to Target Life and end the battle in defeat. Hounds arrive when Cadejo falls. Clear the field to face three incarnations of pain in succession.</>"
 }
