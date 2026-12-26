@@ -102,4 +102,15 @@ public sealed class FifthFloorStageTests
             }
         }
     }
+
+    [Fact]
+    public void WineLikeWaterLeavesSailorSummonsToTheBoatswain()
+    {
+        var normal = RoundTrip("WINE_LIKE_WATER", false);
+        Roster(normal.Enemies, "VETERAN_SAILOR", "OMEN_FIN");
+        CheckWave(Assert.Single(normal.Stage!.Waves), 0, "SALTFIN", "BLAST_DEVOTEE");
+        var emergency = RoundTrip("WINE_LIKE_WATER", true);
+        Roster(emergency.Enemies, "HORRIFIC_CHEF", "BLAST_DEVOTEE");
+        CheckWave(Assert.Single(emergency.Stage!.Waves), 0, "SINGING_BOATSWAIN");
+    }
 }

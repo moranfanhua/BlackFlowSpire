@@ -228,5 +228,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.MATERIAL_DESIRES.emergency": "<@rolv.rem>圣徒像为其他敌人提供格挡。清场后，物欲拮抗者和沼泽探照车入场。物欲拮抗者半血落地，改用重击。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.UNPAID_WAGES.title": "恶意讨薪",
   "BLACK_FLOW_SPIRE.MAP.STAGE.UNPAID_WAGES.description": "<@rolv.rem>有些骑士是空植体。首次即将损失生命时，空植体会抵消该次伤害并显形。清场后出现的双骑士中也有一名冒牌货。</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.UNPAID_WAGES.emergency": "<@rolv.rem>第一波混有空植体。清场后，腐败骑士与凋零骑士同时入场。击败其中一名，另一名获得4点力量。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.UNPAID_WAGES.emergency": "<@rolv.rem>第一波混有空植体。清场后，腐败骑士与凋零骑士同时入场。击败其中一名，另一名获得4点力量。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.WINE_LIKE_WATER.title": "彼处水如酒",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.WINE_LIKE_WATER.description": "<@rolv.rem>噩兆飞鳞坠落后会眩晕一动。清场后裂地盐鳞和爆炸信奉者入场，集中攻击可打断蓄爆。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.WINE_LIKE_WATER.emergency": "<@rolv.rem>恐怖厨子会嘲讽，保护蓄爆的爆炸信奉者。清场后美声水手长入场，召唤历险水手，使水手的攻击附带侵蚀损伤。</>"
 }
