@@ -126,6 +126,8 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SANCTUM_CARETAKER.support": "为当前生命最低的至多 3 名其他友军各回复 6 点生命，并为其中有弹仓者各补充 1 发弹药，不超过弹仓上限。",
   "BLACK_FLOW_SPIRE.ENEMIES.PATHFINDER_WARRIOR.name": "寻路者战士",
   "BLACK_FLOW_SPIRE.ENEMIES.PATHFINDER_DEMOLISHER.name": "寻路者阵地破坏者",
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_PARADOX_AGENT.name": "萨卡兹悖谬谍报官",
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_PARADOX_AGENT.lock": "本次射击若造成未被格挡的伤害，目标下回合少恢复 1 点能量。同一回合内不叠加。",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "聆风猎手",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "提亚卡乌投矛手",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "提亚卡乌破坏者",
