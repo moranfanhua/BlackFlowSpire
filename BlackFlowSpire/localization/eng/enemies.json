@@ -243,5 +243,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.BRAVE_PALADIRUS.name": "Brave Paladirus",
   "BLACK_FLOW_SPIRE.ENEMIES.BRAVE_PALADIRUS.mark": "Mark the player with the least Block. If they have at least 15 Block before impact, stagger for one move.",
   "BLACK_FLOW_SPIRE.ENEMIES.DANGEROUS_CASTER_PRISONER.name": "Dangerous Caster Prisoner",
-  "BLACK_FLOW_SPIRE.ENEMIES.DANGEROUS_CASTER_PRISONER.bound": "Other allies deal 2 more attack damage while this enemy is bound. Released after two moves or by the Legendary Convict."
+  "BLACK_FLOW_SPIRE.ENEMIES.DANGEROUS_CASTER_PRISONER.bound": "Other allies deal 2 more attack damage while this enemy is bound. Released after two moves or by the Legendary Convict.",
+  "BLACK_FLOW_SPIRE.ENEMIES.LEGENDARY_CONVICT.name": "Legendary Convict"
 }
