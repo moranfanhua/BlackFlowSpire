@@ -256,5 +256,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.BLOODTHIRSTY_CASTER.desc": "Gain 3 Strength. Lose 4 HP at the end of each allied turn.",
   "BLACK_FLOW_SPIRE.ENEMIES.ELITE_SANCTUM_SNIPER.name": "Elite Sanctum Sniper",
   "BLACK_FLOW_SPIRE.ENEMIES.ELITE_SANCTUM_SNIPER.reload": "Gain 6 Block and reload 1 round.",
-  "BLACK_FLOW_SPIRE.ENEMIES.NOURISHED_RUNNER.name": "Nourished Runner"
+  "BLACK_FLOW_SPIRE.ENEMIES.NOURISHED_RUNNER.name": "Nourished Runner",
+  "BLACK_FLOW_SPIRE.ENEMIES.MICROCORE_DEPOSITOR.name": "Microcore Depositor",
+  "BLACK_FLOW_SPIRE.ENEMIES.MICROCORE_DEPOSITOR.taunt": "Taunt all players. Leave a shell for two rounds upon defeat."
 }
