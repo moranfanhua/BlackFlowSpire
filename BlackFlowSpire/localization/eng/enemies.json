@@ -202,5 +202,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_EYE.pray": "Pray to refill both rounds.",
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_FIN.name": "Sankta's Fin",
   "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_FIN.pray": "Give all allies 6 Block and replenish 1 round for each ammo user.",
-  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_CLAW.name": "Sankta's Claw"
+  "BLACK_FLOW_SPIRE.ENEMIES.SANKTA_CLAW.name": "Sankta's Claw",
+  "BLACK_FLOW_SPIRE.ENEMIES.SAINT_STATUE.name": "Saint Statue",
+  "BLACK_FLOW_SPIRE.ENEMIES.SAINT_STATUE.ward": "Each other ally gains 10% of its Max HP as Block, up to 10. Leaves when alone."
 }
