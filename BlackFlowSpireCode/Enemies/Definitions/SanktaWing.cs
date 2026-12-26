@@ -20,7 +20,8 @@ namespace BlackFlowSpire.Enemies.Definitions;
 
 public abstract class SanktaBeast : BlackFlowSpireEnemyModel
 {
-    private bool _frightened;
+    private enum FearState { Ready, Pending, Spent }
+    private FearState _fear;
     protected virtual bool Flies => true;
 
     public override Task AfterAddedToRoom() => Flies
@@ -29,11 +30,27 @@ public abstract class SanktaBeast : BlackFlowSpireEnemyModel
 
     public override Task AfterCurrentHpChanged(Creature creature, decimal delta)
     {
-        if (_frightened || creature != Creature || !creature.IsAlive || delta >= 0 ||
+        if (_fear != FearState.Ready || creature != Creature || !creature.IsAlive || delta >= 0 ||
             creature.CurrentHp * 2 > creature.MaxHp) return Task.CompletedTask;
 
-        _frightened = true;
-        return CreatureCmd.Stun(Creature, NextMove.Id);
+        _fear = FearState.Pending;
+        return TryFrighten();
+    }
+
+    public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState) =>
+        side == CombatSide.Player ? TryFrighten() : Task.CompletedTask;
+
+    private async Task TryFrighten()
+    {
+        // Temporary stun and arrival states cannot be used as a recovery move.
+        if (_fear != FearState.Pending || !Creature.IsAlive || IsPerformingMove ||
+            NextMove is not { CanTransitionAway: true } move ||
+            move.Intents.Any(intent => intent is StunIntent) ||
+            MoveStateMachine?.States.GetValueOrDefault(move.Id) != move) return;
+
+        await CreatureCmd.Stun(Creature, move.Id);
+        if (NextMove.Intents.Any(intent => intent is StunIntent))
+            _fear = FearState.Spent;
     }
 }
 
