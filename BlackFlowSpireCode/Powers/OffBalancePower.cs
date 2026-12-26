@@ -34,6 +34,12 @@ public sealed class OffBalancePower : ModPowerTemplate
     {
         get
         {
+            if (IsMutable && Owner?.Monster is ArclightCaptain)
+            {
+                var hint = ModLocalization.CreateLocString("ENEMIES.ARCLIGHT_CAPTAIN.balance");
+                hint.Add("Remaining", DisplayAmount);
+                return hint;
+            }
             if (IsMutable && Owner?.Monster is WaterMaster)
             {
                 var hint = ModLocalization.CreateLocString("ENEMIES.WATER_MASTER.balance");
@@ -91,10 +97,10 @@ public sealed class OffBalancePower : ModPowerTemplate
             await CreatureCmd.Stun(enemy, "SPIN_MOVE");
             return;
         }
-        if (enemy.Monster is IcefieldGuard or ArclightVanguard)
+        if (enemy.Monster is IcefieldGuard or ArclightVanguard or ArclightCaptain)
         {
             InvokeDisplayAmountChanged();
-            await CreatureCmd.Damage(choiceContext, enemy, 8, ValueProp.Unpowered | ValueProp.Unblockable, null, null);
+            await CreatureCmd.Damage(choiceContext, enemy, enemy.Monster is ArclightCaptain ? 12 : 8, ValueProp.Unpowered | ValueProp.Unblockable, null, null);
             // Skip the pending move and resume the cycle at its successor.
             if (enemy.IsAlive && enemy.Monster is ArclightVanguard guard && guard.NextMove.FollowUpState is { } next)
                 await CreatureCmd.Stun(enemy, next.Id);
