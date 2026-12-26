@@ -224,5 +224,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SINGING_BOATSWAIN.erosion": "Erosion",
   "BLACK_FLOW_SPIRE.ENEMIES.SINGING_BOATSWAIN.desc": "At 3 stacks, apply 2 Frail.",
   "BLACK_FLOW_SPIRE.ENEMIES.SINGING_BOATSWAIN.burst": "Erosion Burst",
-  "BLACK_FLOW_SPIRE.ENEMIES.SINGING_BOATSWAIN.lock": "Temporarily immune to elemental injury."
+  "BLACK_FLOW_SPIRE.ENEMIES.SINGING_BOATSWAIN.lock": "Temporarily immune to elemental injury.",
+  "BLACK_FLOW_SPIRE.ENEMIES.URSUS_WAR_CASTER.name": "Ursus War Caster"
 }
