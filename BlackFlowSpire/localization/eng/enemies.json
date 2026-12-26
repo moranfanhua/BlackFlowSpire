@@ -275,5 +275,7 @@
   "BLACK_FLOW_SPIRE.ENEMIES.MATTEO_GUARD.mark": "Mark a player. Next move, attack them twice for 8 damage, dealing 3 damage to each adjacent player per hit.",
   "BLACK_FLOW_SPIRE.ENEMIES.FRENZIED_CARRION_STALKER.name": "Frenzied Carrion Stalker",
   "BLACK_FLOW_SPIRE.ENEMIES.FRENZIED_CARRION_STALKER.bite": "Unblocked damage inflicts 3 Rot and heals the attacker for the damage dealt, up to 4 HP.",
-  "BLACK_FLOW_SPIRE.ENEMIES.LONDINIUM_CANNON.name": "Londinium Defense Cannon"
+  "BLACK_FLOW_SPIRE.ENEMIES.LONDINIUM_CANNON.name": "Londinium Defense Cannon",
+  "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_EVOCATOR_LEADER.name": "Dublinn Evocator Leader",
+  "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_EVOCATOR_LEADER.kindle": "Gains 6 Block. Next action attacks all players with Purifying Flame. Unblocked hits inflict 500 Burn Injury and 1 Weak."
 }
