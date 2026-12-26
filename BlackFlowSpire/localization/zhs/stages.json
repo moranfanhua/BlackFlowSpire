@@ -204,5 +204,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.BIRTH_RITE.emergency": "“不得惊扰神圣的诞生礼！”司仪们厉声呵止住你，并尝试从黑流中抱起一个个“婴孩”。可你看得真切，那些躺在襁褓中的分明是一条条猎犬。\\n<@rolv.rem>圣堂射手行动后，圣堂保育员可为其补弹。清场后，寻路者阵地破坏者和萨卡兹悖谬谍报官入场。谍报官有弹时，射击穿透格挡会使目标下回合少1点能量。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.VIOLENT_ESCORT.title": "暴力押运",
   "BLACK_FLOW_SPIRE.MAP.STAGE.VIOLENT_ESCORT.description": "大批的器材与设备正被运往黑流树海深处。你不该看见这些的，至少不该让那些押运人员知道你看见了。\\n<@rolv.rem>单轮对弧光锋卫造成20点实际伤害可使其失衡。第3轮或提前清场后，特里蒙城防军入场，攻击重力标记目标前会移除至多8点格挡。</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.VIOLENT_ESCORT.emergency": "大批的器材与设备正被运往黑流树海深处。你不该看见这些的，至少不该让那些押运人员知道你看见了。\\n<@rolv.rem>弧光镜卫每受到一段攻击，减伤就降低2点。清场后，莱茵生命防卫科成员与“肇事者”量产型入场。主目标全额格挡碾压可使“肇事者”停机一回合。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.VIOLENT_ESCORT.emergency": "大批的器材与设备正被运往黑流树海深处。你不该看见这些的，至少不该让那些押运人员知道你看见了。\\n<@rolv.rem>弧光镜卫每受到一段攻击，减伤就降低2点。清场后，莱茵生命防卫科成员与“肇事者”量产型入场。主目标全额格挡碾压可使“肇事者”停机一回合。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.COLD_NIGHT_LONG_KNIVES.title": "长刀寒夜",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.COLD_NIGHT_LONG_KNIVES.description": "在那场失败行动的前夜，辛嘉斯的叛军余部做足了准备，势要清算所有的碍事者，更迭这个愚蠢的王朝。\\n<@rolv.rem>沙滩车每次装载1人，乘客下车后下一轮才行动。第3轮或提前清场后，冰原御法者入场。其死亡爆炸不会波及车内乘客。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.COLD_NIGHT_LONG_KNIVES.emergency": "在那场失败行动的前夜，辛嘉斯的叛军余部做足了准备，势要清算所有的碍事者，更迭这个愚蠢的王朝。\\n<@rolv.rem>“越长尘”每次装载至多2人。击败载具和乘客后，破冰者、撼地遗众与另一名冰原御法者入场。霜锐和破冰者对冻结目标造成额外伤害。</>"
 }
