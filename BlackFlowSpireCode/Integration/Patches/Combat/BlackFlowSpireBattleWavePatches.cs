@@ -16,6 +16,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
@@ -272,7 +273,8 @@ internal static class HomeInvasionMovePatch
 {
     private static void Postfix(MonsterModel __instance, ref Task __result)
     {
-        if (__instance.Creature.GetPower<EndpointPower>() is { } march)
+        if (__instance.Creature.GetPower<EndpointPower>() is { } march &&
+            !__instance.NextMove.Intents.Any(intent => intent is StunIntent or SleepIntent))
             __result = HarmonyAsyncTaskBridge.After(__result, march.Advance);
     }
 }
