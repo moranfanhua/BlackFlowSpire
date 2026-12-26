@@ -153,6 +153,8 @@
   "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_GUARD_ELITE.name": "Dublinn Companion Guard Elite",
   "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_GUARD_ELITE.taunt": "Taunts all players until just before its next swing.",
   "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_GUARD_ELITE.opening": "Taunts all players until just before its next swing. If the Shadowblade Elite is present during this first action, also applies 1 Weak to all players.",
+  "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_SHADOWBLADE_ELITE.name": "Dublinn Companion Shadowblade Elite",
+  "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_SHADOWBLADE_ELITE.hide": "Cannot be targeted while hidden. Revealed on losing HP, before attacking, or when only hidden enemies remain. Next turn, backstab for 12 damage, or 7 twice while a Guard Elite is alive.",
   "BLACK_FLOW_SPIRE.ENEMIES.WIND_HUNTER.name": "Wind Hunter",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_SPEAR_THROWER.name": "Tiacauh Spearthrower",
   "BLACK_FLOW_SPIRE.ENEMIES.TIACAUH_DESTROYER.name": "Tiacauh Destroyer",
