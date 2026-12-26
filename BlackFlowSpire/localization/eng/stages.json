@@ -192,5 +192,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.FIRE_HAZARD.description": "<@rolv.rem>Lava Burn from “Pompeii” can coexist with Burn Injury.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.title": "Future Sight",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.description": "<@rolv.rem>The toaster arrives on round 3 or when the first wave is cleared. If the main target fully blocks the spray, the next spray deals no splash damage.</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.emergency": "<@rolv.rem>The rotor inflicts 350 Burn Injury on the party each turn. After the first wave, the ambulance arrives with the toaster and heals it when injured. Its wreck can be ignored.</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.emergency": "<@rolv.rem>The rotor inflicts 350 Burn Injury on the party each turn. After the first wave, the ambulance arrives with the toaster and heals it when injured. Its wreck can be ignored.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.title": "Plantation Horror",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.description": "<@rolv.rem>Scorch Core ignites Cabbage Grass on its first turn. Ignited grass explodes on death. Wandering Deadwood arrives on round 3 or when the first wave is cleared.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.emergency": "<@rolv.rem>Scorch Core ignites both Cabbage Grass plants on its first turn. Each explodes on death even if Scorch Core dies first. Two Ash Constructs arrive on round 2 or when the first wave is cleared.</>"
 }

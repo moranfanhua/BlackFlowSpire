@@ -9,18 +9,15 @@ public sealed class FourthFloorStageTests
 {
     private const string Monster = "MONSTER.BLACK_FLOW_SPIRE_MONSTER_";
 
-    [Theory]
-    [InlineData(BlackFlowSpireNodeContent.NormalCombat, BlackFlowSpireBattleVariant.Normal)]
-    [InlineData(BlackFlowSpireNodeContent.EliteCombat, BlackFlowSpireBattleVariant.Emergency)]
-    public void FutureSightPreservesFormationAndWaveTiming(BlackFlowSpireNodeContent content,
+    private static BlackFlowSpireCombatSetup RoundTrip(string id, BlackFlowSpireNodeContent content,
         BlackFlowSpireBattleVariant variant)
     {
-        var map = BlackFlowSpireMapGenerator.Generate("future-sight", 3);
+        var map = BlackFlowSpireMapGenerator.Generate(id, 3);
         var assignments = BlackFlowSpireStageAssignments.Build(map, "HIVE", "ENCOUNTER.VANTOM_BOSS");
         var node = map.Nodes.First(n => n.Content == content);
         Assert.Equal(variant, assignments[node.Id].Stage.Variant);
         Assert.Equal("RO6_4", BlackFlowSpireStageCatalog.Get(assignments[node.Id].Stage.StageId).Region);
-        var stage = BlackFlowSpireStageCatalog.Get("FUTURE_SIGHT");
+        var stage = BlackFlowSpireStageCatalog.Get(id);
         Assert.Contains(stage, BlackFlowSpireStageCatalog.ForRegion("RO6_4"));
         var version = stage.GetVersion(variant);
         var snapshot = stage.CreateSnapshot(variant);
@@ -35,7 +32,7 @@ public sealed class FourthFloorStageTests
         };
         var setup = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map))
             .GetNode(node.Id).CombatSetup!;
-        Assert.Equal("FUTURE_SIGHT", setup.Stage!.StageId);
+        Assert.Equal(id, setup.Stage!.StageId);
         Assert.Equal(variant, setup.Stage.Variant);
         Assert.Equal(version.Id, setup.Stage.VersionId);
         Assert.Equal(version.DescriptionKey, setup.Stage.DescriptionKey);
@@ -50,14 +47,47 @@ public sealed class FourthFloorStageTests
         Assert.True(loot.CardPack);
         Assert.Equal(emergency ? 10000 : 892, loot.CollectibleChance);
         Assert.Equal(emergency ? 10000 : 3250, loot.PartChance);
+        return setup;
+    }
+
+    [Theory]
+    [InlineData(BlackFlowSpireNodeContent.NormalCombat, BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireNodeContent.EliteCombat, BlackFlowSpireBattleVariant.Emergency)]
+    public void FutureSightPreservesFormationAndWaveTiming(BlackFlowSpireNodeContent content,
+        BlackFlowSpireBattleVariant variant)
+    {
+        var setup = RoundTrip("FUTURE_SIGHT", content, variant);
+        var emergency = variant == BlackFlowSpireBattleVariant.Emergency;
         Assert.Equal([Monster + "SPICY_COLA", Monster + (emergency ? "TOASTED_ROTOR" : "WIND_HUNTER")],
             setup.Enemies.Select(e => e.MonsterId));
-        var wave = Assert.Single(setup.Stage.Waves);
+        var wave = Assert.Single(setup.Stage!.Waves);
         string[] expected = emergency ? [Monster + "JAM_TOASTER", Monster + "AIR_AMBULANCE"] : [Monster + "JAM_TOASTER"];
         Assert.Equal(expected, wave.Enemies.Select(e => e.MonsterId));
         var signals = new HashSet<string>();
         Assert.False(wave.IsReady(2, false, signals));
         Assert.Equal(!emergency, wave.IsReady(3, false, signals));
+        Assert.True(wave.IsReady(1, true, signals));
+    }
+
+    [Theory]
+    [InlineData(BlackFlowSpireNodeContent.NormalCombat, BlackFlowSpireBattleVariant.Normal)]
+    [InlineData(BlackFlowSpireNodeContent.EliteCombat, BlackFlowSpireBattleVariant.Emergency)]
+    public void PlantationHorrorOnlyReinforcesEmergencyWithTwoAshConstructs(BlackFlowSpireNodeContent content,
+        BlackFlowSpireBattleVariant variant)
+    {
+        var setup = RoundTrip("PLANTATION_HORROR", content, variant);
+        var emergency = variant == BlackFlowSpireBattleVariant.Emergency;
+        string[] opening = emergency
+            ? ["SCORCH_CORE", "CABBAGE_GRASS", "CABBAGE_GRASS"]
+            : ["CABBAGE_GRASS", "SCORCH_CORE"];
+        Assert.Equal(opening.Select(id => Monster + id), setup.Enemies.Select(e => e.MonsterId));
+        var wave = Assert.Single(setup.Stage!.Waves);
+        string[] expected = emergency ? ["ASH_CONSTRUCT", "ASH_CONSTRUCT"] : ["WANDERING_DEADWOOD"];
+        Assert.Equal(expected.Select(id => Monster + id), wave.Enemies.Select(e => e.MonsterId));
+        var signals = new HashSet<string>();
+        Assert.False(wave.IsReady(1, false, signals));
+        Assert.Equal(emergency, wave.IsReady(2, false, signals));
+        Assert.True(wave.IsReady(3, false, signals));
         Assert.True(wave.IsReady(1, true, signals));
     }
 }

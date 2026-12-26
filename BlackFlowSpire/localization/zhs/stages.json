@@ -192,5 +192,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.FIRE_HAZARD.description": "在这片充满了怪异生物与现象的丛林中，连源石虫都显得亲切了几分——直到你弄明白那些吞噬了许多探险者的丛林大火是怎么来的。\\n<@rolv.rem>“庞贝”的熔岩灼烧可与灼燃损伤同时生效。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.title": "未来见闻",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.description": "有人在玻利瓦尔分享他在哥伦比亚科技展会上的见闻。一位记者听说后提笔写下：“在哥伦比亚，被剥夺了土地的人们只能生活在天上。”\\n<@rolv.rem>第3轮或提前清场后，面包机加入战斗。主目标全额格挡喷射后，下次喷射不会溅射。</>",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.emergency": "有人在玻利瓦尔分享他在哥伦比亚科技展会上的见闻。一位记者听说后提笔写下：“在哥伦比亚，被剥夺了土地的人们只能生活在天上。”\\n<@rolv.rem>螺旋桨每次行动对全队造成350点灼燃损伤。清场后，面包机与救护车入场。救护车会治疗受伤的面包机，坠毁后的残骸无需击败。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.emergency": "有人在玻利瓦尔分享他在哥伦比亚科技展会上的见闻。一位记者听说后提笔写下：“在哥伦比亚，被剥夺了土地的人们只能生活在天上。”\\n<@rolv.rem>螺旋桨每次行动对全队造成350点灼燃损伤。清场后，面包机与救护车入场。救护车会治疗受伤的面包机，坠毁后的残骸无需击败。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.title": "种植园惊魂",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.description": "十个壮劳工，下地去干活；一个变黑影，还剩九个人。九个壮劳工，牵手去施肥；一个沉黑流，还剩八个人......\\n<@rolv.rem>灼芯首动点燃卷心草。点燃后，卷心草死亡时会爆炸。第3轮或提前清场后，巡游枯木入场。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PLANTATION_HORROR.emergency": "十个壮劳工，下地去干活；一个变黑影，还剩九个人。九个壮劳工，牵手去施肥；一个沉黑流，还剩八个人......\\n<@rolv.rem>灼芯首动点燃两株卷心草。即使灼芯死亡，两株卷心草仍会在死亡时分别爆炸。第2轮或提前清场后，两只灰烬造物入场。</>"
 }
