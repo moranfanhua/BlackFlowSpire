@@ -208,5 +208,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.SWAMP_SEARCHLIGHT.name": "Swamp Searchlight",
   "BLACK_FLOW_SPIRE.ENEMIES.SWAMP_SEARCHLIGHT.light": "Illuminate the first target, removing Dodge and applying 1 Vulnerable.",
   "BLACK_FLOW_SPIRE.ENEMIES.MATERIAL_ANTAGONIST.name": "Material Antagonist",
-  "BLACK_FLOW_SPIRE.ENEMIES.NAMELESS_ELITE_KNIGHT.name": "Nameless Elite Knight"
+  "BLACK_FLOW_SPIRE.ENEMIES.NAMELESS_ELITE_KNIGHT.name": "Nameless Elite Knight",
+  "BLACK_FLOW_SPIRE.ENEMIES.ROARING_ELITE_KNIGHT.name": "Roaring Elite Knight"
 }
