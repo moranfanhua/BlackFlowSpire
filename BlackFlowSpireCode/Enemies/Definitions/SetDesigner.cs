@@ -54,17 +54,38 @@ public sealed class SetDesigner : BlackFlowSpireEnemyModel
 
     private Task Land()
     {
+        if (_balloon <= 0) return Task.CompletedTask;
         _balloon = 0;
         (Creature.GetCreatureNode()?.Visuals.Body as EnemyBody)?.SetForm("", "Down");
         return PowerCmd.Remove<FlightPower>(Creature);
     }
 
-    public override async Task AfterDamageReceived(PlayerChoiceContext context, Creature target,
+    // Natural expiry is not a burst. Keep the aerial attack animation for an uninterrupted blast.
+    public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState) =>
+        side == CombatSide.Enemy && NextMove?.Id != "BLAST_MOVE" ? LandIfExpired() : Task.CompletedTask;
+
+    public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants) =>
+        side == CombatSide.Enemy ? LandIfExpired() : Task.CompletedTask;
+
+    private Task LandIfExpired() =>
+        _balloon > 0 && Creature.IsAlive && Creature.Block == 0 ? Land() : Task.CompletedTask;
+
+    // Direct block removal has no damage callback. A breaking hit invokes both hooks.
+    public override Task AfterBlockBroken(PlayerChoiceContext choiceContext, Creature target, Creature? breaker) =>
+        target == Creature ? Burst(choiceContext) : Task.CompletedTask;
+
+    public override Task AfterDamageReceived(PlayerChoiceContext context, Creature target,
         DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
     {
-        if (target != Creature || !Creature.IsAlive || _balloon <= 0) return;
+        if (target != Creature || !Creature.IsAlive || _balloon <= 0) return Task.CompletedTask;
+        if (result.BlockedDamage >= _balloon) return Burst(context);
         _balloon -= result.BlockedDamage;
-        if (_balloon > 0) return;
+        return Task.CompletedTask;
+    }
+
+    private async Task Burst(PlayerChoiceContext context)
+    {
+        if (_balloon <= 0 || !Creature.IsAlive) return;
         await Land();
         await CreatureCmd.Damage(context, Creature, 8, ValueProp.Unpowered | ValueProp.Unblockable, null, null);
     }
