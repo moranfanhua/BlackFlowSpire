@@ -189,5 +189,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.EQUAL_TREATMENT.title": "一视同仁",
   "BLACK_FLOW_SPIRE.MAP.STAGE.EQUAL_TREATMENT.description": "敌我不分是文明堕落的开始，至于终点在哪里，死人不会开口。\\n<@rolv.rem>撼地遗众的迈步与撼地波及除自身外的所有单位。狂怒中的裂兽会转向最后攻击它的单位。</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FIRE_HAZARD.title": "易燃隐患",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.FIRE_HAZARD.description": "在这片充满了怪异生物与现象的丛林中，连源石虫都显得亲切了几分——直到你弄明白那些吞噬了许多探险者的丛林大火是怎么来的。\\n<@rolv.rem>“庞贝”的熔岩灼烧可与灼燃损伤同时生效。</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FIRE_HAZARD.description": "在这片充满了怪异生物与现象的丛林中，连源石虫都显得亲切了几分——直到你弄明白那些吞噬了许多探险者的丛林大火是怎么来的。\\n<@rolv.rem>“庞贝”的熔岩灼烧可与灼燃损伤同时生效。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.title": "未来见闻",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.description": "有人在玻利瓦尔分享他在哥伦比亚科技展会上的见闻。一位记者听说后提笔写下：“在哥伦比亚，被剥夺了土地的人们只能生活在天上。”\\n<@rolv.rem>第3轮或提前清场后，面包机加入战斗。主目标全额格挡喷射后，下次喷射不会溅射。</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.emergency": "有人在玻利瓦尔分享他在哥伦比亚科技展会上的见闻。一位记者听说后提笔写下：“在哥伦比亚，被剥夺了土地的人们只能生活在天上。”\\n<@rolv.rem>螺旋桨每次行动对全队造成350点灼燃损伤。清场后，面包机与救护车入场。救护车会治疗受伤的面包机，坠毁后的残骸无需击败。</>"
 }

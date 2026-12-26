@@ -189,5 +189,8 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.EQUAL_TREATMENT.title": "Equal Treatment",
   "BLACK_FLOW_SPIRE.MAP.STAGE.EQUAL_TREATMENT.description": "<@rolv.rem>The Earthshaker’s area attacks hit everyone else. A frenzied beast targets its most recent attacker.</>",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FIRE_HAZARD.title": "Fire Hazard",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.FIRE_HAZARD.description": "<@rolv.rem>Lava Burn from “Pompeii” can coexist with Burn Injury.</>"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FIRE_HAZARD.description": "<@rolv.rem>Lava Burn from “Pompeii” can coexist with Burn Injury.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.title": "Future Sight",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.description": "<@rolv.rem>The toaster arrives on round 3 or when the first wave is cleared. If the main target fully blocks the spray, the next spray deals no splash damage.</>",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FUTURE_SIGHT.emergency": "<@rolv.rem>The rotor inflicts 350 Burn Injury on the party each turn. After the first wave, the ambulance arrives with the toaster and heals it when injured. Its wreck can be ignored.</>"
 }
