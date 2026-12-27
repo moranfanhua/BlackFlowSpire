@@ -489,7 +489,7 @@
   "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.1.title": "Control the hounds",
   "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.1.description": "Requires the Cage Controller. Gain the Hunt Mark.",
   "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.2.title": "Stand your ground",
-  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.2.description": "Win a difficult special battle to gain the Hunt Mark.",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.2.description": "Win a difficult special battle for the option to claim the Hunt Mark.",
   "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.3.title": "Run away",
   "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.3.description": "Lose 3 Objective Life, leaving at least 1."
 }
