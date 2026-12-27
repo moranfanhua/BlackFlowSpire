@@ -1,4 +1,6 @@
 using BlackFlowSpire.Abstract.Squads;
+using BlackFlowSpire.Collectibles.Runtime;
+using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Map.Generation;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using BlackFlowSpire.Map.Exploration;
@@ -18,7 +20,7 @@ internal static class SquadService
         && data.Maps.TryGetValue(0, out var map) && data.Progress.TryGetValue(0, out var progress)
         && data.Squad.IsPending(map, progress);
 
-    internal static bool Select(RunState state, int id)
+    internal static async Task<bool> Select(RunState state, int id)
     {
         if (TeamSync.IsGuest || !Pending(state) || BlackFlowSpireSquadRegistry.Find(id) is not { } squad) return false;
         var reserves = DrawReserves(state, squad.ReserveCardCount).ToArray();
@@ -29,8 +31,12 @@ internal static class SquadService
             (data.TargetLife, data.MaxTargetLife) = squad.StartingLife(data.TargetLife, data.MaxTargetLife);
             foreach (var (playerId, card) in reserves)
                 BlackFlowSpireGenerationService.AddEmployedCard(data, playerId, card, permanent: true);
+            data.GrantHopeToPlayers(state.Players.Select(player => player.NetId), squad.StartingHope);
+            data.Engine.Collectibles.PendingGold += squad.StartingIngots * BlackFlowSpirePartService.GoldPerOriginium;
             selected = true;
         });
+        if (selected && squad.StartingIngots > 0)
+            await BlackFlowSpireCollectibleService.SettleGold(state, BlackFlowSpireGenerationService.GetOrGenerate(state));
         return selected;
     }
 

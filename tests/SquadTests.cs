@@ -120,4 +120,13 @@ public sealed class SquadTests
         Assert.Equal(0, saved.Remove([1, 2, 3]));
         Assert.Equal(3, saved.Cards.Count);
     }
+
+    [Fact]
+    public void LogisticsGrantsOneTeamPurseAndIndividualHope()
+    {
+        var squad = BlackFlowSpireSquadRegistry.Get(4);
+        Assert.Equal(20, squad.StartingIngots);
+        Assert.Equal(2, squad.StartingHope);
+        Assert.All(BlackFlowSpireSquadRegistry.All.Where(s => s.Id != 4), s => Assert.Equal(0, s.StartingIngots));
+    }
 }

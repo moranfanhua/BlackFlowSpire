@@ -6,7 +6,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.3.name": "特勤分队",
   "BLACK_FLOW_SPIRE.SQUAD.3.description": "每名玩家开局携带3张来自自身卡池的随机普通牌，战前可选用，战后保留。",
   "BLACK_FLOW_SPIRE.SQUAD.4.name": "后勤分队",
-  "BLACK_FLOW_SPIRE.SQUAD.4.description": "初始源石锭+20，初始希望+2",
+  "BLACK_FLOW_SPIRE.SQUAD.4.description": "开局队伍获得200金币，每名玩家获得2点希望。",
   "BLACK_FLOW_SPIRE.SQUAD.6.name": "矛头分队",
   "BLACK_FLOW_SPIRE.SQUAD.6.description": "初始目标生命值变为1，所有我方单位的攻击力+15%，防御力+15%，生命值+15%",
   "BLACK_FLOW_SPIRE.SQUAD.8.name": "突击战术分队",

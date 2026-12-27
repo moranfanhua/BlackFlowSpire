@@ -66,7 +66,7 @@ internal static class InitialBandSelection
                     root.Call("reset_selection");
                 return;
             }
-            if (!SquadService.Select(state, id)) { root.Call("reset_selection"); return; }
+            if (!await SquadService.Select(state, id)) { root.Call("reset_selection"); return; }
             BlackFlowSpireMapUi.Show(screen, state, false);
             await SaveManager.Instance.SaveRun(null);
         }
