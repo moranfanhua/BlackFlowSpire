@@ -32,7 +32,7 @@ public sealed class GuerrillaMiner : BlackFlowSpireEnemyModel
     // player, a civilian escape, or an enemy kill. Only hostile attacks can select it.
     internal override bool RetreatWhenAlone => true;
     internal static bool IsFriendlyTarget(Creature unit) =>
-        HollowPlant.IsCivilian(unit) || unit is { IsAlive: true, Monster: GuerrillaMiner };
+        HollowPlant.IsCivilian(unit) || unit is { IsAlive: true, Monster: GuerrillaMiner or CommandTerminal };
 
     public override bool ShouldAllowHitting(Creature creature) => creature != Creature;
     public override bool ShouldAllowTargeting(Creature target) => target != Creature;

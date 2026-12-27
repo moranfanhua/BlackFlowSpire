@@ -320,5 +320,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.ZAARO.name": "Zaaro, Lord of Wolves",
   "BLACK_FLOW_SPIRE.ENEMIES.CRYSTAL_BEETLE.name": "Crystal Beetle",
   "BLACK_FLOW_SPIRE.ENEMIES.CRYSTAL_SCORPION.name": "Crystal Scorpion",
-  "BLACK_FLOW_SPIRE.ENEMIES.STEAM_BOTTLE.name": "Steam Soda Bottle"
+  "BLACK_FLOW_SPIRE.ENEMIES.STEAM_BOTTLE.name": "Steam Soda Bottle",
+  "BLACK_FLOW_SPIRE.ENEMIES.COMMAND_TERMINAL.name": "Command Terminal"
 }
