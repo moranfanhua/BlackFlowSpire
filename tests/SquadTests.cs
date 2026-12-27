@@ -34,7 +34,7 @@ public sealed class SquadTests
     }
 
     [Fact]
-    public void EverySquadCanBeSelectedOnceWithoutGameplayChanges()
+    public void SelectionAndFloorBonusesCannotReplay()
     {
         foreach (var squad in BlackFlowSpireSquadRegistry.All)
         {
@@ -45,12 +45,14 @@ public sealed class SquadTests
             Assert.False(state.TryEnterFloor(context));
             Assert.True(state.TrySelect(squad.Id, context));
             Assert.Same(squad, state.Current);
+            var selected = JsonSerializer.Serialize(context);
+            if (squad.Id is >= 8 and <= 14) Assert.Equal(before, selected);
             Assert.Equal(0, state.LastEnteredActIndex);
             Assert.False(state.TrySelect(squad.Id, context));
             Assert.False(state.TrySelect(1, context));
             Assert.Same(squad, state.Current);
             Assert.False(state.TryEnterFloor(context));
-            Assert.Equal(before, JsonSerializer.Serialize(context));
+            Assert.Equal(selected, JsonSerializer.Serialize(context));
         }
     }
 
@@ -89,9 +91,12 @@ public sealed class SquadTests
         context.Map.ActIndex = 1;
         context.Map.IsPortal = true;
         Assert.False(restored.TryEnterFloor(context));
+        Assert.Equal(1, context.Engine.TotalPartCount);
         context.Map.IsPortal = false;
         Assert.True(restored.TryEnterFloor(context));
         Assert.False(restored.TryEnterFloor(context));
+        Assert.Equal(2, context.Engine.TotalPartCount);
+        Assert.Empty(context.Engine.NaturalParts);
         Assert.Equal(1, restored.LastEnteredActIndex);
         Assert.Equal(0, state.LastEnteredActIndex);
         Assert.False(restored.TryEnterFloor(Opening()));
