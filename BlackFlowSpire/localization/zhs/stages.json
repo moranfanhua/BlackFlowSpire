@@ -234,5 +234,11 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.CRYSTAL_SWARM.title": "晶矿惊蝗",
   "BLACK_FLOW_SPIRE.MAP.STAGE.CRYSTAL_SWARM.description": "晶珑兽将捕食晶玲兽并继承剩余晶盾。提前击杀任意一方可以阻止捕食。",
   "BLACK_FLOW_SPIRE.MAP.STAGE.SECURITY_MEASURES.title": "安保措施",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.SECURITY_MEASURES.description": "两个圆仔中只有一个是真身。击败真身可获得额外藏品。"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.SECURITY_MEASURES.description": "两个圆仔中只有一个是真身。击败真身可获得额外藏品。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.STRANGE_COMPANION.title": "陌生旅伴",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.STRANGE_COMPANION.description": "流泪小子偷袭后会逃跑。击败它可额外获得一件藏品。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.GRAND_OPENING.title": "开业剪彩",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.GRAND_OPENING.description": "拦住高普尼克。紧急作战还会出现鸭爵和聆风猎手。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PARTNER_MEETING.title": "合伙人会议",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PARTNER_MEETING.description": "多波敌人中混有空植体。击败真身可获取额外藏品。"
 }

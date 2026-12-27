@@ -39,7 +39,7 @@ public abstract class BlackFlowSpireIncidentBehavior
 
     public virtual bool CanChoose(BlackFlowSpireMap map, IncidentChoice choice, int gold, int life,
         BlackFlowSpireEngineInventory engine, BlackFlowSpireNode? destination, int actionPoints) =>
-        gold >= choice.GoldCost && (!choice.HalfLife || life > 1) && (choice.LifeCost == 0 || life > choice.LifeCost)
+        (!choice.HalfGold || gold > 500) && gold >= choice.GoldCost && (!choice.HalfLife || life > 1) && (choice.LifeCost == 0 || life > choice.LifeCost)
         && actionPoints >= choice.ActionPointCost && engine.Parts.Count >= choice.ProcessedPartCost
         && (choice.CollectibleCost == 0 || engine.Collectibles.Has(choice.CollectibleCost))
         && (!choice.RequiresCageController || engine.NaturalParts.Any(part => part.Kind == BlackFlowSpireNaturalPartKind.CageController))

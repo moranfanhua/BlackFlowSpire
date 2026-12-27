@@ -78,11 +78,12 @@ public static partial class BlackFlowSpireRuntime
                     $"incident-choice/v1/{map.PositionNodeId}/{progress.StepsTaken}/{incident.EventId}/{incident.Stage}/{choice.Id}");
                 var recruits = DrawIncidentRecruits(state, choice.Reward.Recruit, random);
                 if (visit) await manager.FadeOut();
-                if (choice.GoldCost > 0)
+                if (choice.GoldCost > 0 || choice.HalfGold)
                 {
                     var owner = TeamSync.Owner(state) ?? throw new InvalidOperationException("No player owns the incident payment.");
-                    await PlayerCmd.LoseGold(choice.GoldCost, owner, GoldLossType.Spent);
-                    TeamSync.RecordGold(state, -choice.GoldCost, owner);
+                    var cost = choice.HalfGold ? owner.Gold / 2 : choice.GoldCost;
+                    await PlayerCmd.LoseGold(cost, owner, GoldLossType.Spent);
+                    TeamSync.RecordGold(state, -cost, owner);
                 }
                 if (battle)
                 {
