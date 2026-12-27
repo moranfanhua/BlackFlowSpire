@@ -57,4 +57,25 @@ public class IncidentBattleTests
         Assert.Equal(BlackFlowSpireNodeContent.Empty, restored.GetNode(7).Content);
         Assert.Null(restored.GetNode(7).CombatSetup);
     }
+
+    [Theory]
+    [InlineData(false, "bat6")]
+    [InlineData(true, "bat6b")]
+    public void HollowDrawsOnlyFromNextFloorAndNeverOnLastFloor(bool portal, string id)
+    {
+        var map = MapFixture.Create();
+        map.IsPortal = portal;
+        var behavior = BlackFlowSpireIncidentRegistry.Get(id);
+        Assert.True(behavior.IsEligible(map, new HashSet<string>()));
+        Assert.False(behavior.IsEligible(map, new HashSet<string> { id }));
+        foreach (var scene in new[] { 5, 11, 16, 21 })
+        {
+            var choice = Assert.Single(behavior.Stages[scene]);
+            var stage = IncidentBattle.Select(map, choice, new StableRandom(map.Seed, 1, "hollow")).Stage;
+            Assert.Equal(BlackFlowSpireBattleVariant.Normal, stage.Variant);
+            Assert.Equal("RO6_3", BlackFlowSpireStageCatalog.Get(stage.StageId).Region);
+        }
+        map.ActIndex = 4;
+        Assert.False(behavior.IsEligible(map, new HashSet<string>()));
+    }
 }
