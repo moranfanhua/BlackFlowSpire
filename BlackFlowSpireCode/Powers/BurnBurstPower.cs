@@ -1,6 +1,5 @@
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
@@ -18,7 +17,7 @@ public sealed class BurnBurstPower : BlackFlowSpireElementalBurstPower
     public override LocString Title => ModLocalization.CreateLocString("POWERS.BURN_BURST.title");
     public override LocString Description => ModLocalization.CreateLocString("POWERS.BURN_BURST.description");
 
-    public override Task AfterApplied(Creature? applier, CardModel? cardSource) =>
+    protected override Task OnBurstStarted() =>
         Burn(new ThrowingPlayerChoiceContext(), 6);
 
     protected override Task TickBurst(PlayerChoiceContext context) => Burn(context, 2);

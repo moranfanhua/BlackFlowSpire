@@ -36,11 +36,7 @@ public abstract class BlackFlowSpireElementalInjuryPower : ModPowerTemplate
         if (power != this || amount <= 0 || Amount < Threshold(Owner) || !Owner.IsAlive ||
             Owner.GetPower<BlackFlowSpireElementalBurstPower>() != null) return;
 
-        // Install the shared lock before removal hooks can inflict another element.
         await StartBurst(choiceContext, applier, cardSource);
-        if (Owner.GetPower<BlackFlowSpireElementalBurstPower>() == null) return;
-        foreach (var meter in Owner.Powers.OfType<BlackFlowSpireElementalInjuryPower>().ToArray())
-            await PowerCmd.Remove(meter);
     }
 
     protected abstract Task StartBurst(PlayerChoiceContext context, Creature? applier, CardModel? card);
@@ -52,6 +48,16 @@ public abstract class BlackFlowSpireElementalBurstPower : ModPowerTemplate
     // Artifact has already checked the incoming injury. The break is not a second debuff application.
     public sealed override PowerType Type => PowerType.Buff;
     public sealed override PowerStackType StackType => PowerStackType.Counter;
+
+    public sealed override async Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        // The shared lock is installed. Clear every meter before any burst damage or other effects.
+        foreach (var meter in Owner.Powers.OfType<BlackFlowSpireElementalInjuryPower>().ToArray())
+            await PowerCmd.Remove(meter);
+        await OnBurstStarted();
+    }
+
+    protected virtual Task OnBurstStarted() => Task.CompletedTask;
 
     public sealed override bool TryModifyPowerAmountReceived(PowerModel canonicalPower, Creature target,
         decimal amount, Creature? applier, out decimal modifiedAmount)
