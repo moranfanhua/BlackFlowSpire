@@ -54,7 +54,7 @@ public static partial class BlackFlowSpireRuntime
             progress.PendingNodeId = null;
             BlackFlowSpireTravelRules.CompleteArrival(map, progress, node);
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
-            if (!accepted && progress.PendingTopiaOriginium > 0)
+            if (!accepted)
                 await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
             await SaveManager.Instance.SaveRun(null);
         }

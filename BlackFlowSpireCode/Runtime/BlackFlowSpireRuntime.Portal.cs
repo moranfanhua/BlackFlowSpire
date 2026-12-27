@@ -47,8 +47,7 @@ public static partial class BlackFlowSpireRuntime
         BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
         if (argument == BlackFlowSpirePortalRules.ActionLeave)
         {
-            if (progress.PendingTopiaOriginium > 0)
-                await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
+            await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
             BlackFlowSpirePortalUi.Dismiss(screen);
             await SaveManager.Instance.SaveRun(null);
             await RefreshMapAfterTravel(state, map, progress, screen);
@@ -71,8 +70,7 @@ public static partial class BlackFlowSpireRuntime
             IsTraveling = true;
             LastError = null;
             BlackFlowSpireGenerationService.EnterPortal(state, mainMap, mainProgress, session);
-            if (mainProgress.PendingTopiaOriginium > 0)
-                await BlackFlowSpireCollectibleService.SettleGold(state, mainMap, replicated: TeamSync.IsOnline);
+            await BlackFlowSpireCollectibleService.SettleGold(state, mainMap, replicated: TeamSync.IsOnline);
             state.Map = new BlackFlowSpireActMap(session.Map);
             var start = session.Map.GetNode(session.Map.PositionNodeId);
             Visited(state).Add(new MapCoord(start.X, start.Y));

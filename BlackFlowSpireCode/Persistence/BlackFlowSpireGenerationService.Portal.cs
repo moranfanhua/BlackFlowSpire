@@ -37,8 +37,7 @@ public static partial class BlackFlowSpireGenerationService
         BlackFlowSpireCollectibleRules.RevealMap(session.Map, engine);
         RunStore.Modify(state, data =>
         {
-            data.Maps[state.CurrentActIndex] = mainMap;
-            data.Progress[state.CurrentActIndex] = mainProgress;
+            CommitProgress(state, data, mainMap, mainProgress);
             data.ActivePortal = session;
         });
     }

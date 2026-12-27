@@ -361,4 +361,29 @@ public sealed class SquadTests
         Assert.Equal("rogue_6_relic_fight_22", item.Id);
         Assert.True(Collectibles.BlackFlowSpireCollectibleRules.CanAcquire(item));
     }
+
+    [Fact]
+    public void SacrificeClearRestoresActionPointsBeforeHuntEvenWithoutTopiaGold()
+    {
+        var context = Opening();
+        var squad = new BlackFlowSpireSquadState();
+        Assert.True(squad.TrySelect(15, context));
+        var (map, progress, engine) = context;
+        var node = map.GetNode(7);
+        node.Kind = Map.Models.BlackFlowSpireNodeKind.Event;
+        node.Content = Map.Models.BlackFlowSpireNodeContent.Sacrifice;
+        map.PositionNodeId = node.Id;
+        map.Topia = new() { PractopiaId = "rogue_6_weather_1_a", EyeNodeId = 7, AffectedNodeIds = [7] };
+        progress.PendingNodeId = node.Id;
+        progress.ActionPointsRemaining = 0;
+        Assert.True(SacrificeRules.TryResolve(map, progress, engine, SacrificeAction.Decline, _ => false));
+        Assert.True(SacrificeRules.TryResolve(map, progress, engine, SacrificeAction.Leave, _ => false));
+        Assert.Equal(0, progress.PendingTopiaOriginium);
+        Assert.True(progress.PendingIdealSourceReward);
+        var reward = squad.TakeIdealSourceReward(context);
+        Assert.NotNull(reward);
+        Assert.Equal(2, progress.ActionPointsRemaining);
+        Assert.False(BlackFlowSpireHuntRules.TryBegin(map, progress, engine));
+        Assert.Null(squad.TakeIdealSourceReward(context));
+    }
 }

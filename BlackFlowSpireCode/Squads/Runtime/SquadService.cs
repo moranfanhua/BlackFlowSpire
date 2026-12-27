@@ -41,7 +41,7 @@ internal static class SquadService
             }
             selected = true;
         });
-        if (selected && squad.StartingIngots > 0)
+        if (selected)
             await BlackFlowSpireCollectibleService.SettleGold(state, BlackFlowSpireGenerationService.GetOrGenerate(state));
         return selected;
     }

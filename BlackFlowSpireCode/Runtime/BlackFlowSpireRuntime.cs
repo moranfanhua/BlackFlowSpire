@@ -350,7 +350,8 @@ public static partial class BlackFlowSpireRuntime
             IsTraveling = true;
             LastError = null;
             // Send the accepted exit before native room entry so guests use the same collectible state.
-            var hasTopiaReward = BlackFlowSpireGenerationService.GetProgress(state).PendingTopiaOriginium > 0;
+            var hasTopiaReward = BlackFlowSpireGenerationService.GetProgress(state).PendingTopiaOriginium > 0
+                || BlackFlowSpireCollectibleService.GetInventory(state).PendingGold > 0;
             TeamSync.Emit(state, ForestBoundary.NextAct);
             await manager.EnterNextAct();
             if (hasTopiaReward)

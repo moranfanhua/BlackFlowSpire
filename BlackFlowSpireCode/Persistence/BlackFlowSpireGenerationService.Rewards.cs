@@ -46,8 +46,7 @@ public static partial class BlackFlowSpireGenerationService
                     return true;
                 });
             if (!changed) return;
-            data.Maps[state.CurrentActIndex] = map;
-            data.Progress[state.CurrentActIndex] = progress;
+            CommitProgress(state, data, map, progress);
         });
         return changed;
     }

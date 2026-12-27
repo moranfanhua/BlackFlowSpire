@@ -79,8 +79,7 @@ public static partial class BlackFlowSpireGenerationService
                         departure = party;
                     });
             }
-            data.Maps[map.ActIndex] = map;
-            data.Progress[map.ActIndex] = progress;
+            CommitProgress(state, data, map, progress);
             resolved = true;
         });
         if (departure != null) RefreshExpeditionDecks(state, departure);
