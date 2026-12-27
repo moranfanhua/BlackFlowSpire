@@ -13,7 +13,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace BlackFlowSpire.Enemies.Definitions;
 
 [RegisterMonster]
-public sealed class Earthshaker : BlackFlowSpireEnemyModel
+public sealed class Earthshaker : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_2136_shcolo";
     public override EnemyRank Rank => EnemyRank.Elite;
@@ -23,24 +23,27 @@ public sealed class Earthshaker : BlackFlowSpireEnemyModel
     public override bool HasDeathSfx => false;
     public override float DeathAnimLengthOverride => 75f / 30f;
 
-    public override Task AfterAddedToRoom() =>
-        PowerCmd.Apply<CollapsePower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
+    protected internal override Task EnterDisguise(BlackFlowSpireEnemyModel actor) =>
+        PowerCmd.Apply<CollapsePower>(new ThrowingPlayerChoiceContext(), actor.Creature, 1, actor.Creature, null);
 
-    protected override MonsterMoveStateMachine GenerateMoveStateMachine()
+    protected internal override Task LeaveDisguise(BlackFlowSpireEnemyModel actor) =>
+        actor.Creature.GetPower<CollapsePower>() is { } power ? PowerCmd.Remove(power) : Task.CompletedTask;
+
+    protected internal override MonsterMoveStateMachine BuildDisguiseMoves(BlackFlowSpireEnemyModel actor)
     {
         static void Slam(AttackCommand command) => command.WithAttackerAnim("Attack", 74f / 30f);
         MoveState Shockwave(string id, int damage) => new(id, _ =>
         {
-            var attack = DamageCmd.Attack(damage).FromMonster(this);
+            var attack = DamageCmd.Attack(damage).FromMonster(actor);
             Slam(attack);
-            var targets = CombatState.Creatures.Where(c => c != Creature && c.IsAlive)
+            var targets = actor.CombatState.Creatures.Where(c => c != actor.Creature && c.IsAlive)
                 .OrderBy(c => c.CombatId).ToArray();
             BlackFlowSpireAttackTargetsPatch.LockedGroups.Set(attack, targets);
             return attack.Execute(null);
         }, new SingleAttackIntent(damage));
 
         var step = Shockwave("STEP_MOVE", 8);
-        var hit = SingleTargetAttack("HEAVY_MOVE", () => 12, presentation: Slam);
+        var hit = actor.SingleTargetAttack("HEAVY_MOVE", () => 12, presentation: Slam);
         var quake = Shockwave("QUAKE_MOVE", 16);
         step.FollowUpState = hit;
         hit.FollowUpState = quake;

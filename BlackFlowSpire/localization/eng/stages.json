@@ -216,5 +216,17 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.DRY_BRANCH.title": "Dry Branch",
   "BLACK_FLOW_SPIRE.MAP.STAGE.DRY_BRANCH.description": "The Sarkaz gains 2 Strength and loses 2 HP per round after waking. A Carrion Apostle will arrive.",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FALLEN_LEAVES.title": "Fallen Leaves",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.FALLEN_LEAVES.description": "The Sarkaz gains 2 Strength and loses 2 HP per round after waking. A Carrion Apostle will arrive."
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FALLEN_LEAVES.description": "The Sarkaz gains 2 Strength and loses 2 HP per round after waking. A Carrion Apostle will arrive.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FORCED_SALE.title": "Forced Sale",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FORCED_SALE.description": "Intercept the incoming freight helper before it explodes.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FORCED_SALE_REEF.title": "Forced Sale",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FORCED_SALE_REEF.description": "The crawler bursts when injured. The piercer marks the weakest ally.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FORCED_SALE_BLIGHT.title": "Forced Sale",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FORCED_SALE_BLIGHT.description": "Blight conceals the fangs. Watch for an impostor among the residents.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE.title": "Convergence",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE.description": "The gatherer splits its remaining health. The predator and spawn share two shells.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_MINE.title": "Convergence",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_MINE.description": "Two miner strikes strip the shell. Miner damage, death and withdrawal never cost Life.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_CARAVAN.title": "Convergence",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_CARAVAN.description": "Defeat the pack beast to release its passengers."
 }

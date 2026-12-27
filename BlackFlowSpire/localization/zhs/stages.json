@@ -216,5 +216,17 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.DRY_BRANCH.title": "枯枝",
   "BLACK_FLOW_SPIRE.MAP.STAGE.DRY_BRANCH.description": "萨卡兹获得2点力量，苏醒后每轮失去2点生命。汲营枯枝会招来食腐使徒。",
   "BLACK_FLOW_SPIRE.MAP.STAGE.FALLEN_LEAVES.title": "败叶",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.FALLEN_LEAVES.description": "萨卡兹获得2点力量，苏醒后每轮失去2点生命。汲营枯枝会招来食腐使徒。"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FALLEN_LEAVES.description": "萨卡兹获得2点力量，苏醒后每轮失去2点生命。汲营枯枝会招来食腐使徒。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FORCED_SALE.title": "强买强卖",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FORCED_SALE.description": "货运帮手即将抵达。优先拦截它，避免自爆。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FORCED_SALE_REEF.title": "强买强卖",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FORCED_SALE_REEF.description": "爬行者在受伤时爆裂，穿刺者会瞄准最虚弱的队员。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FORCED_SALE_BLIGHT.title": "强买强卖",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FORCED_SALE_BLIGHT.description": "污染会掩护秽。留意伪装成撼地遗众的空植体。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE.title": "进退趋同",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE.description": "集养者分裂时平分剩余生命，掠食者和孽生者共用两枚甲壳。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_MINE.title": "进退趋同",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_MINE.description": "矿工命中两次即可剥离异质外壳。矿工受伤、阵亡或撤离均不扣目标生命。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_CARAVAN.title": "进退趋同",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_CARAVAN.description": "木驮兽会装载同伴。击败它即可释放乘客。"
 }

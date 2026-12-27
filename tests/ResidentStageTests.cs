@@ -26,4 +26,29 @@ public class ResidentStageTests
         setup.Special = BlackFlowSpireSpecialEncounter.Hunt;
         Assert.Throws<InvalidDataException>(() => SpecialStageDefinition.ValidateResident(setup));
     }
+
+    [Fact]
+    public void AllSixRoamingBattlesAreStableAndOutsideTheFloorPool()
+    {
+        var map = MapFixture.Create();
+        var chosen = new HashSet<string>();
+        for (int i = 0; i < 256; i++)
+        {
+            var salt = $"resident-combat/v1/roamer/{i}";
+            var a = SpecialStageDefinition.Pick(map, SpecialStageKind.Roamer, salt);
+            var b = SpecialStageDefinition.Pick(map, SpecialStageKind.Roamer, salt);
+            Assert.Equal(a.Seed, b.Seed);
+            Assert.Equal(a.Stage.VersionId, b.Stage.VersionId);
+            chosen.Add(a.Stage.VersionId);
+            var stage = BlackFlowSpireStageCatalog.Get(a.Stage.StageId);
+            Assert.DoesNotContain(stage, BlackFlowSpireStageCatalog.ForRegion(stage.Region));
+            var v = stage.GetVersion(a.Stage.Variant);
+            var enemies = v.BuildFormation([], a.Seed);
+            v.ValidateFormation(enemies);
+            foreach (var wave in v.BuildWaves(a.Seed)) wave.Validate();
+            if (a.Stage.VersionId == "ro6_t_9_b")
+                Assert.Contains(enemies, e => e.MonsterId.EndsWith("GUERRILLA_MINER"));
+        }
+        Assert.Equal(["ro6_t_8", "ro6_t_8_b", "ro6_t_8_c", "ro6_t_9", "ro6_t_9_b", "ro6_t_9_c"], chosen.Order());
+    }
 }

@@ -15,7 +15,7 @@ internal static class ResidentEncounterService
         foreach (var node in map.Nodes.Where(node => node.Content == BlackFlowSpireNodeContent.BattleSavage))
             node.CombatSetup ??= Build(state, map, SpecialStageKind.Stronghold, $"resident-combat/v1/stronghold/{node.Id}");
         foreach (var resident in map.RoamingResidents)
-            resident.CombatSetup = CreateHoppers(map, $"resident-combat/v1/roamer/{resident.Id}", BlackFlowSpireSpecialEncounter.Resident, 1);
+            resident.CombatSetup ??= Build(state, map, SpecialStageKind.Roamer, $"resident-combat/v1/roamer/{resident.Id}");
     }
 
     private static BlackFlowSpireCombatSetup Build(IRunState state, BlackFlowSpireMap map, SpecialStageKind kind, string salt)
