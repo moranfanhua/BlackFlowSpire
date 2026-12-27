@@ -1,6 +1,7 @@
 using BlackFlowSpire.Audio;
 using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Collectibles;
+using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
@@ -35,8 +36,10 @@ internal static class BlackFlowSpirePractopiaVictoryPartPatch
     private static void Postfix(IRunState runState, CombatRoom room)
     {
         if (runState is not RunState run || BlackFlowSpireGenerationService.GetActiveMap(run) is not { } map) return;
-        if (EncounterFactory.TryGetFixedSetup(room.Encounter, out var setup) && setup.Incident != null &&
-            TeamSync.Owner(run) is { } recipient)
+        if (EncounterFactory.TryGetFixedSetup(room.Encounter, out var setup) && setup.Incident?.EventId == "normal2"
+            && !BlackFlowSpireCollectibleService.GetInventory(run).Has(209))
+            BlackFlowSpireGenerationService.GrantCollectible(run, map, BlackFlowSpireCollectibleCatalog.Find(209)!);
+        if (setup?.Incident != null && TeamSync.Owner(run) is { } recipient)
         {
             // Persist prizes in the room's native extra rewards so reopening loot cannot roll again.
             var count = ElusivePrize.Defeated(room.CombatState);

@@ -111,6 +111,9 @@ public static class BlackFlowSpireCollectibleRules
     internal static bool ShufflesCardCosts(BlackFlowSpireCollectibleInventory collectibles) =>
         GetOwned(collectibles).Any(entry => entry.Behavior.ShufflesCardCosts);
 
+    internal static decimal HoundAttackMultiplier(BlackFlowSpireCollectibleInventory collectibles) =>
+        GetOwned(collectibles).Aggregate(1m, (factor, entry) => factor * entry.Behavior.GetHoundAttackMultiplier());
+
     internal static int OtherBondStacks(BlackFlowSpireCollectibleInventory collectibles) =>
         GetOwned(collectibles).Sum(entry => entry.Behavior.GetOtherBondStacks());
 

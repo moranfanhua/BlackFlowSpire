@@ -483,5 +483,13 @@
   "BLACK_FLOW_SPIRE.UI.INCIDENT.bat6b.choice.21.title": "Dig deeper",
   "BLACK_FLOW_SPIRE.UI.INCIDENT.bat6b.choice.21.description": "Keep searching.",
   "BLACK_FLOW_SPIRE.UI.INCIDENT.bat6b.choice.22.title": "Let go!",
-  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat6b.choice.22.description": "Fight a random normal battle from the next floor."
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat6b.choice.22.description": "Fight a random normal battle from the next floor.",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.title": "Black Birth",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.scene.0": "The hounds come from somewhere. As a vortex dripping black water opens overhead, you finally understand. Growls and barks precede them. One after another, the hounds leap out and charge at you.",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.1.title": "Control the hounds",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.1.description": "Requires the Cage Controller. Gain the Hunt Mark.",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.2.title": "Stand your ground",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.2.description": "Win a difficult special battle to gain the Hunt Mark.",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.3.title": "Run away",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.3.description": "Lose 3 Objective Life, leaving at least 1."
 }

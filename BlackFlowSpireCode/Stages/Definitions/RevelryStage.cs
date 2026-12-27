@@ -10,9 +10,9 @@ public sealed class RevelryStage : BlackFlowSpireHuntStageDefinition
     public override BlackFlowSpireStageVersionDefinition Hunt { get; } = new RevelryVersion();
 }
 
-internal sealed class RevelryVersion() : BlackFlowSpireForestStageVersion("REVELRY", false)
+internal sealed class RevelryVersion(bool blackBirth = false) : BlackFlowSpireForestStageVersion("REVELRY", false)
 {
-    public override string Id => "ro6_c_5";
+    public override string Id => blackBirth ? "ro6_t_13" : "ro6_c_5";
 
     public override IReadOnlyList<BlackFlowSpireEnemySlot> BuildFormation(
         IReadOnlyList<BlackFlowSpireEnemySlot> native, ulong seed) =>

@@ -10,9 +10,9 @@ public sealed class ExtinctionStage : BlackFlowSpireHuntStageDefinition
     public override BlackFlowSpireStageVersionDefinition Hunt { get; } = new ExtinctionVersion();
 }
 
-internal sealed class ExtinctionVersion() : BlackFlowSpireForestStageVersion("EXTINCTION", false)
+internal sealed class ExtinctionVersion(bool blackBirth = false) : BlackFlowSpireForestStageVersion("EXTINCTION", false)
 {
-    public override string Id => "ro6_c_7";
+    public override string Id => blackBirth ? "ro6_t_15" : "ro6_c_7";
 
     public override IReadOnlyList<BlackFlowSpireEnemySlot> BuildFormation(
         IReadOnlyList<BlackFlowSpireEnemySlot> native, ulong seed) =>

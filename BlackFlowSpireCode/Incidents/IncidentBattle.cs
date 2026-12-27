@@ -8,11 +8,18 @@ namespace BlackFlowSpire.Incidents;
 
 internal static class IncidentBattle
 {
+    private static readonly string[] BlackBirthStages =
+        ["BLACK_BIRTH_REVELRY", "BLACK_BIRTH_WRATH", "BLACK_BIRTH_EXTINCTION", "BLACK_BIRTH_CRYSTAL_SWARM"];
+
     internal static BlackFlowSpireStageAssignment Select(BlackFlowSpireMap map, IncidentChoice choice, StableRandom random)
     {
-        var stage = choice.Battle == "NEXT_FLOOR"
-            ? NextFloor(map, random)
-            : BlackFlowSpireStageCatalog.Get(choice.Battle ?? throw new InvalidOperationException("Missing incident stage."));
+        var stage = choice.Battle switch
+        {
+            "NEXT_FLOOR" => NextFloor(map, random),
+            "BLACK_BIRTH" => BlackFlowSpireStageCatalog.Get(BlackBirthStages[random.Next(BlackBirthStages.Length)]),
+            null => throw new InvalidOperationException("Missing incident stage."),
+            _ => BlackFlowSpireStageCatalog.Get(choice.Battle)
+        };
         if (choice.Battle != "NEXT_FLOOR" && stage is not SpecialStageDefinition { Kind: SpecialStageKind.Incident })
             throw new InvalidDataException("Invalid incident stage.");
         var variant = choice.Emergency ? BlackFlowSpireBattleVariant.Emergency : BlackFlowSpireBattleVariant.Normal;

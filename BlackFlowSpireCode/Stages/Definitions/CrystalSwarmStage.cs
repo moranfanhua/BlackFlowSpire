@@ -10,9 +10,9 @@ public sealed class CrystalSwarmStage : BlackFlowSpireHuntStageDefinition
     public override BlackFlowSpireStageVersionDefinition Hunt { get; } = new CrystalSwarmVersion();
 }
 
-internal sealed class CrystalSwarmVersion() : BlackFlowSpireForestStageVersion("CRYSTAL_SWARM", false)
+internal sealed class CrystalSwarmVersion(bool blackBirth = false) : BlackFlowSpireForestStageVersion("CRYSTAL_SWARM", false)
 {
-    public override string Id => "ro6_c_9";
+    public override string Id => blackBirth ? "ro6_t_16" : "ro6_c_9";
 
     public override IReadOnlyList<BlackFlowSpireEnemySlot> BuildFormation(
         IReadOnlyList<BlackFlowSpireEnemySlot> native, ulong seed) =>

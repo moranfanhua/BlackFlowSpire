@@ -10,9 +10,9 @@ public sealed class WrathStage : BlackFlowSpireHuntStageDefinition
     public override BlackFlowSpireStageVersionDefinition Hunt { get; } = new WrathVersion();
 }
 
-internal sealed class WrathVersion() : BlackFlowSpireForestStageVersion("WRATH", false)
+internal sealed class WrathVersion(bool blackBirth = false) : BlackFlowSpireForestStageVersion("WRATH", false)
 {
-    public override string Id => "ro6_c_6";
+    public override string Id => blackBirth ? "ro6_t_14" : "ro6_c_6";
     public override IReadOnlyList<string> Gauges => ["BLOOD_DEBT"];
 
     public override IReadOnlyList<BlackFlowSpireEnemySlot> BuildFormation(

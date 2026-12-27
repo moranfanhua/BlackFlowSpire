@@ -96,6 +96,8 @@ internal static class BlackFlowSpireDamageMultiplierPatch
         if (dealer.Side == CombatSide.Enemy && props.IsPoweredAttack())
             damage *= BattleEnvironmentRuntime.EnemyAttackMultiplier(combatState);
         var collectibles = BlackFlowSpireCollectibleService.GetInventory(run);
+        if (dealer.Monster is BlackFlowSpire.Enemies.Definitions.HoundProto && props.IsPoweredAttack())
+            damage *= BlackFlowSpireCollectibleRules.HoundAttackMultiplier(collectibles);
         var allyAttack = BlackFlowSpireCollectibleRules.AllyAttack(collectibles);
         var allyDefense = BlackFlowSpireCollectibleRules.AllyDefense(collectibles);
         if (dealer.IsPlayer)

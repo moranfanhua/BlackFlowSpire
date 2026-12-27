@@ -469,5 +469,13 @@
   "BLACK_FLOW_SPIRE.UI.INCIDENT.bat6b.choice.21.title": "怎么是空的！",
   "BLACK_FLOW_SPIRE.UI.INCIDENT.bat6b.choice.21.description": "继续掏。",
   "BLACK_FLOW_SPIRE.UI.INCIDENT.bat6b.choice.22.title": "放开我！",
-  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat6b.choice.22.description": "随机遭遇下一层的普通作战。"
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat6b.choice.22.description": "随机遭遇下一层的普通作战。",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.title": "黑诞",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.scene.0": "猎犬并非凭空出现——当淌着黑流的漩涡出现在半空中时，你突然明白了一切。低吼与犬吠在它们出现前已先至，猎犬们接二连三地从漩涡中奔出，充满敌意地冲向你。",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.1.title": "掏出笼控器控制猎狗",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.1.description": "持有笼控器，获得收藏品猎印。",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.2.title": "和猎狗战斗到底",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.2.description": "遭遇一场艰难的特殊作战，胜利后获得猎印。",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.3.title": "落荒而逃",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.normal2.choice.3.description": "消耗3目标生命值，至少保留1点。"
 }
