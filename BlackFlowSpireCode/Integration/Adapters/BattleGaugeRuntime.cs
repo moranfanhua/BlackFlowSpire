@@ -48,7 +48,12 @@ internal static class BattleGaugeRuntime
                 // Switch the actual move even on clients with no creature node.
                 if (listener.ReplacementMove(actor.NextMove.Id, gauge.Active) is { } replacement &&
                     actor.MoveStateMachine?.States.GetValueOrDefault(replacement) is MoveState next)
+                {
+                    if (actor.NextMove is BlackFlowSpire.Combat.TargetedAttack attack && next is BlackFlowSpire.Combat.TargetedAttack replacementAttack
+                        && ReferenceEquals(attack.Intents[0], replacementAttack.Intents[0]))
+                        attack.PreserveLockOnExit = true;
                     actor.SetMoveImmediate(next, forceTransition: true);
+                }
                 else if (enemy.GetCreatureNode() is { } node)
                     TaskHelper.RunSafely(node.RefreshIntents());
             }

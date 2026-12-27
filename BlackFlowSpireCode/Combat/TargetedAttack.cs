@@ -72,6 +72,10 @@ internal sealed class TargetedAttack : MoveState
     // Forced moves enter here before the native intent refresh. The initial move is also prepared after RollMove.
     public override void OnEnterState() => _intent.LockTarget();
 
+    // Variants of the same action share the lock and random sequence.
+    internal TargetedAttack WithAdditionalIntents(string id, params AbstractIntent[] intents) =>
+        new(id, _intent, null, intents);
+
     internal bool PreserveLockOnExit { get; set; }
 
     public override void OnExitState()

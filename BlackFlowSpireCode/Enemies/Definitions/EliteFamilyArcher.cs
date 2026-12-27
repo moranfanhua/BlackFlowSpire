@@ -34,15 +34,32 @@ public sealed class EliteFamilyArcher : BlackFlowSpireEnemyModel, IBattleGaugeIn
 
     string IBattleGaugeIntent.GaugeId => BloodDebtGauge.GaugeId;
 
+    string? IBattleGaugeIntent.ReplacementMove(string move, bool active) => (move, active) switch
+    {
+        ("SHOOT_MOVE", true) => "PIERCE_MOVE",
+        ("PIERCE_MOVE", false) => "SHOOT_MOVE",
+        _ => null
+    };
+
+    private sealed class PierceIntent : DebuffIntent
+    {
+        protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner) =>
+            ModLocalization.CreateLocString("ENEMIES.ELITE_FAMILY_ARCHER.pierce");
+    }
+
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
-        var shoot = SingleTargetAttack("SHOOT_MOVE", () => 10, presentation: attack =>
+        var shoot = new TargetedAttack(this, "SHOOT_MOVE", () => 10, BlackFlowSpireEnemyTargetRule.RandomPlayer, 1, attack =>
         {
             attack.WithAttackerAnim("Attack", 0.35f);
             if (BloodDebtGauge.For(CombatState)?.Active == true && attack.SingleTarget is { } target)
                 attack.BeforeDamage(() => CreatureCmd.LoseBlock(new ThrowingPlayerChoiceContext(), target, Math.Min(6, target.Block), Creature));
         });
-        shoot.FollowUpState = shoot;
-        return new MonsterMoveStateMachine([shoot], shoot);
+        var pierce = shoot.WithAdditionalIntents("PIERCE_MOVE", new PierceIntent());
+        var check = new ConditionalBranchState("RECKONING");
+        check.AddState(pierce, () => BloodDebtGauge.For(CombatState)?.Active == true);
+        check.AddState(shoot, () => true);
+        shoot.FollowUpState = pierce.FollowUpState = check;
+        return new MonsterMoveStateMachine([check, shoot, pierce], check);
     }
 }
