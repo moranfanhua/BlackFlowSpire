@@ -18,11 +18,13 @@ internal static class SquadService
 
     internal static bool Select(RunState state, int id)
     {
-        if (TeamSync.IsGuest || !Pending(state) || BlackFlowSpireSquadRegistry.Find(id) == null) return false;
+        if (TeamSync.IsGuest || !Pending(state) || BlackFlowSpireSquadRegistry.Find(id) is not { } squad) return false;
         var selected = false;
         RunStore.Modify(state, data =>
         {
-            selected = data.Squad.TrySelect(id, new(data.Maps[0], data.Progress[0], data.Engine));
+            if (!data.Squad.TrySelect(id, new(data.Maps[0], data.Progress[0], data.Engine))) return;
+            (data.TargetLife, data.MaxTargetLife) = squad.StartingLife(data.TargetLife, data.MaxTargetLife);
+            selected = true;
         });
         return selected;
     }

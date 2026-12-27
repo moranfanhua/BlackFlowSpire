@@ -96,4 +96,14 @@ public sealed class SquadTests
         Assert.Equal(0, state.LastEnteredActIndex);
         Assert.False(restored.TryEnterFloor(Opening()));
     }
+
+    [Fact]
+    public void CommandPreservesMissingLifeAndCannotReviveTheTarget()
+    {
+        var squad = BlackFlowSpireSquadRegistry.Get(1);
+        Assert.Equal((10, 12), squad.StartingLife(8, 10));
+        Assert.Equal(0, squad.LifeAfterVictory(0, 12));
+        Assert.Equal(5, squad.LifeAfterVictory(4, 12));
+        Assert.Equal(12, squad.LifeAfterVictory(12, 12));
+    }
 }

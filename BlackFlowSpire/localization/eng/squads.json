@@ -2,7 +2,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.title": "Select Squad",
   "BLACK_FLOW_SPIRE.SQUAD.confirm": "Confirm",
   "BLACK_FLOW_SPIRE.SQUAD.1.name": "Command Squad",
-  "BLACK_FLOW_SPIRE.SQUAD.1.description": "+2 max Life Points. Recover 1 extra Life Point after each battle.",
+  "BLACK_FLOW_SPIRE.SQUAD.1.description": "Start with 2 extra current and maximum Life Points. Restore 1 Life Point after each victory.",
   "BLACK_FLOW_SPIRE.SQUAD.3.name": "Special Operations Squad",
   "BLACK_FLOW_SPIRE.SQUAD.3.description": "+2 squad size and deployment limit. Start with five Rhodes Island Reserve Operators.",
   "BLACK_FLOW_SPIRE.SQUAD.4.name": "Logistics Squad",

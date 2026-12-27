@@ -269,6 +269,12 @@ internal static class CombatHealthRuntime
         battle.ShieldUsed = shieldUsed;
         battle.Settled = true;
         battle.TargetDefeat = won && (lifeRemaining == 0 || battle.BossEscaped);
+        if (won && !battle.TargetDefeat && RunStore.Get(run).Squad.Current is { } squad)
+        {
+            var maximum = BlackFlowSpireGenerationService.GetTargetLife(run).Maximum;
+            var restored = squad.LifeAfterVictory(lifeRemaining, maximum);
+            if (restored != lifeRemaining) RunStore.Modify(run, data => data.TargetLife = restored);
+        }
         return battle.TargetDefeat;
     }
 
