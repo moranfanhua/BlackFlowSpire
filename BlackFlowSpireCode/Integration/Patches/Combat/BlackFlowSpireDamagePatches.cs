@@ -1,7 +1,6 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using BlackFlowSpire.Combat;
-using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Squads.Runtime;
 using MegaCrit.Sts2.Core.Entities.Cards;

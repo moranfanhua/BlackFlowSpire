@@ -22,6 +22,10 @@ internal sealed class FirstAttackInjuries
 
 internal static class ElementalInjuryRules
 {
+    internal static (int Turns, int BlockLost, int Vulnerable, int Frail) Erosion(bool enemy, int block) =>
+        enemy ? (2, block, 2, 0) : (1, 0, 0, 2);
+
+
     internal static (int Turns, int Weak, int TickDamage) Necrosis(bool enemy) =>
         enemy ? (2, 2, 3) : (1, 0, 0);
 

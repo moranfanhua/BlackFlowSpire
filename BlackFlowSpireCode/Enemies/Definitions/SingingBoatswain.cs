@@ -8,8 +8,6 @@ using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Combat;
@@ -17,33 +15,6 @@ using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace BlackFlowSpire.Enemies.Definitions;
-
-[RegisterPower]
-public sealed class ErosionInjuryPower : BlackFlowSpireElementalInjuryPower
-{
-    public override string CustomIconPath => ModelDb.Power<FrailPower>().PackedIconPath;
-    public override string CustomBigIconPath => ModelDb.Power<FrailPower>().ResolvedBigIconPath;
-    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SINGING_BOATSWAIN.erosion");
-    public override LocString Description => EnemyMeter
-        ? EnemyProgress("POWERS.EROSION.enemy") : ModLocalization.CreateLocString("ENEMIES.SINGING_BOATSWAIN.desc");
-    protected override int Threshold(Creature target) =>
-        target.Side == MegaCrit.Sts2.Core.Combat.CombatSide.Enemy ? base.Threshold(target) : 3;
-
-    protected override async Task StartBurst(PlayerChoiceContext context, Creature? applier, CardModel? card)
-    {
-        await PowerCmd.Apply<ErosionBurstPower>(context, Owner, 1, applier, card);
-        if (Owner.HasPower<ErosionBurstPower>()) await PowerCmd.Apply<FrailPower>(context, Owner, 2, applier, card);
-    }
-}
-
-[RegisterPower]
-public sealed class ErosionBurstPower : BlackFlowSpireElementalBurstPower
-{
-    public override string CustomIconPath => ModelDb.Power<FrailPower>().PackedIconPath;
-    public override string CustomBigIconPath => ModelDb.Power<FrailPower>().ResolvedBigIconPath;
-    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SINGING_BOATSWAIN.burst");
-    public override LocString Description => ModLocalization.CreateLocString("ENEMIES.SINGING_BOATSWAIN.lock");
-}
 
 [RegisterMonster]
 public sealed class SingingBoatswain : BlackFlowSpireEnemyModel

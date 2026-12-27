@@ -70,4 +70,13 @@ public class ElementalInjuryTests
         Assert.Equal(6, enemy.Turns * enemy.TickDamage);
         Assert.Equal((1, 0, 0), ElementalInjuryRules.Necrosis(false));
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(37)]
+    public void ErosionBreaksOnlyEnemyBlockAndAlwaysAppliesVulnerable(int block)
+    {
+        Assert.Equal((2, block, 2, 0), ElementalInjuryRules.Erosion(true, block));
+        Assert.Equal((1, 0, 0, 2), ElementalInjuryRules.Erosion(false, block));
+    }
 }
