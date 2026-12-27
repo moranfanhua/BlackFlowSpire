@@ -8,7 +8,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.4.name": "Logistics Squad",
   "BLACK_FLOW_SPIRE.SQUAD.4.description": "Start with 200 extra team gold and 2 extra Hope per player.",
   "BLACK_FLOW_SPIRE.SQUAD.6.name": "Spearhead Squad",
-  "BLACK_FLOW_SPIRE.SQUAD.6.description": "Start with 1 Life Point. All allies gain +15% ATK, DEF and HP.",
+  "BLACK_FLOW_SPIRE.SQUAD.6.description": "Start with 1 Life Point without changing the cap. Allies gain 15% attack, defense and maximum combat HP.",
   "BLACK_FLOW_SPIRE.SQUAD.8.name": "Assault Tactics Squad",
   "BLACK_FLOW_SPIRE.SQUAD.8.description": "Recruiting and promoting 4★ or higher Guards and Vanguards costs 2 and 1 less Hope respectively. First recruits are promoted. Their vouchers appear more often in shops.",
   "BLACK_FLOW_SPIRE.SQUAD.9.name": "Fortress Tactics Squad",

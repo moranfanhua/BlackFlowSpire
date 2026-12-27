@@ -8,7 +8,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.4.name": "后勤分队",
   "BLACK_FLOW_SPIRE.SQUAD.4.description": "开局队伍获得200金币，每名玩家获得2点希望。",
   "BLACK_FLOW_SPIRE.SQUAD.6.name": "矛头分队",
-  "BLACK_FLOW_SPIRE.SQUAD.6.description": "初始目标生命值变为1，所有我方单位的攻击力+15%，防御力+15%，生命值+15%",
+  "BLACK_FLOW_SPIRE.SQUAD.6.description": "初始目标生命值变为1，上限不变。所有我方单位攻击、防御与战斗生命上限+15%。",
   "BLACK_FLOW_SPIRE.SQUAD.8.name": "突击战术分队",
   "BLACK_FLOW_SPIRE.SQUAD.8.description": "招募和进阶4星以上的【近卫】或【先锋】干员时希望降低2点和1点，首次招募时为直升状态，并更容易购买到相应职业的招募券",
   "BLACK_FLOW_SPIRE.SQUAD.9.name": "堡垒战术分队",

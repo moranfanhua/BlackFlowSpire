@@ -129,4 +129,14 @@ public sealed class SquadTests
         Assert.Equal(2, squad.StartingHope);
         Assert.All(BlackFlowSpireSquadRegistry.All.Where(s => s.Id != 4), s => Assert.Equal(0, s.StartingIngots));
     }
+
+    [Fact]
+    public void SpearheadKeepsTheTargetMaximumAndUsesNonCompoundingMultipliers()
+    {
+        var squad = BlackFlowSpireSquadRegistry.Get(6);
+        Assert.Equal((1, 10), squad.StartingLife(10, 10));
+        Assert.Equal(92m, 80 * squad.AllyStatMultiplier);
+        Assert.Equal(23m, Math.Ceiling(20 * squad.AllyStatMultiplier));
+        Assert.Equal(18m, Math.Ceiling(20 / squad.AllyStatMultiplier));
+    }
 }

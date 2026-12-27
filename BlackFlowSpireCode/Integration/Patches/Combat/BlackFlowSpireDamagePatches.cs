@@ -127,6 +127,9 @@ internal static class BlackFlowSpireDamageMultiplierPatch
             if (practopia != null) damage *= practopia.GetEnemyAttackMultiplier(level);
             if (map is { Utopias.Count: > 0 }) damage *= TopiaCombat.EnemyStatMultiplier(run, map);
         }
+        var squadMultiplier = RunStore.Get(run).Squad.Current?.AllyStatMultiplier ?? 1m;
+        allyAttack *= squadMultiplier;
+        allyDefense *= squadMultiplier;
         return BlackFlowSpireGenerationService.GetDamageMultipliers(run).Apply(dealer.Side, damage, allyDefense,
             BlackFlowSpireCollectibleRules.EnemyDefense(collectibles), allyAttack);
     }

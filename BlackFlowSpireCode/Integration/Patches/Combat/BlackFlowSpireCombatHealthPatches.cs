@@ -86,10 +86,11 @@ internal static class CombatHealthRuntime
             BlackFlowSpireGenerationService.GetTargetLife(run).Shield > 0);
         var (practopia, level) = BlackFlowSpireTopiaRules.GetCurrentPractopia(BlackFlowSpireGenerationService.GetActiveMap(run));
         var topiaLife = practopia?.GetAllyLifeMultiplier(level) ?? 1m;
-        var lifeMultiplier = (playerLife + allyLifeBonus) * topiaLife;
+        var squadLife = RunStore.Get(run).Squad.Current?.AllyStatMultiplier ?? 1m;
+        var lifeMultiplier = (playerLife + allyLifeBonus) * topiaLife * squadLife;
         RestoreCombatLife(combat);
         Battles.Remove(combat);
-        var battle = new Battle(attackMultiplier, (1m + allyLifeBonus) * topiaLife, inventory.Collectibles);
+        var battle = new Battle(attackMultiplier, (1m + allyLifeBonus) * topiaLife * squadLife, inventory.Collectibles);
         Battles.Add(combat, battle);
         try
         {

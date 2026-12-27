@@ -26,4 +26,6 @@ public abstract class BlackFlowSpireSquadBehavior(int id, int? iconId = null)
 
     public virtual int StartingIngots => 0;
     public virtual int StartingHope => 0;
+
+    public virtual decimal AllyStatMultiplier => 1m;
 }
