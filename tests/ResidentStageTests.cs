@@ -1,3 +1,4 @@
+using BlackFlowSpire.Combat;
 using BlackFlowSpire.Abstract.Stages;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Stages;
@@ -50,5 +51,16 @@ public class ResidentStageTests
                 Assert.Contains(enemies, e => e.MonsterId.EndsWith("GUERRILLA_MINER"));
         }
         Assert.Equal(["ro6_t_8", "ro6_t_8_b", "ro6_t_8_c", "ro6_t_9", "ro6_t_9_b", "ro6_t_9_c"], chosen.Order());
+    }
+
+    [Fact]
+    public void MinerLosingAllThirtyHpCostsNeitherObjectiveLifeNorShield()
+    {
+        var health = new CombatHealth();
+        health.RecordLoss(12, isPlayer: false);
+        health.RecordLoss(18, isPlayer: false);
+        Assert.Equal((0, 0), health.GetLosses(100, 10, shield: 2, loveGrassCount: 1));
+        health.RecordLoss(15, isPlayer: true);
+        Assert.Equal((1, 0), health.GetLosses(100, 10));
     }
 }

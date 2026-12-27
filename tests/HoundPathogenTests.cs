@@ -47,7 +47,7 @@ public sealed class HoundPathogenTests
         health.RecordCivilianEscape();
         Assert.Equal((2, 0), health.GetLosses(80, 10, shield: 4, loveGrassCount: 1));
         Assert.Equal((1, 0), health.GetLosses(80, 1));
-        health.RecordLoss(12);
+        health.RecordLoss(12, isPlayer: true);
         Assert.Equal((3, 0), health.GetLosses(80, 10));
     }
 }

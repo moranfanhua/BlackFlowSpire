@@ -22,7 +22,8 @@ public sealed class HoundProto : BlackFlowSpireEnemyModel
     private const string Flurry = "FLURRY_MOVE";
     private const string Interrupted = "INTERRUPTED_MOVE";
     private uint? _victimId;
-    private Creature? Victim => CombatState.GetCreature(_victimId) is { IsHittable: true } target ? target : null;
+    private Creature? Victim => CombatState.GetCreature(_victimId) is { } target &&
+        (target.IsHittable || GuerrillaMiner.IsFriendlyTarget(target)) ? target : null;
 
     public override string SourceEnemyId => "enemy_2137_shsdgo";
     public override EnemyRank Rank => EnemyRank.Elite;

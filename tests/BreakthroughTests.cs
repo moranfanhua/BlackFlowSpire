@@ -21,7 +21,7 @@ public sealed class BreakthroughTests
     public void BreachesDoNotMultiplyWithHealthLossOrBypassShieldLikeCivilianEscapes()
     {
         var health = new CombatHealth();
-        health.RecordLoss(15);
+        health.RecordLoss(15, isPlayer: true);
         health.RecordCivilianEscape();
         health.RecordBreach();
         Assert.Equal((1, 3), health.GetLosses(100, 10, shield: 4, loveGrassCount: 1));

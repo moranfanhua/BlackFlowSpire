@@ -137,16 +137,16 @@ internal sealed class TargetedAttack : MoveState
                 return;
             }
             var random = TargetRandom(combat, attackerId, _moveId, _lockNumber++);
-            var candidates = EnemyTargeting.IncludesSummons(_rule) ? combat.Allies : combat.PlayerCreatures;
+            var allies = EnemyTargeting.IncludesSummons(_rule) ? combat.Allies : combat.PlayerCreatures;
+            var candidates = allies.Where(c => c.IsHittable)
+                .Concat(combat.Enemies.Where(GuerrillaMiner.IsFriendlyTarget)).Where(c => c.CombatId.HasValue);
             if (_targetCount > 1)
             {
-                _lockedGroup = EnemyTargeting.SelectDistinct(candidates
-                    .Where(c => c.IsHittable && c.CombatId.HasValue).Select(c => c.CombatId!.Value), _targetCount, random);
+                _lockedGroup = EnemyTargeting.SelectDistinct(candidates.Select(c => c.CombatId!.Value), _targetCount, random);
                 if (_lockedGroup.Length > 0) _lockedId = _lockedGroup[0];
                 return;
             }
-            _lockedId = EnemyTargeting.Select(candidates.Where(candidate => candidate.IsHittable)
-                .Concat(combat.Enemies.Where(GuerrillaMiner.IsFriendlyTarget)).Where(candidate => candidate.CombatId.HasValue)
+            _lockedId = EnemyTargeting.Select(candidates
                 .Select(candidate => (candidate.CombatId!.Value, candidate.CurrentHp)), _rule, random);
 
             LockNeighbors(combat);

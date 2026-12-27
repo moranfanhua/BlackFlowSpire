@@ -11,7 +11,12 @@ internal sealed class CombatHealth
 
     public void RecordCivilianEscape() => _escapedCivilians++;
 
-    public void RecordLoss(int hpLost) => _teamHpLost += hpLost;
+    // Protected units such as the guerrilla miner have their own HP. Only
+    // players contribute to the numerator, matching the player-only maximum.
+    public void RecordLoss(int hpLost, bool isPlayer)
+    {
+        if (isPlayer && hpLost > 0) _teamHpLost += hpLost;
+    }
 
     public (int LifeLost, int ShieldUsed) GetLosses(long teamMaxHp, int targetLife, int shield = 0, int loveGrassCount = 0)
     {
