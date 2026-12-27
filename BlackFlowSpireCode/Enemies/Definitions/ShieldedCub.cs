@@ -32,27 +32,42 @@ public sealed class ShieldedCub : ElusivePrize
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;
 
-    private readonly Dictionary<Creature, CardPlay?> _guarded = new();
+    internal override bool MimicInitialHp => true;
 
-    private bool Guards(Creature? target, Creature? dealer, CardModel? card, CardPlay? play) =>
-        target == Creature && dealer is { IsPlayer: true } && card?.Type == CardType.Attack &&
-        (!_guarded.TryGetValue(dealer, out var first) || first == play && first != null);
+    // Each combatant owns its card history, including the disguised plant.
+    internal sealed class Guard
+    {
+        private readonly Dictionary<Creature, CardPlay> _first = new();
+
+        internal decimal Multiplier(Creature? dealer, CardModel? card, CardPlay? play) =>
+            dealer is { IsPlayer: true } && card?.Type == CardType.Attack &&
+            (!_first.TryGetValue(dealer, out var first) || first == play) ? 0.2m : 1m;
+
+        internal void Record(Creature owner, AttackCommand command)
+        {
+            if (command.Attacker is { IsPlayer: true } player && command.CardPlay?.Card.Type == CardType.Attack &&
+                command.Results.SelectMany(hit => hit).Any(hit => hit.Receiver == owner))
+                _first.TryAdd(player, command.CardPlay);
+        }
+
+        internal void Reset() => _first.Clear();
+    }
+
+    private readonly Guard _guard = new();
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) =>
-        Guards(target, dealer, cardSource, cardPlay) ? 0.2m : 1m;
+        target == Creature ? _guard.Multiplier(dealer, cardSource, cardPlay) : 1m;
 
     public override Task AfterAttack(PlayerChoiceContext context, AttackCommand command)
     {
-        if (command.Attacker is { IsPlayer: true } player && command.CardPlay?.Card.Type == CardType.Attack &&
-            command.Results.SelectMany(hit => hit).Any(hit => hit.Receiver == Creature))
-            _guarded.TryAdd(player, command.CardPlay);
+        _guard.Record(Creature, command);
         return Task.CompletedTask;
     }
 
     public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combat)
     {
-        if (side == CombatSide.Player) _guarded.Clear();
+        if (side == CombatSide.Player) _guard.Reset();
         return Task.CompletedTask;
     }
 

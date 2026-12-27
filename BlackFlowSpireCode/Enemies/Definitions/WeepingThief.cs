@@ -32,6 +32,9 @@ public sealed class WeepingThief : ElusivePrize
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;
 
+    internal override bool MimicInitialHp => true;
+    internal override bool ConcealsActor(BlackFlowSpireEnemyModel actor) => actor.NextMove.Id == "HIDE_MOVE";
+
     private bool _hidden = true;
 
     internal bool Concealed => _hidden;

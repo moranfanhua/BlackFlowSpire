@@ -1,4 +1,6 @@
 using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Combat;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using BlackFlowSpire.Integration.Adapters;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Ui.Common;
@@ -28,7 +30,20 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
 
     internal BlackFlowSpireDisguiseTarget? ActiveDisguise => _revealed ? null : _configuredTarget;
 
-    internal bool Concealed => ActiveDisguise is WeepingThief && NextMove?.Id == "HIDE_MOVE";
+    private ShieldedCub.Guard? _guard;
+    internal bool Concealed => ActiveDisguise?.ConcealsActor(this) == true;
+    public override bool ShouldAllowTargeting(Creature target) =>
+        target != Creature || !Concealed || !Concealment.HasCover(CombatState);
+
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
+        Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) =>
+        target == Creature && _guard != null ? _guard.Multiplier(dealer, cardSource, cardPlay) : 1m;
+
+    public override Task AfterAttack(PlayerChoiceContext context, AttackCommand command)
+    {
+        _guard?.Record(Creature, command);
+        return Task.CompletedTask;
+    }
 
     internal static bool IsCivilian(Creature creature) =>
         creature.IsAlive && creature.Monster is UrsusCivilian or HollowPlant { ActiveDisguise: UrsusCivilian };
@@ -49,7 +64,8 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
     private const string BodyKey = "enemy_2133_shdopl";
     public override LocString Title => ActiveDisguise?.Title
         ?? ModLocalization.CreateLocString("ENEMIES.HOLLOW_PLANT.name");
-    public override int MinInitialHp => 32;
+    private const int BodyHp = 32;
+    public override int MinInitialHp => ActiveDisguise is { MimicInitialHp: true } mask ? mask.MinInitialHp : BodyHp;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;
     public override IEnumerable<string> AssetPaths => base.AssetPaths.Append(EnemyBody.AtlasPath(BodyKey)).Distinct();
@@ -58,6 +74,7 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
     {
         AssertMutable();
         _configuredTarget = target;
+        _guard = target is ShieldedCub ? new ShieldedCub.Guard() : null;
     }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
@@ -76,8 +93,11 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
 
     public override Task AfterAddedToRoom() => ActiveDisguise?.EnterDisguise(this) ?? Task.CompletedTask;
 
-    public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState) =>
-        ActiveDisguise?.UpdateDisguiseMoves(this, combatState) ?? Task.CompletedTask;
+    public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+    {
+        if (side == CombatSide.Player) _guard?.Reset();
+        return ActiveDisguise?.UpdateDisguiseMoves(this, combatState) ?? Task.CompletedTask;
+    }
 
     public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing) =>
@@ -92,6 +112,15 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
 
         // The game calls this only when applying damage changed by this model. Previews only read the modifier.
         _revealed = true;
+        _guard = null;
+        if (disguise.MimicInitialHp && Creature.IsAlive)
+        {
+            var fraction = (decimal)Creature.CurrentHp / Creature.MaxHp;
+            var maximum = Math.Max(1, (int)decimal.Round((decimal)Creature.MaxHp * BodyHp / disguise.MinInitialHp,
+                MidpointRounding.AwayFromZero));
+            Creature.SetMaxHpInternal(maximum);
+            Creature.SetCurrentHpInternal(decimal.Ceiling(maximum * fraction));
+        }
         SetMoveImmediate(wait, forceTransition: true);
         DisguiseVisuals.Reveal(Creature.GetCreatureNode(), this);
         return disguise.LeaveDisguise(this);
