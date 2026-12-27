@@ -51,6 +51,7 @@ func run() -> void:
 	assert(page.selected==-1)
 	page._click(Vector2(4*284+60,90))
 	await create_timer(0.31).timeout
+	page.born = null # Confirmation must also work without an entrance tween.
 	page._click(Vector2(4*284+60,365))
 	page._confirm()
 	await create_timer(0.9).timeout

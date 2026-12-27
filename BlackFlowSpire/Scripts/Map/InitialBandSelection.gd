@@ -203,7 +203,7 @@ func _recycle(clip: String, t: float, fraction: float) -> void:
 func _confirm() -> void:
 	if not enabled or submitting or selected < 0 or not cards[selected].get_node("Confirm").visible: return
 	submitting = true
-	if born.is_running():
+	if born != null and born.is_running():
 		born.kill()
 		_born("card_born", 0.5, 1.0)
 	velocity = 0

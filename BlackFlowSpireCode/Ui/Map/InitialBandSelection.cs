@@ -43,19 +43,30 @@ internal static class InitialBandSelection
             BlackFlowSpireText.Get("SQUAD.title"), BlackFlowSpireText.Get("SQUAD.confirm"));
         return root.Call("set_operator", TeamSync.IsOperator(state)).AsGodotObject() as Control;
 
+        bool RunActive() => ReferenceEquals(state, BlackFlowSpireRuntime.State) && BlackFlowSpireRuntime.CanContinueRun;
+        bool PageActive() => GodotObject.IsInstanceValid(screen) && !screen.IsQueuedForDeletion() && screen.IsOpen
+            && GodotObject.IsInstanceValid(root) && !root.IsQueuedForDeletion() && root.IsInsideTree()
+            && root.GetParent() == screen;
+
         async Task Confirm(int id)
         {
-            if (!GodotObject.IsInstanceValid(root) || !root.IsInsideTree() || !screen.IsOpen
-                || !ReferenceEquals(state, BlackFlowSpireRuntime.State) || !BlackFlowSpireRuntime.CanContinueRun) return;
+            if (!RunActive() || !PageActive()) return;
             if (TeamSync.IsOnline)
             {
                 var accepted = TeamSync.CanTravel(state) && await TeamSync.Operate(state, TeamAction.SelectBand, id);
-                if (!accepted && GodotObject.IsInstanceValid(root) && root.IsInsideTree())
+                if (!accepted && RunActive() && PageActive())
                     root.Call("reset_selection");
                 return;
             }
-            if (!await SquadService.Select(state, id)) { root.Call("reset_selection"); return; }
-            BlackFlowSpireMapUi.Show(screen, state, false);
+            var selected = await SquadService.Select(state, id);
+            if (!RunActive()) return;
+            if (!selected)
+            {
+                if (PageActive()) root.Call("reset_selection");
+                return;
+            }
+            // A closed page must not prevent saving a selection that already took effect.
+            if (PageActive()) BlackFlowSpireMapUi.Show(screen, state, false);
             await SaveManager.Instance.SaveRun(null);
         }
     }

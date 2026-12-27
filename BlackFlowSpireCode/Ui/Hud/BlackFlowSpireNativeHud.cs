@@ -3,6 +3,7 @@ using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Squads.Runtime;
 using BlackFlowSpire.Ui.Battle;
 using BlackFlowSpire.Ui.Collectibles;
 using BlackFlowSpire.Ui.Common;
@@ -133,6 +134,7 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
             else RestoreDebugInfo();
 
             _view.Visible = _suppressed && BlackFlowSpireRuntime.CanContinueRun
+                && !SquadService.Pending(_state)
                 && !CombatManager.Instance.IsInProgress && !globalUi.SubmenuStack.Stack.SubmenusOpen
                 && NModalContainer.Instance?.OpenModal is null or BlackFlowSpireMovementModeScreen
                 && (mapOpen || BlackFlowSpireBattleSettlementScreen.LootIsOpen
