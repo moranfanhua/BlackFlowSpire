@@ -212,5 +212,9 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_PEACE.title": "No Peace",
   "BLACK_FLOW_SPIRE.MAP.STAGE.NO_PEACE.description": "He has come, a black sun roaring, devouring all. Can’t you hear it? Can you really not hear it?",
   "BLACK_FLOW_SPIRE.MAP.STAGE.PAIN_SUBSIDES.title": "Pain Subsides",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.PAIN_SUBSIDES.description": "Nothing lasts here except pain and chaos. He has heard. He has shared the burden. He has fallen."
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PAIN_SUBSIDES.description": "Nothing lasts here except pain and chaos. He has heard. He has shared the burden. He has fallen.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.DRY_BRANCH.title": "Dry Branch",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.DRY_BRANCH.description": "The Sarkaz gains 2 Strength and loses 2 HP per round after waking. A Carrion Apostle will arrive.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FALLEN_LEAVES.title": "Fallen Leaves",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.FALLEN_LEAVES.description": "The Sarkaz gains 2 Strength and loses 2 HP per round after waking. A Carrion Apostle will arrive."
 }

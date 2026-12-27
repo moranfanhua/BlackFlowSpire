@@ -109,12 +109,14 @@ public static class BlackFlowSpireMapValidator
                 stage.Validate();
                 if (stage.SourceEncounterId != node.CombatSetup.EncounterId)
                     throw new InvalidDataException("Stage version and fixed source encounter differ.");
+                if (node.Content == BlackFlowSpireNodeContent.BattleSavage)
+                    SpecialStageDefinition.ValidateResident(node.CombatSetup, SpecialStageKind.Stronghold);
                 var expected = node.Content switch
                 {
                     BlackFlowSpireNodeContent.NormalCombat => BlackFlowSpireBattleVariant.Normal,
                     BlackFlowSpireNodeContent.EliteCombat => BlackFlowSpireBattleVariant.Emergency,
                     BlackFlowSpireNodeContent.Boss => BlackFlowSpireBattleVariant.Boss,
-                    BlackFlowSpireNodeContent.BattleSavage => stage.Variant,
+                    BlackFlowSpireNodeContent.BattleSavage => BlackFlowSpireBattleVariant.Normal,
                     _ => throw new InvalidDataException("Non-combat node has a stage snapshot.")
                 };
                 if (stage.Variant != expected) throw new InvalidDataException("Stage variant differs from its map node.");

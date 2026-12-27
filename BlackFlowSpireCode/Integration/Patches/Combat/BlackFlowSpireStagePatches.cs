@@ -148,7 +148,9 @@ internal static class BlackFlowSpireStageRestorePatch
             throw new InvalidDataException("Saved stage and room identity differ.");
         if (__state.Special is BlackFlowSpireSpecialEncounter.Hunt or BlackFlowSpireSpecialEncounter.Resident)
         {
-            if (__state.Stage != null) BlackFlowSpireHuntStageDefinition.ValidateSetup(__state);
+            if (__state.Special == BlackFlowSpireSpecialEncounter.Resident && __state.Stage != null)
+                SpecialStageDefinition.ValidateResident(__state);
+            else if (__state.Stage != null) BlackFlowSpireHuntStageDefinition.ValidateSetup(__state);
             if (serializableRoom.RoomType != RoomType.Monster)
                 throw new InvalidDataException("Saved special encounter and room type differ.");
             return;
