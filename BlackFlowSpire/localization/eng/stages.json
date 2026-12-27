@@ -244,5 +244,7 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.LAKE_NIGHTMARE.title": "Lake Nightmare",
   "BLACK_FLOW_SPIRE.MAP.STAGE.LAKE_NIGHTMARE.description": "The detector reveals one performer per turn. Revealed enemies counterattack and inflict Burn.",
   "BLACK_FLOW_SPIRE.MAP.STAGE.REVELRY.title": "Revelry",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.REVELRY.description": "Break the bottle to clear magenta steam, remove 16 Fleece and make any hidden Good Friend heal the party."
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REVELRY.description": "Break the bottle to clear magenta steam, remove 16 Fleece and make any hidden Good Friend heal the party.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.WRATH.title": "Wrath",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.WRATH.description": "Zaaro adds one Blood Debt per attack. Each Reckoning calls a cleaner. A destroyed terminal costs 3 Life before shields."
 }

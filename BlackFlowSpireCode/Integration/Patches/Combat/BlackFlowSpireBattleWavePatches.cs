@@ -135,7 +135,13 @@ internal static class BattleWaves
     internal static void GaugeActivated(ICombatState combat, string id)
     {
         if (For(combat) is not { } progress) return;
-        foreach (var slot in progress.Reinforcements[id]) progress.Spawns.Enqueue((slot, null));
+        foreach (var slot in progress.Reinforcements[id])
+        {
+            if (slot.MonsterId.EndsWith("_SHADOW_CLEANER", StringComparison.Ordinal) &&
+                (combat.Enemies.Any(e => e.IsAlive && e.Monster is ShadowCleaner)
+                 || progress.Spawns.Any(s => s.Enemy.MonsterId == slot.MonsterId))) continue;
+            progress.Spawns.Enqueue((slot, null));
+        }
     }
 
     internal static void CancelPending(ICombatState combat)

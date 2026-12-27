@@ -244,5 +244,7 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.LAKE_NIGHTMARE.title": "湖中魇",
   "BLACK_FLOW_SPIRE.MAP.STAGE.LAKE_NIGHTMARE.description": "侦测器每轮揭露一名隐匿敌人，被揭露的敌人会反击并造成灼燃。",
   "BLACK_FLOW_SPIRE.MAP.STAGE.REVELRY.title": "“闹乐”",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.REVELRY.description": "击破水汽汽水瓶可清除洋红蒸汽，削减16层绒毛屏障，并让尚未引爆的“好朋友”治疗全队。"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REVELRY.description": "击破水汽汽水瓶可清除洋红蒸汽，削减16层绒毛屏障，并让尚未引爆的“好朋友”治疗全队。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.WRATH.title": "“纵怒”",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.WRATH.description": "扎罗每次攻击增加1格血债。清算招来家族暗影灭迹人。指挥终端被摧毁时扣除3点目标生命，可用护盾抵消。"
 }
