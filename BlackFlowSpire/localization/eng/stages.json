@@ -242,5 +242,7 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.PARTNER_MEETING.title": "Partners Meeting",
   "BLACK_FLOW_SPIRE.MAP.STAGE.PARTNER_MEETING.description": "Look for disguised plants in each wave. Defeat the real merchants for extra collectibles.",
   "BLACK_FLOW_SPIRE.MAP.STAGE.LAKE_NIGHTMARE.title": "Lake Nightmare",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.LAKE_NIGHTMARE.description": "The detector reveals one performer per turn. Revealed enemies counterattack and inflict Burn."
+  "BLACK_FLOW_SPIRE.MAP.STAGE.LAKE_NIGHTMARE.description": "The detector reveals one performer per turn. Revealed enemies counterattack and inflict Burn.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REVELRY.title": "Revelry",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REVELRY.description": "Break the bottle to clear magenta steam, remove 16 Fleece and make any hidden Good Friend heal the party."
 }

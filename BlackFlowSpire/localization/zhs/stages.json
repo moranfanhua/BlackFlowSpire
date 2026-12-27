@@ -242,5 +242,7 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.PARTNER_MEETING.title": "合伙人会议",
   "BLACK_FLOW_SPIRE.MAP.STAGE.PARTNER_MEETING.description": "多波敌人中混有空植体。击败真身可获取额外藏品。",
   "BLACK_FLOW_SPIRE.MAP.STAGE.LAKE_NIGHTMARE.title": "湖中魇",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.LAKE_NIGHTMARE.description": "侦测器每轮揭露一名隐匿敌人，被揭露的敌人会反击并造成灼燃。"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.LAKE_NIGHTMARE.description": "侦测器每轮揭露一名隐匿敌人，被揭露的敌人会反击并造成灼燃。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REVELRY.title": "“闹乐”",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.REVELRY.description": "击破水汽汽水瓶可清除洋红蒸汽，削减16层绒毛屏障，并让尚未引爆的“好朋友”治疗全队。"
 }
