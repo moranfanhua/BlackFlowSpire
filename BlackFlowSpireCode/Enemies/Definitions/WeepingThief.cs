@@ -34,8 +34,9 @@ public sealed class WeepingThief : ElusivePrize
 
     private bool _hidden = true;
 
+    internal bool Concealed => _hidden;
     public override bool ShouldAllowTargeting(Creature target) =>
-        target != Creature || !_hidden || !CombatState.Enemies.Any(c => c != Creature && c.IsAlive && c.Monster is not WeepingThief);
+        target != Creature || !_hidden || !Concealment.HasCover(CombatState);
 
     protected internal override MonsterMoveStateMachine BuildDisguiseMoves(BlackFlowSpireEnemyModel actor)
     {

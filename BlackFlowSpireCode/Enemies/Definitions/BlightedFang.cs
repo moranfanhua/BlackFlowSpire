@@ -54,8 +54,9 @@ public sealed class BlightedFang : BlackFlowSpireEnemyModel
         _until = CombatState.RoundNumber + 1;
     }
 
-    public override bool ShouldAllowTargeting(Creature target) => target != Creature || _until <= CombatState.RoundNumber ||
-        !CombatState.Enemies.Any(c => c.IsAlive && c.Monster is not BlightedFang and not BlackFlowSpireEnemyModel { RetreatWhenAlone: true });
+    internal bool Concealed => _until > CombatState.RoundNumber;
+    public override bool ShouldAllowTargeting(Creature target) =>
+        target != Creature || !Concealed || !Concealment.HasCover(CombatState);
 
     public override Task AfterDeath(PlayerChoiceContext context, Creature creature, CardModel? source,
         bool wasRemovalPrevented, float deathAnimLength)

@@ -35,8 +35,9 @@ public sealed class ShadowCleaner : BlackFlowSpireEnemyModel, IBattleGaugeIntent
     string IBattleGaugeIntent.GaugeId => BloodDebtGauge.GaugeId;
     private bool _hidden;
 
+    internal bool Concealed => _hidden;
     public override bool ShouldAllowTargeting(Creature target) =>
-        target != Creature || !_hidden || !CombatState.Enemies.Any(c => c.IsAlive && c.Monster is not ShadowCleaner);
+        target != Creature || !_hidden || !Concealment.HasCover(CombatState);
 
     string? IBattleGaugeIntent.ReplacementMove(string move, bool active) => (move, active) switch
     {

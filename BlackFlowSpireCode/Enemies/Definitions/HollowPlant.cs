@@ -28,6 +28,8 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
 
     internal BlackFlowSpireDisguiseTarget? ActiveDisguise => _revealed ? null : _configuredTarget;
 
+    internal bool Concealed => ActiveDisguise is WeepingThief && NextMove?.Id == "HIDE_MOVE";
+
     internal static bool IsCivilian(Creature creature) =>
         creature.IsAlive && creature.Monster is UrsusCivilian or HollowPlant { ActiveDisguise: UrsusCivilian };
 

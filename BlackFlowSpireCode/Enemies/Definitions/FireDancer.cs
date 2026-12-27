@@ -46,7 +46,7 @@ public abstract class HiddenPerformer : BlackFlowSpireEnemyModel
     protected virtual MoveState HiddenMove() => new("HIDE_MOVE", _ => Task.CompletedTask, new SleepIntent());
 
     public override bool ShouldAllowTargeting(Creature target) => target != Creature || _revealed ||
-        !CombatState.Enemies.Any(e => e.IsAlive && e.Monster is not HiddenPerformer { Concealed: true });
+        !Concealment.HasCover(CombatState);
 
     internal void Reveal()
     {
@@ -60,8 +60,7 @@ public abstract class HiddenPerformer : BlackFlowSpireEnemyModel
         if (side != CombatSide.Player || !Creature.IsAlive) return Task.CompletedTask;
         if (BattleDevices.Definitions.LakeSensor.Scan(combat)) return Task.CompletedTask;
         if (BloodDebtGauge.For(combat)?.Active == true) Reveal();
-        else if (combat.Enemies.Where(c => c.IsAlive).All(c => c.Monster is HiddenPerformer { Concealed: true }) &&
-            combat.Enemies.Where(c => c.IsAlive).MinBy(c => c.CombatId) == Creature) Reveal();
+        else if (!Concealment.HasCover(combat) && Concealment.FirstPerformer(combat) == Creature) Reveal();
         return Task.CompletedTask;
     }
 
