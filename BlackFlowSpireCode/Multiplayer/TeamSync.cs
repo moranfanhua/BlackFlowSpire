@@ -3,6 +3,7 @@ using System.Text.Json;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Squads.Runtime;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Shop;
 using BlackFlowSpire.Ui.Collectibles;
@@ -354,7 +355,7 @@ internal static partial class TeamSync
             switch (command.Action)
             {
                 case TeamAction.RestoreRoom when restore != null: break;
-                case TeamAction.SelectBand: success = InitialBandSelection.Commit(state, command.Argument); break;
+                case TeamAction.SelectBand: success = SquadService.Select(state, command.Argument); break;
                 case TeamAction.Move: await BlackFlowSpireRuntime.MoveCore(command.Argument); break;
                 case TeamAction.Passage: await BlackFlowSpireRuntime.ResolvePassageCore(command.Argument != 0); break;
                 case TeamAction.FloorExit: await BlackFlowSpireRuntime.ResolveFloorExitCore(command.Argument != 0); break;

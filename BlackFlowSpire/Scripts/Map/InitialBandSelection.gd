@@ -3,7 +3,6 @@ extends Control
 signal confirmed(id: int)
 
 const FONT = preload("res://BlackFlowSpire/Fonts/Body.tres")
-const DATA = "res://BlackFlowSpire/Data/initial_bands.json"
 const PITCH := 284.0
 const WIDTH := 264.0
 const HEIGHT := 562.0
@@ -28,8 +27,9 @@ var origin := Vector2.ZERO
 var start_scroll := 0.0
 var velocity := 0.0
 
-func setup(directory: String) -> void:
-	rows = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+func setup(directory: String, choices: Array, title: String, confirm: String) -> void:
+	rows = choices
+	$InitialBandSelection/StepHint.text = title
 	var theme_found := FileAccess.file_exists(directory + "/atlases/InitAtlas_rl06.json")
 	if theme_found:
 		$Background.texture = _texture(directory + "/sprites/init_bg_rl06.png")
@@ -45,7 +45,7 @@ func setup(directory: String) -> void:
 		var icon_path := directory + "/sprites/rogue_6_band_%d.png" % int(row.icon)
 		if not FileAccess.file_exists(icon_path):
 			icon_path = icon_path.replace("/sprites/", "/textures/")
-		_build_card(row, _texture(icon_path))
+		_build_card(row, _texture(icon_path), confirm)
 	resized.connect(_layout)
 	_layout()
 	born = _play("card_born", 0.5, _born)
@@ -115,7 +115,7 @@ func _label(parent: Control, key: String, text: String, rect: Rect2, pixels: int
 	_place(parent, label, key, rect)
 	return label
 
-func _build_card(row: Dictionary, icon: Texture2D) -> void:
+func _build_card(row: Dictionary, icon: Texture2D, confirm: String) -> void:
 	var card := _place(content, Control.new(), "Band%d" % int(row.id), Rect2(cards.size() * PITCH, 0, WIDTH, HEIGHT))
 	cards.append(card)
 	_image(card, "option_bg", Rect2(-7, -16, 278, 574))
@@ -134,7 +134,7 @@ func _build_card(row: Dictionary, icon: Texture2D) -> void:
 	desc.modulate = Color("c6c6c6")
 	var panel := _place(card, Control.new(), "Confirm", Rect2(-7, 359.5, 278, 105))
 	_image(panel, "select_check", Rect2(106.5, 47.5, 65, 65))
-	_label(panel, "Hint", "确认选择", Rect2(59, 9.4, 160, 30), 16).modulate = Color("c6c6c6")
+	_label(panel, "Hint", confirm, Rect2(59, 9.4, 160, 30), 16).modulate = Color("c6c6c6")
 	panel.modulate.a = 0
 	panel.hide()
 

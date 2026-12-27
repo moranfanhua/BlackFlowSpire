@@ -7,6 +7,7 @@ using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Squads.Runtime;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Topia;
 using BlackFlowSpire.Ui.Battle;
@@ -90,7 +91,7 @@ public static class BlackFlowSpireMapUi
             && modals.OpenModal is BlackFlowSpireRestScreen or BlackFlowSpireFloorExitScreen or BlackFlowSpireWishScreen
                 or BlackFlowSpireSacrificeScreen or BlackFlowSpirePassageNotice or BlackFlowSpireHuntNotice
                 or BlackFlowSpirePortalScreen or BlackFlowSpirePortalStepZeroNotice) modals.Clear();
-        if (!inspection && InitialBandSelection.Pending(state))
+        if (!inspection && SquadService.Pending(state))
         {
             DefaultFocus = InitialBandSelection.Show(screen, state, InspectionMeta);
             return;

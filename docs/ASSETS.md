@@ -477,11 +477,11 @@ Torappu.Battle.AbilityStandard.DoEmitAudioSignalForSpellOn 通过 Ability.get_si
 
 | 原版方法 | BFS 实现 |
 | --- | --- |
-| RoguelikeInitBornRelicContext.Load、_AddRelic | [基础分队表](../BlackFlowSpire/Data/initial_bands.json) 取 bandRef 等级 0，17 个分队均可选择 |
+| RoguelikeInitBornRelicContext.Load、_AddRelic | [分队注册表](../BlackFlowSpireCode/Squads/BlackFlowSpireSquadRegistry.cs) 提供 17 个基础分队，全部可选。[选择页面](../BlackFlowSpireCode/Ui/Map/InitialBandSelection.cs) 从 squads.json 读取本地化名称与说明 |
 | RoguelikeInitOption.Setup、SetupDescriptionAlignment | _build_card 展示所有分队的效果说明，单行居中、多行左对齐 |
 | RoguelikeInitOption.EventActiveButtonPressed、EventSelectButtonPressed、SetOptionActive | _click 区分激活区和确认区，_animate_card 采样 init_option_active 和 init_option_disactive |
 | RoguelikeInitOptionPanel._Adjust、Update、EventBackgroundPressed | _layout、_scroll_to 和 _select 处理横向排列、右侧提示和背景取消 |
 | RoguelikeInitCardBase、RoguelikeInitOptionPanel._RecycleOption | _born 和 _recycle 采样 init_card_born 和 init_card_recycle，未移植粒子发射器 |
-| RoguelikeInitBornRelicContext.OnSelect | [InitialBandSelection.Commit](../BlackFlowSpireCode/Ui/Map/InitialBandSelection.cs) 仅保存 InitialBandId，联机由当前操作员确认并由主机验证 |
+| RoguelikeInitBornRelicContext.OnSelect | [SquadService.Select](../BlackFlowSpireCode/Squads/Runtime/SquadService.cs) 保存分队 ID 与已进入的区域索引，联机由当前操作员确认并由主机验证 |
 
 [交互测试](../tests/InitialBandSelection.gd) 使用 Godot 4.5.1 的 `--headless --path . --script res://tests/InitialBandSelection.gd` 运行，依赖本地解包目录。测试覆盖 17 个图标、全分队可选、选中位移、取消、确认去重、旁观模式和拖动。

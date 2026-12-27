@@ -17,7 +17,14 @@ func run() -> void:
 	var path := OS.get_environment("BFS_RL06_ASSETS")
 	if path.is_empty():
 		path = ProjectSettings.globalize_path("res://artifacts/unpacked/arknights-rogue6")
-	page.setup(path)
+	var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://BlackFlowSpire/localization/zhs/squads.json"))
+	var prefix := "BLACK_FLOW_SPIRE.SQUAD."
+	var rows := []
+	for id in [1, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 21, 23, 24]:
+		var key := prefix + str(id)
+		var icon: int = {4: 5, 6: 7, 15: 16, 17: 18, 19: 20}.get(id, id)
+		rows.append({"id": id, "icon": icon, "name": catalog[key + ".name"], "description": catalog[key + ".description"]})
+	page.setup(path, rows, catalog[prefix + "title"], catalog[prefix + "confirm"])
 	page.confirmed.connect(func(id): ids.append(id))
 	page.set_operator(true)
 	await create_timer(0.6).timeout

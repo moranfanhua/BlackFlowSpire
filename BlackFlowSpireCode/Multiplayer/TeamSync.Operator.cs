@@ -1,6 +1,8 @@
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Squads;
+using BlackFlowSpire.Squads.Runtime;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Shop;
 using BlackFlowSpire.Ui.Map;
@@ -97,8 +99,8 @@ internal static partial class TeamSync
             || cmd.Room != RoomKey.From(state) || RunManager.Instance.RunLobby?.PlayerIds.Contains(sender) != true)
             return false;
         var data = BlackFlowSpireGenerationService.TeamData(state);
-        if (InitialBandSelection.Pending(state) != (cmd.Action == TeamAction.SelectBand)
-            || cmd.Action == TeamAction.SelectBand && !InitialBandSelection.Available(cmd.Argument)) return false;
+        if (SquadService.Pending(state) != (cmd.Action == TeamAction.SelectBand)
+            || cmd.Action == TeamAction.SelectBand && BlackFlowSpireSquadRegistry.Find(cmd.Argument) == null) return false;
         if (cmd.Action == TeamAction.ClaimOffer)
             return data.ShopTickets.Any(t => t.Purchase == cmd.Ticket && t.Player == sender)
                 && await Queue(state, cmd with { Id = session.Completed + 1 });

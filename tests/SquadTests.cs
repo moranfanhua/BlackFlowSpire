@@ -1,0 +1,99 @@
+using System.Text.Json;
+using BlackFlowSpire.Abstract.Squads;
+using BlackFlowSpire.Map.Exploration;
+using BlackFlowSpire.Map.Presentation;
+using BlackFlowSpire.Squads;
+
+namespace BlackFlowSpire.Tests;
+
+public sealed class SquadTests
+{
+    private static SquadContext Opening()
+    {
+        var map = MapFixture.Create();
+        map.ActIndex = 0;
+        return new(map, BlackFlowSpireTravelRules.CreateProgress(map), new());
+    }
+
+    [Fact]
+    public void RegistryPreservesTheSelectableBandsAndBothLanguages()
+    {
+        var squads = BlackFlowSpireSquadRegistry.All;
+        int[] expected = [1, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 21, 23, 24];
+        Assert.Equal(expected, squads.Select(squad => squad.Id));
+        Assert.Equal(expected.Length, squads.Select(squad => squad.GetType()).Distinct().Count());
+        foreach (var language in new[] { "zhs", "eng" })
+        {
+            using var stream = typeof(SquadTests).Assembly.GetManifestResourceStream($"BlackFlowSpire.Localization.squads.{language}.json");
+            var catalog = JsonSerializer.Deserialize<Dictionary<string, string>>(stream!)!;
+            var keys = squads.SelectMany(squad => new[] { squad.NameKey, squad.DescriptionKey })
+                .Append("SQUAD.title").Append("SQUAD.confirm");
+            foreach (var key in keys)
+                Assert.False(string.IsNullOrWhiteSpace(catalog[BlackFlowSpireText.FullKey(key)]));
+        }
+    }
+
+    [Fact]
+    public void EverySquadCanBeSelectedOnceWithoutGameplayChanges()
+    {
+        foreach (var squad in BlackFlowSpireSquadRegistry.All)
+        {
+            var context = Opening();
+            var before = JsonSerializer.Serialize(context);
+            var state = new BlackFlowSpireSquadState();
+            Assert.Null(state.Current);
+            Assert.False(state.TryEnterFloor(context));
+            Assert.True(state.TrySelect(squad.Id, context));
+            Assert.Same(squad, state.Current);
+            Assert.Equal(0, state.LastEnteredActIndex);
+            Assert.False(state.TrySelect(squad.Id, context));
+            Assert.False(state.TrySelect(1, context));
+            Assert.Same(squad, state.Current);
+            Assert.False(state.TryEnterFloor(context));
+            Assert.Equal(before, JsonSerializer.Serialize(context));
+        }
+    }
+
+    [Fact]
+    public void InvalidIdsAndNonOpeningMapsCannotConsumeSelection()
+    {
+        var context = Opening();
+        var state = new BlackFlowSpireSquadState();
+        foreach (var id in new[] { -1, 0, 2, 5, 25, int.MaxValue })
+            Assert.False(state.TrySelect(id, context));
+        context.Map.IsPortal = true;
+        Assert.False(state.TrySelect(1, context));
+        context.Map.IsPortal = false;
+        context.Map.ActIndex = 1;
+        Assert.False(state.TrySelect(1, context));
+        context.Map.ActIndex = 0;
+        context.Progress.StepsTaken = 1;
+        Assert.False(state.TrySelect(1, context));
+        context.Progress.StepsTaken = 0;
+        context.Progress.PendingNodeId = 12;
+        Assert.False(state.TrySelect(1, context));
+        context.Progress.PendingNodeId = null;
+        Assert.True(state.TrySelect(1, context));
+    }
+
+    [Fact]
+    public void SavesAndTeamSnapshotsDoNotReplaySelectionOrAreaEntry()
+    {
+        var context = Opening();
+        var state = new BlackFlowSpireSquadState();
+        Assert.True(state.TrySelect(17, context));
+        var restored = JsonSerializer.Deserialize<BlackFlowSpireSquadState>(JsonSerializer.Serialize(state))!;
+        Assert.Same(state.Current, restored.Current);
+        Assert.False(restored.TrySelect(3, context));
+        Assert.False(restored.TryEnterFloor(context));
+        context.Map.ActIndex = 1;
+        context.Map.IsPortal = true;
+        Assert.False(restored.TryEnterFloor(context));
+        context.Map.IsPortal = false;
+        Assert.True(restored.TryEnterFloor(context));
+        Assert.False(restored.TryEnterFloor(context));
+        Assert.Equal(1, restored.LastEnteredActIndex);
+        Assert.Equal(0, state.LastEnteredActIndex);
+        Assert.False(restored.TryEnterFloor(Opening()));
+    }
+}

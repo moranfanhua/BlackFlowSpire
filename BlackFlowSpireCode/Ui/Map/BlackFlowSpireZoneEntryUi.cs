@@ -2,6 +2,7 @@ using BlackFlowSpire.Audio;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Squads.Runtime;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Ui.Common;
 using BlackFlowSpire.Ui.Hud;
@@ -31,7 +32,7 @@ internal partial class BlackFlowSpireZoneEntryUi : CanvasLayer
     private static void TryShowFloor(int floor, int actIndex, BlackFlowSpireMap? explicitMap, bool playTransitionSound)
     {
         if (explicitMap == null && BlackFlowSpireRuntime.State is { } stateForEntry
-            && InitialBandSelection.Pending(stateForEntry)) return;
+            && SquadService.Pending(stateForEntry)) return;
         if (NRun.Instance is not { } run || !run.IsInsideTree()) return;
         BlackFlowSpireZoneEntryUi? overlay = null;
         try
