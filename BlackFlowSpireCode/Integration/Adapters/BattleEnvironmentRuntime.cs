@@ -45,8 +45,11 @@ internal static class BattleEnvironmentRuntime
     private static void RefreshIntents(ICombatState combat)
     {
         foreach (var enemy in combat.Enemies)
-            if (enemy.IsAlive && enemy.GetCreatureNode() is { } node)
-                TaskHelper.RunSafely(node.RefreshIntents());
+        {
+            if (!enemy.IsAlive) continue;
+            if (enemy.Monster is Enemies.Definitions.GoodFriend friend) friend.RefreshSteam();
+            else if (enemy.GetCreatureNode() is { } node) TaskHelper.RunSafely(node.RefreshIntents());
+        }
     }
 
     [HarmonyPostfix, HarmonyPatch(typeof(Hook), nameof(Hook.AfterSideTurnEnd))]

@@ -322,5 +322,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.CRYSTAL_SCORPION.name": "晶珑兽",
   "BLACK_FLOW_SPIRE.ENEMIES.STEAM_BOTTLE.name": "水汽汽水瓶",
   "BLACK_FLOW_SPIRE.ENEMIES.COMMAND_TERMINAL.name": "指挥终端",
-  "BLACK_FLOW_SPIRE.ENEMIES.ELITE_FAMILY_ARCHER.pierce": "清算期间，攻击前先移除目标最多6点格挡。"
+  "BLACK_FLOW_SPIRE.ENEMIES.ELITE_FAMILY_ARCHER.pierce": "清算期间，攻击前先移除目标最多6点格挡。",
+  "BLACK_FLOW_SPIRE.ENEMIES.GOOD_FRIEND.explode": "洋红蒸汽将引爆“好朋友”，对所有玩家造成6点伤害。"
 }

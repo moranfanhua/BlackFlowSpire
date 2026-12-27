@@ -322,5 +322,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.CRYSTAL_SCORPION.name": "Crystal Scorpion",
   "BLACK_FLOW_SPIRE.ENEMIES.STEAM_BOTTLE.name": "Steam Soda Bottle",
   "BLACK_FLOW_SPIRE.ENEMIES.COMMAND_TERMINAL.name": "Command Terminal",
-  "BLACK_FLOW_SPIRE.ENEMIES.ELITE_FAMILY_ARCHER.pierce": "During Reckoning, remove up to 6 Block from the target before attacking."
+  "BLACK_FLOW_SPIRE.ENEMIES.ELITE_FAMILY_ARCHER.pierce": "During Reckoning, remove up to 6 Block from the target before attacking.",
+  "BLACK_FLOW_SPIRE.ENEMIES.GOOD_FRIEND.explode": "Magenta Steam will detonate Good Friend, dealing 6 damage to all players."
 }

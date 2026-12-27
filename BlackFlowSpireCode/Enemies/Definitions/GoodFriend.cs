@@ -53,11 +53,31 @@ public sealed class GoodFriend : BlackFlowSpireEnemyModel
         if (Creature.IsAlive) await CreatureCmd.Escape(Creature);
     }
 
+    private sealed class ExplosionIntent() : SingleAttackIntent(6)
+    {
+        // This is fixed unpowered damage; Strength and Weak do not modify it.
+        public override int GetTotalDamage(IEnumerable<Creature> targets, Creature owner) => 6;
+        protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner) =>
+            ModLocalization.CreateLocString("ENEMIES.GOOD_FRIEND.explode");
+    }
+
+    internal void RefreshSteam()
+    {
+        if (_spent || IsPerformingMove || NextMove.Id is not ("HIDDEN_MOVE" or "EXPLODE_MOVE")) return;
+        var id = MagentaSteam.IsActive(CombatState) ? "EXPLODE_MOVE" : "HIDDEN_MOVE";
+        if (NextMove.Id != id && MoveStateMachine?.States.GetValueOrDefault(id) is MoveState next)
+            SetMoveImmediate(next, forceTransition: true);
+    }
+
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
-        var hidden = new MoveState("HIDDEN_MOVE", _ => MagentaSteam.IsActive(CombatState)
-            ? Detonate(false) : Task.CompletedTask, new SleepIntent());
-        hidden.FollowUpState = hidden;
-        return new MonsterMoveStateMachine([hidden], hidden);
+        var hidden = new MoveState("HIDDEN_MOVE", _ => Task.CompletedTask, new SleepIntent());
+        var explode = new MoveState("EXPLODE_MOVE", _ => MagentaSteam.IsActive(CombatState)
+            ? Detonate(false) : Task.CompletedTask, new ExplosionIntent());
+        var check = new ConditionalBranchState("CHECK_STEAM");
+        check.AddState(explode, () => MagentaSteam.IsActive(CombatState));
+        check.AddState(hidden, () => true);
+        hidden.FollowUpState = explode.FollowUpState = check;
+        return new MonsterMoveStateMachine([check, hidden, explode], check);
     }
 }
