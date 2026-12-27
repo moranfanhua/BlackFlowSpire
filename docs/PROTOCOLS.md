@@ -289,3 +289,10 @@ await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, ta
 - 初始藏品、希望与金币由 `SquadService.Select` 统一发放。理想源清除奖励在 `CommitProgress` 中消费，早于行动力耗尽检查。非战斗节点结算还须处理藏品产生的待领取金币。
 - 战后和留存招募券共用 `RecruitCosts` 报价。`Specialty` 决定特长券首次直升和行商权重。需要转换战后招募券时，单独启用 `CanConvertBattleTicket` 并实现 `ConvertToColorless`。每名玩家已用的直升次数和最近一次战斗的最终券种随分队状态保存。
 - 分队图标放在 `BlackFlowSpire/Images/InitialBand/`。发布前在独立 Godot 项目中挂载 PCK，执行 [分队页面测试](../tests/InitialBandSelection.gd)。
+
+## 8. 初始招募组合（RecruitSets）
+
+1. 在 [RecruitSets/Definitions](../BlackFlowSpireCode/RecruitSets/Definitions) 中为每个组合添加一个继承 [RecruitSet](../BlackFlowSpireCode/Abstract/RecruitSets/RecruitSet.cs) 的无参类。传入唯一正整数编号及三张券，允许重复。省略券种表示随机组合。[注册表](../BlackFlowSpireCode/RecruitSets/RecruitSets.cs) 通过反射发现定义并按编号排列。
+2. 在 `localization/{zhs,eng}/recruit_sets.json` 添加 `BLACK_FLOW_SPIRE.RECRUIT_SET.<编号>` 名称，图标放在 `Images/InitialBand/rogue_6_start_<编号>.png`。固定组合的说明按实际券种生成。同步更新 [规则测试](../tests/RecruitSetTests.cs) 和 [页面测试](../tests/InitialBandSelection.gd)。
+3. 分队确认时为每名玩家创建独立的 [InitialRecruitment](../BlackFlowSpireCode/Persistence/InitialRecruitment.cs)。[InitialRecruitService](../BlackFlowSpireCode/Runtime/InitialRecruitService.cs) 按玩家处理选择、开券、领牌和放弃。联机由主机串行校验个人请求，各端执行相同的抽牌与入牌动作。当前在队玩家均完成后开放地图。
+4. 随机组合从玩家有可用牌的券种中有放回地抽取，随机一个位置限定为有罕见牌的券种。该券指定罕见牌免费。其他费用和首次直升沿用分队规则，战后换券效果不触发。开券时扣希望并保存选项和候选牌，返回后可继续。放弃剩余招募清除未用券，已支付的希望不返还。初始券不能留存，招募直接向原始牌组加牌。

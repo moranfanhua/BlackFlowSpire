@@ -96,6 +96,11 @@ public static class BlackFlowSpireMapUi
             DefaultFocus = InitialBandSelection.Show(screen, state, InspectionMeta);
             return;
         }
+        if (!inspection && InitialRecruitService.Pending(state))
+        {
+            DefaultFocus = InitialRecruitPage.Show(screen, state, InspectionMeta);
+            return;
+        }
         var cameraKey = map.Seed + "|" + map.ActIndex + "|" + map.PortalZoneId;
         var prior = MarkerPositions.GetOrCreateValue(state);
         var sameRegion = prior.Region == cameraKey;

@@ -63,6 +63,47 @@ internal static class StashedTicketUi
         item.GetNode<Label>("Description").Text = description;
     }
 
+    internal static Control PopulatePicker(Control layer, RunState state, Player player,
+        BlackFlowSpireStashedTicket ticket, Func<long, int, Task> redeem, Action close)
+    {
+        Rect(layer, new Color("141b1cee"), 0, 0, 1280, 720);
+        Label(layer, new LocString("gameplay_ui", "CHOOSE_CARD_HEADER").GetFormattedText(), 0, 80, 1280, 60, 28,
+            alignment: HorizontalAlignment.Center);
+        var holders = new List<NGridCardHolder>();
+        for (var index = 0; index < ticket.Cards.Length; index++)
+        {
+            var cardIndex = index;
+            var card = CardModel.FromSerializable(StashedTicketService.ReadCard(ticket.Cards[index]));
+            card.Owner = player;
+            if (ticket.OpenedOption is int option)
+                card = BlackFlowSpireBattleCardPackReward.Preview(state, player, ticket.Kind, option, card);
+            SaveManager.Instance.MarkCardAsSeen(card);
+            var cardNode = NCard.Create(card)!;
+            var holder = NGridCardHolder.Create(cardNode)!;
+            layer.AddChild(holder);
+            holder.Position = new(640 + (index - (ticket.Cards.Length - 1) / 2f) * 287, 343);
+            holder.Scale = Vector2.One * 0.82f;
+            holder.Connect(NCardHolder.SignalName.Pressed, Callable.From<NCardHolder>(_ =>
+                TaskHelper.RunSafely(redeem(ticket.Id, cardIndex))));
+            cardNode.UpdateVisuals(PileType.None, CardPreviewMode.Normal);
+            holders.Add(holder);
+        }
+        var back = new Button { Text = StashedTicketUi.Text("back"), Position = new(525, 601), Size = new(230, 52) };
+        layer.AddChild(back);
+        back.Pressed += close;
+        for (var index = 0; index < holders.Count; index++)
+        {
+            var holder = holders[index];
+            holder.FocusNeighborLeft = holders[(index + holders.Count - 1) % holders.Count].GetPath();
+            holder.FocusNeighborRight = holders[(index + 1) % holders.Count].GetPath();
+            holder.FocusNeighborBottom = back.GetPath();
+        }
+        var initial = holders[holders.Count / 2];
+        back.FocusNeighborTop = initial.GetPath();
+        initial.GrabFocus();
+        return initial;
+    }
+
     internal static void Configure(Button button, string title)
     {
         MapAssets.ClearButtonStyle(button);
@@ -293,44 +334,9 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         var layer = new Control { Size = StashedTicketUi.CanvasSize, MouseFilter = MouseFilterEnum.Stop };
         _canvas.AddChild(layer);
         _cardPicker = layer;
-        Rect(layer, new Color("141b1cee"), 0, 0, 1280, 720);
-        Label(layer, new LocString("gameplay_ui", "CHOOSE_CARD_HEADER").GetFormattedText(), 0, 80, 1280, 60, 28,
-            alignment: HorizontalAlignment.Center);
-        var holders = new List<NGridCardHolder>();
-        for (var index = 0; index < ticket.Cards.Length; index++)
-        {
-            var cardIndex = index;
-            var card = CardModel.FromSerializable(StashedTicketService.ReadCard(ticket.Cards[index]));
-            card.Owner = player;
-            if (ticket.OpenedOption is int option)
-                card = BlackFlowSpireBattleCardPackReward.Preview(state, player, ticket.Kind, option, card);
-            SaveManager.Instance.MarkCardAsSeen(card);
-            var cardNode = NCard.Create(card)!;
-            var holder = NGridCardHolder.Create(cardNode)!;
-            layer.AddChild(holder);
-            holder.Position = new(640 + (index - (ticket.Cards.Length - 1) / 2f) * 287, 343);
-            holder.Scale = Vector2.One * 0.82f;
-            holder.Connect(NCardHolder.SignalName.Pressed, Callable.From<NCardHolder>(_ =>
-                TaskHelper.RunSafely(Redeem(ticket.Id, cardIndex))));
-            cardNode.UpdateVisuals(PileType.None, CardPreviewMode.Normal);
-            holders.Add(holder);
-        }
-        var back = new Button { Text = StashedTicketUi.Text("back"), Position = new(525, 601), Size = new(230, 52) };
-        layer.AddChild(back);
-        back.Pressed += CloseCardPicker;
         _tickets.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Disabled;
         _confirm.FocusMode = _leave.FocusMode = FocusModeEnum.None;
-        for (var index = 0; index < holders.Count; index++)
-        {
-            var holder = holders[index];
-            holder.FocusNeighborLeft = holders[(index + holders.Count - 1) % holders.Count].GetPath();
-            holder.FocusNeighborRight = holders[(index + 1) % holders.Count].GetPath();
-            holder.FocusNeighborBottom = back.GetPath();
-        }
-        var initial = holders[holders.Count / 2];
-        back.FocusNeighborTop = initial.GetPath();
-        _cardFocus = initial;
-        initial.GrabFocus();
+        _cardFocus = StashedTicketUi.PopulatePicker(layer, state, player, ticket, Redeem, CloseCardPicker);
     }
 
     private async Task Redeem(long id, int index)

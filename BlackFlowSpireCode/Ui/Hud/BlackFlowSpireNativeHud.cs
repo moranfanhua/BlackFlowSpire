@@ -134,7 +134,7 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
             else RestoreDebugInfo();
 
             _view.Visible = _suppressed && BlackFlowSpireRuntime.CanContinueRun
-                && !SquadService.Pending(_state)
+                && !SquadService.Opening(_state)
                 && !CombatManager.Instance.IsInProgress && !globalUi.SubmenuStack.Stack.SubmenusOpen
                 && NModalContainer.Instance?.OpenModal is null or BlackFlowSpireMovementModeScreen
                 && (mapOpen || BlackFlowSpireBattleSettlementScreen.LootIsOpen

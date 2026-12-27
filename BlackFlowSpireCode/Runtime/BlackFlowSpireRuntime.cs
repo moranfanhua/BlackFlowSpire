@@ -158,7 +158,7 @@ public static partial class BlackFlowSpireRuntime
     public static void CloseMap(NMapScreen screen, bool animateOut = true)
     {
         if (!screen.IsOpen || (animateOut && IsTraveling && CanContinueRun)) return;
-        if (animateOut && CanContinueRun && SquadService.Pending(State!)) return;
+        if (animateOut && CanContinueRun && SquadService.Opening(State!)) return;
         if (IsActive && BlackFlowSpireHuntRules.BlocksMapClose(BlackFlowSpireGenerationService.GetProgress(State!).HuntPhase,
                 animateOut, IsTraveling, CanContinueRun)) return;
         if (IsActive && BlackFlowSpirePortalRules.BlocksMapClose(BlackFlowSpireGenerationService.GetOrGenerate(State!),
@@ -470,7 +470,7 @@ public static partial class BlackFlowSpireRuntime
 
     private static Task SubmitTeamAction(TeamAction action, int argument, Func<Task> local)
     {
-        if (!CanContinueRun || IsTraveling || CombatManager.Instance.IsInProgress) return Task.CompletedTask;
+        if (!CanContinueRun || IsTraveling || CombatManager.Instance.IsInProgress || SquadService.Opening(State!)) return Task.CompletedTask;
         if (!TeamSync.IsOnline) return local();
         if (TeamSync.Request(State!, action, argument)) return Task.CompletedTask;
         if (NMapScreen.Instance is { IsOpen: true } screen)

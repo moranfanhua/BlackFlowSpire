@@ -36,7 +36,7 @@ func run() -> void:
 		page._select(i)
 		assert(page.selected == i)
 	page._select(-1)
-	assert(page.cards.size()==17 and page.sprites.size()==3 and page.clips.size()==4)
+	assert(page.cards.size()==17 and page.sprites.size()==5 and page.clips.size()==4)
 	for down in [true,false]:
 		var ev := InputEventMouseButton.new()
 		ev.position = Vector2(130,302)
@@ -78,5 +78,73 @@ func run() -> void:
 	assert(page.scroll>850 and page.selected==-1)
 	page._scroll_to(page.limit)
 	assert(not page.hint.visible)
+	page.free()
+	var scene = load("res://BlackFlowSpire/Scenes/Map/InitialBandSelection.tscn")
+	page = scene.instantiate()
+	root.add_child(page)
+	rows.clear()
+	for id in range(1, 7):
+		rows.append({"id": id, "icon": id, "name": str(id), "description": "Attack · Skill · Power"})
+	page.setup(rows, "Select", "Confirm", true)
+	page.set_operator(true)
+	assert(page.cards.size() == 6)
+	for card in page.cards:
+		assert(card.get_node("Icon").texture.resource_path.contains("rogue_6_start_"))
+	page.free()
+	page = scene.instantiate()
+	root.add_child(page)
+	var items := []
+	for icon in ["warrior", "tank", "support"]:
+		items.append({"name":"攻击招募券", "description":"随机展示4张攻击牌，选择1张加入牌组。", "icon":icon, "hint":"招募", "temporary":icon=="tank"})
+	var focus = page.setup_tickets(items, "初始招募", "放弃剩余招募", "确认放弃", "", true)
+	var fx = page.content.get_node("Leave/ConfirmParticles")
+	assert(fx.BIRDS.get_size() == Vector2(128, 64) and fx.LIGHT.get_size() == Vector2(44, 44))
+	assert(fx._birds.size() == 6 and fx._spots.size() == 5)
+	assert(fx.get_index() > page.content.get_node("Leave/Background").get_index())
+	assert(fx.get_index() < page.content.get_node("Leave/Bubble").get_index())
+	for frame in range(300):
+		fx._process(1.0 / 30.0)
+	assert(fx._birds.size() in [8, 9])
+	assert(fx._spots.size() >= 10 and fx._spots.size() <= 20)
+	for spot in fx._spots:
+		assert(spot.age >= 0 and spot.age < spot.life and spot.life >= 2 and spot.life <= 4)
+	page.confirmed.connect(func(id): ids.append(id))
+	await create_timer(0.6).timeout
+	assert(focus == page.content.get_node("Slot1/Hotspot"))
+	for i in range(1,4):
+		assert(page.content.get_node("Slot%d/Icon" % i).texture)
+		assert(page.content.get_node("Slot%d/recruit_btn" % i).texture)
+	var third = page.content.get_node("Slot3/Hotspot")
+	for down in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.position = Vector2(915, 400)
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = down
+		root.push_input(click, true)
+	assert(ids == [8,3])
+	third.pressed.emit()
+	assert(ids == [8,3])
+	page.resume_tickets()
+	for attempt in range(2):
+		for down in [true, false]:
+			var click := InputEventMouseButton.new()
+			click.position = Vector2(1140, 345)
+			click.button_index = MOUSE_BUTTON_LEFT
+			click.pressed = down
+			root.push_input(click, true)
+		assert(ids == ([8,3] if attempt == 0 else [8,3,0]))
+	page.free()
+	page = scene.instantiate()
+	root.add_child(page)
+	items[0] = {"taken":"Strike"}
+	items[2].icon = "all"
+	page.setup_tickets(items, "Recruit", "Skip", "Confirm", "", false)
+	assert(not page.content.has_node("Slot1/Hotspot"))
+	assert(page.content.get_node("Slot3/Icon").texture)
+	page.free()
+	page = scene.instantiate()
+	root.add_child(page)
+	assert(page.setup_tickets([], "Recruit", "Skip", "Confirm", "Waiting", false) == null)
+	assert(page.content.has_node("Waiting") and not page.content.has_node("Leave"))
 	print("BAND_OK")
 	quit()

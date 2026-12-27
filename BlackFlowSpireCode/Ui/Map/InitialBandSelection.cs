@@ -13,7 +13,7 @@ namespace BlackFlowSpire.Ui.Map;
 
 internal static class InitialBandSelection
 {
-    private const string Scene = "res://BlackFlowSpire/Scenes/Map/InitialBandSelection.tscn";
+    internal const string Scene = "res://BlackFlowSpire/Scenes/Map/InitialBandSelection.tscn";
 
     internal static Control? Show(NMapScreen screen, RunState state, string inspectionMeta)
     {

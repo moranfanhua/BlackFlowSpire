@@ -29,7 +29,7 @@ using STS2RitsuLib.RunData;
 
 namespace BlackFlowSpire.Multiplayer;
 
-internal enum TeamAction { Move, Passage, FloorExit, Hunt, ShopOffer, HuntBattle, Rest, Sacrifice, SacrificeItem, Wish, Expedition, ResumeExit, RestoreRoom, ShopPart, ShopCollectible, ShopRefresh, SellParts, Equip, Discard, Exhaust, Cultivate, Harvest, LeaveNode, ClaimOffer, OpenStashedTicket, RedeemStashedTicket, EmployHire, EmployRefresh, EmployLeave, Incident, NativeActAdvance, Portal, PortalStepZero, SelectBand }
+internal enum TeamAction { Move, Passage, FloorExit, Hunt, ShopOffer, HuntBattle, Rest, Sacrifice, SacrificeItem, Wish, Expedition, ResumeExit, RestoreRoom, ShopPart, ShopCollectible, ShopRefresh, SellParts, Equip, Discard, Exhaust, Cultivate, Harvest, LeaveNode, ClaimOffer, OpenStashedTicket, RedeemStashedTicket, EmployHire, EmployRefresh, EmployLeave, Incident, NativeActAdvance, Portal, PortalStepZero, SelectBand, SelectRecruitSet, OpenInitial, RedeemInitial, SkipInitial }
 
 internal sealed record RoomKey(int Act, int? Column, int? Row, int Visits, int History, RoomType? Room, int? RoomId)
 {
@@ -327,7 +327,7 @@ internal static partial class TeamSync
         {
             session.Active = command.Id;
             session.Sequence = 0;
-            session.NativePurchase = command.Action is TeamAction.ShopOffer or TeamAction.ClaimOffer
+            session.NativePurchase = InitialRecruitService.IsAction(command.Action) || command.Action is TeamAction.ShopOffer or TeamAction.ClaimOffer
                 or TeamAction.ShopPart or TeamAction.ShopCollectible
                 or TeamAction.OpenStashedTicket or TeamAction.RedeemStashedTicket;
             if (command.Id != session.Completed + 1 || command.Room != RoomKey.From(state))
@@ -356,6 +356,12 @@ internal static partial class TeamSync
             {
                 case TeamAction.RestoreRoom when restore != null: break;
                 case TeamAction.SelectBand: success = await SquadService.Select(state, command.Argument); break;
+                case TeamAction.SelectRecruitSet:
+                case TeamAction.OpenInitial:
+                case TeamAction.RedeemInitial:
+                case TeamAction.SkipInitial:
+                    success = await InitialRecruitService.Apply(state, command.Actor, command.Action, command.Argument, command.Ticket);
+                    break;
                 case TeamAction.Move: await BlackFlowSpireRuntime.MoveCore(command.Argument); break;
                 case TeamAction.Passage: await BlackFlowSpireRuntime.ResolvePassageCore(command.Argument != 0); break;
                 case TeamAction.FloorExit: await BlackFlowSpireRuntime.ResolveFloorExitCore(command.Argument != 0); break;
@@ -438,7 +444,7 @@ internal static partial class TeamSync
                     RefreshViews(state);
                     Publish(state);
                 }
-                else if (command.Action is TeamAction.ShopOffer or TeamAction.ClaimOffer or TeamAction.SelectBand)
+                else if (InitialRecruitService.IsAction(command.Action) || command.Action is TeamAction.ShopOffer or TeamAction.ClaimOffer or TeamAction.SelectBand)
                     RefreshViews(state);
                 else if (state.CurrentRoom is MerchantRoom && NMerchantRoom.Instance is { } shop)
                     ShopUi.Find(shop)?.RefreshSharedStock();

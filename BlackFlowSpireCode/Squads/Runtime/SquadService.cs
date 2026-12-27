@@ -1,6 +1,7 @@
 using BlackFlowSpire.Abstract.Squads;
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Parts.Runtime;
+using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Map.Generation;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using BlackFlowSpire.Map.Exploration;
@@ -14,6 +15,8 @@ namespace BlackFlowSpire.Squads.Runtime;
 internal static class SquadService
 {
     internal static BlackFlowSpireSquadBehavior? Current(RunState state) => RunStore.GetEnabled(state)?.Squad.Current;
+
+    internal static bool Opening(RunState state) => Pending(state) || InitialRecruitService.Pending(state);
 
     internal static bool Pending(RunState state) => state.CurrentActIndex == 0
         && RunStore.GetEnabled(state) is { ActivePortal: null } data
@@ -31,6 +34,8 @@ internal static class SquadService
             (data.TargetLife, data.MaxTargetLife) = squad.StartingLife(data.TargetLife, data.MaxTargetLife);
             foreach (var (playerId, card) in reserves)
                 BlackFlowSpireGenerationService.AddEmployedCard(data, playerId, card, permanent: true);
+            foreach (var player in state.Players)
+                data.InitialRecruits.Add(player.NetId, new());
             data.GrantHopeToPlayers(state.Players.Select(player => player.NetId), squad.StartingHope);
             data.Engine.Collectibles.PendingGold += squad.StartingIngots * BlackFlowSpirePartService.GoldPerOriginium;
             if (squad.StartingCollectible > 0)

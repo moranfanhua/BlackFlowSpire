@@ -25,7 +25,7 @@ namespace BlackFlowSpire.Ui.Rewards;
 
 internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, string packKey,
     IReadOnlyList<(CardRarity? Rarity, int Cost)> choices, IReadOnlySet<CardRarity> available,
-    int? openedOption, CardModel cardStyle, bool canStash) : Control, IOverlayScreen
+    int? openedOption, CardModel cardStyle, bool canStash, bool embedded) : Control, IOverlayScreen
 {
     private const float CardWidth = 226;
     private const float CardHeight = 304;
@@ -55,7 +55,7 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
     {
         var stack = NOverlayStack.Instance;
         if (embeddedIn == null && stack == null) return null;
-        var screen = new BlackFlowSpireCardPackRarityScreen(player, packKey, choices, available, openedOption, cardStyle, canStash)
+        var screen = new BlackFlowSpireCardPackRarityScreen(player, packKey, choices, available, openedOption, cardStyle, canStash, embeddedIn != null)
         {
             Name = "BlackFlowSpireCardPackRarity"
         };
@@ -85,7 +85,7 @@ internal sealed partial class BlackFlowSpireCardPackRarityScreen(Player player, 
         MouseFilter = MouseFilterEnum.Stop;
         _canvas = new Control { Name = "Canvas", Size = DesignSize, MouseFilter = MouseFilterEnum.Ignore };
         AddChild(_canvas);
-        if (GetParent() is BlackFlowSpireStashedTicketUseView)
+        if (embedded)
             Rect(_canvas, new Color("141b1c"), 0, 0, DesignSize.X, DesignSize.Y);
         var banner = ResourceLoader.Load<PackedScene>("res://scenes/ui/common_banner.tscn").Instantiate<NCommonBanner>();
         AddChild(banner);

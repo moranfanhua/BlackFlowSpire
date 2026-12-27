@@ -101,6 +101,10 @@ internal static partial class TeamSync
         var data = BlackFlowSpireGenerationService.TeamData(state);
         if (SquadService.Pending(state) != (cmd.Action == TeamAction.SelectBand)
             || cmd.Action == TeamAction.SelectBand && BlackFlowSpireSquadRegistry.Find(cmd.Argument) == null) return false;
+        if (InitialRecruitService.Pending(state) != InitialRecruitService.IsAction(cmd.Action)) return false;
+        if (InitialRecruitService.IsAction(cmd.Action))
+            return state.CurrentRoom is MapRoom && data.InitialRecruits.TryGetValue(sender, out var entry)
+                && !entry.Finished && await Queue(state, cmd with { Id = session.Completed + 1 });
         if (cmd.Action == TeamAction.ClaimOffer)
             return data.ShopTickets.Any(t => t.Purchase == cmd.Ticket && t.Player == sender)
                 && await Queue(state, cmd with { Id = session.Completed + 1 });
@@ -145,7 +149,7 @@ internal static partial class TeamSync
     }
 
     private static bool IsPersonalAction(TeamAction action) =>
-        action is TeamAction.ClaimOffer or TeamAction.EmployHire or TeamAction.EmployRefresh;
+        InitialRecruitService.IsAction(action) || action is TeamAction.ClaimOffer or TeamAction.EmployHire or TeamAction.EmployRefresh;
 
     internal static void ReturnToMap()
     {

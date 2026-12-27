@@ -80,8 +80,23 @@ internal static class StashedTicketService
             return false;
         var tickets = BlackFlowSpireGenerationService.TeamData(state).StashedTickets.GetValueOrDefault(playerId)?.Tickets;
         var index = tickets?.FindIndex(ticket => ticket.Id == id) ?? -1;
-        if (index < 0 || tickets![index] is not { OpenedOption: null } ticket) return false;
+        if (index < 0 || tickets == null) return false;
+        return OpenTicket(state, player, tickets, index, option, temporary: false);
+    }
+
+    internal static (CardRarity? Rarity, int Cost)[] Quote(RunState state, BlackFlowSpireStashedTicket ticket, bool temporary)
+    {
         var choices = BlackFlowSpireBattleCardPackReward.Quote(state, ticket.Kind);
+        return temporary ? choices.Select(c => c.Rarity == CardRarity.Uncommon ? (c.Rarity, 0) : c).ToArray() : choices;
+    }
+
+    internal static bool OpenTicket(RunState state, Player player, List<BlackFlowSpireStashedTicket> tickets,
+        int index, int option, bool temporary)
+    {
+        var playerId = player.NetId;
+        var ticket = tickets[index];
+        if (ticket.OpenedOption != null) return false;
+        var choices = Quote(state, ticket, temporary);
         if ((uint)option >= (uint)choices.Length) return false;
         var (rarity, cost) = choices[option];
         if (BlackFlowSpireGenerationService.GetHopeStatus(state, playerId).Balance < cost) return false;
@@ -106,20 +121,27 @@ internal static class StashedTicketService
             return false;
         var tickets = BlackFlowSpireGenerationService.TeamData(state).StashedTickets.GetValueOrDefault(playerId)?.Tickets;
         var ticket = tickets?.Find(item => item.Id == id);
-        if (ticket?.OpenedOption is not int option || index < 0 || index >= ticket.Cards.Length) return false;
+        if (ticket == null || await AddChoice(state, player, ticket, index) == null) return false;
+        tickets!.Remove(ticket);
+        if (rest) BlackFlowSpireGenerationService.GetProgress(state).RestChoice = BlackFlowSpireRestChoice.StashedTicket;
+        BlackFlowSpireGenerationService.SaveTeamChange(state);
+        return true;
+    }
+
+    internal static async Task<JsonElement?> AddChoice(RunState state, Player player, BlackFlowSpireStashedTicket ticket, int index)
+    {
+        var playerId = player.NetId;
+        if (ticket.OpenedOption is not int option || index < 0 || index >= ticket.Cards.Length) return null;
         var card = state.LoadCard(ReadCard(ticket.Cards[index]), player);
         var result = await CardPileCmd.Add(card, PileType.Deck);
         if (result.success)
         {
             BlackFlowSpireBattleCardPackReward.UpgradeRecruit(state, player, ticket.Kind, option, result.cardAdded);
             state.CurrentMapPointHistoryEntry?.GetEntry(playerId).CardChoices.Add(new CardChoiceHistoryEntry(result.cardAdded, wasPicked: true));
+            return BlackFlowSpireGenerationService.CaptureExpeditionCard(result.cardAdded);
         }
-        else
-            state.RemoveCard(card); // A native replacement benefit can already have been granted.
-        tickets!.Remove(ticket);
-        if (rest) BlackFlowSpireGenerationService.GetProgress(state).RestChoice = BlackFlowSpireRestChoice.StashedTicket;
-        BlackFlowSpireGenerationService.SaveTeamChange(state);
-        return true;
+        state.RemoveCard(card); // A native replacement benefit can already have been granted.
+        return ticket.Cards[index];
     }
 
     internal static SerializableCard ReadCard(JsonElement saved) =>

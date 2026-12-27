@@ -11,6 +11,7 @@ public sealed partial class BlackFlowSpireRunData
     internal const int CurrentSchemaVersion = 2;
     public int SchemaVersion { get; set; } = CurrentSchemaVersion;
     public BlackFlowSpireSquadState Squad { get; set; } = new();
+    public Dictionary<ulong, InitialRecruitment> InitialRecruits { get; set; } = [];
     public bool Enabled { get; set; }
     public ulong? TeamOwnerId { get; set; }
     public bool TeamGoldPooled { get; set; }

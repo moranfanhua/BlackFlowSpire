@@ -485,3 +485,23 @@ Torappu.Battle.AbilityStandard.DoEmitAudioSignalForSpellOn 通过 Ability.get_si
 | RoguelikeInitBornRelicContext.OnSelect | [SquadService.Select](../BlackFlowSpireCode/Squads/Runtime/SquadService.cs) 保存分队 ID 与已进入的区域索引，联机由当前操作员确认并由主机验证 |
 
 [交互测试](../tests/InitialBandSelection.gd) 使用 Godot 4.5.1 的 `--headless --path . --script res://tests/InitialBandSelection.gd` 运行。发布工作流会在独立项目挂载 PCK 并执行同一测试。测试覆盖 17 个图标、全分队可选、选中位移、取消、确认去重、旁观模式和拖动。
+
+## 初始招募组合与逐券招募
+
+[InitialRecruitPage](../BlackFlowSpireCode/Ui/Map/InitialRecruitPage.cs) 在分队确认后接管地图界面，复用 [InitialBandSelection 场景](../BlackFlowSpire/Scenes/Map/InitialBandSelection.tscn) 与 [脚本](../BlackFlowSpire/Scripts/Map/InitialBandSelection.gd)。本地对照文件位于 `artifacts/arknights-blackflow/init-ui/` 的场景树和 `native/asm/` 方法体，以及 `artifacts/unpacked/arknights-rogue6/` 的预制体、图集与贴图。
+
+| 原版资源和方法 | BFS 实现 |
+| --- | --- |
+| `roguelike_init_option`、`init_style`、`RoguelikeInitRecruitSetContext.Load / _AddRecruitSet / OnSelect` | `Sets` 绑定六组名称、说明和 `rogue_6_start_1…6` 图标。沿用分队页的横滑、点选、背景取消、确认与回收动画。六组全部开放。 |
+| `roguelike_init_process_state/recruit_panel`、`RoguelikeInitRecruitPanel.OnUpdateContext / _CreateRecruit / _EventOnConfirm` | `setup_tickets` 按 273×499 的槽位和 16 的间隔居中排列。右侧沿用 `btn_confirm` 的 `enter_btn_bg` 和 `enter_bubble`，增加二次确认放弃，最后一张券用完自动完成。飞鸟和光点随按钮预热、循环播放。 |
+| `roguelike_init_recruit`、`RoguelikeInitRecruit.Setup / EventOnSelectPressed`、`RoguelikeInitManualRecruitContext.Load / OnSelect / _JumpToRoguelikeCharSelect` | 从 `InitAtlas_rl06` 读取 `recruit_bg1` 和 `recruit_btn`，攻击、技能、能力、无色分别绑定 `rogue_6_recruit_ticket_{warrior,tank,support,all}`。未开券和已开券分别显示招募与继续招募。临时券用金色提示。 |
+| `RoguelikeInitManualRecruitContext._OnSelectRecruitResponse`、`RoguelikeInitChar.Setup` | 用尖塔稀有度选择和 [候选牌组件](../BlackFlowSpireCode/Ui/Rewards/StashedTicketUi.cs) 替代干员选择。已领取的槽位展示所选卡牌及勾选标记。 |
+
+[页面测试](../tests/InitialBandSelection.gd) 同时覆盖六组图标、逐券点击、重复提交、放弃确认、已领取槽位和联机等待界面。
+
+### 招募确认按钮粒子
+
+[InitialConfirmParticles.gd](../BlackFlowSpire/Scripts/Map/InitialConfirmParticles.gd) 按 `btn_confirm/ui_fx_confirm` 的子节点顺序在背景和气泡之间绘制。核对 `RoguelikeInitRecruitPanel.OnUpdateContext` 和 `RoguelikeInitConfirmBtn._InitIfNot` 后，按预制体的 `playOnAwake` 与 `prewarm` 随按钮启动，独立于箭头动画和确认点击。资源取自主题包的 `textures` 原图，保留帧表边缘透明区域。
+
+- `birds` 使用 `img_birds_sheet` 的 [4×2 帧表](../BlackFlowSpire/Images/InitialBand/enter_btn_bird_sheet.png)。预热 5 秒，每秒 1.22 只，寿命 7 秒。以每单位 100 设计像素换算，向左每秒移动 26 像素，纵向对速度曲线逐段积分。每只播放 5.97 轮振翅。
+- `spot_01` 使用 `img_fx_spot` 的 [光点纹理](../BlackFlowSpire/Images/InitialBand/init_fx_light_spot.png)。预热 1 秒，每秒 5 个，在 152×140 范围内随机生成，寿命 2 至 4 秒。沿用尺寸曲线和透明度关键帧。Godot FastNoiseLite 单层三维 Perlin 近似 Unity NoiseModule，频率 1.16，强度 0.1，滚动速度 −0.05，启用阻尼。随机轨迹与 Unity 不逐帧相同。

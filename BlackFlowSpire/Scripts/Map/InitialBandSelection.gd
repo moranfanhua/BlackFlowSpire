@@ -3,6 +3,7 @@ extends Control
 signal confirmed(id: int)
 
 const FONT = preload("res://BlackFlowSpire/Fonts/Body.tres")
+const CONFIRM_FX = preload("res://BlackFlowSpire/Scripts/Map/InitialConfirmParticles.gd")
 const PITCH := 284.0
 const WIDTH := 264.0
 const HEIGHT := 562.0
@@ -29,7 +30,7 @@ var velocity := 0.0
 
 const IMAGES := "res://BlackFlowSpire/Images/InitialBand/"
 
-func setup(choices: Array, title: String, confirm: String) -> void:
+func setup(choices: Array, title: String, confirm: String, recruit_sets := false) -> void:
 	rows = choices
 	$InitialBandSelection/StepHint.text = title
 	$Background.texture = load(IMAGES + "init_bg_rl06.png")
@@ -37,8 +38,10 @@ func setup(choices: Array, title: String, confirm: String) -> void:
 	for clip in ["card_born", "card_recycle", "option_active", "option_disactive"]:
 		var path := "res://BlackFlowSpire/Animations/InitialBand/%s.json" % clip
 		clips[clip] = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var pattern := "rogue_6_start_%d.png" if recruit_sets else "rogue_6_band_%d.png"
+	if recruit_sets: _step(1)
 	for row in rows:
-		_build_card(row, load(IMAGES + "rogue_6_band_%d.png" % int(row.icon)), confirm)
+		_build_card(row, load(IMAGES + pattern % int(row.icon)), confirm)
 	resized.connect(_layout)
 	_layout()
 	born = _play("card_born", 0.5, _born)
@@ -236,7 +239,7 @@ func _click(point: Vector2) -> void:
 	_select(-1)
 
 func _gui_input(event: InputEvent) -> void:
-	if submitting: return
+	if submitting or cards.is_empty(): return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			var was_pressed := pressed
@@ -276,3 +279,88 @@ func _process(delta: float) -> void:
 	if pressed or absf(velocity) < 1: return
 	_scroll_to(scroll + velocity * delta)
 	velocity *= pow(0.135, delta)
+
+func _step(index: int) -> void:
+	var bar := $InitialBandSelection/StepProgress
+	bar.get_node("Current").position.x = 244 - 122 * index
+	var done := ColorRect.new()
+	done.color = Color.WHITE
+	_place(bar, done, "Completed", Rect2(248 - 122 * index, 0, 122 * index, 3))
+
+func setup_tickets(items: Array, title: String, skip: String, confirm: String, wait: String, animate: bool) -> Control:
+	$Background.texture = load(IMAGES + "init_bg_rl06.png")
+	$InitialBandSelection/StepHint.text = title
+	_step(2)
+	hint.hide()
+	_read_atlas()
+	resized.connect(_ticket_layout)
+	_ticket_layout()
+	if not wait.is_empty():
+		_label(content, "Waiting", wait, Rect2(140, 315, 1000, 90), 28)
+		return null
+	var first: Button
+	for i in items.size():
+		var row: Dictionary = items[i]
+		var slot := _place(content, Control.new(), "Slot%d" % (i + 1), Rect2(214.5 + 289 * i, 110.5, 273, 499))
+		if row.has("taken"):
+			_image(slot, "select_check", Rect2(104, 393, 65, 65))
+			_label(slot, "Name", row.taken, Rect2(15, 331, 243, 60), 23)
+			continue
+		_image(slot, "recruit_bg1", Rect2(-7, -39.5, 273, 596))
+		var icon := _image(slot, "Icon", Rect2(46.5, 41.5, 180, 180))
+		icon.texture = load(IMAGES + "rogue_6_recruit_ticket_%s.png" % row.icon)
+		_label(slot, "Title", row.name, Rect2(22, 204.2, 229, 30), 23)
+		var line := ColorRect.new()
+		line.color = Color(1, 1, 1, 0.2)
+		_place(slot, line, "Line", Rect2(30, 246.6, 213, 2))
+		_label(slot, "Description", row.description, Rect2(22, 252.9, 229, 65), 18).modulate = Color("b1b1b1")
+		var tint := Color("26f4c6") if not row.temporary else Color("ffcc70")
+		_image(slot, "recruit_btn", Rect2(36, 369.6, 201, 76)).modulate = tint
+		_label(slot, "Hint", row.hint, Rect2(56.5, 381.6, 160, 52), 23)
+		var button := _hotspot(slot, row.name, Rect2(0, -32, 273, 531))
+		button.pressed.connect(_use_ticket.bind(i + 1))
+		if first == null: first = button
+	var leave := _place(content, Control.new(), "Leave", Rect2(1010, 0, 270, 720))
+	_image(leave, "Background", Rect2(-33.3, 196.3, 354, 341)).texture = load(IMAGES + "enter_btn_bg.png")
+	var fx := CONFIRM_FX.new()
+	fx.name = "ConfirmParticles"
+	fx.position = leave.size * 0.5 + Vector2(1.6, 13.16)
+	leave.add_child(fx)
+	_image(leave, "Bubble", Rect2(91.9, 438.2, 92, 120)).texture = load(IMAGES + "enter_bubble.png")
+	var caption := _label(leave, "Caption", skip, Rect2(41, 525, 192, 54), 20)
+	caption.add_theme_constant_override("outline_size", 5)
+	var exit := _hotspot(leave, skip, Rect2(65, 255, 196, 328))
+	exit.pressed.connect(func():
+		if caption.text == confirm: _use_ticket(0)
+		else: caption.text = confirm)
+	exit.focus_exited.connect(func(): caption.text = skip)
+	if animate:
+		clips.card_born = JSON.parse_string(FileAccess.get_file_as_string("res://BlackFlowSpire/Animations/InitialBand/card_born.json"))
+		_play("card_born", 0.5, func(clip, t, fraction):
+			content.modulate.a = _sample(clip, "m_Alpha", t, fraction)
+			content.position.x = -640 + _sample(clip, "m_AnchoredPosition.x", t, 0))
+	return first
+
+func _hotspot(parent: Control, title: String, rect: Rect2) -> Button:
+	var button := Button.new()
+	_place(parent, button, "Hotspot", rect)
+	button.mouse_filter = MOUSE_FILTER_STOP
+	button.flat = true
+	button.accessibility_name = title
+	return button
+
+func _use_ticket(id: int) -> void:
+	if submitting: return
+	submitting = true
+	content.focus_behavior_recursive = FOCUS_BEHAVIOR_DISABLED
+	confirmed.emit(id)
+
+func resume_tickets() -> void:
+	submitting = false
+	content.focus_behavior_recursive = FOCUS_BEHAVIOR_INHERITED
+
+func _ticket_layout() -> void:
+	var scale_factor := minf(size.x / 1280.0, size.y / VIEW_HEIGHT)
+	page.scale = Vector2.ONE * scale_factor
+	page.position = size / 2 - Vector2(0, VIEW_HEIGHT / 2) * scale_factor
+	content.position = Vector2(-640, 0)
