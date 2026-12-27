@@ -1,4 +1,6 @@
 using BlackFlowSpire.Combat;
+using BlackFlowSpire.Ui.Common;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -18,6 +20,15 @@ public abstract class BlackFlowSpireElementalInjuryPower : ModPowerTemplate
 
     protected virtual int Threshold(Creature target) => ElementalInjuryRules.Threshold(
         target.IsPrimaryEnemy && target.CombatState?.Encounter?.RoomType == RoomType.Boss);
+
+    protected bool EnemyMeter => IsMutable && Owner?.Side == CombatSide.Enemy;
+
+    protected LocString EnemyProgress(string key = "POWERS.INJURY.enemy")
+    {
+        var text = ModLocalization.CreateLocString(key);
+        text.Add("Threshold", Threshold(Owner));
+        return text;
+    }
 
     /// <summary>Use this entry point for hits so a locked gauge never consumes Artifact.</summary>
     public static async Task Inflict<T>(PlayerChoiceContext context, Creature target, int amount,
@@ -45,6 +56,8 @@ public abstract class BlackFlowSpireElementalInjuryPower : ModPowerTemplate
 /// <summary>Amount is remaining owner turns. The burst itself holds the shared recovery lock.</summary>
 public abstract class BlackFlowSpireElementalBurstPower : ModPowerTemplate
 {
+    protected bool EnemyBurst => IsMutable && Owner?.Side == CombatSide.Enemy;
+
     // Artifact has already checked the incoming injury. The break is not a second debuff application.
     public sealed override PowerType Type => PowerType.Buff;
     public sealed override PowerStackType StackType => PowerStackType.Counter;

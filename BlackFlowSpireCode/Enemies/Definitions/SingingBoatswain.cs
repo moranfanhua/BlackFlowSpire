@@ -24,8 +24,10 @@ public sealed class ErosionInjuryPower : BlackFlowSpireElementalInjuryPower
     public override string CustomIconPath => ModelDb.Power<FrailPower>().PackedIconPath;
     public override string CustomBigIconPath => ModelDb.Power<FrailPower>().ResolvedBigIconPath;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SINGING_BOATSWAIN.erosion");
-    public override LocString Description => ModLocalization.CreateLocString("ENEMIES.SINGING_BOATSWAIN.desc");
-    protected override int Threshold(Creature target) => 3;
+    public override LocString Description => EnemyMeter
+        ? EnemyProgress("POWERS.EROSION.enemy") : ModLocalization.CreateLocString("ENEMIES.SINGING_BOATSWAIN.desc");
+    protected override int Threshold(Creature target) =>
+        target.Side == MegaCrit.Sts2.Core.Combat.CombatSide.Enemy ? base.Threshold(target) : 3;
 
     protected override async Task StartBurst(PlayerChoiceContext context, Creature? applier, CardModel? card)
     {
