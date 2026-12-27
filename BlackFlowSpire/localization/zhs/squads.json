@@ -22,7 +22,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.13.name": "地面突破分队",
   "BLACK_FLOW_SPIRE.SQUAD.13.description": "招募4星以上【先锋】【近卫】【重装】【特种】干员时希望降低2点",
   "BLACK_FLOW_SPIRE.SQUAD.14.name": "本源研修分队",
-  "BLACK_FLOW_SPIRE.SQUAD.14.description": "招募和进阶4星以上【本源术师】【本源铁卫】【本源近卫】【巫役】干员时希望降低2点，并初始携带【河谷祭祈】",
+  "BLACK_FLOW_SPIRE.SQUAD.14.description": "每名玩家每回合首次用攻击牌对可累积损伤的敌人造成未被格挡的伤害时，施加500点随机元素损伤。",
   "BLACK_FLOW_SPIRE.SQUAD.15.name": "文明开化分队",
   "BLACK_FLOW_SPIRE.SQUAD.15.description": "消除实托邦中的理想源后获得2点行动力和1个随机收藏品",
   "BLACK_FLOW_SPIRE.SQUAD.17.name": "开拓者分队",

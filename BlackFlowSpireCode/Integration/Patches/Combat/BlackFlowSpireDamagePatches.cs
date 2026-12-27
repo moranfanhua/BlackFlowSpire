@@ -1,4 +1,13 @@
 using System.Reflection;
+using System.Runtime.CompilerServices;
+using BlackFlowSpire.Combat;
+using BlackFlowSpire.Enemies.Definitions;
+using BlackFlowSpire.Powers;
+using BlackFlowSpire.Squads.Runtime;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
+using STS2RitsuLib.Utils.HarmonyIl;
 using System.Reflection.Emit;
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Collectibles;
@@ -136,4 +145,42 @@ internal static class BlackFlowSpireDamageMultiplierPatch
 
     private static bool IsLowLife(Creature ally) => ally.IsAlive && ally.CurrentHp * 2L <= ally.MaxHp;
     private static bool IsHighLife(Creature ally) => ally.IsAlive && ally.CurrentHp * 2L > ally.MaxHp;
+}
+
+[HarmonyPatch(typeof(Hook), nameof(Hook.AfterDamageGiven))]
+internal static class SquadFirstAttackInjuryPatch
+{
+    private static readonly ConditionalWeakTable<ICombatState, FirstAttackInjuries> Battles = new();
+
+    private static void Postfix(PlayerChoiceContext choiceContext, ICombatState combatState, Creature? dealer,
+        DamageResult results, ValueProp props, CardModel? cardSource, ref Task __result)
+    {
+        if (combatState.CurrentSide != CombatSide.Player || dealer?.Player is not { } player
+            || player.PlayerCombatState is not { } turn || cardSource?.Type != CardType.Attack
+            || cardSource.Owner != player || !props.IsPoweredAttack() || results.UnblockedDamage <= 0
+            || results.WasTargetKilled || results.Receiver.Side != CombatSide.Enemy
+            || combatState.RunState is not RunState run || SquadService.Current(run) is not { FirstAttackInjury: > 0 } squad) return;
+
+        __result = HarmonyAsyncTaskBridge.After(__result, () =>
+        {
+            var target = results.Receiver;
+            if (!target.IsAlive || !target.CanReceivePowers || target.GetPower<BlackFlowSpireElementalBurstPower>() != null
+                || BlackFlowSpireGenerationService.GetActiveMap(run) is not { } map) return Task.CompletedTask;
+
+            var kind = Battles.GetOrCreateValue(combatState).TryRoll(map,
+                BlackFlowSpireGenerationService.GetProgress(run).StepsTaken, player.NetId, turn.TurnNumber);
+            return kind switch
+            {
+                InjuryKind.Burn => Apply<BurnInjuryPower>(),
+                InjuryKind.Rampage => Apply<RampageInjuryPower>(),
+                InjuryKind.Nervous => Apply<NervousInjuryPower>(),
+                InjuryKind.Necrosis => Apply<NecrosisInjuryPower>(),
+                InjuryKind.Erosion => Apply<ErosionInjuryPower>(),
+                _ => Task.CompletedTask
+            };
+
+            Task Apply<T>() where T : BlackFlowSpireElementalInjuryPower =>
+                BlackFlowSpireElementalInjuryPower.Inflict<T>(choiceContext, target, squad.FirstAttackInjury, dealer, cardSource);
+        });
+    }
 }

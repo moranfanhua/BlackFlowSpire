@@ -1,4 +1,24 @@
+using BlackFlowSpire.Map.Generation;
+using BlackFlowSpire.Map.Models;
+
 namespace BlackFlowSpire.Combat;
+
+internal enum InjuryKind { Burn, Rampage, Nervous, Necrosis, Erosion }
+
+internal sealed class FirstAttackInjuries
+{
+    private readonly Dictionary<ulong, int> _turns = [];
+
+    internal InjuryKind? TryRoll(BlackFlowSpireMap map, int step, ulong player, int turn)
+    {
+        if (_turns.TryGetValue(player, out var previous) && previous >= turn) return null;
+        _turns[player] = turn;
+        var rng = new StableRandom(map.Seed, map.ActIndex,
+            FormattableString.Invariant($"squads/14/injury/v1/{map.PositionNodeId}/{step}/{player}/{turn}"));
+        var kinds = Enum.GetValues<InjuryKind>();
+        return kinds[rng.Next(kinds.Length)];
+    }
+}
 
 internal static class ElementalInjuryRules
 {

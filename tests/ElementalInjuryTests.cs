@@ -31,4 +31,24 @@ public class ElementalInjuryTests
         var ticks = Enumerable.Range(1, RampageProgress.Duration).Reverse().Select(RampageProgress.MonsterDamage);
         Assert.Equal(new[] { 7, 16, 25 }, ticks);
     }
+
+    [Fact]
+    public void OriginResearchRollsOncePerPlayerTurnAndReplaysDeterministically()
+    {
+        var map = MapFixture.Create();
+        var battle = new FirstAttackInjuries();
+        var replay = new FirstAttackInjuries();
+        var seen = new HashSet<InjuryKind>();
+        Assert.Equal(500, Squads.BlackFlowSpireSquadRegistry.Get(14).FirstAttackInjury);
+        for (int turn = 1; turn <= 100; turn++)
+        {
+            var kind = battle.TryRoll(map, 3, 1, turn);
+            Assert.NotNull(kind);
+            seen.Add(kind.Value);
+            Assert.Null(battle.TryRoll(map, 3, 1, turn));
+            Assert.NotNull(battle.TryRoll(map, 3, 2, turn));
+            Assert.Equal(kind, replay.TryRoll(map, 3, 1, turn));
+        }
+        Assert.Equal(5, seen.Count);
+    }
 }
