@@ -228,5 +228,9 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_MINE.title": "Convergence",
   "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_MINE.description": "Two miner strikes strip the shell. Miner damage, death and withdrawal never cost Life.",
   "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_CARAVAN.title": "Convergence",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_CARAVAN.description": "Defeat the pack beast to release its passengers."
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_CARAVAN.description": "Defeat the pack beast to release its passengers.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.EXTINCTION.title": "Extinction",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.EXTINCTION.description": "The shell retaliates. One beast is a decoy. A civilian and a hound will follow.",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CRYSTAL_SWARM.title": "Crystal Swarm",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CRYSTAL_SWARM.description": "The scorpion will devour the beetle and inherit its shields. Defeat either to prevent it."
 }

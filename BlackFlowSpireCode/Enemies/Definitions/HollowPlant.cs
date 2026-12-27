@@ -29,7 +29,7 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
     internal BlackFlowSpireDisguiseTarget? ActiveDisguise => _revealed ? null : _configuredTarget;
 
     internal static bool IsCivilian(Creature creature) =>
-        creature.IsAlive && creature.Monster is HollowPlant { ActiveDisguise: UrsusCivilian };
+        creature.IsAlive && creature.Monster is UrsusCivilian or HollowPlant { ActiveDisguise: UrsusCivilian };
 
     public override bool ShouldAllowHitting(Creature creature) => creature != Creature || ActiveDisguise is not UrsusCivilian;
 

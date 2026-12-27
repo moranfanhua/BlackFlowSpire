@@ -228,5 +228,9 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_MINE.title": "进退趋同",
   "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_MINE.description": "矿工命中两次即可剥离异质外壳。矿工受伤、阵亡或撤离均不扣目标生命。",
   "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_CARAVAN.title": "进退趋同",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_CARAVAN.description": "木驮兽会装载同伴。击败它即可释放乘客。"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CONVERGENCE_CARAVAN.description": "木驮兽会装载同伴。击败它即可释放乘客。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.EXTINCTION.title": "“灭身”",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.EXTINCTION.description": "异质外壳会反击。裂兽中混有空植体，后续将有平民与猎犬入场。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CRYSTAL_SWARM.title": "晶矿惊蝗",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.CRYSTAL_SWARM.description": "晶珑兽将捕食晶玲兽并继承剩余晶盾。提前击杀任意一方可以阻止捕食。"
 }
