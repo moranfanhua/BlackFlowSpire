@@ -328,7 +328,7 @@ internal static class BlackFlowSpireWaveDeathPatch
 {
     private static void Prefix(ICombatState? combatState, Creature creature, bool wasRemovalPrevented)
     {
-        if (!wasRemovalPrevented && creature.Side == CombatSide.Enemy && combatState != null)
+        if (!wasRemovalPrevented && creature.Side == CombatSide.Enemy && creature.Monster is not GuerrillaMiner && combatState != null)
             BattleWaves.RecordEnemyDeath(combatState);
     }
 }

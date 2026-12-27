@@ -146,7 +146,7 @@ internal sealed class TargetedAttack : MoveState
                 return;
             }
             _lockedId = EnemyTargeting.Select(candidates.Where(candidate => candidate.IsHittable)
-                .Concat(combat.Enemies.Where(HollowPlant.IsCivilian)).Where(candidate => candidate.CombatId.HasValue)
+                .Concat(combat.Enemies.Where(GuerrillaMiner.IsFriendlyTarget)).Where(candidate => candidate.CombatId.HasValue)
                 .Select(candidate => (candidate.CombatId!.Value, candidate.CurrentHp)), _rule, random);
 
             LockNeighbors(combat);
@@ -211,7 +211,7 @@ internal sealed class TargetedAttack : MoveState
 
         private static Creature? Resolve(Creature owner, uint? id) =>
             owner.CombatState?.GetCreature(id) is { } target &&
-            (target.Side != owner.Side ? target.IsHittable : HollowPlant.IsCivilian(target)) ? target : null;
+            (target.Side != owner.Side ? target.IsHittable : GuerrillaMiner.IsFriendlyTarget(target)) ? target : null;
 
         private IEnumerable<Creature> ResolveNeighbors(Creature owner)
         {
@@ -341,8 +341,8 @@ internal static class BlackFlowSpireAttackTargetsPatch
             return;
         }
         if (__instance.IsMultiTargeted && __instance.Attacker?.CombatState is { } combat &&
-            combat.Enemies.Any(HollowPlant.IsCivilian))
-            __result = __result.Concat(combat.Enemies.Where(HollowPlant.IsCivilian)).ToArray();
+            combat.Enemies.Any(GuerrillaMiner.IsFriendlyTarget))
+            __result = __result.Concat(combat.Enemies.Where(GuerrillaMiner.IsFriendlyTarget)).ToArray();
     }
 }
 

@@ -38,13 +38,10 @@ public abstract class ShelledSlug : BlackFlowSpireEnemyModel
     private const string Bite = "BITE_MOVE";
     private const string Guard = "GUARD_MOVE";
     private bool _exposed;
+    private int _mined;
 
-    public override string SourceEnemyId => "enemy_10126_rkbomb";
-    public override EnemyRank Rank => EnemyRank.Normal;
-    public override LocString Title => ModLocalization.CreateLocString("ENEMIES.HETEROGENEOUS_SLUG.name");
-    public override int MinInitialHp => 20;
-    public override int MaxInitialHp => MinInitialHp;
-    public override bool HasDeathSfx => false;
+    internal Task OnMined() => ++_mined == 2 ? BreakShell() : Task.CompletedTask;
+
     public override float DeathAnimLengthOverride => _exposed ? 1f : 35f / 30f;
 
     public override Task AfterAddedToRoom() =>
