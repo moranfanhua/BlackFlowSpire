@@ -22,6 +22,10 @@ internal sealed class FirstAttackInjuries
 
 internal static class ElementalInjuryRules
 {
+    internal static (int Turns, int Weak, int TickDamage) Necrosis(bool enemy) =>
+        enemy ? (2, 2, 3) : (1, 0, 0);
+
+
     internal static string? NervousResumeMove(bool boss, bool canTransition, string? moveId, bool registered) =>
         !boss && canTransition && registered && !string.IsNullOrEmpty(moveId) ? moveId : null;
 

@@ -61,4 +61,13 @@ public class ElementalInjuryTests
     {
         Assert.Equal(expected, ElementalInjuryRules.NervousResumeMove(boss, interruptible, "ATTACK", registered));
     }
+
+    [Fact]
+    public void NecrosisDealsSixDamageOverTwoEnemyTurnsOnly()
+    {
+        var enemy = ElementalInjuryRules.Necrosis(true);
+        Assert.Equal((2, 2, 3), enemy);
+        Assert.Equal(6, enemy.Turns * enemy.TickDamage);
+        Assert.Equal((1, 0, 0), ElementalInjuryRules.Necrosis(false));
+    }
 }

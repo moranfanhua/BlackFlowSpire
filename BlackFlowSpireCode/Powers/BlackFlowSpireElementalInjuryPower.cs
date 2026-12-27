@@ -25,7 +25,7 @@ public abstract class BlackFlowSpireElementalInjuryPower : ModPowerTemplate
 
     protected bool EnemyMeter => IsMutable && Owner?.Side == CombatSide.Enemy;
 
-    protected LocString EnemyProgress(string key = "POWERS.INJURY.enemy")
+    protected LocString EnemyProgress(string key)
     {
         var text = ModLocalization.CreateLocString(key);
         text.Add("Threshold", Threshold(Owner));
