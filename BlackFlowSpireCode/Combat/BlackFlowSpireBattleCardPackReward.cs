@@ -107,6 +107,7 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
             if (_opened is { } stashed)
                 foreach (var candidate in stashed.Cards) run.RemoveCard(candidate.Card);
             _opened = null;
+            await StashedTicketService.SaveBattleTicket(run);
             return true;
         }
         if (index is not int option || option < 0 || option >= choices.Length) return false;
@@ -133,8 +134,9 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
         if (selected == null) return false;
         var result = await CardPileCmd.Add(selected, PileType.Deck);
         if (!result.success) return false;
-        UpgradeRecruit(run, Player, kind, option, result.cardAdded);
+        var upgraded = UpgradeRecruit(run, Player, kind, option, result.cardAdded);
         RecordChoices(selected, result.cardAdded);
+        if (upgraded) await StashedTicketService.SaveBattleTicket(run);
         return true;
     }
 
@@ -166,13 +168,11 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
         return copy;
     }
 
-    internal static void UpgradeRecruit(RunState run, Player player, BlackFlowSpireShopOfferKind pack, int option, CardModel added)
+    internal static bool UpgradeRecruit(RunState run, Player player, BlackFlowSpireShopOfferKind pack, int option, CardModel added)
     {
-        if (!Eligible(run, player, pack, option, added) || added.Pile?.Type != PileType.Deck) return;
+        if (!Eligible(run, player, pack, option, added) || added.Pile?.Type != PileType.Deck) return false;
         CardCmd.Upgrade(added);
-        if (!added.IsUpgraded) return;
-        BlackFlowSpireGenerationService.TeamData(run).Squad.UsedRecruitUpgrades.Add(player.NetId);
-        BlackFlowSpireGenerationService.SaveTeamChange(run);
+        return added.IsUpgraded && BlackFlowSpireGenerationService.TeamData(run).Squad.UsedRecruitUpgrades.Add(player.NetId);
     }
 
     public override void OnSkipped() => RecordChoices(null, null);

@@ -40,17 +40,21 @@ internal static class StashedTicketService
             players.Add(player.NetId, stash = new());
         if (stash.Tickets.Count >= BlackFlowSpireStashedTickets.Capacity) return false;
         var cards = opened?.Cards.Select(candidate => BlackFlowSpireGenerationService.CaptureExpeditionCard(candidate.Card)).ToArray() ?? [];
-        if (!stash.TryAdd(kind, roomType, opened?.Index, cards)) return false;
-        // A remote player's reward may finish after the host has already opened the map.
+        return stash.TryAdd(kind, roomType, opened?.Index, cards);
+    }
+
+    // A remote player may stash or recruit after the host's map checkpoint.
+    // Event redemptions instead commit through the team command after removing the ticket.
+    internal static async Task SaveBattleTicket(RunState state)
+    {
         BlackFlowSpireGenerationService.SaveTeamChange(state);
         if (TeamSync.IsHost && NMapScreen.Instance is { IsOpen: true } mapScreen
             && !BlackFlowSpireMapUi.IsInspection(mapScreen)
             && BlackFlowSpireGenerationService.GetProgress(state).PendingNodeId == null)
         {
             TeamSync.Publish(state);
-            TaskHelper.RunSafely(SaveManager.Instance.SaveRun(null));
+            await TaskHelper.RunSafely(SaveManager.Instance.SaveRun(null));
         }
-        return true;
     }
 
     internal static Task<bool> OpenForPlayer(RunState state, Player player, long ticket, int option) =>
