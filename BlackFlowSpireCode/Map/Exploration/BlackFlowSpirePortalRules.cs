@@ -269,9 +269,7 @@ public static class BlackFlowSpirePortalRules
         if (map.IsPortal) return;
         var random = new StableRandom(map.Seed, map.ActIndex, "portal/v1");
         if (random.Next(100) >= map.Options.PortalChancePercent) return;
-        var candidates = map.Nodes.Where(node => node.Content == BlackFlowSpireNodeContent.Event).ToArray();
-        if (candidates.Length == 0) return;
-        candidates[random.Next(candidates.Length)].Content = BlackFlowSpireNodeContent.Portal;
+        SpecialNodeAssignments.Place(map, random, BlackFlowSpireNodeContent.Portal);
     }
 
     public static BlackFlowSpireMap GeneratePortalMap(string parentSeed, int actIndex, int sourceNodeId,
@@ -303,7 +301,6 @@ public static class BlackFlowSpirePortalRules
             InitialActionPoints = DefaultPortalInitialActionPoints,
             MoveCost = 1,
             RevealRadius = DefaultPortalRevealRadius,
-            MinimumBossDistance = 1,
             ExtraConnections = DefaultPortalExtraConnections,
             EmptyWeight = emptyWeight,
             CombatWeight = combatWeight,

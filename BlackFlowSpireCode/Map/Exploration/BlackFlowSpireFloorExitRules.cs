@@ -34,22 +34,17 @@ public static class BlackFlowSpireFloorExitRules
     public static void Populate(BlackFlowSpireMap map)
     {
         if (!IsExitFloor(map.ActIndex)) return;
-        // Declining the black pool must not consume the only terminal exit.
-        map.GetNode(map.BossNodeId).Repeatable = true;
+        foreach (var exit in map.Nodes.Where(node => node.Content == BlackFlowSpireNodeContent.Final))
+            exit.Repeatable = true;
         if (map.Nodes.Any(node => node.Content == BlackFlowSpireNodeContent.Evacuate)) return;
         var appearance = new StableRandom(map.Seed, map.ActIndex, "floor-shortcut/appearance/v1");
         if (appearance.Next(100) >= map.Options.ShortcutChancePercent) return;
-        // Preserve node counts and the existing combat allocation. Each shortcut
-        // replaces a regular event, or an original clearing when none is available.
-        var candidates = map.Nodes.Where(node => node.Id != map.StartNodeId && node.Id != map.BossNodeId
-            && node.Content == BlackFlowSpireNodeContent.Event).OrderBy(node => node.Id).ToArray();
-        if (candidates.Length == 0)
-            candidates = map.Nodes.Where(node => node.Id != map.StartNodeId && node.Id != map.BossNodeId
-                && node.Kind == BlackFlowSpireNodeKind.Empty).OrderBy(node => node.Id).ToArray();
-        if (candidates.Length == 0) return;
-        var node = candidates[new StableRandom(map.Seed, map.ActIndex, "floor-shortcut").Next(candidates.Length)];
-        node.Kind = BlackFlowSpireNodeKind.Event;
-        node.Content = BlackFlowSpireNodeContent.Evacuate;
+        // Either the expedition or the shortcut can win the earlier placement.
+        var expedition = map.Nodes.FirstOrDefault(node => node.Content == BlackFlowSpireNodeContent.Expedition);
+        var node = SpecialNodeAssignments.Place(map, new StableRandom(map.Seed, map.ActIndex, "floor-shortcut"),
+            BlackFlowSpireNodeContent.Evacuate, candidate => expedition == null
+                || map.FindShortestPath(candidate.Id, expedition.Id).Count >= 4);
+        if (node == null) return;
         node.Details = new BlackFlowSpireNodeDetailsSource { VisualId = BlackFlowSpireNodeVisuals.EVACUATE };
     }
 

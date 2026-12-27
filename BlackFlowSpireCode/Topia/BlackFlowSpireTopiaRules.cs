@@ -121,7 +121,7 @@ public static class BlackFlowSpireTopiaRules
                 || node.Kind is BlackFlowSpireNodeKind.Boss or BlackFlowSpireNodeKind.Exit
                 || node.Content == BlackFlowSpireNodeContent.Door || node.PairedNodeId.HasValue
                 || BlackFlowSpireResidentRules.Occupant(map, node.Id) != null || residentHomes.Contains(node.Id)) continue;
-            BlackFlowSpireMapGenerator.RerollNode(node, map.Options, map.ActIndex, random);
+            BlackFlowSpireMapGenerator.RerollNode(node, map.Options, random);
         }
     }
 

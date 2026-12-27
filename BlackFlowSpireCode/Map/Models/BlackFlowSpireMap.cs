@@ -102,7 +102,8 @@ public sealed class BlackFlowSpireMap
     public string? PortalZoneId { get; set; }
     public BlackFlowSpireGenerationOptions Options { get; set; } = new();
     public int StartNodeId { get; set; }
-    // Native ActMap calls its terminal point BossMapPoint even on a noncombat exit floor.
+    public string? LayoutId { get; set; }
+    // Native ActMap needs one BossMapPoint. Other exits are regular grid points with Kind == Exit.
     public int BossNodeId { get; set; }
     public required int PositionNodeId { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

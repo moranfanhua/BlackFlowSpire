@@ -65,9 +65,6 @@ internal static class EmployRules
     {
         var random = new StableRandom(map.Seed, map.ActIndex, "employ/v1");
         if (random.Next(100) >= map.Options.EmployChancePercent) return;
-        var candidates = map.Nodes.Where(node => node.Content == BlackFlowSpireNodeContent.Event
-            && node.Details == null).OrderBy(node => node.Id).ToArray();
-        if (candidates.Length > 0)
-            candidates[random.Next(candidates.Length)].Content = BlackFlowSpireNodeContent.Employ;
+        SpecialNodeAssignments.Place(map, random, BlackFlowSpireNodeContent.Employ);
     }
 }

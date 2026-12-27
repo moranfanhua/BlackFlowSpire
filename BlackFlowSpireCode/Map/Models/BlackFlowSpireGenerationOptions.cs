@@ -4,12 +4,11 @@ public sealed record BlackFlowSpireGenerationOptions
 {
     public int Width { get; init; } = 9;
     public int Height { get; init; } = 9;
-    // Includes the center start and the single exit; per-floor defaults come from BlackFlowSpireFloorPlan.
+    // Main map dimensions and node count are filled from the selected layout.
     public int NodeCount { get; init; } = 49;
     public int InitialActionPoints { get; init; } = 20;
     public int MoveCost { get; init; } = 1;
     public int RevealRadius { get; init; } = 3;
-    public int MinimumBossDistance { get; init; } = 6;
     public int ExtraConnections { get; init; } = 4;
     public int EmptyWeight { get; init; } = 35;
     public int CombatWeight { get; init; } = 40;
@@ -40,10 +39,10 @@ public sealed record BlackFlowSpireGenerationOptions
 
     public void Validate()
     {
-        if (Width is < 5 or > 31 || Width % 2 == 0)
-            throw new ArgumentOutOfRangeException(nameof(Width), "Width must be odd and between 5 and 31.");
-        if (Height is < 5 or > 31 || Height % 2 == 0)
-            throw new ArgumentOutOfRangeException(nameof(Height), "Height must be odd and between 5 and 31.");
+        if (Width is < 5 or > 31)
+            throw new ArgumentOutOfRangeException(nameof(Width), "Width must be between 5 and 31.");
+        if (Height is < 3 or > 31)
+            throw new ArgumentOutOfRangeException(nameof(Height), "Height must be between 3 and 31.");
         if (NodeCount < 3 || NodeCount > Width * Height)
             throw new ArgumentOutOfRangeException(nameof(NodeCount));
         if (InitialActionPoints is < 1 or > 100_000)
@@ -52,8 +51,6 @@ public sealed record BlackFlowSpireGenerationOptions
             throw new ArgumentOutOfRangeException(nameof(MoveCost));
         if (RevealRadius < 0)
             throw new ArgumentOutOfRangeException(nameof(RevealRadius));
-        if (MinimumBossDistance < 1 || MinimumBossDistance >= NodeCount)
-            throw new ArgumentOutOfRangeException(nameof(MinimumBossDistance));
         if (ExtraConnections < 0 || ExtraConnections > 2 * Width * Height)
             throw new ArgumentOutOfRangeException(nameof(ExtraConnections));
         if (ElitePercent is < 0 or > 100)

@@ -21,7 +21,7 @@ internal static class MapFixture
             BossNodeId = 2,
             Options = new()
             {
-                Width = 5, Height = 5, NodeCount = 7, MinimumBossDistance = 2,
+                Width = 5, Height = 5, NodeCount = 7,
                 InitialActionPoints = 10, MoveCost = 2, RevealRadius = 1
             },
             Nodes =

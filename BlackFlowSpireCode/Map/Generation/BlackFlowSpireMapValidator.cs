@@ -35,28 +35,32 @@ public static class BlackFlowSpireMapValidator
             throw new InvalidDataException("Missing start or Boss node.");
         if (!nodes.ContainsKey(map.PositionNodeId))
             throw new InvalidDataException("Current position does not exist in the map.");
-        if (start.X != map.Options.Width / 2 || start.Y != map.Options.Height / 2
-            || start.Kind != BlackFlowSpireNodeKind.Empty || start.Content != BlackFlowSpireNodeContent.Empty)
-            throw new InvalidDataException("Starting node must be an empty node at the center.");
-        var exitCount = map.Nodes.Count(n => n.Kind is BlackFlowSpireNodeKind.Boss or BlackFlowSpireNodeKind.Exit);
+        if (start.Kind != BlackFlowSpireNodeKind.Empty || start.Content != BlackFlowSpireNodeContent.Empty)
+            throw new InvalidDataException("Starting node must be empty.");
+        var exits = map.Nodes.Where(n => n.Kind is BlackFlowSpireNodeKind.Boss or BlackFlowSpireNodeKind.Exit).ToArray();
+        var consumedBoss = boss.Kind == BlackFlowSpireNodeKind.Empty && boss.Content == BlackFlowSpireNodeContent.Empty
+            && boss.Completed && exits.Length == 0 && boss.Id != start.Id;
         if (map.IsPortal)
         {
-            if (exitCount != 0 || map.BossNodeId != map.StartNodeId)
+            if (map.LayoutId != null || exits.Length != 0 || map.BossNodeId != map.StartNodeId)
                 throw new InvalidDataException("A portal map must not contain a Boss or floor exit.");
         }
-        else
+        else if (map.LayoutId != null)
         {
-            var hasExit = exitCount == 1 && (boss.Kind == BlackFlowSpireNodeKind.Boss && boss.Content == BlackFlowSpireNodeContent.Boss
-                || boss.Kind == BlackFlowSpireNodeKind.Exit && boss.Content == BlackFlowSpireNodeContent.Final);
-            var consumedBoss = boss.Kind == BlackFlowSpireNodeKind.Empty && boss.Content == BlackFlowSpireNodeContent.Empty
-                && boss.Completed && exitCount == 0;
-            if ((!hasExit && !consumedBoss) || boss.Neighbors.Count != 1
-                || (boss.X != 0 && boss.Y != 0 && boss.X != map.Options.Width - 1 && boss.Y != map.Options.Height - 1))
-                throw new InvalidDataException("The exit must be a single terminal Boss, Final or consumed empty node at the boundary.");
-            var bossDistance = Math.Abs(boss.X - start.X) + Math.Abs(boss.Y - start.Y);
-            if (bossDistance < map.Options.MinimumBossDistance)
-                throw new InvalidDataException("Boss is too close to the center.");
+            var layout = FloorLayout.ForFloor(map.ActIndex).SingleOrDefault(item => item.Id == map.LayoutId);
+            if (layout == null || layout.Start != start.Id || layout.Exits[0] != boss.Id
+                || layout.Width != map.Options.Width || layout.Height != map.Options.Height
+                || layout.Roads.Count != nodes.Count || layout.Roads.Any(pair =>
+                    !nodes.TryGetValue(pair.Key, out var node) || !node.Neighbors.Order().SequenceEqual(pair.Value)))
+                throw new InvalidDataException("Map geometry differs from its floor layout.");
+            var content = BlackFlowSpireFloorPlan.Get(map.ActIndex).ExitContent;
+            if (!(consumedBoss && content == BlackFlowSpireNodeContent.Boss)
+                && (exits.Length != layout.Exits.Length || exits.Any(exit => !layout.Exits.Contains(exit.Id)
+                    || exit.Content != content || content == BlackFlowSpireNodeContent.Final && !exit.Repeatable)))
+                throw new InvalidDataException("Exits differ from the floor layout.");
         }
+        else if (!consumedBoss && (exits.Length != 1 || exits[0].Id != boss.Id))
+            throw new InvalidDataException("Custom map is missing its terminal node.");
         foreach (var node in map.Nodes)
         {
             if (node.X < 0 || node.X >= map.Options.Width || node.Y < 0 || node.Y >= map.Options.Height
@@ -158,9 +162,10 @@ public static class BlackFlowSpireMapValidator
             throw new InvalidDataException("Map contains disconnected nodes.");
         if (!map.IsPortal)
         {
-            var steps = map.FindShortestPath(start.Id, boss.Id).Count - 1;
+            var steps = exits.Length == 0 ? map.FindShortestPath(start.Id, boss.Id).Count - 1
+                : exits.Min(exit => map.FindShortestPath(start.Id, exit.Id).Count - 1);
             if (steps < 1 || (long)steps * map.Options.MoveCost > map.Options.InitialActionPoints)
-                throw new InvalidDataException("Boss is not reachable within the initial action-point budget.");
+                throw new InvalidDataException("No exit is reachable within the initial action-point budget.");
         }
     }
 }

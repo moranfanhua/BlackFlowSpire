@@ -41,7 +41,7 @@ public abstract class BlackFlowSpireProcessedPartBehavior : BlackFlowSpirePartBe
         BlackFlowSpirePartDestination.NonCombat => !isCombat,
         BlackFlowSpirePartDestination.Combat => isCombat,
         BlackFlowSpirePartDestination.Trader => node.Content == BlackFlowSpireNodeContent.Shop && !isCombat,
-        BlackFlowSpirePartDestination.Exit => node.Id == map.BossNodeId
+        BlackFlowSpirePartDestination.Exit => node.Kind is BlackFlowSpireNodeKind.Boss or BlackFlowSpireNodeKind.Exit
             || node.Details?.VisualId is BlackFlowSpireNodeVisuals.FINAL or BlackFlowSpireNodeVisuals.EVACUATE,
         BlackFlowSpirePartDestination.Incident => node.Content == BlackFlowSpireNodeContent.Event && !isCombat
             && (node.Details?.VisualId == null || node.Details.VisualId == BlackFlowSpireNodeVisuals.INCIDENT),

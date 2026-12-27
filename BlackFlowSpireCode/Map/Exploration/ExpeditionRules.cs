@@ -49,12 +49,10 @@ internal static class ExpeditionRules
         if (map.ActIndex is < 1 or > 3) return;
         var random = new StableRandom(map.Seed, map.ActIndex, "expedition/v1");
         if (random.Next(100) >= map.Options.ExpeditionChancePercent) return;
-        var exits = map.Nodes.Where(node => node.Content == BlackFlowSpireNodeContent.Evacuate)
-            .Select(node => node.Id).Append(map.BossNodeId).ToArray();
-        var candidates = map.Nodes.Where(node => node.Content == BlackFlowSpireNodeContent.Event
-            && node.Details == null && exits.All(exit => map.FindShortestPath(node.Id, exit).Count >= 4))
-            .OrderBy(node => node.Id).ToArray();
-        if (candidates.Length == 0) return;
-        candidates[random.Next(candidates.Length)].Content = BlackFlowSpireNodeContent.Expedition;
+        var exits = map.Nodes.Where(node => node.Content is BlackFlowSpireNodeContent.Evacuate
+                or BlackFlowSpireNodeContent.Final or BlackFlowSpireNodeContent.Boss)
+            .Select(node => node.Id).ToArray();
+        SpecialNodeAssignments.Place(map, random, BlackFlowSpireNodeContent.Expedition,
+            node => exits.All(exit => map.FindShortestPath(node.Id, exit).Count >= 4));
     }
 }

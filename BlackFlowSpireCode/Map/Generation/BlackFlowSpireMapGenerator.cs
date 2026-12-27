@@ -15,86 +15,23 @@ public static class BlackFlowSpireMapGenerator
         ArgumentOutOfRangeException.ThrowIfNegative(actIndex);
         var floor = BlackFlowSpireFloorPlan.Get(actIndex);
         var settings = options ?? BlackFlowSpireFloorPlan.GenerationOptions(actIndex);
+        var candidates = FloorLayout.ForFloor(actIndex)
+            .Where(item => (long)item.ShortestExitDistance * settings.MoveCost <= settings.InitialActionPoints).ToArray();
+        if (candidates.Length == 0)
+            throw new ArgumentException("No layout has an exit within the action-point budget.", nameof(options));
+        var layout = candidates[new StableRandom(seed, actIndex, "layout").Next(candidates.Length)];
+        settings = settings with { Width = layout.Width, Height = layout.Height, NodeCount = layout.Roads.Count };
         settings.Validate();
-        var layout = new StableRandom(seed, actIndex, "layout");
         var content = new StableRandom(seed, actIndex, "content");
-        var startX = settings.Width / 2;
-        var startY = settings.Height / 2;
-        var startId = startY * settings.Width + startX;
-
-        // Pick only boundary cells whose direct four-way route fits both budgets.
-        var candidates = new List<int>();
-        for (var y = 0; y < settings.Height; y++)
-        for (var x = 0; x < settings.Width; x++)
-        {
-            if (x != 0 && y != 0 && x != settings.Width - 1 && y != settings.Height - 1)
-                continue;
-            var distance = Math.Abs(x - startX) + Math.Abs(y - startY);
-            if (distance >= settings.MinimumBossDistance && distance < settings.NodeCount
-                && (long)distance * settings.MoveCost <= settings.InitialActionPoints)
-                candidates.Add(y * settings.Width + x);
-        }
-        if (candidates.Count == 0)
-            throw new ArgumentException("No boundary Boss can satisfy the distance, node count, and action-point budget.", nameof(options));
-        var bossId = candidates[layout.Next(candidates.Count)];
+        var startId = layout.Start;
         var nodes = new SortedDictionary<int, BlackFlowSpireNode>();
-
-        BlackFlowSpireNode AddNode(int id)
-        {
-            var node = new BlackFlowSpireNode { Id = id, X = id % settings.Width, Y = id / settings.Width };
-            nodes.Add(id, node);
-            return node;
-        }
-
-        AddNode(startId);
-        var current = startId;
-        var bossX = bossId % settings.Width;
-        var bossY = bossId / settings.Width;
-        // A randomized monotone main route guarantees reachability without regeneration loops.
-        while (current != bossId)
-        {
-            var x = current % settings.Width;
-            var y = current / settings.Width;
-            var steps = new List<int>(2);
-            if (x != bossX) steps.Add(current + Math.Sign(bossX - x));
-            if (y != bossY) steps.Add(current + Math.Sign(bossY - y) * settings.Width);
-            var next = steps[layout.Next(steps.Count)];
-            AddNode(next);
-            Connect(nodes[current], nodes[next]);
-            current = next;
-        }
-
-        // Grow connected branches. Boss is a terminal node, never a bridge to other rooms.
-        while (nodes.Count < settings.NodeCount)
-        {
-            var frontier = new SortedSet<int>();
-            foreach (var node in nodes.Values)
+        foreach (var (id, neighbors) in layout.Roads)
+            nodes.Add(id, new BlackFlowSpireNode
             {
-                if (node.Id == bossId) continue;
-                foreach (var neighbor in GetAdjacentIds(node.Id, settings.Width, settings.Height))
-                    if (!nodes.ContainsKey(neighbor)) frontier.Add(neighbor);
-            }
-            if (frontier.Count == 0)
-                throw new InvalidOperationException("Connected map growth unexpectedly exhausted its frontier.");
-            var id = frontier.ElementAt(layout.Next(frontier.Count));
-            var parents = GetAdjacentIds(id, settings.Width, settings.Height)
-                .Where(n => n != bossId && nodes.ContainsKey(n)).Order().ToList();
-            Connect(AddNode(id), nodes[parents[layout.Next(parents.Count)]]);
-        }
+                Id = id, X = id % layout.Width, Y = id / layout.Width, Neighbors = [.. neighbors]
+            });
 
-        var extraEdges = new List<(int A, int B)>();
-        foreach (var node in nodes.Values)
-        foreach (var neighbor in GetAdjacentIds(node.Id, settings.Width, settings.Height))
-        {
-            if (node.Id < neighbor && node.Id != bossId && neighbor != bossId
-                && nodes.ContainsKey(neighbor) && !node.Neighbors.Contains(neighbor))
-                extraEdges.Add((node.Id, neighbor));
-        }
-        layout.Shuffle(extraEdges);
-        foreach (var (a, b) in extraEdges.Take(settings.ExtraConnections))
-            Connect(nodes[a], nodes[b]);
-
-        var ordinaryNodes = nodes.Values.Where(n => n.Id != startId && n.Id != bossId).ToList();
+        var ordinaryNodes = nodes.Values.Where(n => n.Id != startId && !layout.Exits.Contains(n.Id)).ToList();
         var kinds = Allocate(ordinaryNodes.Count, content,
             (BlackFlowSpireNodeKind.Empty, settings.EmptyWeight),
             (BlackFlowSpireNodeKind.Combat, settings.CombatWeight),
@@ -110,53 +47,60 @@ public static class BlackFlowSpireMapGenerator
             combatNodes[i].Content = combatContents[i];
 
         var eventNodes = ordinaryNodes.Where(n => n.Kind == BlackFlowSpireNodeKind.Event).ToList();
-        var eventContents = Allocate(eventNodes.Count, content,
-            (BlackFlowSpireNodeContent.Event, settings.RegularEventWeight),
-            (BlackFlowSpireNodeContent.Reward, settings.RewardWeight),
-            (BlackFlowSpireNodeContent.Shop, settings.ShopWeight));
+        var eventContents = AllocateEvents(eventNodes.Count, settings, content, seed, actIndex);
         for (var i = 0; i < eventNodes.Count; i++)
             eventNodes[i].Content = eventContents[i];
 
-        // From floor two, both trader variants have equal weight within the
-        // existing shop allocation. No floor is forced to contain either type.
-        if (actIndex >= 1)
-            foreach (var trader in eventNodes.Where(node => node.Content == BlackFlowSpireNodeContent.Shop))
-                if (content.Next(2) == 0)
-                    trader.Details = new BlackFlowSpireNodeDetailsSource { VisualId = BlackFlowSpireNodeVisuals.SCRAP_SHOP };
+        // Small layouts can round the shop quota to zero. Prefer a clearing so
+        // the guarantee preserves battles, rewards and the ordinary event pool.
+        if (actIndex == 0 && !eventContents.Contains(BlackFlowSpireNodeContent.Shop))
+        {
+            var slots = ordinaryNodes.Where(node => node.Kind == BlackFlowSpireNodeKind.Empty).ToList();
+            if (slots.Count == 0) slots = eventNodes.Count > 0 ? eventNodes : ordinaryNodes;
+            var shop = slots[new StableRandom(seed, actIndex, "first-floor-shop").Next(slots.Count)];
+            shop.Kind = BlackFlowSpireNodeKind.Event;
+            shop.Content = BlackFlowSpireNodeContent.Shop;
+        }
+
+        var traders = ordinaryNodes.Where(node => node.Content == BlackFlowSpireNodeContent.Shop).ToArray();
+        foreach (var trader in traders)
+            trader.Details = RollShopDetails(content);
+
+        // Keep a rolled secret trader when there is room for both variants.
+        if (actIndex == 0 && traders.All(node => node.Details?.VisualId == BlackFlowSpireNodeVisuals.SCRAP_SHOP))
+        {
+            var clearings = ordinaryNodes.Where(node => node.Kind == BlackFlowSpireNodeKind.Empty).ToArray();
+            var pool = clearings.Length > 0 ? clearings : traders;
+            var regular = pool[new StableRandom(seed, actIndex, "first-floor-regular-shop").Next(pool.Length)];
+            regular.Kind = BlackFlowSpireNodeKind.Event;
+            regular.Content = BlackFlowSpireNodeContent.Shop;
+            regular.Details = null;
+        }
 
         nodes[startId].Revealed = true;
         nodes[startId].Completed = true;
-        nodes[bossId].Kind = floor.ExitContent == BlackFlowSpireNodeContent.Boss ? BlackFlowSpireNodeKind.Boss : BlackFlowSpireNodeKind.Exit;
-        nodes[bossId].Content = floor.ExitContent;
-        nodes[bossId].Revealed = true;
-        foreach (var node in nodes.Values) node.Neighbors.Sort();
+        foreach (var id in layout.Exits)
+        {
+            nodes[id].Kind = floor.ExitContent == BlackFlowSpireNodeContent.Boss
+                ? BlackFlowSpireNodeKind.Boss : BlackFlowSpireNodeKind.Exit;
+            nodes[id].Content = floor.ExitContent;
+            nodes[id].Revealed = true;
+        }
 
         var map = new BlackFlowSpireMap
         {
             Seed = seed, ActIndex = actIndex, Options = settings,
-            StartNodeId = startId, BossNodeId = bossId, PositionNodeId = startId, Nodes = nodes.Values.ToList()
+            LayoutId = layout.Id, StartNodeId = startId, BossNodeId = layout.Exits[0], PositionNodeId = startId, Nodes = nodes.Values.ToList()
         };
-        BlackFlowSpireFloorExitRules.Populate(map);
         BlackFlowSpireTopiaAssignments.Populate(map);
-        // A forced stronghold reserves a room before passages can take the last available pair.
-        if (BlackFlowSpireTopiaRules.ForcesResidentStronghold(map))
-            ResidentAssignments.AssignStronghold(map);
-        PassageAssignments.Populate(map);
-        VantageAssignments.Populate(map);
-        ResidentAssignments.Populate(map);
-        BlackFlowSpireRestRules.Populate(map);
-        SacrificeRules.Populate(map);
-        ExpeditionRules.Populate(map);
-        EmployRules.Populate(map);
-        BlackFlowSpirePortalRules.Populate(map);
+        SpecialNodeAssignments.Populate(map);
         BlackFlowSpireFog.RevealNearby(map);
         foreach (var node in map.Nodes.Where(node => node.Content == BlackFlowSpireNodeContent.Light))
             BlackFlowSpireVantageRules.RevealOnAppearance(map, node);
         return map;
     }
 
-    internal static void RerollNode(BlackFlowSpireNode node, BlackFlowSpireGenerationOptions options, int actIndex,
-        StableRandom random)
+    internal static void RerollNode(BlackFlowSpireNode node, BlackFlowSpireGenerationOptions options, StableRandom random)
     {
         var kind = random.Next(options.EmptyWeight + options.CombatWeight + options.EventWeight);
         node.Kind = kind < options.EmptyWeight ? BlackFlowSpireNodeKind.Empty
@@ -169,13 +113,15 @@ public static class BlackFlowSpireMapGenerator
             _ => BlackFlowSpireNodeContent.Empty
         };
         node.CombatSetup = null;
-        node.Details = node.Content == BlackFlowSpireNodeContent.Shop && actIndex >= 1 && random.Next(2) == 0
-            ? new() { VisualId = BlackFlowSpireNodeVisuals.SCRAP_SHOP } : null;
+        node.Details = node.Content == BlackFlowSpireNodeContent.Shop ? RollShopDetails(random) : null;
         node.Repeatable = false;
         node.CanPassThrough = false;
         node.CreatedByCompletion = false;
         node.VantageActivated = false;
     }
+
+    private static BlackFlowSpireNodeDetailsSource? RollShopDetails(StableRandom random) =>
+        random.Next(2) == 0 ? new() { VisualId = BlackFlowSpireNodeVisuals.SCRAP_SHOP } : null;
 
     private static BlackFlowSpireNodeContent RollEventContent(BlackFlowSpireGenerationOptions options, StableRandom random)
     {
@@ -183,6 +129,36 @@ public static class BlackFlowSpireMapGenerator
         if (content < options.RegularEventWeight) return BlackFlowSpireNodeContent.Event;
         return content < options.RegularEventWeight + options.RewardWeight
             ? BlackFlowSpireNodeContent.Reward : BlackFlowSpireNodeContent.Shop;
+    }
+
+    private static List<BlackFlowSpireNodeContent> AllocateEvents(int count, BlackFlowSpireGenerationOptions settings,
+        StableRandom content, string seed, int actIndex)
+    {
+        var events = Allocate(count, content,
+            (BlackFlowSpireNodeContent.Event, settings.RegularEventWeight),
+            (BlackFlowSpireNodeContent.Reward, settings.RewardWeight),
+            (BlackFlowSpireNodeContent.Shop, settings.ShopWeight));
+        if (actIndex == 0) return events;
+
+        // Stochastic rounding preserves the expected number of shops even on small layouts.
+        var total = settings.RegularEventWeight + settings.RewardWeight + settings.ShopWeight;
+        var quota = count * settings.ShopWeight;
+        var shops = quota / total;
+        var random = new StableRandom(seed, actIndex, "shop-quota");
+        if (random.Next(total) < quota % total) shops++;
+        // Adjust the shuffled allocation in place, preserving rewards and the last incident.
+        var delta = shops - events.Count(kind => kind == BlackFlowSpireNodeContent.Shop);
+        if (delta < 0)
+            events[events.IndexOf(BlackFlowSpireNodeContent.Shop)] = settings.RegularEventWeight > 0
+                ? BlackFlowSpireNodeContent.Event : BlackFlowSpireNodeContent.Reward;
+        else if (delta > 0)
+        {
+            var source = settings.RegularEventWeight > 0 ? BlackFlowSpireNodeContent.Event : BlackFlowSpireNodeContent.Reward;
+            if (events.Count(kind => kind == source) > (source == BlackFlowSpireNodeContent.Event ? 1 : 0))
+                events[events.IndexOf(source)] = BlackFlowSpireNodeContent.Shop;
+        }
+        if (delta != 0) random.Shuffle(events);
+        return events;
     }
 
     // Largest-remainder allocation keeps counts within one node of requested proportions.
@@ -199,21 +175,5 @@ public static class BlackFlowSpireMapGenerator
             for (var j = 0; j < counts[i]; j++) bag.Add(choices[i].Value);
         random.Shuffle(bag);
         return bag;
-    }
-
-    internal static IEnumerable<int> GetAdjacentIds(int id, int width, int height)
-    {
-        var x = id % width;
-        var y = id / width;
-        if (x > 0) yield return id - 1;
-        if (x < width - 1) yield return id + 1;
-        if (y > 0) yield return id - width;
-        if (y < height - 1) yield return id + width;
-    }
-
-    private static void Connect(BlackFlowSpireNode a, BlackFlowSpireNode b)
-    {
-        a.Neighbors.Add(b.Id);
-        b.Neighbors.Add(a.Id);
     }
 }

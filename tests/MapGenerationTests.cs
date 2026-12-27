@@ -3,6 +3,7 @@ using BlackFlowSpire.Incidents;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Map.Serialization;
 
 namespace BlackFlowSpire.Tests;
@@ -10,40 +11,175 @@ namespace BlackFlowSpire.Tests;
 public sealed class MapGenerationTests
 {
     [Theory]
-    [InlineData(0, 25, BlackFlowSpireNodeContent.Final)]
-    [InlineData(1, 35, BlackFlowSpireNodeContent.Final)]
-    [InlineData(2, 45, BlackFlowSpireNodeContent.Boss)]
-    [InlineData(3, 49, BlackFlowSpireNodeContent.Final)]
-    [InlineData(4, 49, BlackFlowSpireNodeContent.Boss)]
-    public void FloorHasExpectedNodeCountAndReachableTerminalExit(
-        int floor, int expectedNodeCount, BlackFlowSpireNodeContent expectedExit)
+    [InlineData(0, 3, 11, 13, 1, 2, BlackFlowSpireNodeContent.Final)]
+    [InlineData(1, 10, 16, 20, 2, 2, BlackFlowSpireNodeContent.Final)]
+    [InlineData(2, 10, 26, 32, 1, 1, BlackFlowSpireNodeContent.Boss)]
+    [InlineData(3, 10, 29, 36, 3, 3, BlackFlowSpireNodeContent.Final)]
+    [InlineData(4, 10, 37, 44, 1, 1, BlackFlowSpireNodeContent.Boss)]
+    public void EveryLayoutPreservesRoadsAndAllExits(int floor, int count, int minNodes, int maxNodes,
+        int minExits, int maxExits, BlackFlowSpireNodeContent expectedExit)
     {
-        var snapshots = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var seed in new[] { "BFS-01", "BFS-02", "黑流树海", "0" })
+        var layouts = new HashSet<string>();
+        for (var i = 0; i < 500 && layouts.Count < count; i++)
         {
+            var seed = $"layout-{i}";
             var map = BlackFlowSpireMapGenerator.Generate(seed, floor);
-            Assert.Equal(expectedNodeCount, map.Nodes.Count);
-            var start = map.GetNode(map.StartNodeId);
-            Assert.Equal((map.Options.Width / 2, map.Options.Height / 2), (start.X, start.Y));
-            Assert.Equal(start.Id, map.PositionNodeId);
-            Assert.True(start.Completed);
-
-            var exit = map.GetNode(map.BossNodeId);
-            Assert.Equal(expectedExit, exit.Content);
-            Assert.Single(exit.Neighbors);
-            Assert.Equal(expectedExit == BlackFlowSpireNodeContent.Final, exit.Repeatable);
-            var path = map.FindShortestPath(start.Id, exit.Id);
-            Assert.Equal(start.Id, path[0]);
-            Assert.Equal(exit.Id, path[^1]);
-            Assert.InRange((path.Count - 1) * map.Options.MoveCost, 1, map.Options.InitialActionPoints);
-
+            BlackFlowSpireMapValidator.Validate(map);
+            Assert.NotNull(map.LayoutId);
+            if (!layouts.Add(map.LayoutId)) continue;
+            Assert.InRange(map.Nodes.Count, minNodes, maxNodes);
+            Assert.Equal(map.StartNodeId, map.PositionNodeId);
+            Assert.True(map.GetNode(map.StartNodeId).Completed);
+            var exits = map.Nodes.Where(n => n.Content == expectedExit).ToArray();
+            Assert.InRange(exits.Length, minExits, maxExits);
+            Assert.Contains(map.GetNode(map.BossNodeId), exits);
+            foreach (var exit in exits)
+            {
+                Assert.Equal(expectedExit == BlackFlowSpireNodeContent.Final, exit.Repeatable);
+                Assert.Equal(exit.Repeatable, BlackFlowSpireFloorExitRules.IsChoice(map, exit));
+                var path = map.FindShortestPath(map.StartNodeId, exit.Id);
+                Assert.InRange((path.Count - 1) * map.Options.MoveCost, 1, map.Options.InitialActionPoints);
+            }
             var saved = BlackFlowSpireMapJson.Serialize(map);
             Assert.Equal(saved, BlackFlowSpireMapJson.Serialize(BlackFlowSpireMapGenerator.Generate(seed, floor)));
-            // Compare maps without the seed field, so different inputs alone cannot make the check pass.
-            map.Seed = "comparison";
-            snapshots.Add(BlackFlowSpireMapJson.Serialize(map));
+            Assert.Equal(saved, BlackFlowSpireMapJson.Serialize(BlackFlowSpireMapJson.Deserialize(saved)));
         }
-        Assert.True(snapshots.Count > 1, "Different seeds should produce different maps.");
+        Assert.Equal(count, layouts.Count);
+    }
+
+    [Fact]
+    public void SpecialAssignmentsPreserveIncidentsAndRespectAllExitDistances()
+    {
+        var secondFloor = new HashSet<BlackFlowSpireNodeContent>();
+        var seenShops = new HashSet<string>();
+        var withoutShops = new HashSet<string>();
+        var hasRoaming = false;
+        for (var floor = 0; floor < 5; floor++)
+        for (var i = 0; i < (floor == 1 ? 500 : 80); i++)
+        {
+            var map = BlackFlowSpireMapGenerator.Generate($"quota-{i}", floor);
+            BlackFlowSpireMapValidator.Validate(map);
+            Assert.Contains(map.Nodes, n => n.Content == BlackFlowSpireNodeContent.Event);
+            Assert.Contains(map.Nodes, n => n.Content == BlackFlowSpireNodeContent.Reward);
+            if (floor == 1)
+            {
+                secondFloor.UnionWith(map.Nodes.Select(node => node.Content));
+                hasRoaming |= map.RoamingResidents.Count > 0;
+                var hasShop = map.Nodes.Any(n => n.Content == BlackFlowSpireNodeContent.Shop);
+                (hasShop ? seenShops : withoutShops).Add(map.LayoutId!);
+            }
+            var expedition = map.Nodes.SingleOrDefault(n => n.Content == BlackFlowSpireNodeContent.Expedition);
+            if (expedition == null) continue;
+            foreach (var exit in map.Nodes.Where(n => n.Content is BlackFlowSpireNodeContent.Final
+                         or BlackFlowSpireNodeContent.Boss or BlackFlowSpireNodeContent.Evacuate))
+                Assert.True(map.FindShortestPath(expedition.Id, exit.Id).Count >= 4);
+        }
+        Assert.True(hasRoaming);
+        Assert.Contains(BlackFlowSpireNodeContent.Employ, secondFloor);
+        Assert.Contains(BlackFlowSpireNodeContent.Portal, secondFloor);
+        Assert.Contains(BlackFlowSpireNodeContent.Sacrifice, secondFloor);
+        Assert.Contains(BlackFlowSpireNodeContent.Rest, secondFloor);
+        Assert.Equal(10, seenShops.Count);
+        Assert.Equal(10, withoutShops.Count);
+    }
+
+    [Fact]
+    public void FirstFloorExcludesRestrictedNodesEvenWithGuaranteedRolls()
+    {
+        var options = new BlackFlowSpireGenerationOptions
+        {
+            RestChancePercent = 100, SacrificeChancePercent = 100, ExpeditionChancePercent = 100,
+            EmployChancePercent = 100, PortalChancePercent = 100, ResidentStrongholdChancePercent = 100,
+            ShortcutChancePercent = 100
+        };
+        var layouts = new HashSet<string>();
+        for (var i = 0; i < 60; i++)
+        {
+            var map = BlackFlowSpireMapGenerator.Generate($"restricted-{i}", 0, options);
+            layouts.Add(map.LayoutId!);
+            ResidentAssignments.Populate(map);
+            Assert.Empty(map.RoamingResidents);
+            Assert.DoesNotContain(map.Nodes, node => node.Content is BlackFlowSpireNodeContent.Rest
+                or BlackFlowSpireNodeContent.Sacrifice or BlackFlowSpireNodeContent.Expedition
+                or BlackFlowSpireNodeContent.Employ or BlackFlowSpireNodeContent.Portal
+                or BlackFlowSpireNodeContent.BattleSavage);
+            Assert.Contains(map.Nodes, node => node.Content == BlackFlowSpireNodeContent.Evacuate);
+            BlackFlowSpireMapValidator.Validate(map);
+        }
+        Assert.Equal(3, layouts.Count);
+    }
+
+    [Fact]
+    public void FirstFloorShopVariesWithinEachLayoutAndReplaysBySeed()
+    {
+        var positions = new Dictionary<string, HashSet<int>>();
+        var variants = new HashSet<(string Layout, bool HasSecret)>();
+        for (var i = 0; i < 60; i++)
+        {
+            var seed = $"shop-{i}";
+            var map = BlackFlowSpireMapGenerator.Generate(seed);
+            BlackFlowSpireMapValidator.Validate(map);
+            var shop = Assert.Single(map.Nodes, node => node.Content == BlackFlowSpireNodeContent.Shop
+                && node.Details?.VisualId != BlackFlowSpireNodeVisuals.SCRAP_SHOP);
+            Assert.NotEqual(map.StartNodeId, shop.Id);
+            var replay = BlackFlowSpireMapGenerator.Generate(seed).GetNode(shop.Id);
+            Assert.Equal(BlackFlowSpireNodeContent.Shop, replay.Content);
+            Assert.Equal(shop.Details?.VisualId, replay.Details?.VisualId);
+            variants.Add((map.LayoutId!, map.Nodes.Any(node => node.Details?.VisualId == BlackFlowSpireNodeVisuals.SCRAP_SHOP)));
+            if (!positions.ContainsKey(map.LayoutId!)) positions[map.LayoutId!] = [];
+            positions[map.LayoutId!].Add(shop.Id);
+        }
+        Assert.Equal(3, positions.Count);
+        foreach (var layout in positions.Keys)
+        {
+            Assert.Contains((layout, false), variants);
+            Assert.Contains((layout, true), variants);
+        }
+        Assert.All(positions.Values, ids => Assert.True(ids.Count > 1));
+    }
+
+    [Fact]
+    public void FirstFloorShopGuaranteeHandlesZeroEventSlotsAndExistingShops()
+    {
+        var combatOnly = new BlackFlowSpireGenerationOptions { EmptyWeight = 0, EventWeight = 0 };
+        var map = BlackFlowSpireMapGenerator.Generate("combat", 0, combatOnly);
+        Assert.Single(map.Nodes, node => node.Content == BlackFlowSpireNodeContent.Shop);
+        var shopOnly = new BlackFlowSpireGenerationOptions { RegularEventWeight = 0, RewardWeight = 0 };
+        map = BlackFlowSpireMapGenerator.Generate("shops", 0, shopOnly);
+        Assert.InRange(map.Nodes.Count(node => node.Content == BlackFlowSpireNodeContent.Shop), 2, 3);
+        Assert.Contains(map.Nodes, node => node.Content == BlackFlowSpireNodeContent.Shop && node.Details == null);
+        map = BlackFlowSpireMapGenerator.Generate("combat", 1, combatOnly);
+        Assert.DoesNotContain(map.Nodes, node => node.Content == BlackFlowSpireNodeContent.Shop);
+    }
+
+    [Fact]
+    public void FirstFloorExitsUseScreenCoordinatesAndAllThreeLayouts()
+    {
+        var expected = new Dictionary<string, int[]>
+        {
+            ["floor-1-horizontal-fork"] = [14, 4],
+            ["floor-1-single-exit"] = [9],
+            ["floor-1-vertical-fork"] = [0, 14]
+        };
+        foreach (var layout in FloorLayout.ForFloor(0))
+            Assert.Equal(expected[layout.Id], layout.Exits);
+    }
+
+    [Fact]
+    public void SecondaryExitTriggersChoiceAndCannotBeRemovedFromSnapshot()
+    {
+        var map = BlackFlowSpireMapGenerator.Generate("second-exit", 1);
+        var exit = map.Nodes.Single(node => node.Kind == BlackFlowSpireNodeKind.Exit && node.Id != map.BossNodeId);
+        var progress = BlackFlowSpireTravelRules.CreateProgress(map);
+        map.PositionNodeId = exit.Neighbors.First();
+        BlackFlowSpireTravelRules.Move(map, progress, exit.Id);
+        Assert.True(BlackFlowSpireFloorExitRules.IsPending(map, progress));
+        var restored = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map));
+        Assert.True(BlackFlowSpireFloorExitRules.IsPending(restored, progress));
+
+        exit.Kind = BlackFlowSpireNodeKind.Empty;
+        exit.Content = BlackFlowSpireNodeContent.Empty;
+        Assert.Throws<InvalidDataException>(() => BlackFlowSpireMapValidator.Validate(map));
     }
 
     [Theory]
@@ -100,7 +236,7 @@ public sealed class MapGenerationTests
     }
 
     [Fact]
-    public void GenerationRejectsActionPointBudgetTooSmallToReachBoundary()
+    public void GenerationRejectsActionPointBudgetTooSmallToReachAnyExit()
     {
         var options = BlackFlowSpireFloorPlan.GenerationOptions(0) with { InitialActionPoints = 1 };
 

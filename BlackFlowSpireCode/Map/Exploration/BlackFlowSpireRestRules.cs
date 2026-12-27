@@ -38,8 +38,6 @@ public static class BlackFlowSpireRestRules
     {
         var random = new StableRandom(map.Seed, map.ActIndex, "rest/v1");
         if (random.Next(100) >= map.Options.RestChancePercent) return;
-        var candidates = map.Nodes.Where(node => node.Content == BlackFlowSpireNodeContent.Event).ToArray();
-        if (candidates.Length > 0)
-            candidates[random.Next(candidates.Length)].Content = BlackFlowSpireNodeContent.Rest;
+        SpecialNodeAssignments.Place(map, random, BlackFlowSpireNodeContent.Rest);
     }
 }

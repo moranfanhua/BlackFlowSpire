@@ -14,17 +14,22 @@ internal static class ResidentAssignments
 
     internal static void AssignStronghold(BlackFlowSpireMap map)
     {
+        if (map.ActIndex == 0 && !map.IsPortal) return;
         if (map.Nodes.Any(node => node.Content == BlackFlowSpireNodeContent.BattleSavage && !node.Completed)) return;
         var random = new StableRandom(map.Seed, map.ActIndex, "resident-stronghold/v1");
         var forced = BlackFlowSpireTopiaRules.ForcesResidentStronghold(map);
         if (random.Next(100) >= map.Options.ResidentStrongholdChancePercent && !forced) return;
-        var eligible = map.Nodes.Where(node => node.Id != map.StartNodeId && node.Id != map.BossNodeId
+        var eligible = map.Nodes.Where(node => node.Id != map.StartNodeId && node.Kind is not (BlackFlowSpireNodeKind.Boss or BlackFlowSpireNodeKind.Exit)
             && !node.Visited && !node.Completed && node.Id != map.PositionNodeId && node.PairedNodeId == null)
             .OrderBy(node => node.Id).ToArray();
-        var candidates = eligible.Where(node => node.Kind == BlackFlowSpireNodeKind.Empty
-            || node.Content == BlackFlowSpireNodeContent.Event).ToArray();
+        var candidates = map.IsPortal
+            ? eligible.Where(node => node.Kind == BlackFlowSpireNodeKind.Empty
+                || node.Content == BlackFlowSpireNodeContent.Event).ToArray()
+            : SpecialNodeAssignments.Candidates(map, node => !node.Visited && node.Id != map.PositionNodeId
+                && node.PairedNodeId == null);
         if (candidates.Length == 0 && forced)
-            candidates = eligible;
+            candidates = eligible.Where(node => map.IsPortal || node.Content is BlackFlowSpireNodeContent.NormalCombat
+                or BlackFlowSpireNodeContent.EliteCombat or BlackFlowSpireNodeContent.Reward).ToArray();
         if (candidates.Length == 0) return;
         var stronghold = candidates[random.Next(candidates.Length)];
         stronghold.Kind = BlackFlowSpireNodeKind.Combat;

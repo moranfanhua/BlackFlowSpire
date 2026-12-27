@@ -163,8 +163,7 @@ internal static class SacrificeRules
     {
         var random = new StableRandom(map.Seed, map.ActIndex, "sacrifice/v1");
         if (random.Next(100) >= map.Options.SacrificeChancePercent) return;
-        var candidates = map.Nodes.Where(node => node.Content == BlackFlowSpireNodeContent.Event).ToArray();
-        if (candidates.Length > 0) candidates[random.Next(candidates.Length)].Content = BlackFlowSpireNodeContent.Sacrifice;
+        SpecialNodeAssignments.Place(map, random, BlackFlowSpireNodeContent.Sacrifice);
     }
 
     private static StableRandom RandomFor(BlackFlowSpireMap map, BlackFlowSpireSacrificeProgress? progress) =>
