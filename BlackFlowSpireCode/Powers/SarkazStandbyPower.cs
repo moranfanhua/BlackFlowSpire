@@ -10,7 +10,7 @@ namespace BlackFlowSpire.Powers;
 [RegisterPower]
 public sealed class SarkazStandbyPower : BlackFlowSpireStandbyPower
 {
-    protected override string OpeningMoveId => Owner.Monster is SarkazHexer ? SarkazHexer.Curse : SarkazMagicSwordsman.Slash;
+    protected override string OpeningMoveId => Owner.Monster is SarkazHexer or SarkazGrudgebearer ? SarkazHexer.Curse : SarkazMagicSwordsman.Slash;
     public override string CustomIconPath => SarkazVisuals.Directory + "enemy_01.png";
     public override string CustomBigIconPath => CustomIconPath;
     public override LocString Title => ModLocalization.CreateLocString("POWERS.SARKAZ_STANDBY.title");
@@ -23,7 +23,7 @@ public sealed class SarkazStandbyPower : BlackFlowSpireStandbyPower
             oldOwner.GetCreatureNode()?.Visuals is { } visuals)
         {
             SarkazVisuals.SetEye(visuals, awake: true);
-            if (oldOwner.Monster is SarkazHexer && visuals.Body is EnemyBody body)
+            if (oldOwner.Monster is (SarkazHexer or SarkazGrudgebearer) && visuals.Body is EnemyBody body)
                 body.SetForm("Skill_", "Skill_Begin");
         }
         return Task.CompletedTask;

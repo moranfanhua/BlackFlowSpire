@@ -280,5 +280,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_EVOCATOR_LEADER.kindle": "Gains 6 Block. Next action attacks all players with Purifying Flame. Unblocked hits inflict 500 Burn Injury and 1 Weak.",
   "BLACK_FLOW_SPIRE.ENEMIES.DUBLINN_FLAME_GUARD_ELITE.name": "Elite Dublinn Flame Guard",
   "BLACK_FLOW_SPIRE.ENEMIES.RUNAWAY_REPAIR_ASSISTANT.name": "Runaway Repair Assistant",
-  "BLACK_FLOW_SPIRE.ENEMIES.MEAL_TERMINAL_PROTOTYPE.name": "Meal Terminal Prototype"
+  "BLACK_FLOW_SPIRE.ENEMIES.MEAL_TERMINAL_PROTOTYPE.name": "Meal Terminal Prototype",
+  "BLACK_FLOW_SPIRE.ENEMIES.SARKAZ_GRUDGEBEARER.name": "Sarkaz Grudgebearer"
 }
