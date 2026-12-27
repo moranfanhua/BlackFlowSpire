@@ -18,6 +18,9 @@ public abstract class BlackFlowSpireDisguiseTarget : BlackFlowSpireEnemyModel
         return visuals;
     }
 
+    internal virtual bool MimicInitialHp => false;
+    internal virtual bool ConcealsActor(BlackFlowSpireEnemyModel actor) => false;
+
     // The template may be shared. Attach state only to the actual combatant.
     protected internal virtual Task EnterDisguise(BlackFlowSpireEnemyModel actor) => Task.CompletedTask;
     protected internal virtual Task LeaveDisguise(BlackFlowSpireEnemyModel actor) => Task.CompletedTask;

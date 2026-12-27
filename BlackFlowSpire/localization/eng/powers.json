@@ -89,6 +89,7 @@
   "BLACK_FLOW_SPIRE.POWERS.SARKAZ_STANDBY.description": "Does not attack until it loses HP or hears an alarm. Immediately switches to an attack intent when awakened.",
   "BLACK_FLOW_SPIRE.POWERS.HETEROGENEOUS_SHELL.title": "Heterogeneous Shell",
   "BLACK_FLOW_SPIRE.POWERS.HETEROGENEOUS_SHELL.description": "Takes 50% less attack damage. After each attack received, deals 2 blockable damage to the attacker. At the start of each round, has a 20% chance to taunt a random player.",
+  "BLACK_FLOW_SPIRE.POWERS.HETEROGENEOUS_SHELL.alpha": "Takes 50% less attack damage. After each attack received, deals 3 blockable damage to the attacker. At the start of each round, has a 20% chance to taunt a random player.",
   "BLACK_FLOW_SPIRE.POWERS.TAUNTED.title": "Taunted",
   "BLACK_FLOW_SPIRE.POWERS.TAUNTED.description": "This turn, single-target Attack cards can only target enemies taunting you.",
   "BLACK_FLOW_SPIRE.POWERS.HOUND_BLIND.title": "Reduced Accuracy",
@@ -161,5 +162,9 @@
   "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.description": "Unblocked spray damage applies 2 turns of Lava Burn. At half HP or less, permanently switch to alternating double sprays and eruptions.",
   "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.active": "Alternates double sprays and eruptions. Unblocked spray damage applies 2 turns of Lava Burn.",
   "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.title": "Approaching the Exit",
-  "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.description": "Route {Route} has {Steps} actions left. Shared Durability is {Life}/3. Reaching the exit costs 1 Durability and removes this enemy. At zero, all players take 12 blockable damage and Durability resets to 3."
+  "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.description": "Route {Route} has {Steps} actions left. Shared Durability is {Life}/3. Reaching the exit costs 1 Durability and removes this enemy. At zero, all players take 12 blockable damage and Durability resets to 3.",
+  "BLACK_FLOW_SPIRE.POWERS.FLEECE_BARRIER.title": "Fleece Barrier",
+  "BLACK_FLOW_SPIRE.POWERS.FLEECE_BARRIER.description": "Absorbs 1 HP loss per stack. On break, falls for one action. Restores 24 stacks after three attacks.",
+  "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_SHELL.title": "Crystal Shell",
+  "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_SHELL.description": "Each hit deals 5 less damage and removes one stack."
 }

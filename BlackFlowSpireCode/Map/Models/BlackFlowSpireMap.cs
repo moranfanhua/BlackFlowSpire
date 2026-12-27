@@ -71,6 +71,8 @@ public sealed class BlackFlowSpireCombatSetup
     public List<BlackFlowSpireEnemySlot> Enemies { get; set; } = [];
     public BlackFlowSpireSpecialEncounter Special { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Incidents.BlackFlowSpireIncidentProgress? Incident { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public BlackFlowSpireStageSnapshot? Stage { get; set; }
 }
 

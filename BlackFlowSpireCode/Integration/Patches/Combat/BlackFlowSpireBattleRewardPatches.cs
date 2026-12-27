@@ -1,4 +1,5 @@
 using BlackFlowSpire.Audio;
+using BlackFlowSpire.Enemies.Definitions;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Map.Generation;
@@ -33,8 +34,27 @@ internal static class BlackFlowSpirePractopiaVictoryPartPatch
 {
     private static void Postfix(IRunState runState, CombatRoom room)
     {
-        if (runState is RunState run && BlackFlowSpireGenerationService.GetActiveMap(run) is { } map
-            && BlackFlowSpireTopiaRules.VictoryPart(map, BlackFlowSpireGenerationService.GetProgress(run).StepsTaken) is { } part
+        if (runState is not RunState run || BlackFlowSpireGenerationService.GetActiveMap(run) is not { } map) return;
+        if (EncounterFactory.TryGetFixedSetup(room.Encounter, out var setup) && setup.Incident != null
+            && TeamSync.Owner(run) is { } recipient)
+        {
+            // Persist prizes in the room's native extra rewards so reopening loot cannot roll again.
+            var count = ElusivePrize.Defeated(room.CombatState);
+            var excluded = BlackFlowSpireCollectibleReward.Excluded(BlackFlowSpireGenerationService.GetEngine(run),
+                room.ExtraRewards.GetValueOrDefault(recipient) ?? []);
+            if (setup.Incident.EventId == "normal2" && BlackFlowSpireCollectibleCatalog.Find(209) is { } mark
+                && excluded.Add(mark.Id))
+                room.AddExtraReward(recipient, new BlackFlowSpireCollectibleReward(recipient, mark));
+            var random = new StableRandom(map.Seed, map.ActIndex, $"incident-prize/{setup.Seed}");
+            for (int i = 0; i < count; i++)
+            {
+                var item = BlackFlowSpireCollectibleRules.Draw(random, excluded, rare: false, battleReward: true);
+                if (item == null) break;
+                excluded.Add(item.Id);
+                room.AddExtraReward(recipient, new BlackFlowSpireCollectibleReward(recipient, item));
+            }
+        }
+        if (BlackFlowSpireTopiaRules.VictoryPart(map, BlackFlowSpireGenerationService.GetProgress(run).StepsTaken) is { } part
             && TeamSync.Owner(run) is { } owner)
             room.AddExtraReward(owner, new BlackFlowSpirePartReward(owner, part));
     }

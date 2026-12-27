@@ -11,7 +11,7 @@ public static class BlackFlowSpireStageCatalog
 
     public static IEnumerable<BlackFlowSpireBattleVariant> Variants(BlackFlowSpireStageDefinition definition) => definition switch
     {
-        BlackFlowSpireHuntStageDefinition => [BlackFlowSpireBattleVariant.Normal],
+        BlackFlowSpireHuntStageDefinition or SpecialStageDefinition { Emergency: null } => [BlackFlowSpireBattleVariant.Normal],
         { IsBoss: true } => [BlackFlowSpireBattleVariant.Boss],
         _ => [BlackFlowSpireBattleVariant.Normal, BlackFlowSpireBattleVariant.Emergency]
     };
@@ -31,7 +31,7 @@ public static class BlackFlowSpireStageCatalog
             || string.Equals(region, "UNDERDOCKS", StringComparison.OrdinalIgnoreCase))
             region = "RO6_1";
         return Stages.Value.Values
-            .Where(stage => !stage.IsBoss && stage is not BlackFlowSpireHuntStageDefinition
+            .Where(stage => !stage.IsBoss && stage is not (BlackFlowSpireHuntStageDefinition or SpecialStageDefinition)
                 && string.Equals(stage.Region, region, StringComparison.OrdinalIgnoreCase))
             .OrderBy(stage => stage.Id, StringComparer.Ordinal).ToArray();
     }

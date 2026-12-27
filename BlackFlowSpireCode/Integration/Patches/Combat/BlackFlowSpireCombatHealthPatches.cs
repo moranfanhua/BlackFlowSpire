@@ -220,11 +220,8 @@ internal static class CombatHealthRuntime
         if (manager.IsInProgress && ReferenceEquals(manager.DebugOnlyGetState(), combat))
         {
             battle.UnhurtTurns?.Remove(creature);
-            if (creature.IsPlayer)
-            {
-                battle.Health.RecordLoss(hpLost);
-                if (creature.IsDead) battle.PendingKnockdowns?.Add(creature);
-            }
+            battle.Health.RecordLoss(hpLost, creature.IsPlayer);
+            if (creature.IsPlayer && creature.IsDead) battle.PendingKnockdowns?.Add(creature);
         }
     }
 

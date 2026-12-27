@@ -27,6 +27,13 @@ internal static class BattleEnvironmentRuntime
         if (added) RefreshIntents(combat);
     }
 
+    internal static void Remove<T>(ICombatState combat) where T : BlackFlowSpireBattleEnvironment
+    {
+        if (!Battles.TryGetValue(combat, out var effects) || !effects.Remove(typeof(T), out var effect)) return;
+        effect.Hide();
+        RefreshIntents(combat);
+    }
+
     internal static decimal EnemyAttackMultiplier(ICombatState combat)
     {
         decimal multiplier = 1m;
@@ -38,8 +45,11 @@ internal static class BattleEnvironmentRuntime
     private static void RefreshIntents(ICombatState combat)
     {
         foreach (var enemy in combat.Enemies)
-            if (enemy.IsAlive && enemy.GetCreatureNode() is { } node)
-                TaskHelper.RunSafely(node.RefreshIntents());
+        {
+            if (!enemy.IsAlive) continue;
+            if (enemy.Monster is Enemies.Definitions.GoodFriend friend) friend.RefreshSteam();
+            else if (enemy.GetCreatureNode() is { } node) TaskHelper.RunSafely(node.RefreshIntents());
+        }
     }
 
     [HarmonyPostfix, HarmonyPatch(typeof(Hook), nameof(Hook.AfterSideTurnEnd))]

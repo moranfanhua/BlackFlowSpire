@@ -72,6 +72,10 @@ internal sealed class TargetedAttack : MoveState
     // Forced moves enter here before the native intent refresh. The initial move is also prepared after RollMove.
     public override void OnEnterState() => _intent.LockTarget();
 
+    // Variants of the same action share the lock and random sequence.
+    internal TargetedAttack WithAdditionalIntents(string id, params AbstractIntent[] intents) =>
+        new(id, _intent, null, intents);
+
     internal bool PreserveLockOnExit { get; set; }
 
     public override void OnExitState()
@@ -137,16 +141,16 @@ internal sealed class TargetedAttack : MoveState
                 return;
             }
             var random = TargetRandom(combat, attackerId, _moveId, _lockNumber++);
-            var candidates = EnemyTargeting.IncludesSummons(_rule) ? combat.Allies : combat.PlayerCreatures;
+            var allies = EnemyTargeting.IncludesSummons(_rule) ? combat.Allies : combat.PlayerCreatures;
+            var candidates = allies.Where(c => c.IsHittable)
+                .Concat(combat.Enemies.Where(GuerrillaMiner.IsFriendlyTarget)).Where(c => c.CombatId.HasValue);
             if (_targetCount > 1)
             {
-                _lockedGroup = EnemyTargeting.SelectDistinct(candidates
-                    .Where(c => c.IsHittable && c.CombatId.HasValue).Select(c => c.CombatId!.Value), _targetCount, random);
+                _lockedGroup = EnemyTargeting.SelectDistinct(candidates.Select(c => c.CombatId!.Value), _targetCount, random);
                 if (_lockedGroup.Length > 0) _lockedId = _lockedGroup[0];
                 return;
             }
-            _lockedId = EnemyTargeting.Select(candidates.Where(candidate => candidate.IsHittable)
-                .Concat(combat.Enemies.Where(HollowPlant.IsCivilian)).Where(candidate => candidate.CombatId.HasValue)
+            _lockedId = EnemyTargeting.Select(candidates
                 .Select(candidate => (candidate.CombatId!.Value, candidate.CurrentHp)), _rule, random);
 
             LockNeighbors(combat);
@@ -211,7 +215,7 @@ internal sealed class TargetedAttack : MoveState
 
         private static Creature? Resolve(Creature owner, uint? id) =>
             owner.CombatState?.GetCreature(id) is { } target &&
-            (target.Side != owner.Side ? target.IsHittable : HollowPlant.IsCivilian(target)) ? target : null;
+            (target.Side != owner.Side ? target.IsHittable : GuerrillaMiner.IsFriendlyTarget(target)) ? target : null;
 
         private IEnumerable<Creature> ResolveNeighbors(Creature owner)
         {
@@ -341,8 +345,8 @@ internal static class BlackFlowSpireAttackTargetsPatch
             return;
         }
         if (__instance.IsMultiTargeted && __instance.Attacker?.CombatState is { } combat &&
-            combat.Enemies.Any(HollowPlant.IsCivilian))
-            __result = __result.Concat(combat.Enemies.Where(HollowPlant.IsCivilian)).ToArray();
+            combat.Enemies.Any(GuerrillaMiner.IsFriendlyTarget))
+            __result = __result.Concat(combat.Enemies.Where(GuerrillaMiner.IsFriendlyTarget)).ToArray();
     }
 }
 

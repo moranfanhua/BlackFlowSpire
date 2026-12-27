@@ -21,7 +21,7 @@ internal static class EncounterService
             setup.Special = BlackFlowSpireSpecialEncounter.Hunt;
             map.HuntSetup = setup;
         }
-        ResidentEncounterService.Populate(map);
+        ResidentEncounterService.Populate(state, map);
         Entry.Logger.Info($"[BlackFlowSpire] Fixed stage variants for floor {map.ActIndex + 1} ({state.Act.Id.Entry}): {assignments.Count} nodes.");
     }
 

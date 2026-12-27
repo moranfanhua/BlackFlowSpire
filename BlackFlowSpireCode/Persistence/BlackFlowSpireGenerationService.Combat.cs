@@ -1,4 +1,5 @@
 using BlackFlowSpire.Collectibles;
+using BlackFlowSpire.Collectibles.Definitions;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
@@ -88,11 +89,13 @@ public static partial class BlackFlowSpireGenerationService
 
     internal static void RecordSpecialVictory(RunState state, BlackFlowSpireSpecialEncounter kind)
     {
+        if (kind == BlackFlowSpireSpecialEncounter.Hunt && TeamSync.IsGuest) return;
         RunStore.Modify(state, data =>
         {
-            if (kind == BlackFlowSpireSpecialEncounter.Hunt
-                && (!data.Progress.TryGetValue(state.CurrentActIndex, out var progress) || !BlackFlowSpireHuntRules.WinBattle(progress))) return;
             var collectibles = data.Engine.Collectibles;
+            if (kind == BlackFlowSpireSpecialEncounter.Hunt
+                && (!data.Progress.TryGetValue(state.CurrentActIndex, out var progress)
+                    || !Collectible142Behavior.CompleteHunt(progress, collectibles))) return;
             collectibles.SpecialVictoryAttackSpeed = checked(collectibles.SpecialVictoryAttackSpeed
                 + BlackFlowSpireCollectibleRules.SpecialVictoryAttackSpeed(collectibles, kind));
         });

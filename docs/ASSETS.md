@@ -37,6 +37,66 @@
 
 [HoundTrap.tscn](../BlackFlowSpire/Animations/Enemies/HoundProto/HoundTrap.tscn) 使用原材质引用的 23 张纹理和两个 Cone001 网格。粒子颜色与尺寸曲线以每秒 30 帧采样。Godot 画布着色器近似原材质的扰动、溶解与渐变，碎屑和拖尾使用预采样轨迹。
 
+### 居民、事件与第四层追猎
+
+下表列出 39 个新增单位和两个可受击装置。每个资源名对应[战斗外观目录](../BlackFlowSpire/Animations/Enemies/)中的同名 `.mesh.gz`、`.png` 和 `.png.import`。网格嵌入程序集，贴图打入 PCK。狙击步兵使用本地解包的第二套骨骼，矿工游击队使用 JSON 骨骼。水汽汽水瓶和指挥终端使用项目自制的静态图及退场动画。
+
+| 单位 | 资源名 | 定义 |
+| --- | --- | --- |
+| 操戈 | `enemy_10164_tjgxb` | [ArmsBearer](../BlackFlowSpireCode/Enemies/Definitions/ArmsBearer.cs) |
+| 秽 | `enemy_1390_dhsbr` | [BlightedFang](../BlackFlowSpireCode/Enemies/Definitions/BlightedFang.cs) |
+| 肮 | `enemy_1392_dhshld` | [BlightedGuard](../BlackFlowSpireCode/Enemies/Definitions/BlightedGuard.cs) |
+| 指挥终端 | `trap_008_farm` | [CommandTerminal](../BlackFlowSpireCode/Enemies/Definitions/CommandTerminal.cs) |
+| 晶玲兽 | `enemy_7027_xbbtl` | [CrystalBeetle](../BlackFlowSpireCode/Enemies/Definitions/CrystalBeetle.cs) |
+| 晶珑兽 | `enemy_7028_xbscp` | [CrystalScorpion](../BlackFlowSpireCode/Enemies/Definitions/CrystalScorpion.cs) |
+| 底海滑动者 | `enemy_1148_dssbr` | [DeepseaSlider](../BlackFlowSpireCode/Enemies/Definitions/DeepseaSlider.cs) |
+| 多利，“羊之主” | `enemy_1545_shpkg` | [Dolly](../BlackFlowSpireCode/Enemies/Definitions/Dolly.cs) |
+| 鸭爵 | `enemy_2001_duckmi` | [DuckLord](../BlackFlowSpireCode/Enemies/Definitions/DuckLord.cs) |
+| 家族精英弩手 | `enemy_1278_sgbow_2` | [EliteFamilyArcher](../BlackFlowSpireCode/Enemies/Definitions/EliteFamilyArcher.cs) |
+| 家族精英士兵 | `enemy_1277_sgman_2` | [EliteFamilySoldier](../BlackFlowSpireCode/Enemies/Definitions/EliteFamilySoldier.cs) |
+| 寻路者精锐术师 | `enemy_1214_mtrmgc_2` | [ElitePathfinderCaster](../BlackFlowSpireCode/Enemies/Definitions/ElitePathfinderCaster.cs) |
+| 简饲源石虫 | `enemy_10001_trslim` | [FarmedSlug](../BlackFlowSpireCode/Enemies/Definitions/FarmedSlug.cs) |
+| 街头火舞艺人 | `enemy_10033_cnvbsk` | [FireDancer](../BlackFlowSpireCode/Enemies/Definitions/FireDancer.cs) |
+| 街头火舞明星 | `enemy_10033_cnvbsk_2` | [FireStar](../BlackFlowSpireCode/Enemies/Definitions/FireStar.cs) |
+| 始海穿刺者 | `enemy_1153_dsexcu` | [FirstseaPiercer](../BlackFlowSpireCode/Enemies/Definitions/FirstseaPiercer.cs) |
+| 无忧货运帮手 | `enemy_10075_mpwrj` | [FreightHelper](../BlackFlowSpireCode/Enemies/Definitions/FreightHelper.cs) |
+| “好朋友” | `enemy_1351_yhhshp` | [GoodFriend](../BlackFlowSpireCode/Enemies/Definitions/GoodFriend.cs) |
+| 高普尼克 | `enemy_2002_bearmi` | [Gopnik](../BlackFlowSpireCode/Enemies/Definitions/Gopnik.cs) |
+| 矿工游击队 | `enemy_3010_mcreep` | [GuerrillaMiner](../BlackFlowSpireCode/Enemies/Definitions/GuerrillaMiner.cs) |
+| 异质源石虫·α | `enemy_10126_rkbomb_2` | [HeterogeneousSlugAlpha](../BlackFlowSpireCode/Enemies/Definitions/HeterogeneousSlugAlpha.cs) |
+| 猎狗pro | `enemy_1000_gopro_2` | [HoundPro](../BlackFlowSpireCode/Enemies/Definitions/HoundPro.cs) |
+| 伊利昂的木驮兽 | `enemy_10159_mntrjn` | [IlionPackBeast](../BlackFlowSpireCode/Enemies/Definitions/IlionPackBeast.cs) |
+| 异光体集养者 | `enemy_1436_dsdivi_2` | [IridescentGatherer](../BlackFlowSpireCode/Enemies/Definitions/IridescentGatherer.cs) |
+| 异光体掠食者 | `enemy_1433_dsbasi_2` | [IridescentPredator](../BlackFlowSpireCode/Enemies/Definitions/IridescentPredator.cs) |
+| 异光体孽生者 | `enemy_1439_dslntf_2` | [IridescentSpawn](../BlackFlowSpireCode/Enemies/Definitions/IridescentSpawn.cs) |
+| 热烈舞团领舞者 | `enemy_10035_cnvdnc_2` | [LeadDancer](../BlackFlowSpireCode/Enemies/Definitions/LeadDancer.cs) |
+| 自制投石机 | `enemy_10162_mnctpt` | [MakeshiftCatapult](../BlackFlowSpireCode/Enemies/Definitions/MakeshiftCatapult.cs) |
+| 巡游爵士乐手 | `enemy_10034_cnvsax_2` | [ParadeJazzman](../BlackFlowSpireCode/Enemies/Definitions/ParadeJazzman.cs) |
+| 囊海爬行者 | `enemy_1152_dsurch` | [SacseaCrawler](../BlackFlowSpireCode/Enemies/Definitions/SacseaCrawler.cs) |
+| 萨卡兹积怨者 | `enemy_1074_dbskar` | [SarkazGrudgebearer](../BlackFlowSpireCode/Enemies/Definitions/SarkazGrudgebearer.cs) |
+| 家族暗影灭迹人 | `enemy_1283_sgkill_2` | [ShadowCleaner](../BlackFlowSpireCode/Enemies/Definitions/ShadowCleaner.cs) |
+| 壳海狂奔者 | `enemy_1147_dshond` | [ShellseaRunner](../BlackFlowSpireCode/Enemies/Definitions/ShellseaRunner.cs) |
+| 圆仔 | `enemy_2085_skzjxd` | [ShieldedCub](../BlackFlowSpireCode/Enemies/Definitions/ShieldedCub.cs) |
+| 狙击步兵 | `enemy_1047_sagent` | [SniperInfantry](../BlackFlowSpireCode/Enemies/Definitions/SniperInfantry.cs) |
+| 温泉“流浪汉” | `enemy_1346_ynshp` | [SpringDrifter](../BlackFlowSpireCode/Enemies/Definitions/SpringDrifter.cs) |
+| 水汽汽水瓶 | `trap_123_stmbot` | [SteamBottle](../BlackFlowSpireCode/Enemies/Definitions/SteamBottle.cs) |
+| 风情街“星术师” | `enemy_1350_mgcshp` | [StreetAstrologer](../BlackFlowSpireCode/Enemies/Definitions/StreetAstrologer.cs) |
+| 风情街“飞空员” | `enemy_1347_fyshp` | [StreetAviator](../BlackFlowSpireCode/Enemies/Definitions/StreetAviator.cs) |
+| 流泪小子 | `enemy_2034_sythef` | [WeepingThief](../BlackFlowSpireCode/Enemies/Definitions/WeepingThief.cs) |
+| 扎罗，“狼之主” | `enemy_1535_wlfmster` | [Zaaro](../BlackFlowSpireCode/Enemies/Definitions/Zaaro.cs) |
+
+[事件背景目录](../BlackFlowSpire/Images/Events/Incident/)对应本地故事背景资源。主地图和误入奇境中的「洞中宝」共用一张图。
+
+| 事件 | 背景文件 |
+| --- | --- |
+| 思乡心切 | `pic_rogue_6_1.png` |
+| 划算买卖 | `pic_rogue_6_2.png` |
+| 鸭托邦 | `pic_rogue_6_3.png` |
+| 传奇团伙 | `pic_rogue_6_4.png` |
+| 湖中仙女 | `pic_rogue_6_5.png` |
+| 洞中宝 | `pic_rogue_6_6.png` |
+| 黑诞 | `pic_rogue_6_15.png` |
+
 ### 光荣远征的敌人与赤金条
 
 读取本地解包目录 `artifacts/unpacked/arknights-enemies/enemies/` 的 `prefab.json`、`spine/1` 骨骼和图集，按 30 FPS 导出到[敌人动画目录](../BlackFlowSpire/Animations/Enemies/)。

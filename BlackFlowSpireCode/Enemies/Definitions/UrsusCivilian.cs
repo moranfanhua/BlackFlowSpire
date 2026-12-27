@@ -1,4 +1,5 @@
 using BlackFlowSpire.Abstract.Combat;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
@@ -16,6 +17,9 @@ public sealed class UrsusCivilian : BlackFlowSpireDisguiseTarget
     public override int MinInitialHp => 18;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;
+
+    public override bool ShouldAllowHitting(Creature creature) => creature != Creature;
+    public override bool ShouldAllowTargeting(Creature target) => target != Creature;
 
     protected internal override MonsterMoveStateMachine BuildDisguiseMoves(BlackFlowSpireEnemyModel actor)
     {

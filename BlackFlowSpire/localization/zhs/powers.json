@@ -89,6 +89,7 @@
   "BLACK_FLOW_SPIRE.POWERS.SARKAZ_STANDBY.description": "暂不攻击。损失生命或收到警报时立即进入临战状态，切换攻击意图。",
   "BLACK_FLOW_SPIRE.POWERS.HETEROGENEOUS_SHELL.title": "异质外壳",
   "BLACK_FLOW_SPIRE.POWERS.HETEROGENEOUS_SHELL.description": "受到的攻击伤害降低 50%。每次受到攻击后，对攻击者造成 2 点可格挡伤害。每轮开始时有 20% 的概率嘲讽一名随机玩家。",
+  "BLACK_FLOW_SPIRE.POWERS.HETEROGENEOUS_SHELL.alpha": "受到的攻击伤害降低 50%。每次受到攻击后，对攻击者造成 3 点可格挡伤害。每轮开始时有 20% 的概率嘲讽一名随机玩家。",
   "BLACK_FLOW_SPIRE.POWERS.TAUNTED.title": "嘲讽",
   "BLACK_FLOW_SPIRE.POWERS.TAUNTED.description": "本回合，单体攻击牌只能选择嘲讽你的敌人。",
   "BLACK_FLOW_SPIRE.POWERS.HOUND_BLIND.title": "命中率下降",
@@ -161,5 +162,9 @@
   "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.description": "熔岩喷射造成未被格挡的伤害时施加 2 回合熔岩灼烧。生命首次降至一半或以下时，改为交替使用双重喷射和岩浆爆发。",
   "BLACK_FLOW_SPIRE.POWERS.BOILING_MAGMA.active": "交替使用双重喷射和岩浆爆发。双重喷射造成未被格挡的伤害时施加 2 回合熔岩灼烧。",
   "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.title": "前往终点",
-  "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.description": "{Route}路还需{Steps}次行动抵达终点。四路共用耐久{Life}/3。抵达后离场并扣除1点耐久，归零时全体玩家受到12点可格挡伤害，耐久恢复至3点。"
+  "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.description": "{Route}路还需{Steps}次行动抵达终点。四路共用耐久{Life}/3。抵达后离场并扣除1点耐久，归零时全体玩家受到12点可格挡伤害，耐久恢复至3点。",
+  "BLACK_FLOW_SPIRE.POWERS.FLEECE_BARRIER.title": "绒毛屏障",
+  "BLACK_FLOW_SPIRE.POWERS.FLEECE_BARRIER.description": "每层抵消 1 点生命损失。破盾后坠地一动，攻击三次后恢复 24 层。",
+  "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_SHELL.title": "晶盾",
+  "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_SHELL.description": "每段攻击少受 5 点伤害，消耗 1 层。"
 }

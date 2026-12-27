@@ -15,12 +15,11 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace BlackFlowSpire.Enemies.Definitions;
 
 [RegisterMonster]
-public sealed class HeterogeneousSlug : BlackFlowSpireEnemyModel
+public sealed class HeterogeneousSlug : ShelledSlug
 {
-    private const string Effects = "res://BlackFlowSpire/Animations/Enemies/HeterogeneousSlug/";
-    private const string Bite = "BITE_MOVE";
-    private const string Guard = "GUARD_MOVE";
-    private bool _exposed;
+    protected override int GuardAmount => 5;
+    protected override int AttackAmount => 5;
+    internal override int CounterDamage => 2;
 
     public override string SourceEnemyId => "enemy_10126_rkbomb";
     public override EnemyRank Rank => EnemyRank.Normal;
@@ -28,6 +27,21 @@ public sealed class HeterogeneousSlug : BlackFlowSpireEnemyModel
     public override int MinInitialHp => 20;
     public override int MaxInitialHp => MinInitialHp;
     public override bool HasDeathSfx => false;
+}
+
+public abstract class ShelledSlug : BlackFlowSpireEnemyModel
+{
+    protected abstract int GuardAmount { get; }
+    protected abstract int AttackAmount { get; }
+    internal abstract int CounterDamage { get; }
+    private const string Effects = "res://BlackFlowSpire/Animations/Enemies/HeterogeneousSlug/";
+    private const string Bite = "BITE_MOVE";
+    private const string Guard = "GUARD_MOVE";
+    private bool _exposed;
+    private int _mined;
+
+    internal Task OnMined() => ++_mined == 2 ? BreakShell() : Task.CompletedTask;
+
     public override float DeathAnimLengthOverride => _exposed ? 1f : 35f / 30f;
 
     public override Task AfterAddedToRoom() =>
@@ -61,9 +75,9 @@ public sealed class HeterogeneousSlug : BlackFlowSpireEnemyModel
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
-        var guard = new MoveState(Guard, _ => CreatureCmd.GainBlock(Creature, 5, ValueProp.Unpowered, null),
+        var guard = new MoveState(Guard, _ => CreatureCmd.GainBlock(Creature, GuardAmount, ValueProp.Unpowered, null),
             new DefendIntent());
-        var bite = SingleTargetAttack(Bite, () => 5, presentation: attack =>
+        var bite = SingleTargetAttack(Bite, () => AttackAmount, presentation: attack =>
             attack.WithAttackerAnim("Attack", 16f / 30f).AfterAttackerAnim(() =>
             {
                 PlayEffect(Creature, "Attack", atFeet: true);

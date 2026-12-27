@@ -13,7 +13,8 @@ namespace BlackFlowSpire.Powers;
 public sealed class HeterogeneousShellPower : BlackFlowSpireShellPower
 {
     public override LocString Title => ModLocalization.CreateLocString("POWERS.HETEROGENEOUS_SHELL.title");
-    public override LocString Description => ModLocalization.CreateLocString("POWERS.HETEROGENEOUS_SHELL.description");
+    public override LocString Description => ModLocalization.CreateLocString(
+        IsMutable && Owner?.Monster is HeterogeneousSlugAlpha ? "POWERS.HETEROGENEOUS_SHELL.alpha" : "POWERS.HETEROGENEOUS_SHELL.description");
 
     public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
     {
@@ -22,6 +23,6 @@ public sealed class HeterogeneousShellPower : BlackFlowSpireShellPower
         Flash();
         HeterogeneousSlug.PlayEffect(attacker, "Counter");
         // One blockable damage event per attack command, never another attack command.
-        await CreatureCmd.Damage(choiceContext, attacker, 2, ValueProp.Unpowered, Owner, null, null);
+        await CreatureCmd.Damage(choiceContext, attacker, Owner.Monster is ShelledSlug slug ? slug.CounterDamage : 2, ValueProp.Unpowered, Owner, null, null);
     }
 }

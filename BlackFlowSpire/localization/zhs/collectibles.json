@@ -633,7 +633,7 @@
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_11.desc": "与“居民”作战时，敌人最大生命-40%。每场居民战胜利后，我方攻速永久+10。",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_11.flavor": "“居民”们挥舞着手里的棍棒和石头，还不知道自己对付不了会冒烟的杆子。",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_12.name": "猎印",
-  "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_12.desc": "猎犬proto的攻击力-50%；每拥有1层【探测先锋】，我方法术抗性+10",
+  "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_12.desc": "猎犬proto的攻击伤害降低50%。",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_12.flavor": "这并非兽主的恐惧，只是祂施舍给你的片刻喘息。",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_13.name": "源私钥",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_13.desc": "获得时立刻获得990金币，在部分事件中能发挥特殊的作用",

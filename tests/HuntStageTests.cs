@@ -73,4 +73,49 @@ public sealed class HuntStageTests
         setup.Special = BlackFlowSpireSpecialEncounter.Resident;
         Assert.Throws<InvalidDataException>(() => BlackFlowSpireMapJson.Serialize(loaded));
     }
+
+    [Fact]
+    public void FourthFloorHasFourDedicatedHuntsAndNoNormalPoolLeakage()
+    {
+        var map = MapFixture.Create();
+        map.ActIndex = 3;
+        var versions = new HashSet<string>();
+        for (int i = 0; i < 128; i++)
+        {
+            map.Seed = $"hunt-four-{i}";
+            var assignment = Assert.IsType<BlackFlowSpireStageAssignment>(BlackFlowSpireStageAssignments.BuildHunt(map));
+            var snapshot = assignment.Stage;
+            var def = Assert.IsAssignableFrom<BlackFlowSpireHuntStageDefinition>(BlackFlowSpireStageCatalog.Get(snapshot.StageId));
+            Assert.DoesNotContain(def, BlackFlowSpireStageCatalog.ForRegion("RO6_4"));
+            versions.Add(snapshot.VersionId);
+            snapshot.Waves = [.. def.Hunt.BuildWaves(assignment.Seed)];
+            snapshot.Devices = [.. def.Hunt.BuildDevices(assignment.Seed)];
+            snapshot.Gauges = [.. def.Hunt.Gauges];
+            map.HuntSetup = new()
+            {
+                Stage = snapshot, EncounterId = snapshot.SourceEncounterId, Seed = assignment.Seed,
+                Special = BlackFlowSpireSpecialEncounter.Hunt,
+                Enemies = [.. def.Hunt.BuildFormation([], assignment.Seed)]
+            };
+            var saved = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map)).HuntSetup!;
+            Assert.Equal(snapshot.VersionId, saved.Stage!.VersionId);
+            Assert.Equal(snapshot.Devices, saved.Stage.Devices);
+            Assert.Equal(snapshot.Waves.Select(w => w.UniqueActive), saved.Stage.Waves.Select(w => w.UniqueActive));
+            Assert.Equal(snapshot.Gauges, saved.Stage.Gauges);
+        }
+        Assert.Equal(["ro6_c_5", "ro6_c_6", "ro6_c_7", "ro6_c_9"], versions.Order());
+    }
+
+    [Fact]
+    public void WrathReinforcementsCheckLiveAndQueuedModelsByExactId()
+    {
+        var wave = BlackFlowSpireStageCatalog.Get("WRATH").GetVersion(BlackFlowSpireBattleVariant.Normal)
+            .BuildWaves(1).Single(w => w.RepeatOnGauge != null);
+        var id = Assert.Single(wave.Enemies).MonsterId;
+        Assert.False(wave.CanQueue(id, [id], []));
+        Assert.False(wave.CanQueue(id, [], [id]));
+        Assert.True(wave.CanQueue(id, ["OTHER_" + id], []));
+        Assert.True((wave with { UniqueActive = false }).CanQueue(id, [id], [id]));
+        Assert.Throws<InvalidDataException>(() => (wave with { RepeatOnGauge = null }).Validate());
+    }
 }

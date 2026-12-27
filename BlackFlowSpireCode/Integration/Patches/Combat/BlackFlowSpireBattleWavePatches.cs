@@ -29,9 +29,8 @@ internal static class BattleWaves
     private sealed class Progress(IReadOnlyList<BlackFlowSpireBattleWave> waves)
     {
         public List<BlackFlowSpireBattleWave> Waves { get; } = waves.Where(w => w.RepeatOnGauge == null).ToList();
-        public ILookup<string, BlackFlowSpireEnemySlot> Reinforcements { get; } = waves
-            .Where(w => w.RepeatOnGauge != null).SelectMany(w => w.Enemies.Select(slot => (Key: w.RepeatOnGauge!, slot)))
-            .ToLookup(pair => pair.Key, pair => pair.slot);
+        public ILookup<string, BlackFlowSpireBattleWave> Reinforcements { get; } = waves
+            .Where(w => w.RepeatOnGauge != null).ToLookup(w => w.RepeatOnGauge!, StringComparer.Ordinal);
         public HashSet<string> Signals { get; } = new(StringComparer.Ordinal);
         public Queue<(BlackFlowSpireEnemySlot Enemy, BlackFlowSpireBattleWave? Wave)> Spawns { get; } = new();
         public int? FirstDeathRound { get; set; }
@@ -135,7 +134,12 @@ internal static class BattleWaves
     internal static void GaugeActivated(ICombatState combat, string id)
     {
         if (For(combat) is not { } progress) return;
-        foreach (var slot in progress.Reinforcements[id]) progress.Spawns.Enqueue((slot, null));
+        var living = combat.Enemies.Where(e => e.IsAlive).Select(e => e.Monster!.Id.ToString());
+        var pending = progress.Spawns.Select(s => s.Enemy.MonsterId);
+        foreach (var wave in progress.Reinforcements[id])
+        foreach (var slot in wave.Enemies)
+            if (wave.CanQueue(slot.MonsterId, living, pending))
+                progress.Spawns.Enqueue((slot, null));
     }
 
     internal static void CancelPending(ICombatState combat)
@@ -328,7 +332,7 @@ internal static class BlackFlowSpireWaveDeathPatch
 {
     private static void Prefix(ICombatState? combatState, Creature creature, bool wasRemovalPrevented)
     {
-        if (!wasRemovalPrevented && creature.Side == CombatSide.Enemy && combatState != null)
+        if (!wasRemovalPrevented && creature.Side == CombatSide.Enemy && creature.Monster is not (GuerrillaMiner or CommandTerminal or SteamBottle) && combatState != null)
             BattleWaves.RecordEnemyDeath(combatState);
     }
 }

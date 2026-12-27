@@ -27,7 +27,7 @@ internal static class IcefieldStunPatch
 internal static class MonsterStunImmunityPatch
 {
     private static bool Prefix(Creature __instance) =>
-        __instance.Monster is not (StressReliefHelper or GoldBarTarget) && !__instance.HasPower<PlunderPower>();
+        __instance.Monster is not (StressReliefHelper or GoldBarTarget or Gopnik or Zaaro { Armored: true }) && !__instance.HasPower<PlunderPower>();
 }
 
 [HarmonyPatch(typeof(Player), nameof(Player.CanUseOrRemovePotions), MethodType.Getter)]
