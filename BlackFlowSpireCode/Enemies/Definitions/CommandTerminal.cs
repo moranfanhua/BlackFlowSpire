@@ -1,6 +1,4 @@
 using BlackFlowSpire.Abstract.Combat;
-using BlackFlowSpire.BattleEnvironments.Definitions;
-using BlackFlowSpire.Integration.Adapters;
 using BlackFlowSpire.Integration.Patches.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Entities.Creatures;

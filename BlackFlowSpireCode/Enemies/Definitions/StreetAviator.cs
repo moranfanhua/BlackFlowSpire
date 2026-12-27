@@ -1,23 +1,10 @@
-using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Models.Cards;
-using BlackFlowSpire.BattleGauges.Definitions;
-using BlackFlowSpire.BattleEnvironments.Definitions;
 using BlackFlowSpire.Abstract.Combat;
-using BlackFlowSpire.Combat;
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui.Common;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Commands.Builders;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
-using MegaCrit.Sts2.Core.Nodes.Combat;
-using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace BlackFlowSpire.Enemies.Definitions;
@@ -40,6 +27,7 @@ public sealed class StreetAviator : BlackFlowSpireEnemyModel
         var shot = SingleTargetAttack("SHOT_MOVE", () => 7, hits: 1, presentation: a => a.WithAttackerAnim("Attack", 0.35f));
         var volley = SingleTargetAttack("VOLLEY_MOVE", () => 5, hits: 2, presentation: a => a.WithAttackerAnim("Attack", 0.35f));
         var check = new ConditionalBranchState("FIND_OPERATOR");
+        // 闹乐没有街头作战员。保留其他编成中与作战员及其变体的齐射联动。
         check.AddState(volley, () => CombatState.Enemies.Any(c => c.IsAlive && c.Monster is StreetOperator));
         check.AddState(shot, () => true);
         shot.FollowUpState = volley.FollowUpState = check;
