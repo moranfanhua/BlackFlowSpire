@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class MercifulTouch : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1220_dzoms_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.MERCIFUL_TOUCH.name");
     public override int MinInitialHp => 16;
     public override int MaxInitialHp => MinInitialHp;

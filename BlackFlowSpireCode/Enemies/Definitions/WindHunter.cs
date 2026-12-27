@@ -18,6 +18,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class WindHunter : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_2135_shkrbt";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.WIND_HUNTER.name");
     public override int MinInitialHp => 34;
     public override int MaxInitialHp => MinInitialHp;

@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Localization;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -8,6 +9,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class HereticElbert : Elbert
 {
     public override string SourceEnemyId => "enemy_2144_shwks2";
+    public override EnemyRank Rank => EnemyRank.Boss;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.HERETIC_ELBERT.name");
     public override int MinInitialHp => 210;
     public override int MaxInitialHp => MinInitialHp;

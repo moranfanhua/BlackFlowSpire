@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SetDesigner : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10104_mjcbln_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SET_DESIGNER.name");
     public override int MinInitialHp => 52;
     public override int MaxInitialHp => MinInitialHp;

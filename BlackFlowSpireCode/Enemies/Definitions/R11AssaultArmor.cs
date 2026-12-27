@@ -19,6 +19,7 @@ public sealed class R11AssaultArmor : BlackFlowSpireDisguiseTarget
     private const string BreachId = "BREACH_MOVE";
 
     public override string SourceEnemyId => "enemy_1256_lyacpa";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.R11_ASSAULT_ARMOR.name");
     public override int MinInitialHp => 100;
     public override int MaxInitialHp => MinInitialHp;

@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class RunawayRepairAssistant : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_10073_mpcar_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.RUNAWAY_REPAIR_ASSISTANT.name");
     public override int MinInitialHp => 20;
     public override int MaxInitialHp => MinInitialHp;

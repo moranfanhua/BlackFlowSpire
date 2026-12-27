@@ -13,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class FrostSlug : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1067_snslime";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.FROST_SLUG.name");
     public override int MinInitialHp => 14;
     public override int MaxInitialHp => MinInitialHp;

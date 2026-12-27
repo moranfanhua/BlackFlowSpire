@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class UrsusWarCaster : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10210_muwiz";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.URSUS_WAR_CASTER.name");
     public override int MinInitialHp => 65;
     public override int MaxInitialHp => MinInitialHp;

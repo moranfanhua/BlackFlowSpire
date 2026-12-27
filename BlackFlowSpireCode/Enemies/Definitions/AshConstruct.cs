@@ -18,6 +18,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class AshConstruct : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10070_ftkbtt";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ASH_CONSTRUCT.name");
     public override int MinInitialHp => 32;
     public override int MaxInitialHp => MinInitialHp;

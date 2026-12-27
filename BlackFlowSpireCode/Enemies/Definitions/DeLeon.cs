@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.BattleDevices.Definitions;
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui.Common;
@@ -17,6 +18,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class DeLeon : DeLeonBase
 {
     public override string SourceEnemyId => "enemy_2140_shsgzd";
+    public override EnemyRank Rank => EnemyRank.Boss;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.DE_LEON.name");
     public override int MinInitialHp => 176;
     public override int MaxInitialHp => MinInitialHp;

@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class YetiCaster : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1068_snmage";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.YETI_CASTER.name");
     public override int MinInitialHp => 38;
     public override int MaxInitialHp => MinInitialHp;

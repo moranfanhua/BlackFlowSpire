@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SanktaEye : SanktaBeast, IEnemyAmmoReceiver
 {
     public override string SourceEnemyId => "enemy_10084_hlegle";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SANKTA_EYE.name");
     public override int MinInitialHp => 58;
     public override int MaxInitialHp => MinInitialHp;

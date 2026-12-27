@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class ScorchVine : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10067_ftsjc";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SCORCH_VINE.name");
     public override int MinInitialHp => 40;
     public override int MaxInitialHp => MinInitialHp;

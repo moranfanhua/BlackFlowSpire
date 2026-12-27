@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui.Common;
@@ -12,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SoloStreetPilot : StreetPilot
 {
     public override string SourceEnemyId => "enemy_1347_fyshp_2_b";
+    public override EnemyRank Rank => EnemyRank.Elite;
     internal override string PrefabKey => "enemy_1347_fyshp_2";
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SOLO_STREET_PILOT.name");
     public override int MinInitialHp => 40;

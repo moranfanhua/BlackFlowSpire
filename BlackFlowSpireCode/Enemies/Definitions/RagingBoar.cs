@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class RagingBoar : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_1309_mhboar_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.RAGING_BOAR.name");
     public override int MinInitialHp => 52;
     public override int MaxInitialHp => MinInitialHp;

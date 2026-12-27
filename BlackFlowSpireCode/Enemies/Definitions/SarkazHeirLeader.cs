@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SarkazHeirLeader : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1222_dpvt_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SARKAZ_HEIR_LEADER.name");
     public override int MinInitialHp => 46;
     public override int MaxInitialHp => MinInitialHp;

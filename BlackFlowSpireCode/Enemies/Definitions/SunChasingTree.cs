@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SunChasingTree : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10152_nstree_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SUN_CHASING_TREE.name");
     public override int MinInitialHp => 44;
     public override int MaxInitialHp => MinInitialHp;

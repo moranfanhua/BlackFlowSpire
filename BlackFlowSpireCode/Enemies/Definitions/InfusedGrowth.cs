@@ -12,6 +12,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class InfusedGrowth : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1137_plasm";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.INFUSED_GROWTH.name");
     public override int MinInitialHp => 9;
     public override int MaxInitialHp => MinInitialHp;

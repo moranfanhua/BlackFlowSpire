@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class VeteranSailor : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10043_sailor_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.VETERAN_SAILOR.name");
     public override int MinInitialHp => 42;
     public override int MaxInitialHp => MinInitialHp;

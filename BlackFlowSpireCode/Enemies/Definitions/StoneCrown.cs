@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class StoneCrown : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1307_mhrhcr_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.STONE_CROWN.name");
     public override int MinInitialHp => 58;
     public override int MaxInitialHp => MinInitialHp;

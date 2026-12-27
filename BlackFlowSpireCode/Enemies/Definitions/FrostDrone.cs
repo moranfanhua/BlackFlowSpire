@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class FrostDrone : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1042_frostd";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.FROST_DRONE.name");
     public override int MinInitialHp => 27;
     public override int MaxInitialHp => MinInitialHp;

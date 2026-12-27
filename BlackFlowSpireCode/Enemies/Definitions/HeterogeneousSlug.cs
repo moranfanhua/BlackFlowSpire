@@ -23,6 +23,7 @@ public sealed class HeterogeneousSlug : BlackFlowSpireEnemyModel
     private bool _exposed;
 
     public override string SourceEnemyId => "enemy_10126_rkbomb";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.HETEROGENEOUS_SLUG.name");
     public override int MinInitialHp => 20;
     public override int MaxInitialHp => MinInitialHp;

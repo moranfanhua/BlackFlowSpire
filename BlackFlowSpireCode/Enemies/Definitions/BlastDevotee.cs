@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class BlastDevotee : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10047_shrknt_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.BLAST_DEVOTEE.name");
     public override int MinInitialHp => 50;
     public override int MaxInitialHp => MinInitialHp;

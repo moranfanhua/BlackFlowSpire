@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SanktaClaw : SanktaBeast
 {
     public override string SourceEnemyId => "enemy_10086_hltigr";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SANKTA_CLAW.name");
     public override int MinInitialHp => 62;
     public override int MaxInitialHp => MinInitialHp;

@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class OveractingChild : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10221_agporc_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.OVERACTING_CHILD.name");
     public override int MinInitialHp => 36;
     public override int MaxInitialHp => MinInitialHp;

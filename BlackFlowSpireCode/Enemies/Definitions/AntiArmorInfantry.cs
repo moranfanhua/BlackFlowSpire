@@ -14,6 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class AntiArmorInfantry : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1143_merrpg";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ANTI_ARMOR_INFANTRY.name");
     public override int MinInitialHp => 42;
     public override int MaxInitialHp => MinInitialHp;

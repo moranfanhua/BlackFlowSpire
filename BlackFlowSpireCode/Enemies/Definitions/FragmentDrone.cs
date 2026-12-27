@@ -18,6 +18,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class FragmentDrone : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1145_atkspd";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.FRAGMENT_DRONE.name");
     public override int MinInitialHp => 20;
     public override int MaxInitialHp => MinInitialHp;

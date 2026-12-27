@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class JamToaster : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10147_nsbomb_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.JAM_TOASTER.name");
     public override int MinInitialHp => 44;
     public override int MaxInitialHp => MinInitialHp;

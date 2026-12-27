@@ -18,6 +18,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class DublinnGuardElite : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1174_duholy_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.DUBLINN_GUARD_ELITE.name");
     public override int MinInitialHp => 54;
     public override int MaxInitialHp => MinInitialHp;

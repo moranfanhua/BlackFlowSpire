@@ -18,6 +18,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class IcefieldWarden : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1191_krgrg_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ICEFIELD_WARDEN.name");
     public override int MinInitialHp => 40;
     public override int MaxInitialHp => MinInitialHp;

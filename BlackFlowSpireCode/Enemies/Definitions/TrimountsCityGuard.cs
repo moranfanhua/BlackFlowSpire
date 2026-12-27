@@ -17,6 +17,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class TrimountsCityGuard : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1326_cbagen";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.TRIMOUNTS_CITY_GUARD.name");
     public override int MinInitialHp => 46;
     public override int MaxInitialHp => MinInitialHp;

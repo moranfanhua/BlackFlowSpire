@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -11,6 +12,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class YueChangchen : BeachBuggy
 {
     public override string SourceEnemyId => "enemy_1302_ymtro_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.YUE_CHANGCHEN.name");
     public override int MinInitialHp => 104;
     public override float DeathAnimLengthOverride => 1f;

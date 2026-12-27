@@ -17,6 +17,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class IntuitiveDesigner : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10097_crshd_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.INTUITIVE_DESIGNER.name");
     public override int MinInitialHp => 48;
     public override int MaxInitialHp => MinInitialHp;

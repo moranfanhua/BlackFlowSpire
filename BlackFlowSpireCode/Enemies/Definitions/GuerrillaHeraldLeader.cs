@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class GuerrillaHeraldLeader : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1080_sotidp_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.GUERRILLA_HERALD_LEADER.name");
     public override int MinInitialHp => 38;
     public override int MaxInitialHp => MinInitialHp;

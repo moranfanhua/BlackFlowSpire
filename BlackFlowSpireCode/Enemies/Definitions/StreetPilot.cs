@@ -25,6 +25,7 @@ public class StreetPilot : BlackFlowSpireEnemyModel
         .FirstOrDefault(c => c.IsAlive && c.Monster is StreetPilot pilot && pilot._partner == groundUnit);
 
     public override string SourceEnemyId => "enemy_1347_fyshp_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.STREET_PILOT.name");
     public override int MinInitialHp => 32;
     public override int MaxInitialHp => MinInitialHp;

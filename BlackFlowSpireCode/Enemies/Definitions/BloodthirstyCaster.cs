@@ -38,6 +38,7 @@ public sealed class BloodPactPower : STS2RitsuLib.Scaffolding.Content.ModPowerTe
 public sealed class BloodthirstyCaster : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_9002_adsham";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.BLOODTHIRSTY_CASTER.name");
     public override int MinInitialHp => 52;
     public override int MaxInitialHp => MinInitialHp;

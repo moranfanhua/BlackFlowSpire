@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SeniorSanctumCaretaker : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10089_hlsprt_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SENIOR_SANCTUM_CARETAKER.name");
     public override int MinInitialHp => 55;
     public override int MaxInitialHp => MinInitialHp;

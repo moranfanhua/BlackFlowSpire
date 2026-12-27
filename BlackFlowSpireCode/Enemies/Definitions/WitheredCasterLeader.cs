@@ -13,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class WitheredCasterLeader : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1268_nhnrs_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.WITHERED_CASTER_LEADER.name");
     public override int MinInitialHp => 48;
     public override int MaxInitialHp => MinInitialHp;

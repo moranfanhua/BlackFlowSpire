@@ -13,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class TiacauhSpearThrower : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1094_ccspm";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.TIACAUH_SPEAR_THROWER.name");
     public override int MinInitialHp => 25;
     public override int MaxInitialHp => MinInitialHp;

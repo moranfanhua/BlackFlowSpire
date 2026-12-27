@@ -42,6 +42,7 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
     internal string? ConfiguredDisguiseId => _configuredTarget?.Id.ToString();
 
     public override string SourceEnemyId => BodyKey;
+    public override EnemyRank Rank => EnemyRank.Normal;
     internal override string PrefabKey => ActiveDisguise?.PrefabKey ?? BodyKey;
     private const string BodyKey = "enemy_2133_shdopl";
     public override LocString Title => ActiveDisguise?.Title

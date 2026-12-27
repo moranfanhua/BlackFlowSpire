@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class FrostEdge : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1065_snwolf_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.FROST_EDGE.name");
     public override int MinInitialHp => 46;
     public override int MaxInitialHp => MinInitialHp;

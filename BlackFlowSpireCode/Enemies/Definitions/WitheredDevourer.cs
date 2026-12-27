@@ -18,6 +18,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class WitheredDevourer : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1271_nhkodo";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.WITHERED_DEVOURER.name");
     public override int MinInitialHp => 60;
     public override int MaxInitialHp => MinInitialHp;

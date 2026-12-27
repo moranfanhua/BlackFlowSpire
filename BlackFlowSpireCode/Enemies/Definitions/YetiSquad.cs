@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Localization;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -8,6 +9,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class YetiSquad : FrostHunter
 {
     public override string SourceEnemyId => "enemy_1064_snsbr";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.YETI_SQUAD.name");
     public override int MinInitialHp => 34;
     public override int MaxInitialHp => MinInitialHp;

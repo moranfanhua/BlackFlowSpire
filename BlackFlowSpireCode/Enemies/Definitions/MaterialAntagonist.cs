@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class MaterialAntagonist : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1532_minima";
+    public override EnemyRank Rank => EnemyRank.Boss;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.MATERIAL_ANTAGONIST.name");
     public override int MinInitialHp => 145;
     public override int MaxInitialHp => MinInitialHp;

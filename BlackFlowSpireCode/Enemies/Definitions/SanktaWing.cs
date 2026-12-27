@@ -58,6 +58,7 @@ public abstract class SanktaBeast : BlackFlowSpireEnemyModel
 public sealed class SanktaWing : SanktaBeast
 {
     public override string SourceEnemyId => "enemy_10083_hlbird";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SANKTA_WING.name");
     public override int MinInitialHp => 42;
     public override int MaxInitialHp => MinInitialHp;

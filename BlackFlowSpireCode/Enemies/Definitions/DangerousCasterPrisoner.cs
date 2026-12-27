@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class DangerousCasterPrisoner : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1120_vofwiz_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.DANGEROUS_CASTER_PRISONER.name");
     public override int MinInitialHp => 42;
     public override int MaxInitialHp => MinInitialHp;

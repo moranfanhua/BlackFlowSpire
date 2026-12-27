@@ -13,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class TacticalCrossbowman : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1141_merbow";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.TACTICAL_CROSSBOWMAN.name");
     public override int MinInitialHp => 40;
     public override int MaxInitialHp => MinInitialHp;

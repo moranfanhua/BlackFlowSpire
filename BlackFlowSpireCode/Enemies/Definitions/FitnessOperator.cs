@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Localization;
@@ -12,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class FitnessOperator : StreetOperator
 {
     public override string SourceEnemyId => "enemy_1345_tplamb_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.FITNESS_OPERATOR.name");
     public override int MinInitialHp => 50;
 

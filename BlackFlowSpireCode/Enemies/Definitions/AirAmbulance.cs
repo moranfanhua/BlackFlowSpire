@@ -18,6 +18,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class AirAmbulance : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10151_nspace_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.AIR_AMBULANCE.name");
     public override int MinInitialHp => 45;
     public override int MaxInitialHp => MinInitialHp;

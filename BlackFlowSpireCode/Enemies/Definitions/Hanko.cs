@@ -24,6 +24,7 @@ public class Hanko : BlackFlowSpireEnemyModel
     private int _lastSmokeRound = -1;
 
     public override string SourceEnemyId => "enemy_2138_shdbjg";
+    public override EnemyRank Rank => EnemyRank.Boss;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.HANKO.name");
     public override int MinInitialHp => 160;
     public override int MaxInitialHp => MinInitialHp;

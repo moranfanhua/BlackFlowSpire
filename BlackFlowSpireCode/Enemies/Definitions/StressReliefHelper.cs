@@ -11,6 +11,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class StressReliefHelper : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10119_ymgbxm";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.STRESS_RELIEF_HELPER.name");
     public override int MinInitialHp => 42;
     public override int MaxInitialHp => MinInitialHp;

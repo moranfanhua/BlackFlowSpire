@@ -36,6 +36,7 @@ public abstract class SplittingMutant : BlackFlowSpireEnemyModel
 public sealed class MutantSandBeast : SplittingMutant
 {
     public override string SourceEnemyId => "enemy_1131_sbeast";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.MUTANT_SAND_BEAST.name");
     public override int MinInitialHp => 33;
     public override int MaxInitialHp => MinInitialHp;

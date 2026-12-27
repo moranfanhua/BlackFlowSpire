@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class FamilyCaster : BlackFlowSpireDisguiseTarget, IBattleGaugeIntent
 {
     public override string SourceEnemyId => "enemy_1280_sgmag";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.FAMILY_CASTER.name");
     public override int MinInitialHp => 30;
     public override int MaxInitialHp => MinInitialHp;

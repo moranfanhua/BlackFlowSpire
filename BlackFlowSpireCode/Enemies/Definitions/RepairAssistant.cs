@@ -17,6 +17,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class RepairAssistant : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10073_mpcar";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.REPAIR_ASSISTANT.name");
     public override int MinInitialHp => 16;
     public override int MaxInitialHp => MinInitialHp;

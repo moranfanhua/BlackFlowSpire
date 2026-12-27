@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class EliteSanctumSniper : BlackFlowSpireEnemyModel, IEnemyAmmoReceiver
 {
     public override string SourceEnemyId => "enemy_10088_hlsnip_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ELITE_SANCTUM_SNIPER.name");
     public override int MinInitialHp => 50;
     public override int MaxInitialHp => MinInitialHp;

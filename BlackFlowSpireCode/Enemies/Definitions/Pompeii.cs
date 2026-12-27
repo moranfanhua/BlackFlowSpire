@@ -23,6 +23,7 @@ public sealed class Pompeii : BlackFlowSpireEnemyModel
     internal bool Boiling { get; private set; }
 
     public override string SourceEnemyId => "enemy_1050_lslime";
+    public override EnemyRank Rank => EnemyRank.Boss;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.POMPEII.name");
     public override int MinInitialHp => 96;
     public override int MaxInitialHp => MinInitialHp;

@@ -20,6 +20,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class BlackhornLulu : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10144_xdelk_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.BLACKHORN_LULU.name");
     public override int MinInitialHp => 90;
     public override int MaxInitialHp => MinInitialHp;

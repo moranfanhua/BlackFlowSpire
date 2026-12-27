@@ -14,6 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class RagingHornbeast : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1303_mhshep_2b";
+    public override EnemyRank Rank => EnemyRank.Normal;
     internal override string PrefabKey => "enemy_1303_mhshep_2";
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.RAGING_HORNBEAST.name");
     public override int MinInitialHp => 52;

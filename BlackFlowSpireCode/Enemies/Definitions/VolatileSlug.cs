@@ -13,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class VolatileSlug : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1021_bslime";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.VOLATILE_SLUG.name");
     public override int MinInitialHp => 15;
     public override int MaxInitialHp => MinInitialHp;

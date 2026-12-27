@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class AgnirPriest : BlackFlowSpireEnemyModel, IBattleGaugeIntent
 {
     public override string SourceEnemyId => "enemy_1284_sgprst";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.AGNIR_PRIEST.name");
     public override int MinInitialHp => 68;
     public override int MaxInitialHp => MinInitialHp;

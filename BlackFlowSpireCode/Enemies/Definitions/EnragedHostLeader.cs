@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class EnragedHostLeader : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1062_rager_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ENRAGED_HOST_LEADER.name");
     public override int MinInitialHp => 55;
     public override int MaxInitialHp => MinInitialHp;

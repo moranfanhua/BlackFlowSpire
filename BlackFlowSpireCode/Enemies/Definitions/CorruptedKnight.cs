@@ -36,6 +36,7 @@ public abstract class TwinKnight : BlackFlowSpireDisguiseTarget
 public sealed class CorruptedKnight : TwinKnight
 {
     public override string SourceEnemyId => "enemy_1513_dekght";
+    public override EnemyRank Rank => EnemyRank.Boss;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.CORRUPTED_KNIGHT.name");
     public override int MinInitialHp => 140;
     public override int MaxInitialHp => MinInitialHp;

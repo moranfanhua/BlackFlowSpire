@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class BloodRat : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1335_bldrat";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.BLOOD_RAT.name");
     public override int MinInitialHp => 32;
     public override int MaxInitialHp => MinInitialHp;

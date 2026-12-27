@@ -13,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class MealTerminal : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10077_mpbarr";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.MEAL_TERMINAL.name");
     public override int MinInitialHp => 48;
     public override int MaxInitialHp => MinInitialHp;

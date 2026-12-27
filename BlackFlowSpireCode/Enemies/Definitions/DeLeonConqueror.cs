@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
@@ -13,6 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class DeLeonConqueror : DeLeonBase
 {
     public override string SourceEnemyId => "enemy_2141_shsgz2";
+    public override EnemyRank Rank => EnemyRank.Boss;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.DE_LEON_CONQUEROR.name");
     public override int MinInitialHp => 220;
     public override int MaxInitialHp => MinInitialHp;

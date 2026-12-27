@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class WitheredKnight : TwinKnight
 {
     public override string SourceEnemyId => "enemy_1513_dekght_2";
+    public override EnemyRank Rank => EnemyRank.Boss;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.WITHERED_KNIGHT.name");
     public override int MinInitialHp => 110;
     public override int MaxInitialHp => MinInitialHp;

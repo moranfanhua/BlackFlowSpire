@@ -13,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class RockCrab : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1016_diaman";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ROCK_CRAB.name");
     public override int MinInitialHp => 32;
     public override int MaxInitialHp => MinInitialHp;

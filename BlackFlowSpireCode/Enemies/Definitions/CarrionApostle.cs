@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class CarrionApostle : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1266_nhapos";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.CARRION_APOSTLE.name");
     public override int MinInitialHp => 66;
     public override int MaxInitialHp => MinInitialHp;

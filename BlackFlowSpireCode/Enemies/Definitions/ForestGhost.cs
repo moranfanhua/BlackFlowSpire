@@ -12,6 +12,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class ForestGhost : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_1008_ghost";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.FOREST_GHOST.name");
     public override int MinInitialHp => 22;
     public override int MaxInitialHp => MinInitialHp;

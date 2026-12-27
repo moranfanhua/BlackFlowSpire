@@ -14,6 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class RampagingFlower : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_10003_trwlpl";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.RAMPAGING_FLOWER.name");
     public override int MinInitialHp => 48;
     public override int MaxInitialHp => MinInitialHp;

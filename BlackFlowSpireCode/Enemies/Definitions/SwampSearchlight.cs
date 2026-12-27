@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SwampSearchlight : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1291_dusrch";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SWAMP_SEARCHLIGHT.name");
     public override int MinInitialHp => 62;
     public override int MaxInitialHp => MinInitialHp;

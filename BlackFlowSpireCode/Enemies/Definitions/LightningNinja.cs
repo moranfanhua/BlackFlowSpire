@@ -17,6 +17,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class LightningNinja : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10113_ymgung";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.LIGHTNING_NINJA.name");
     public override int MinInitialHp => 28;
     public override int MaxInitialHp => MinInitialHp;

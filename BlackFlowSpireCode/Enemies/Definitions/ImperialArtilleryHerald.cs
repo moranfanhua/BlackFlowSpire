@@ -17,6 +17,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class ImperialArtilleryHerald : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1112_emppnt_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.IMPERIAL_ARTILLERY_HERALD.name");
     public override int MinInitialHp => 78;
     public override int MaxInitialHp => MinInitialHp;

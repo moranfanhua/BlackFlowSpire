@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SanktaFin : SanktaBeast
 {
     public override string SourceEnemyId => "enemy_10085_hllevi";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SANKTA_FIN.name");
     public override int MinInitialHp => 54;
     public override int MaxInitialHp => MinInitialHp;

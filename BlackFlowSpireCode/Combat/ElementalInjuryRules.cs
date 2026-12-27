@@ -33,6 +33,9 @@ internal static class ElementalInjuryRules
         !boss && canTransition && registered && !string.IsNullOrEmpty(moveId) ? moveId : null;
 
 
+    internal static bool IsBossTarget(EnemyRank? rank, bool primaryInBossRoom) =>
+        rank.HasValue ? rank == EnemyRank.Boss : primaryInBossRoom;
+
     internal static int Threshold(bool boss) => boss ? 2000 : 1000;
 }
 

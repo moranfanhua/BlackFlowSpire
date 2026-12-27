@@ -11,6 +11,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class ViciousBeast : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1311_mhkryk_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.VICIOUS_BEAST.name");
     public override int MinInitialHp => 46;
     public override int MaxInitialHp => MinInitialHp;

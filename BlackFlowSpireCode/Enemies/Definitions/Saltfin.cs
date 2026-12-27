@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class Saltfin : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10046_pshark_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SALTFIN.name");
     public override int MinInitialHp => 60;
     public override int MaxInitialHp => MinInitialHp;

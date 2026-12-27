@@ -14,6 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class StubbornSoundRecordist : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10094_crstf_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.STUBBORN_SOUND_RECORDIST.name");
     public override int MinInitialHp => 40;
     public override int MaxInitialHp => MinInitialHp;

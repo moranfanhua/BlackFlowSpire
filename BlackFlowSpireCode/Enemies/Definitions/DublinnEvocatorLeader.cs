@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class DublinnEvocatorLeader : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1176_dusocr_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.DUBLINN_EVOCATOR_LEADER.name");
     public override int MinInitialHp => 44;
     public override int MaxInitialHp => MinInitialHp;

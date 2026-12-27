@@ -10,6 +10,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class GangAxeman : BlackFlowSpireGangEnemy
 {
     public override string SourceEnemyId => "enemy_1357_erob";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.GANG_AXEMAN.name");
     public override int MinInitialHp => 55;
     internal override int Capacity => 20;

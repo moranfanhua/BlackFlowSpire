@@ -17,6 +17,7 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
 {
     /// <summary>The enemy ID in the source blackflow data. Formations use the model's own <c>Id</c>.</summary>
     public abstract string SourceEnemyId { get; }
+    public abstract EnemyRank Rank { get; }
 
     internal virtual bool StartsWithArrivalWait => false;
     internal virtual bool RetreatWhenAlone => false;

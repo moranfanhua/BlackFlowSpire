@@ -13,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class PathfinderWarrior : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1212_mtrfol";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.PATHFINDER_WARRIOR.name");
     public override int MinInitialHp => 32;
     public override int MaxInitialHp => MinInitialHp;

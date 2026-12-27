@@ -19,6 +19,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SlumberCompanion : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10107_mjcdog_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SLUMBER_COMPANION.name");
     public override int MinInitialHp => 50;
     public override int MaxInitialHp => MinInitialHp;

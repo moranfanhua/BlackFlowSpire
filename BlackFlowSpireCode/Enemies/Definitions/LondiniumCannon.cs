@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class LondiniumCannon : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_1273_stmgun";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.LONDINIUM_CANNON.name");
     public override int MinInitialHp => 58;
     public override int MaxInitialHp => MinInitialHp;

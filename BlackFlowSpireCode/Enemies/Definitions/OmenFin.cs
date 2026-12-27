@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class OmenFin : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10045_parrot_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.OMEN_FIN.name");
     public override int MinInitialHp => 45;
     public override int MaxInitialHp => MinInitialHp;

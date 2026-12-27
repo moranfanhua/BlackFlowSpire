@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class YetiIcebreaker : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1069_icebrk_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.YETI_ICEBREAKER.name");
     public override int MinInitialHp => 68;
     public override int MaxInitialHp => MinInitialHp;

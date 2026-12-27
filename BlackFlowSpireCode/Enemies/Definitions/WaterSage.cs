@@ -22,6 +22,7 @@ public sealed class WaterSage : BlackFlowSpireEnemyModel
     private int _bufferRound = -1;
 
     public override string SourceEnemyId => "enemy_2134_shrshep";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.WATER_SAGE.name");
     public override int MinInitialHp => 42;
     public override int MaxInitialHp => MinInitialHp;

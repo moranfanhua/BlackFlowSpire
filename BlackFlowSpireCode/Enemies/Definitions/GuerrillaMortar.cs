@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class GuerrillaMortar : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1082_soticn";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.GUERRILLA_MORTAR.name");
     public override int MinInitialHp => 44;
     public override int MaxInitialHp => MinInitialHp;

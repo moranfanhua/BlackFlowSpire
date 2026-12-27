@@ -10,6 +10,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class Brawler : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1056_ganwar";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.BRAWLER.name");
     public override int MinInitialHp => 26;
     public override int MaxInitialHp => MinInitialHp;

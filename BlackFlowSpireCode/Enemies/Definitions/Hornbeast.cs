@@ -14,6 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class Hornbeast : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1303_mhshep";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.HORNBEAST.name");
     public override int MinInitialHp => 24;
     public override int MaxInitialHp => MinInitialHp;

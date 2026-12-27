@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class StreetOperator : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1345_tplamb";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.STREET_OPERATOR.name");
     public override int MinInitialHp => 38;
     public override int MaxInitialHp => MinInitialHp;

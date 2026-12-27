@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class BeachBuggy : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1263_durbus";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.BEACH_BUGGY.name");
     public override int MinInitialHp => 72;
     public override int MaxInitialHp => MinInitialHp;

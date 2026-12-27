@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class PathfinderDemolisher : BlackFlowSpireEnemyModel, IEnemyAmmoReceiver
 {
     public override string SourceEnemyId => "enemy_1216_cansld";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.PATHFINDER_DEMOLISHER.name");
     public override int MinInitialHp => 54;
     public override int MaxInitialHp => MinInitialHp;

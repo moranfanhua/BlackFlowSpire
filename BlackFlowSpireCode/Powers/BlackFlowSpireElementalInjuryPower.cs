@@ -24,7 +24,8 @@ public abstract class BlackFlowSpireElementalInjuryPower : ModPowerTemplate
     public sealed override PowerStackType StackType => PowerStackType.Counter;
 
     protected static bool IsBossTarget(Creature target) =>
-        target.IsPrimaryEnemy && target.CombatState?.Encounter?.RoomType == RoomType.Boss;
+        ElementalInjuryRules.IsBossTarget((target.Monster as BlackFlowSpireEnemyModel)?.Rank,
+            target.IsPrimaryEnemy && target.CombatState?.Encounter?.RoomType == RoomType.Boss);
 
     protected virtual int Threshold(Creature target) => ElementalInjuryRules.Threshold(IsBossTarget(target));
 

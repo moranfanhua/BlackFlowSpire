@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class RoamingLeaf : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10064_ftyzss";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ROAMING_LEAF.name");
     public override int MinInitialHp => 22;
     public override int MaxInitialHp => MinInitialHp;

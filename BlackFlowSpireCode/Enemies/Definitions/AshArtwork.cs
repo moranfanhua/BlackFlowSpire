@@ -20,6 +20,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class AshArtwork : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10070_ftkbtt_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ASH_ARTWORK.name");
     public override int MinInitialHp => 45;
     public override int MaxInitialHp => MinInitialHp;

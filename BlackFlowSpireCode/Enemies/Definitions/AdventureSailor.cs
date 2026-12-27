@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class AdventureSailor : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_10043_sailor";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ADVENTURE_SAILOR.name");
     public override int MinInitialHp => 50;
     public override int MaxInitialHp => MinInitialHp;

@@ -17,6 +17,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SarkazParadoxAgent : BlackFlowSpireEnemyModel, IEnemyAmmoReceiver
 {
     public override string SourceEnemyId => "enemy_1317_wdexg";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SARKAZ_PARADOX_AGENT.name");
     public override int MinInitialHp => 42;
     public override int MaxInitialHp => MinInitialHp;

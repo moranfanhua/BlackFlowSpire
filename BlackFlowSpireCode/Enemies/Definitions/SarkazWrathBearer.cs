@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SarkazWrathBearer : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1226_dklord_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SARKAZ_WRATH_BEARER.name");
     public override int MinInitialHp => 64;
     public override int MaxInitialHp => MinInitialHp;

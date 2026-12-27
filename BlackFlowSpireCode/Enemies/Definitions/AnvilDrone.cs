@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class AnvilDrone : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1146_defspd";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ANVIL_DRONE.name");
     public override int MinInitialHp => 26;
     public override int MaxInitialHp => MinInitialHp;

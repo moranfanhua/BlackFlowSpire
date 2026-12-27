@@ -11,6 +11,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class UrsusRaider : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1111_ucommd";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.URSUS_RAIDER.name");
     public override int MinInitialHp => 58;
     public override int MaxInitialHp => MinInitialHp;

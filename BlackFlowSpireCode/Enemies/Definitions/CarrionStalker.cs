@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class CarrionStalker : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1270_nhstlk";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.CARRION_STALKER.name");
     public override int MinInitialHp => 36;
     public override int MaxInitialHp => MinInitialHp;

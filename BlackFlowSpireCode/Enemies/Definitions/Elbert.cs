@@ -20,6 +20,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class Elbert : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_2143_shwksc";
+    public override EnemyRank Rank => EnemyRank.Boss;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ELBERT.name");
     public override int MinInitialHp => 168;
     public override int MaxInitialHp => MinInitialHp;

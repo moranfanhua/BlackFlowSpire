@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class IridescentTidecaller : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1438_dspred_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.IRIDESCENT_TIDECALLER.name");
     public override int MinInitialHp => 65;
     public override int MaxInitialHp => MinInitialHp;

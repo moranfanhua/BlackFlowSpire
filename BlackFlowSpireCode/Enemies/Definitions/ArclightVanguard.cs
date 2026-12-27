@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class ArclightVanguard : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1328_cbjedi";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ARCLIGHT_VANGUARD.name");
     public override int MinInitialHp => 42;
     public override int MaxInitialHp => MinInitialHp;

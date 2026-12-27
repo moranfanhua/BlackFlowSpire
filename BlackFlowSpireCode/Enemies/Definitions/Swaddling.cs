@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class Swaddling : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10066_ftxjl_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SWADDLING.name");
     public override int MinInitialHp => 30;
     public override int MaxInitialHp => MinInitialHp;

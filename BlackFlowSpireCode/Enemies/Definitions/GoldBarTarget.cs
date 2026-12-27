@@ -18,6 +18,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class GoldBarTarget : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_2142_shsggd";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.GOLD_BAR.name");
     public override int MinInitialHp => 1;
     public override int MaxInitialHp => 1;

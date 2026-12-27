@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class FlashingChef : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_10229_agactr_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.FLASHING_CHEF.name");
     public override int MinInitialHp => 42;
     public override int MaxInitialHp => MinInitialHp;

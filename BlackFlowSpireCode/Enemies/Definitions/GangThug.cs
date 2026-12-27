@@ -9,6 +9,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class GangThug : BlackFlowSpireGangEnemy
 {
     public override string SourceEnemyId => "enemy_1353_esabr";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.GANG_THUG.name");
     public override int MinInitialHp => 34;
     internal override int Capacity => 10;

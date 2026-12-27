@@ -5,6 +5,17 @@ namespace BlackFlowSpire.Tests;
 
 public class ElementalInjuryTests
 {
+    [Theory]
+    [InlineData(EnemyRank.Normal, true, false)]
+    [InlineData(EnemyRank.Elite, true, false)]
+    [InlineData(EnemyRank.Boss, false, true)]
+    [InlineData(null, true, true)]
+    [InlineData(null, false, false)]
+    public void EnemyRankTakesPrecedenceOverRoomType(EnemyRank? rank, bool primaryInBossRoom, bool expected)
+    {
+        Assert.Equal(expected, ElementalInjuryRules.IsBossTarget(rank, primaryInBossRoom));
+    }
+
     [Fact]
     public void BossRequiresTwiceTheNormalThreshold()
     {

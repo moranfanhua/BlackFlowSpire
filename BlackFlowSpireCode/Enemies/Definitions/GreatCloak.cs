@@ -17,6 +17,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class GreatCloak : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10224_agmess_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.GREAT_CLOAK.name");
     public override int MinInitialHp => 28;
     public override int MaxInitialHp => MinInitialHp;

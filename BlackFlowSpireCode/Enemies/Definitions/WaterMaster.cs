@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class WaterMaster : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10116_ymgtop_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.WATER_MASTER.name");
     public override int MinInitialHp => 60;
     public override int MaxInitialHp => MinInitialHp;

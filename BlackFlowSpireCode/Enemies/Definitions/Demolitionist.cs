@@ -13,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class Demolitionist : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1076_bsthmr";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.DEMOLITIONIST.name");
     public override int MinInitialHp => 65;
     public override int MaxInitialHp => MinInitialHp;

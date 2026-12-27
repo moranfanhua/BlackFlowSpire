@@ -25,6 +25,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class Cadejo : CadejoBeast
 {
     public override string SourceEnemyId => "enemy_2145_cadejo";
+    public override EnemyRank Rank => EnemyRank.Boss;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.CADEJO.name");
     public override int MinInitialHp => 235;
     public override int MaxInitialHp => MinInitialHp;

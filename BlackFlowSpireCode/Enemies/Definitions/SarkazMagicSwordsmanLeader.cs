@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
@@ -10,6 +11,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SarkazMagicSwordsmanLeader : SarkazReserve
 {
     public override string SourceEnemyId => "enemy_1075_dmgswd_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SARKAZ_MAGIC_SWORDSMAN_LEADER.name");
     public override int MinInitialHp => 48;
     public override int MaxInitialHp => MinInitialHp;

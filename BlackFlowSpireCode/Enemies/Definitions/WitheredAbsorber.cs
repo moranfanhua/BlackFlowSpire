@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -11,6 +12,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class WitheredAbsorber : WitheredDevourer
 {
     public override string SourceEnemyId => "enemy_1271_nhkodo_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.WITHERED_ABSORBER.name");
     public override int MinInitialHp => 76;
 

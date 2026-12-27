@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class EliteSanctumSwordsman : BlackFlowSpireEnemyModel, IEnemyAmmoReceiver
 {
     public override string SourceEnemyId => "enemy_10087_hlchgr_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ELITE_SANCTUM_SWORDSMAN.name");
     public override int MinInitialHp => 64;
     public override int MaxInitialHp => MinInitialHp;

@@ -12,6 +12,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class BrinePromoter : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_10044_wintun";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.BRINE_PROMOTER.name");
     public override int MinInitialHp => 62;
     public override int MaxInitialHp => MinInitialHp;

@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class TacticalDefender : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1142_mershd";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.TACTICAL_DEFENDER.name");
     public override int MinInitialHp => 72;
     public override int MaxInitialHp => MinInitialHp;

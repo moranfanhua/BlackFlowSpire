@@ -13,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class WarGhost : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1144_merlgd";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.WAR_GHOST.name");
     public override int MinInitialHp => 70;
     public override int MaxInitialHp => MinInitialHp;

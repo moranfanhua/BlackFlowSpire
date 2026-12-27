@@ -19,6 +19,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SarkazLancer : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_1072_dlancer";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SARKAZ_LANCER.name");
     public override int MinInitialHp => 42;
     public override int MaxInitialHp => MinInitialHp;

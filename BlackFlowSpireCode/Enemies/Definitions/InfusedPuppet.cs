@@ -14,6 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class InfusedPuppet : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_1130_infstr";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.INFUSED_PUPPET.name");
     public override int MinInitialHp => 34;
     public override int MaxInitialHp => MinInitialHp;

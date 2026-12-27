@@ -18,6 +18,7 @@ public sealed class ImperialStriker : BlackFlowSpireEnemyModel
     private bool _empowered;
 
     public override string SourceEnemyId => "enemy_1113_empace";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.IMPERIAL_STRIKER.name");
     public override int MinInitialHp => 84;
     public override int MaxInitialHp => MinInitialHp;

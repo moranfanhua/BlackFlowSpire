@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class CabbageSeed : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10065_ftzlc";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.CABBAGE_SEED.name");
     public override int MinInitialHp => 14;
     public override int MaxInitialHp => MinInitialHp;

@@ -13,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class Butcher : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1034_laxe";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.BUTCHER.name");
     public override int MinInitialHp => 56;
     public override int MaxInitialHp => MinInitialHp;

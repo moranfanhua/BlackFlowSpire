@@ -13,6 +13,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class RhineLabDefenseMember : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1249_lysdb";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.RHINE_LAB_DEFENSE_MEMBER.name");
     public override int MinInitialHp => 36;
     public override int MaxInitialHp => MinInitialHp;

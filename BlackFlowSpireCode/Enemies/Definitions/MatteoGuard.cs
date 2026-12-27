@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class MatteoGuard : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1409_bdguad_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.MATTEO_GUARD.name");
     public override int MinInitialHp => 70;
     public override int MaxInitialHp => MinInitialHp;

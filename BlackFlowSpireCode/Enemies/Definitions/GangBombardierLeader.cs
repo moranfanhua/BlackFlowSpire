@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class GangBombardierLeader : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1359_ekulsr_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.GANG_BOMBARDIER_LEADER.name");
     public override int MinInitialHp => 68;
     public override int MaxInitialHp => MinInitialHp;

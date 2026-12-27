@@ -17,6 +17,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class TreeWall : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10069_ftlsj_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.TREE_WALL.name");
     public override int MinInitialHp => 78;
     public override int MaxInitialHp => MinInitialHp;

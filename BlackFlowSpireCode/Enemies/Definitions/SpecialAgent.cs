@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SpecialAgent : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_1049_eagent";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SPECIAL_AGENT.name");
     public override int MinInitialHp => 40;
 

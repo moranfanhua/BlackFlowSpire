@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class MutantRockSpider : SplittingMutant
 {
     public override string SourceEnemyId => "enemy_1132_sarchn";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.MUTANT_ROCK_SPIDER.name");
     public override int MinInitialHp => 46;
     public override int MaxInitialHp => MinInitialHp;

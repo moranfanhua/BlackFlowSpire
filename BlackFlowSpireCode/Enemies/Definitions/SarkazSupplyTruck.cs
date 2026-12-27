@@ -15,6 +15,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SarkazSupplyTruck : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1224_dsuply_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SARKAZ_SUPPLY_TRUCK.name");
     public override int MinInitialHp => 56;
     public override int MaxInitialHp => MinInitialHp;

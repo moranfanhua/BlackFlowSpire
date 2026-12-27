@@ -25,6 +25,7 @@ public sealed class HoundProto : BlackFlowSpireEnemyModel
     private Creature? Victim => CombatState.GetCreature(_victimId) is { IsHittable: true } target ? target : null;
 
     public override string SourceEnemyId => "enemy_2137_shsdgo";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.HOUND_PROTO.name");
     public override int MinInitialHp => 32;
     public override int MaxInitialHp => MinInitialHp;

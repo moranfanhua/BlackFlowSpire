@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class ProtagonistActor : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10098_crhro";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.PROTAGONIST_ACTOR.name");
     public override int MinInitialHp => 36;
     public override int MaxInitialHp => MinInitialHp;

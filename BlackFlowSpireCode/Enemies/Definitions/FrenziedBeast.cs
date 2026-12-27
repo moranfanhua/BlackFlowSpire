@@ -19,6 +19,7 @@ public sealed class FrenziedBeast : BlackFlowSpireDisguiseTarget
     internal const string Escape = "FLEE_MOVE";
     internal const string Rock = "ROCKFALL_MOVE";
     public override string SourceEnemyId => "enemy_1571_mirbst";
+    public override EnemyRank Rank => EnemyRank.Boss;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.FRENZIED_BEAST.name");
     public override int MinInitialHp => 80;
     public override int MaxInitialHp => MinInitialHp;

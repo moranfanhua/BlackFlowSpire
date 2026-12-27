@@ -11,6 +11,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class BlackwaterSlugAlpha : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1246_aslime_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.BLACKWATER_SLUG_ALPHA.name");
     public override int MinInitialHp => 22;
     public override int MaxInitialHp => MinInitialHp;

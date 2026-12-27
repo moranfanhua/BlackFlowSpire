@@ -55,6 +55,7 @@ public abstract class CadejoBeast : BlackFlowSpireEnemyModel
 public sealed class PainIncarnation : CadejoBeast
 {
     public override string SourceEnemyId => "enemy_2146_cadesd";
+    public override EnemyRank Rank => EnemyRank.Boss;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.PAIN_INCARNATION.name");
     public override int MinInitialHp => 46;
     public override int MaxInitialHp => MinInitialHp;

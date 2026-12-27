@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class ArclightMirrorGuard : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1329_cbshld";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ARCLIGHT_MIRROR_GUARD.name");
     public override int MinInitialHp => 56;
     public override int MaxInitialHp => MinInitialHp;

@@ -10,6 +10,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class GangShooter : BlackFlowSpireGangEnemy
 {
     public override string SourceEnemyId => "enemy_1356_egun";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.GANG_SHOOTER.name");
     public override int MinInitialHp => 32;
     internal override int Capacity => 20;

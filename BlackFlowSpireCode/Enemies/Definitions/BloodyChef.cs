@@ -17,6 +17,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public class BloodyChef : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10048_prtsld";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.BLOODY_CHEF.name");
     public override int MinInitialHp => 92;
     public override int MaxInitialHp => MinInitialHp;

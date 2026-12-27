@@ -14,6 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SarkazSentinel : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1073_dscout";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SARKAZ_SENTINEL.name");
     public override int MinInitialHp => 24;
     public override int MaxInitialHp => MinInitialHp;

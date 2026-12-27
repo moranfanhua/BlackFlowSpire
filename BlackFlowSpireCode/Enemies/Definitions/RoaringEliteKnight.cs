@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class RoaringEliteKnight : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1101_plkght_2";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ROARING_ELITE_KNIGHT.name");
     public override int MinInitialHp => 66;
     public override int MaxInitialHp => MinInitialHp;

@@ -20,6 +20,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class SingingBoatswain : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10049_pcaptn_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SINGING_BOATSWAIN.name");
     public override int MinInitialHp => 88;
     public override int MaxInitialHp => MinInitialHp;

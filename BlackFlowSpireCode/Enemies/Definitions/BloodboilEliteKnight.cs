@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class BloodboilEliteKnight : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1103_wdkght_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.BLOODBOIL_ELITE_KNIGHT.name");
     public override int MinInitialHp => 56;
     public override int MaxInitialHp => MinInitialHp;

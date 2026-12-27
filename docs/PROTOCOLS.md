@@ -193,6 +193,8 @@
 - 在 `BlackFlowSpireCode/Enemies/Definitions/` 为每种敌人建立一个具体类，继承 [`BlackFlowSpireEnemyModel`](../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireEnemyModel.cs)，提供公开无参构造并标注 `[RegisterMonster]`。RitsuLib 在启动时自动注册到尖塔 `ModelDb`。
 - `SourceEnemyId` 记录黑流树海敌人表的原始 ID。关卡编成使用 `ModelDb.GetId<TMonster>()` 取得尖塔模型 ID。
 - 子类实现 `MinInitialHp`、`MaxInitialHp` 和 `GenerateMoveStateMachine()`。尖塔会在预加载时构建行动状态机来读取意图，构建时应允许战斗尚未开始。关卡负责出场时机和本关数值覆盖。
+- 每个敌人类显式覆写 `Rank`，取值为 `EnemyRank.Normal`（普通）、`EnemyRank.Elite`（精英）或 `EnemyRank.Boss`（首领）。按原敌人表的 `levelType` 填写，关卡自定义单位查 `enemyDbRefs[].overwrittenData.levelType`。空植体伪装时保留本体级别。
+- 判断敌人级别时读取模型的 `Rank`，例如 `creature.Monster is BlackFlowSpireEnemyModel { Rank: EnemyRank.Elite }`。紧急关和首领关内可混编不同级别的敌人，追猎关也可以出现首领。`IsPrimaryEnemy` 用于区分主次单位，关卡版本和奖励仍由关卡系统决定。
 - 敌人外观默认使用 `SourceEnemyId` 作为 `PrefabKey`。需要切换外观时，可像 [HollowPlant](../BlackFlowSpireCode/Enemies/Definitions/HollowPlant.cs) 一样重写 `PrefabKey`。[基类](../BlackFlowSpireCode/Abstract/Combat/BlackFlowSpireEnemyModel.cs) 通过 `EnemyBody.AtlasPath(PrefabKey)` 定位图集，调用 `EnemyVisuals.Create(PrefabKey)` 创建战斗节点，由 `EnemyBody` 播放网格动画。资源格式见[敌人战斗外观](ASSETS.md#敌人战斗外观)。
 - 单目标招式通过 `SingleTargetAttack(moveId, damage, rule, hits)` 创建 `MoveState`。规则可以锁定随机或当前生命最低的玩家，也可以允许召唤物成为目标。显示意图时绑定的目标会用于所有攻击段数，目标失效时这次攻击落空。联机随机以战斗种子和双方共用的 `CombatId` 为依据。
 - `AdjacentSplashAttack(moveId, damage, splashDamage)` 会在生成意图时锁定一名随机玩家，以及队伍席位中紧邻左右两席的可受击玩家。队伍席位顺序由联机共同的玩家列表决定。主目标失效时整发落空，邻位空缺或失效时跳过该侧。
@@ -239,7 +241,7 @@
 await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, target, 250, attacker);
 ```
 
-- 单位默认阈值为 1000，首领房的主敌人为 2000。特殊阈值可覆写 `Threshold`。既支持首次直接爆发，也支持叠层后达到阈值。不同来源共用同一个目标的同种计数器。
+- 普通和精英敌人的阈值为 1000，首领为 2000。神经损伤爆发时，首领改受虚弱而不会被眩晕。没有黑流敌人模型的单位沿用原判定，只有首领房的主敌人按首领处理。特殊阈值可覆写 `Threshold`。既支持首次直接爆发，也支持叠层后达到阈值。不同来源共用同一个目标的同种计数器。
 - 对照原作 `EPController.OnElementBreak`、`_CreateBrokenBuff`、`_StartEPRecovery` 和 `OnTick`。达到阈值时由 `StartBurst` 施加爆发 Power，随后清空所有元素，包括溢出部分。冷却期间不再累计，结束后各元素从零开始。原版规则见 [PRTS 元素](https://prts.wiki/w/元素)。
 - 爆发层数表示剩余自身回合。`TickBurst` 在持有者回合结束时执行，然后基类扣除一层。需要即时伤害的元素可在爆发 Power 的 `AfterApplied` 处理。损伤是减益，爆发作为增益登记，避免神器重复抵消。
 - [狂躁](../BlackFlowSpireCode/Powers/RampageInjuryPower.cs)将 15 秒换算为 3 个自身回合，未修改团队攻速。玩家个人能量上限提高 1，回合末基础伤害为 2，每张攻击牌提高 1，跨回合保留，上限 12。多段与同一次出牌的重复打出只计一次。怪物自身每段攻击加 2，回合末基础伤害依次为 7、16、25。双方反噬均使用无来源的 `Unblockable | Unpowered`，仍走尖塔伤害钩子。

@@ -14,6 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class TiacauhDestroyer : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_1097_cclmbjk";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.TIACAUH_DESTROYER.name");
     public override int MinInitialHp => 48;
     public override int MaxInitialHp => MinInitialHp;

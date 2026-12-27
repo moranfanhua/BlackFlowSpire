@@ -37,6 +37,7 @@ public abstract class ValveHunter : BlackFlowSpireEnemyModel
 public sealed class FieldMouse : ValveHunter
 {
     public override string SourceEnemyId => "enemy_1395_dhxts";
+    public override EnemyRank Rank => EnemyRank.Normal;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.FIELD_MOUSE.name");
     public override int MinInitialHp => 26;
     public override int MaxInitialHp => MinInitialHp;

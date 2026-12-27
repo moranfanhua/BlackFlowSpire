@@ -22,6 +22,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class BladehelmEliteKnight : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_1104_lfkght_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.BLADEHELM_ELITE_KNIGHT.name");
     public override int MinInitialHp => 70;
     public override int MaxInitialHp => MinInitialHp;

@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Powers;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
@@ -13,6 +14,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class IcefieldBerserker : FrostHunter
 {
     public override string SourceEnemyId => "enemy_1193_krgbsk";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.ICEFIELD_BERSERKER.name");
     public override int MinInitialHp => 70;
     public override int MaxInitialHp => MinInitialHp;

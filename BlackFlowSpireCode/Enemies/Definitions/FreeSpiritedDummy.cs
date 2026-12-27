@@ -18,6 +18,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class FreeSpiritedDummy : BlackFlowSpireEnemyModel
 {
     public override string SourceEnemyId => "enemy_10100_crrol_2";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.FREE_SPIRITED_DUMMY.name");
     public override int MinInitialHp => 30;
     public override int MaxInitialHp => MinInitialHp;

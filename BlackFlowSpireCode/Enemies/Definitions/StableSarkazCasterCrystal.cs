@@ -16,6 +16,7 @@ namespace BlackFlowSpire.Enemies.Definitions;
 public sealed class StableSarkazCasterCrystal : BlackFlowSpireDisguiseTarget
 {
     public override string SourceEnemyId => "enemy_10079_mpmage";
+    public override EnemyRank Rank => EnemyRank.Elite;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.STABLE_SARKAZ_CASTER_CRYSTAL.name");
     public override int MinInitialHp => 24;
     public override int MaxInitialHp => MinInitialHp;
