@@ -164,5 +164,7 @@
   "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.title": "Approaching the Exit",
   "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.description": "Route {Route} has {Steps} actions left. Shared Durability is {Life}/3. Reaching the exit costs 1 Durability and removes this enemy. At zero, all players take 12 blockable damage and Durability resets to 3.",
   "BLACK_FLOW_SPIRE.POWERS.FLEECE_BARRIER.title": "Fleece Barrier",
-  "BLACK_FLOW_SPIRE.POWERS.FLEECE_BARRIER.description": "Absorbs 1 HP loss per stack. On break, falls for one action. Restores 24 stacks after three attacks."
+  "BLACK_FLOW_SPIRE.POWERS.FLEECE_BARRIER.description": "Absorbs 1 HP loss per stack. On break, falls for one action. Restores 24 stacks after three attacks.",
+  "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_SHELL.title": "Crystal Shell",
+  "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_SHELL.description": "Each hit deals 5 less damage and removes one stack."
 }

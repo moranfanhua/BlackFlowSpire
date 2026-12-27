@@ -164,5 +164,7 @@
   "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.title": "前往终点",
   "BLACK_FLOW_SPIRE.POWERS.ENDPOINT.description": "{Route}路还需{Steps}次行动抵达终点。四路共用耐久{Life}/3。抵达后离场并扣除1点耐久，归零时全体玩家受到12点可格挡伤害，耐久恢复至3点。",
   "BLACK_FLOW_SPIRE.POWERS.FLEECE_BARRIER.title": "绒毛屏障",
-  "BLACK_FLOW_SPIRE.POWERS.FLEECE_BARRIER.description": "每层抵消 1 点生命损失。破盾后坠地一动，攻击三次后恢复 24 层。"
+  "BLACK_FLOW_SPIRE.POWERS.FLEECE_BARRIER.description": "每层抵消 1 点生命损失。破盾后坠地一动，攻击三次后恢复 24 层。",
+  "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_SHELL.title": "晶盾",
+  "BLACK_FLOW_SPIRE.POWERS.CRYSTAL_SHELL.description": "每段攻击少受 5 点伤害，消耗 1 层。"
 }
