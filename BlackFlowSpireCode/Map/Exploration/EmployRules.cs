@@ -10,6 +10,7 @@ public sealed record BlackFlowSpireEmploySlot(JsonElement Card, int Price, bool 
 public sealed class BlackFlowSpireEmployStock
 {
     public int RemainingHires { get; set; } = EmployRules.HireLimit;
+    public bool FreeRefreshes { get; set; }
     public int Refreshes { get; set; }
     public Dictionary<ulong, BlackFlowSpireEmploySlot[]> Candidates { get; set; } = [];
 }
@@ -30,7 +31,7 @@ internal static class EmployRules
         progress.PendingNodeId == map.PositionNodeId && IsChoice(map, map.GetNode(map.PositionNodeId));
 
     public static int? RefreshGold(BlackFlowSpireEmployStock stock) =>
-        stock.Refreshes < RefreshLimit ? (stock.Refreshes + 1) * PaidPrice : null;
+        stock.Refreshes >= RefreshLimit ? null : stock.FreeRefreshes ? 0 : (stock.Refreshes + 1) * PaidPrice;
 
     public static int HirePrice(BlackFlowSpireEmploySlot slot, BlackFlowSpireCollectibleInventory? collectibles) =>
         collectibles == null ? slot.Price : BlackFlowSpireCollectibleRules.EmployHirePrice(collectibles, slot.Price);

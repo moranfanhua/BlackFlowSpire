@@ -32,7 +32,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.21.name": "Geological Survey Squad",
   "BLACK_FLOW_SPIRE.SQUAD.21.description": "Start with Black Forest Notes. Each new node type visited adds 2 percentage points to non-guaranteed battle collectible drops, up to 20 points. Battles without drops are unaffected.",
   "BLACK_FLOW_SPIRE.SQUAD.23.name": "United Front Squad",
-  "BLACK_FLOW_SPIRE.SQUAD.23.description": "Refresh Emergency Assistance for free. Start with the Familiar Chessbox.",
+  "BLACK_FLOW_SPIRE.SQUAD.23.description": "Start with the Familiar Chess Box. All 4 refreshes at each Emergency Assistance node are free.",
   "BLACK_FLOW_SPIRE.SQUAD.24.name": "Trailblazer Squad",
   "BLACK_FLOW_SPIRE.SQUAD.24.description": "Moving with a processed part reveals 3 random nodes. Start with Tread On."
 }

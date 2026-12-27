@@ -32,7 +32,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.21.name": "地质调查分队",
   "BLACK_FLOW_SPIRE.SQUAD.21.description": "初始携带收藏品【黑流树海笔记】。每首次探访一种节点，战后收藏品掉落概率增加2个百分点，最多增加20个百分点。无掉落和必掉落的战斗不受影响。",
   "BLACK_FLOW_SPIRE.SQUAD.23.name": "团结阵线分队",
-  "BLACK_FLOW_SPIRE.SQUAD.23.description": "应急助力节点刷新时不再消耗源石锭，初始携带收藏品【似曾相识棋盒】",
+  "BLACK_FLOW_SPIRE.SQUAD.23.description": "初始携带收藏品【似曾相识棋盒】。应急助力节点的4次刷新全部免费",
   "BLACK_FLOW_SPIRE.SQUAD.24.name": "踏足遍历分队",
   "BLACK_FLOW_SPIRE.SQUAD.24.description": "使用加工品移动后随机揭露3处节点的视野，初始携带收藏品《去踏足》"
 }

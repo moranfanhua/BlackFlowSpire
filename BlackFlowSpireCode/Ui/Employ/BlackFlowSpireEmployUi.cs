@@ -206,7 +206,7 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
         SetArt(_refresh, refreshEnabled);
         SetArt(_refreshCost, refreshEnabled);
         _refreshCost.Visible = nextPrice.HasValue;
-        _refreshCost.GetNode<Label>("Amount").Text = nextPrice?.ToString() ?? "";
+        _refreshCost.GetNode<Label>("Amount").Text = nextPrice == 0 ? Text("free") : nextPrice?.ToString() ?? "";
         _refresh.GetNode<Label>("Caption").AddThemeColorOverride("font_color", refreshEnabled ? RefreshActive : RefreshInactive);
         _hire.GetNode<Label>("Caption").AddThemeColorOverride("font_color", hireEnabled ? HireActive : HireInactive);
         _hire.GetNode<Control>("RemainAvailable").Visible = hireEnabled;
@@ -220,7 +220,7 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
             : hires == 0 && _message.StartsWith("dialogue.enter.", StringComparison.Ordinal) ? "hire_limit" : _message;
         _content.GetNode<Label>("Portrait/Dialogue/Message").Text = _hiredCard is { } card && dialogue == "hired_message"
             ? Text(dialogue, ("card", card.Title)) : Text(dialogue);
-        _refreshLayer.GetNode<Label>("Price").Text = _refreshQuote?.ToString() ?? "";
+        _refreshLayer.GetNode<Label>("Price").Text = _refreshQuote == 0 ? Text("free") : _refreshQuote?.ToString() ?? "";
         _refreshLayer.GetNode<Label>("Remaining").Text = Text("refresh_remaining",
             ("remaining", EmployRules.RefreshLimit - Math.Max(0, refreshes)));
         _refreshConfirm.Disabled = !refreshEnabled;

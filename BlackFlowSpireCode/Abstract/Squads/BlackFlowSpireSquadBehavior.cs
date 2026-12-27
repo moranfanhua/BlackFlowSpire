@@ -35,4 +35,6 @@ public abstract class BlackFlowSpireSquadBehavior(int id, int? iconId = null)
     public virtual int SaleBonusIngots(BlackFlowSpireExplorationProgress progress, int nodeId, int sold) => 0;
 
     public virtual int StartingCollectible => 0;
+
+    public virtual bool FreeEmployRefresh => false;
 }

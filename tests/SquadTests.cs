@@ -200,4 +200,17 @@ public sealed class SquadTests
         Assert.Equal(0, Collectibles.BlackFlowSpireCollectibleRules.LootChance(inventory, 0));
         Assert.Equal(10000, Collectibles.BlackFlowSpireCollectibleRules.LootChance(inventory, 10000));
     }
+
+    [Fact]
+    public void UnitedFrontKeepsTheRefreshLimitAndHireBudget()
+    {
+        var squad = BlackFlowSpireSquadRegistry.Get(23);
+        Assert.Equal(219, squad.StartingCollectible);
+        var stock = new BlackFlowSpireEmployStock { FreeRefreshes = squad.FreeEmployRefresh, RemainingHires = 1 };
+        for (; stock.Refreshes < 4; stock.Refreshes++)
+            Assert.Equal(0, EmployRules.RefreshGold(stock));
+        Assert.Null(EmployRules.RefreshGold(stock));
+        Assert.Equal(1, stock.RemainingHires);
+        Assert.Equal(40, EmployRules.RefreshGold(new()));
+    }
 }

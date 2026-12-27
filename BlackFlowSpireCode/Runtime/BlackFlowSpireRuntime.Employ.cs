@@ -25,7 +25,11 @@ public static partial class BlackFlowSpireRuntime
     {
         if (TeamSync.IsGuest || !EmployRules.IsPending(map, progress)
             || progress.EmployStock.ContainsKey(map.PositionNodeId)) return false;
-        progress.EmployStock.Add(map.PositionNodeId, new() { Candidates = DrawEmployCandidates(state, map, 0) });
+        progress.EmployStock.Add(map.PositionNodeId, new()
+        {
+            FreeRefreshes = Squads.Runtime.SquadService.Current(state)?.FreeEmployRefresh == true,
+            Candidates = DrawEmployCandidates(state, map, 0)
+        });
         return true;
     }
 
