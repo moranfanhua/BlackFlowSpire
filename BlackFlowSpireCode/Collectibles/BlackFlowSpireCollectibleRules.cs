@@ -190,4 +190,17 @@ public static class BlackFlowSpireCollectibleRules
 
     internal static int PartDiscardGold(BlackFlowSpireCollectibleInventory collectibles, int saleGold) =>
         GetOwned(collectibles).Sum(entry => entry.Behavior.GetPartDiscardGold(saleGold));
+
+    internal static void Visit(BlackFlowSpireMap map, BlackFlowSpireNode node, BlackFlowSpireEngineInventory? engine)
+    {
+        if (engine == null || node.Id == map.StartNodeId) return;
+        var content = Map.Exploration.BlackFlowSpireResidentRules.Occupant(map, node.Id) == null
+            ? node.Content : BlackFlowSpireNodeContent.BattleSavage;
+        foreach (var (_, behavior) in GetOwned(engine.Collectibles))
+            behavior.OnVisit(engine.Collectibles, content);
+    }
+
+    internal static int LootChance(BlackFlowSpireCollectibleInventory inventory, int chance) =>
+        chance is <= 0 or >= 10000 ? chance : Math.Min(10000,
+            chance + GetOwned(inventory).Sum(entry => entry.Behavior.LootChanceBonus(inventory)));
 }

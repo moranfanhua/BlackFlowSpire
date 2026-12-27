@@ -117,7 +117,9 @@ internal static class BlackFlowSpireBattleRewardsPatch
         var step = BlackFlowSpireGenerationService.GetProgress(run).StepsTaken;
         var seed = $"battle-loot/v1/{map.PositionNodeId}/{step}/{special}";
         var collectibleRng = new StableRandom(map.Seed, map.ActIndex, seed + "/collectibles");
-        if (BattleLoot.Roll(collectibleRng, loot.CollectibleChance))
+        var chance = BlackFlowSpireCollectibleRules.LootChance(BlackFlowSpireGenerationService.GetEngine(run).Collectibles,
+            loot.CollectibleChance);
+        if (BattleLoot.Roll(collectibleRng, chance))
         {
             var excluded = BlackFlowSpireCollectibleReward.Excluded(BlackFlowSpireGenerationService.GetEngine(run), existing);
             List<Reward> candidates = [];

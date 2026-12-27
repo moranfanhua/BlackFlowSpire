@@ -79,6 +79,7 @@ public static class BlackFlowSpireIncidentRules
     {
         var distance = map.FindShortestPath(map.PositionNodeId, destination.Id).Count - 1;
         map.PositionNodeId = destination.Id;
+        Collectibles.BlackFlowSpireCollectibleRules.Visit(map, destination, engine);
         destination.Visited = true;
         progress.PendingNodeId = destination.Id;
         progress.StepsTaken++;

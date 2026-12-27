@@ -24,6 +24,7 @@ public static class BlackFlowSpirePassageRules
         if (usePassage)
         {
             map.PositionNodeId = destination.Id;
+            Collectibles.BlackFlowSpireCollectibleRules.Visit(map, destination, inventory);
             destination.Visited = true;
             // Record a positional transition for native floor history, without paying AP.
             progress.StepsTaken++;

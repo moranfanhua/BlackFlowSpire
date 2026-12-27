@@ -33,6 +33,12 @@ internal static class SquadService
                 BlackFlowSpireGenerationService.AddEmployedCard(data, playerId, card, permanent: true);
             data.GrantHopeToPlayers(state.Players.Select(player => player.NetId), squad.StartingHope);
             data.Engine.Collectibles.PendingGold += squad.StartingIngots * BlackFlowSpirePartService.GoldPerOriginium;
+            if (squad.StartingCollectible > 0)
+            {
+                var item = Collectibles.BlackFlowSpireCollectibleCatalog.Find(squad.StartingCollectible)
+                    ?? throw new InvalidOperationException("Missing squad collectible.");
+                BlackFlowSpireGenerationService.GrantCollectible(state, data, data.Maps[0], item);
+            }
             selected = true;
         });
         if (selected && squad.StartingIngots > 0)

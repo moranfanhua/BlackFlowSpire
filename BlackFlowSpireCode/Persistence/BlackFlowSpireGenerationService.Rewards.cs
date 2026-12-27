@@ -11,7 +11,7 @@ public static partial class BlackFlowSpireGenerationService
     internal static void GrantCollectible(RunState state, BlackFlowSpireMap map, BlackFlowSpireCollectible item)
         => RunStore.Modify(state, data => GrantCollectible(state, data, map, item));
 
-    private static void GrantCollectible(RunState state, BlackFlowSpireRunData data, BlackFlowSpireMap map, BlackFlowSpireCollectible item)
+    internal static void GrantCollectible(RunState state, BlackFlowSpireRunData data, BlackFlowSpireMap map, BlackFlowSpireCollectible item)
     {
         var collectibles = data.Engine.Collectibles;
         if (collectibles.Has(item.Number)) return;

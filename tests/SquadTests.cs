@@ -177,4 +177,27 @@ public sealed class SquadTests
         Assert.Equal(8, squad.SaleBonusIngots(saved, 3, 6));
         Assert.Equal(3, saved.PartsSoldByTrader[3]);
     }
+
+    [Fact]
+    public void SurveyCountsDistinctDestinationsAndPreservesFixedLoot()
+    {
+        var context = Opening();
+        var engine = context.Engine;
+        var inventory = engine.Collectibles;
+        var item = Collectibles.BlackFlowSpireCollectibleCatalog.Find(BlackFlowSpireSquadRegistry.Get(21).StartingCollectible)!;
+        Assert.True(Collectibles.BlackFlowSpireCollectibleRules.CanAcquire(item));
+        inventory.OwnedIds.Add(item.Id);
+        var node = context.Map.GetNode(7);
+        BlackFlowSpireTravelRules.Move(context.Map, context.Progress, 7, inventory: engine);
+        Collectibles.BlackFlowSpireCollectibleRules.Visit(context.Map, node, engine);
+        Assert.Equal(1092, Collectibles.BlackFlowSpireCollectibleRules.LootChance(inventory, 892));
+        foreach (var content in Enum.GetValues<Map.Models.BlackFlowSpireNodeContent>())
+        {
+            node.Content = content;
+            Collectibles.BlackFlowSpireCollectibleRules.Visit(context.Map, node, engine);
+        }
+        Assert.Equal(2892, Collectibles.BlackFlowSpireCollectibleRules.LootChance(inventory, 892));
+        Assert.Equal(0, Collectibles.BlackFlowSpireCollectibleRules.LootChance(inventory, 0));
+        Assert.Equal(10000, Collectibles.BlackFlowSpireCollectibleRules.LootChance(inventory, 10000));
+    }
 }

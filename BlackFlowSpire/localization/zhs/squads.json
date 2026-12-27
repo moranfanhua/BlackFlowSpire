@@ -30,7 +30,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.19.name": "多边贸易分队",
   "BLACK_FLOW_SPIRE.SQUAD.19.description": "零件箱容量+2。每个行商节点累计卖出3个零件后，额外获得80金币，每个节点限一次",
   "BLACK_FLOW_SPIRE.SQUAD.21.name": "地质调查分队",
-  "BLACK_FLOW_SPIRE.SQUAD.21.description": "可通过探访不同类型的节点，提升战斗后获得收藏品的概率",
+  "BLACK_FLOW_SPIRE.SQUAD.21.description": "初始携带收藏品【黑流树海笔记】。每首次探访一种节点，战后收藏品掉落概率增加2个百分点，最多增加20个百分点。无掉落和必掉落的战斗不受影响。",
   "BLACK_FLOW_SPIRE.SQUAD.23.name": "团结阵线分队",
   "BLACK_FLOW_SPIRE.SQUAD.23.description": "应急助力节点刷新时不再消耗源石锭，初始携带收藏品【似曾相识棋盒】",
   "BLACK_FLOW_SPIRE.SQUAD.24.name": "踏足遍历分队",

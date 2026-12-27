@@ -639,7 +639,7 @@
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_13.desc": "Gain 990 Gold immediately when acquired.",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_13.flavor": "一张珍贵的权限卡片，记住，它会以你的意志为转移。",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_14.name": "黑流树海笔记",
-  "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_14.desc": "每探索一种新节点叠加1层，每层使作战后获得收藏品的概率提升",
+  "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_14.desc": "Each new node type visited adds 2 percentage points to non-guaranteed battle collectible drops, up to 20 points. Battles without drops are unaffected.",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_14.flavor": "一本被反复增加过内容的笔记本，纸张上不同的字体说明它已几经易手。它似乎永远在等待着下一位记录者。",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_15.name": "装饰性佯谬",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.rogue_6_relic_cargo_15.desc": "丢弃零件时，获得等于其价值50%的源石锭",

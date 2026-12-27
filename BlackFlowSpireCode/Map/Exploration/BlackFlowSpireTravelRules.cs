@@ -194,6 +194,7 @@ public static class BlackFlowSpireTravelRules
                 CompleteArrival(map, progress, node);
         }
         var target = map.GetNode(targetId);
+        if (enterDestination) Collectibles.BlackFlowSpireCollectibleRules.Visit(map, target, inventory);
         if (enterDestination) BlackFlowSpireVantageRules.OnArrival(map, progress, targetId, inventory);
         var requiresRoom = enterDestination && RequiresRoom(target, map);
         if (enterDestination && RequiresSettlement(map, target, requiresRoom))
