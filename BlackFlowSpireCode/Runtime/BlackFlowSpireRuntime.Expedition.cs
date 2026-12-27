@@ -45,8 +45,7 @@ public static partial class BlackFlowSpireRuntime
             IsTraveling = true;
             LastError = null;
             if (!BlackFlowSpireGenerationService.TryResolveExpedition(state, map, progress, choice)) return;
-            if (progress.PendingTopiaOriginium > 0)
-                await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
+            await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
             await SaveManager.Instance.SaveRun(null);
         }
         catch (Exception error)

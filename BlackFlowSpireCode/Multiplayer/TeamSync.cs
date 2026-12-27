@@ -3,6 +3,7 @@ using System.Text.Json;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Squads.Runtime;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Shop;
 using BlackFlowSpire.Ui.Collectibles;
@@ -28,7 +29,7 @@ using STS2RitsuLib.RunData;
 
 namespace BlackFlowSpire.Multiplayer;
 
-internal enum TeamAction { Move, Passage, FloorExit, Hunt, ShopOffer, HuntBattle, Rest, Sacrifice, SacrificeItem, Wish, Expedition, ResumeExit, RestoreRoom, ShopPart, ShopCollectible, ShopRefresh, SellParts, Equip, Discard, Exhaust, Cultivate, Harvest, LeaveNode, ClaimOffer, OpenStashedTicket, RedeemStashedTicket, EmployHire, EmployRefresh, EmployLeave, Incident, NativeActAdvance, Portal, PortalStepZero }
+internal enum TeamAction { Move, Passage, FloorExit, Hunt, ShopOffer, HuntBattle, Rest, Sacrifice, SacrificeItem, Wish, Expedition, ResumeExit, RestoreRoom, ShopPart, ShopCollectible, ShopRefresh, SellParts, Equip, Discard, Exhaust, Cultivate, Harvest, LeaveNode, ClaimOffer, OpenStashedTicket, RedeemStashedTicket, EmployHire, EmployRefresh, EmployLeave, Incident, NativeActAdvance, Portal, PortalStepZero, SelectBand }
 
 internal sealed record RoomKey(int Act, int? Column, int? Row, int Visits, int History, RoomType? Room, int? RoomId)
 {
@@ -354,6 +355,7 @@ internal static partial class TeamSync
             switch (command.Action)
             {
                 case TeamAction.RestoreRoom when restore != null: break;
+                case TeamAction.SelectBand: success = await SquadService.Select(state, command.Argument); break;
                 case TeamAction.Move: await BlackFlowSpireRuntime.MoveCore(command.Argument); break;
                 case TeamAction.Passage: await BlackFlowSpireRuntime.ResolvePassageCore(command.Argument != 0); break;
                 case TeamAction.FloorExit: await BlackFlowSpireRuntime.ResolveFloorExitCore(command.Argument != 0); break;
@@ -400,7 +402,7 @@ internal static partial class TeamSync
             {
                 Emit(state, ForestBoundary.Finish);
                 if (originalTurn != BlackFlowSpireGenerationService.TeamData(state).Turn.Number || session.RosterChanged
-                    || success && session.NativePurchase)
+                    || success && (session.NativePurchase || command.Action == TeamAction.SelectBand))
                     await SaveManager.Instance.SaveRun(null);
             }
 
@@ -436,7 +438,7 @@ internal static partial class TeamSync
                     RefreshViews(state);
                     Publish(state);
                 }
-                else if (command.Action is TeamAction.ShopOffer or TeamAction.ClaimOffer)
+                else if (command.Action is TeamAction.ShopOffer or TeamAction.ClaimOffer or TeamAction.SelectBand)
                     RefreshViews(state);
                 else if (state.CurrentRoom is MerchantRoom && NMerchantRoom.Instance is { } shop)
                     ShopUi.Find(shop)?.RefreshSharedStock();

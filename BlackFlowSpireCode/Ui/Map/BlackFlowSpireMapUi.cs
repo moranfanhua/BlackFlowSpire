@@ -7,6 +7,7 @@ using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Squads.Runtime;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Topia;
 using BlackFlowSpire.Ui.Battle;
@@ -90,10 +91,16 @@ public static class BlackFlowSpireMapUi
             && modals.OpenModal is BlackFlowSpireRestScreen or BlackFlowSpireFloorExitScreen or BlackFlowSpireWishScreen
                 or BlackFlowSpireSacrificeScreen or BlackFlowSpirePassageNotice or BlackFlowSpireHuntNotice
                 or BlackFlowSpirePortalScreen or BlackFlowSpirePortalStepZeroNotice) modals.Clear();
+        if (!inspection && SquadService.Pending(state))
+        {
+            DefaultFocus = InitialBandSelection.Show(screen, state, InspectionMeta);
+            return;
+        }
         var cameraKey = map.Seed + "|" + map.ActIndex + "|" + map.PortalZoneId;
         var prior = MarkerPositions.GetOrCreateValue(state);
         var sameRegion = prior.Region == cameraKey;
         if (!inspection && !sameRegion) prior.Icons.Clear();
+        var oldWasChoosing = screen.HasNode("BlackFlowSpireMap/InitialBandSelection");
         var cameraState = new Godot.Collections.Dictionary();
         if (screen.GetNodeOrNull<Control>("BlackFlowSpireMap") is { } old)
         {
@@ -104,6 +111,7 @@ public static class BlackFlowSpireMapUi
         }
         var root = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapScreen.tscn").Instantiate<Control>();
         screen.AddChild(root);
+        if (oldWasChoosing) BlackFlowSpireZoneEntryUi.TryShow(state.CurrentActIndex);
         root.SetMeta("BlackFlowSpire_camera_map", cameraKey);
         root.SetMeta(InspectionMeta, inspection);
         root.GetNode<TextureRect>("Background").Texture = MapAssets.Background(map);

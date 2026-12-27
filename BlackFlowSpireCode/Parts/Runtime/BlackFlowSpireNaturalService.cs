@@ -60,6 +60,7 @@ public static class BlackFlowSpireNaturalService
             else RunManager.Instance.RewardSynchronizer.SyncLocalObtainedGold(gold);
         }
         await FinishSale(state, part);
+        await Squads.Runtime.SquadService.PartsSold(state, 1);
         await BlackFlowSpirePartService.SaveAndRefresh(state);
     }
 

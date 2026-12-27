@@ -1,6 +1,6 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
@@ -13,12 +13,13 @@ namespace BlackFlowSpire.Powers;
 [RegisterPower]
 public sealed class BurnBurstPower : BlackFlowSpireElementalBurstPower
 {
+    internal override InjuryKind Injury => InjuryKind.Burn;
     public override string CustomIconPath => ModelDb.Power<DemonFormPower>().PackedIconPath;
     public override string CustomBigIconPath => ModelDb.Power<DemonFormPower>().ResolvedBigIconPath;
     public override LocString Title => ModLocalization.CreateLocString("POWERS.BURN_BURST.title");
     public override LocString Description => ModLocalization.CreateLocString("POWERS.BURN_BURST.description");
 
-    public override Task AfterApplied(Creature? applier, CardModel? cardSource) =>
+    protected override Task OnBurstStarted() =>
         Burn(new ThrowingPlayerChoiceContext(), 6);
 
     protected override Task TickBurst(PlayerChoiceContext context) => Burn(context, 2);

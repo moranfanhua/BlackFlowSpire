@@ -18,11 +18,12 @@ namespace BlackFlowSpire.Ui.Rewards;
 
 internal static class CardPackSelection
 {
-    public static async Task<CardModel?> ChooseCard(IReadOnlyList<CardCreationResult> options, Player player)
+    public static async Task<CardModel?> ChooseCard(IReadOnlyList<CardCreationResult> options, Player player,
+        Func<CardModel, CardModel>? preview = null)
     {
         if (options.Count == 0) return null;
         var cards = options.Select(option => option.Card).ToList();
-        var (_, index) = await ChooseIndex(player, () => ChooseLocal(cards));
+        var (_, index) = await ChooseIndex(player, () => ChooseLocal(preview == null ? cards : cards.Select(preview).ToList()));
         return index is int value && value >= 0 && value < cards.Count ? cards[value] : null;
     }
 

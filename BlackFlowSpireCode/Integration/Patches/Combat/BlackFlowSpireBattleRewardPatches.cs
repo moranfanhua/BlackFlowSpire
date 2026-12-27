@@ -54,14 +54,14 @@ internal static class BlackFlowSpireBattleRewardsPatch
         var extraCount = extras?.Count ?? 0;
         if (!EncounterFactory.TryGetFixedSetup(combat.Encounter, out var setup))
         {
-            ReplaceEventCards(rewards, __state, rewards.Count - extraCount, player, combat.RoomType);
+            ReplaceEventCards(rewards, __state, rewards.Count - extraCount, player, combat);
             return;
         }
         var map = BlackFlowSpireGenerationService.GetOrGenerate(run);
         var loot = BattleLoot.For(map, setup, run.CurrentActIndex == run.Acts.Count - 1);
         var cardRoomType = setup.Special == BlackFlowSpireSpecialEncounter.Hunt && loot.Experience > 0
             ? RoomType.Boss : combat.RoomType;
-        var pack = loot.CardPack ? BlackFlowSpireBattleCardPackReward.Draw(player, cardRoomType) : null;
+        var pack = loot.CardPack ? BlackFlowSpireBattleCardPackReward.Draw(player, cardRoomType, combat.Encounter.Id.Entry) : null;
         RemoveNativeLoot(rewards, __state, rewards.Count - extraCount, keepCards: loot.CardPack && pack == null,
             keepPotions: loot.CardPack);
         var added = new List<Reward>();
@@ -72,9 +72,9 @@ internal static class BlackFlowSpireBattleRewardsPatch
         rewards.InsertRange(rewards.Count - extraCount, added);
     }
 
-    private static void ReplaceEventCards(List<Reward> rewards, int start, int end, Player player, RoomType roomType)
+    private static void ReplaceEventCards(List<Reward> rewards, int start, int end, Player player, CombatRoom combat)
     {
-        if (BlackFlowSpireBattleCardPackReward.Draw(player, roomType) is not { } pack) return;
+        if (BlackFlowSpireBattleCardPackReward.Draw(player, combat.RoomType, combat.Encounter.Id.Entry) is not { } pack) return;
         for (var index = start; index < end; index++)
         {
             if (rewards[index] is not CardReward cards) continue;
@@ -117,7 +117,9 @@ internal static class BlackFlowSpireBattleRewardsPatch
         var step = BlackFlowSpireGenerationService.GetProgress(run).StepsTaken;
         var seed = $"battle-loot/v1/{map.PositionNodeId}/{step}/{special}";
         var collectibleRng = new StableRandom(map.Seed, map.ActIndex, seed + "/collectibles");
-        if (BattleLoot.Roll(collectibleRng, loot.CollectibleChance))
+        var chance = BlackFlowSpireCollectibleRules.LootChance(BlackFlowSpireGenerationService.GetEngine(run).Collectibles,
+            loot.CollectibleChance);
+        if (BattleLoot.Roll(collectibleRng, chance))
         {
             var excluded = BlackFlowSpireCollectibleReward.Excluded(BlackFlowSpireGenerationService.GetEngine(run), existing);
             List<Reward> candidates = [];

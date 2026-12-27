@@ -40,17 +40,21 @@ internal static class StashedTicketService
             players.Add(player.NetId, stash = new());
         if (stash.Tickets.Count >= BlackFlowSpireStashedTickets.Capacity) return false;
         var cards = opened?.Cards.Select(candidate => BlackFlowSpireGenerationService.CaptureExpeditionCard(candidate.Card)).ToArray() ?? [];
-        if (!stash.TryAdd(kind, roomType, opened?.Index, cards)) return false;
-        // A remote player's reward may finish after the host has already opened the map.
+        return stash.TryAdd(kind, roomType, opened?.Index, cards);
+    }
+
+    // A remote player may stash or recruit after the host's map checkpoint.
+    // Event redemptions instead commit through the team command after removing the ticket.
+    internal static async Task SaveBattleTicket(RunState state)
+    {
         BlackFlowSpireGenerationService.SaveTeamChange(state);
         if (TeamSync.IsHost && NMapScreen.Instance is { IsOpen: true } mapScreen
             && !BlackFlowSpireMapUi.IsInspection(mapScreen)
             && BlackFlowSpireGenerationService.GetProgress(state).PendingNodeId == null)
         {
             TeamSync.Publish(state);
-            TaskHelper.RunSafely(SaveManager.Instance.SaveRun(null));
+            await TaskHelper.RunSafely(SaveManager.Instance.SaveRun(null));
         }
-        return true;
     }
 
     internal static Task<bool> OpenForPlayer(RunState state, Player player, long ticket, int option) =>
@@ -72,13 +76,14 @@ internal static class StashedTicketService
 
     internal static bool Open(RunState state, ulong playerId, long id, int option)
     {
-        if (option < 0 || option >= BlackFlowSpireBattleCardPackReward.Choices.Length
-            || !TryGetEvent(state, playerId, out _) || state.Players.FirstOrDefault(p => p.NetId == playerId) is not { } player)
+        if (!TryGetEvent(state, playerId, out _) || state.Players.FirstOrDefault(p => p.NetId == playerId) is not { } player)
             return false;
         var tickets = BlackFlowSpireGenerationService.TeamData(state).StashedTickets.GetValueOrDefault(playerId)?.Tickets;
         var index = tickets?.FindIndex(ticket => ticket.Id == id) ?? -1;
         if (index < 0 || tickets![index] is not { OpenedOption: null } ticket) return false;
-        var (rarity, cost) = BlackFlowSpireBattleCardPackReward.Choices[option];
+        var choices = BlackFlowSpireBattleCardPackReward.Quote(state, ticket.Kind);
+        if ((uint)option >= (uint)choices.Length) return false;
+        var (rarity, cost) = choices[option];
         if (BlackFlowSpireGenerationService.GetHopeStatus(state, playerId).Balance < cost) return false;
         var options = ShopCardPack.CreateBattleOptions(player, ticket.Kind, ticket.RoomType);
         var drawn = ShopCardPack.Draw(player, options, rarity);
@@ -101,11 +106,14 @@ internal static class StashedTicketService
             return false;
         var tickets = BlackFlowSpireGenerationService.TeamData(state).StashedTickets.GetValueOrDefault(playerId)?.Tickets;
         var ticket = tickets?.Find(item => item.Id == id);
-        if (ticket == null || index < 0 || index >= ticket.Cards.Length) return false;
+        if (ticket?.OpenedOption is not int option || index < 0 || index >= ticket.Cards.Length) return false;
         var card = state.LoadCard(ReadCard(ticket.Cards[index]), player);
         var result = await CardPileCmd.Add(card, PileType.Deck);
         if (result.success)
+        {
+            BlackFlowSpireBattleCardPackReward.UpgradeRecruit(state, player, ticket.Kind, option, result.cardAdded);
             state.CurrentMapPointHistoryEntry?.GetEntry(playerId).CardChoices.Add(new CardChoiceHistoryEntry(result.cardAdded, wasPicked: true));
+        }
         else
             state.RemoveCard(card); // A native replacement benefit can already have been granted.
         tickets!.Remove(ticket);

@@ -8,6 +8,7 @@ using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Squads.Runtime;
 using BlackFlowSpire.Stages.Runtime;
 using BlackFlowSpire.Topia;
 using BlackFlowSpire.Ui.Employ;
@@ -59,6 +60,7 @@ public static partial class BlackFlowSpireRuntime
         }
         if (!TeamSync.IsGuest && BlackFlowSpireTravelRules.EnterFloor(map, progress))
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
+        SquadService.EnterFloor(state, map, progress);
         state.Map = new BlackFlowSpireActMap(map);
         state.ExtraFields.StartedWithNeow = false;
         if (TeamSync.IsHost && TeamSync.InCommand(state))
@@ -156,6 +158,7 @@ public static partial class BlackFlowSpireRuntime
     public static void CloseMap(NMapScreen screen, bool animateOut = true)
     {
         if (!screen.IsOpen || (animateOut && IsTraveling && CanContinueRun)) return;
+        if (animateOut && CanContinueRun && SquadService.Pending(State!)) return;
         if (IsActive && BlackFlowSpireHuntRules.BlocksMapClose(BlackFlowSpireGenerationService.GetProgress(State!).HuntPhase,
                 animateOut, IsTraveling, CanContinueRun)) return;
         if (IsActive && BlackFlowSpirePortalRules.BlocksMapClose(BlackFlowSpireGenerationService.GetOrGenerate(State!),
@@ -347,7 +350,8 @@ public static partial class BlackFlowSpireRuntime
             IsTraveling = true;
             LastError = null;
             // Send the accepted exit before native room entry so guests use the same collectible state.
-            var hasTopiaReward = BlackFlowSpireGenerationService.GetProgress(state).PendingTopiaOriginium > 0;
+            var hasTopiaReward = BlackFlowSpireGenerationService.GetProgress(state).PendingTopiaOriginium > 0
+                || BlackFlowSpireCollectibleService.GetInventory(state).PendingGold > 0;
             TeamSync.Emit(state, ForestBoundary.NextAct);
             await manager.EnterNextAct();
             if (hasTopiaReward)

@@ -6,6 +6,7 @@ using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
+using BlackFlowSpire.Squads.Runtime;
 using BlackFlowSpire.Stages.Runtime;
 using BlackFlowSpire.Stages;
 using BlackFlowSpire.Topia;
@@ -86,10 +87,11 @@ internal static class CombatHealthRuntime
             BlackFlowSpireGenerationService.GetTargetLife(run).Shield > 0);
         var (practopia, level) = BlackFlowSpireTopiaRules.GetCurrentPractopia(BlackFlowSpireGenerationService.GetActiveMap(run));
         var topiaLife = practopia?.GetAllyLifeMultiplier(level) ?? 1m;
-        var lifeMultiplier = (playerLife + allyLifeBonus) * topiaLife;
+        var squadLife = SquadService.Current(run)?.AllyStatMultiplier ?? 1m;
+        var lifeMultiplier = (playerLife + allyLifeBonus) * topiaLife * squadLife;
         RestoreCombatLife(combat);
         Battles.Remove(combat);
-        var battle = new Battle(attackMultiplier, (1m + allyLifeBonus) * topiaLife, inventory.Collectibles);
+        var battle = new Battle(attackMultiplier, (1m + allyLifeBonus) * topiaLife * squadLife, inventory.Collectibles);
         Battles.Add(combat, battle);
         try
         {
@@ -269,6 +271,12 @@ internal static class CombatHealthRuntime
         battle.ShieldUsed = shieldUsed;
         battle.Settled = true;
         battle.TargetDefeat = won && (lifeRemaining == 0 || battle.BossEscaped);
+        if (won && !battle.TargetDefeat && SquadService.Current(run) is { } squad)
+        {
+            var maximum = BlackFlowSpireGenerationService.GetTargetLife(run).Maximum;
+            var restored = squad.LifeAfterVictory(lifeRemaining, maximum);
+            if (restored != lifeRemaining) RunStore.Modify(run, data => data.TargetLife = restored);
+        }
         return battle.TargetDefeat;
     }
 

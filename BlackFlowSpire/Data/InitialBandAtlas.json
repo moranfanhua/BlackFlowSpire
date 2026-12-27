@@ -1,0 +1,32 @@
+[
+  {
+    "name": "option_bg",
+    "atlas": 0,
+    "rect": {
+      "x": 586,
+      "y": 0,
+      "w": 278,
+      "h": 574
+    }
+  },
+  {
+    "name": "select_check",
+    "atlas": 0,
+    "rect": {
+      "x": 896,
+      "y": 839,
+      "w": 65,
+      "h": 65
+    }
+  },
+  {
+    "name": "option_bg_select",
+    "atlas": 1,
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 292,
+      "h": 292
+    }
+  }
+]

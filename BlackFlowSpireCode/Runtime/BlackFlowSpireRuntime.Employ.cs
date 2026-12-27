@@ -25,7 +25,11 @@ public static partial class BlackFlowSpireRuntime
     {
         if (TeamSync.IsGuest || !EmployRules.IsPending(map, progress)
             || progress.EmployStock.ContainsKey(map.PositionNodeId)) return false;
-        progress.EmployStock.Add(map.PositionNodeId, new() { Candidates = DrawEmployCandidates(state, map, 0) });
+        progress.EmployStock.Add(map.PositionNodeId, new()
+        {
+            FreeRefreshes = Squads.Runtime.SquadService.Current(state)?.FreeEmployRefresh == true,
+            Candidates = DrawEmployCandidates(state, map, 0)
+        });
         return true;
     }
 
@@ -49,8 +53,7 @@ public static partial class BlackFlowSpireRuntime
             if (!EmployRules.TryLeave(map, progress)) return false;
             ((BlackFlowSpireActMap)state.Map).RefreshPointTypes();
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
-            if (progress.PendingTopiaOriginium > 0)
-                await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
+            await BlackFlowSpireCollectibleService.SettleGold(state, map, replicated: TeamSync.IsOnline);
             await RefreshMapAfterTravel(state, map, progress, screen, focusCurrent: true);
             ActiveScreenContext.Instance.Update();
         }

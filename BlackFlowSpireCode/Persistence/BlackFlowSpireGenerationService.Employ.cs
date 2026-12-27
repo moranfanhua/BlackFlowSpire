@@ -32,10 +32,10 @@ public static partial class BlackFlowSpireGenerationService
         return entry;
     }
 
-    private static BlackFlowSpireEmployedCard AddEmployedCard(BlackFlowSpireRunData data, ulong playerId, JsonElement card)
+    internal static BlackFlowSpireEmployedCard AddEmployedCard(BlackFlowSpireRunData data, ulong playerId, JsonElement card, bool permanent = false)
     {
         if (!data.EmployedCards.TryGetValue(playerId, out var inventory))
             data.EmployedCards.Add(playerId, inventory = new());
-        return inventory.Add(card);
+        return inventory.Add(card, permanent);
     }
 }

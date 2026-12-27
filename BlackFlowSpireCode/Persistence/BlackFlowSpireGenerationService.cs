@@ -45,17 +45,24 @@ public static partial class BlackFlowSpireGenerationService
 
     public static void MarkChanged(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)
     {
-        RunStore.Modify(state, data =>
+        RunStore.Modify(state, data => CommitProgress(state, data, map, progress));
+    }
+
+    private static void CommitProgress(RunState state, BlackFlowSpireRunData data, BlackFlowSpireMap map,
+        BlackFlowSpireExplorationProgress progress)
+    {
+        // Commit the actual clear before the zero-AP hunt check, independent of the UI notice.
+        if (!TeamSync.IsGuest && progress.PendingIdealSourceReward
+            && data.Squad.TakeIdealSourceReward(new(map, progress, data.Engine)) is { } reward)
+            GrantCollectible(state, data, map, reward);
+        if (map.IsPortal && data.ActivePortal is { } portal && portal.SourceActIndex == state.CurrentActIndex)
         {
-            if (map.IsPortal && data.ActivePortal is { } portal && portal.SourceActIndex == state.CurrentActIndex)
-            {
-                portal.Map = map;
-                portal.Progress = progress;
-                return;
-            }
-            data.Maps[state.CurrentActIndex] = map;
-            data.Progress[state.CurrentActIndex] = progress;
-        });
+            portal.Map = map;
+            portal.Progress = progress;
+            return;
+        }
+        data.Maps[state.CurrentActIndex] = map;
+        data.Progress[state.CurrentActIndex] = progress;
     }
 
     public static BlackFlowSpireMap GetOrGenerate(RunState runState, BlackFlowSpireGenerationOptions? options = null)

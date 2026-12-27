@@ -9,6 +9,9 @@ namespace BlackFlowSpire.Map.Exploration;
 
 public sealed class BlackFlowSpireExplorationProgress
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Dictionary<int, int> PartsSoldByTrader { get; set; } = [];
+    public bool PendingIdealSourceReward { get; set; }
     public int ActionPointsRemaining { get; set; }
     public int StepsTaken { get; set; }
     public int? PendingNodeId { get; set; }
@@ -191,6 +194,7 @@ public static class BlackFlowSpireTravelRules
                 CompleteArrival(map, progress, node);
         }
         var target = map.GetNode(targetId);
+        if (enterDestination) Collectibles.BlackFlowSpireCollectibleRules.Visit(map, target, inventory);
         if (enterDestination) BlackFlowSpireVantageRules.OnArrival(map, progress, targetId, inventory);
         var requiresRoom = enterDestination && RequiresRoom(target, map);
         if (enterDestination && RequiresSettlement(map, target, requiresRoom))
@@ -242,6 +246,7 @@ public static class BlackFlowSpireTravelRules
         progress.PendingTopiaOriginium += BlackFlowSpireTopiaRules.CompletionOriginium(map, nodeId,
             completedContent ?? map.GetNode(nodeId).Content);
         BlackFlowSpireTopiaRegistry.DispatchNodeCompleted(map, progress, nodeId);
-        BlackFlowSpireTopiaRules.TryClearOnNodeCompleted(map, progress, nodeId);
+        if (BlackFlowSpireTopiaRules.TryClearOnNodeCompleted(map, progress, nodeId))
+            progress.PendingIdealSourceReward = true;
     }
 }

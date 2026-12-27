@@ -59,7 +59,7 @@ public static class BlackFlowSpireFog
     public static IReadOnlyList<int> RevealAll(BlackFlowSpireMap map, BlackFlowSpireEngineInventory? inventory = null) =>
         RevealNodes(map.Nodes, inventory);
 
-    private static IReadOnlyList<int> RevealNodes(IEnumerable<BlackFlowSpireNode> nodes, BlackFlowSpireEngineInventory? inventory)
+    internal static IReadOnlyList<int> RevealNodes(IEnumerable<BlackFlowSpireNode> nodes, BlackFlowSpireEngineInventory? inventory)
     {
         var newlyRevealed = new List<int>();
         var newInformation = 0;

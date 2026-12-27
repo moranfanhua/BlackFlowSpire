@@ -1,6 +1,6 @@
 # BlackFlowSpire 模块开发协议
 
-本文档面向协作者，说明项目五大可扩展玩法域（藏品、零件、理想域、不期而遇事件、关卡）以及原版对接、本地化与测试的统一开发协议。
+本文档面向协作者，说明项目六个可扩展玩法域（藏品、零件、理想域、不期而遇事件、关卡、分队）以及原版对接、本地化与测试的统一开发协议。
 
 ---
 
@@ -9,7 +9,7 @@
 ### 0.1 分层原则
 
 - **抽象契约层（`BlackFlowSpireCode/Abstract/`）**：存放全部可扩展玩法域的抽象基类。抽象基类尽量只依赖纯 C# 领域模型，不直接耦合 Godot 场景或《杀戮尖塔 2》运行时类型，保持玩法规则与引擎桥接清晰分层。
-- **玩法内容域（顶层目录 + `Definitions/`）**：五大内容域统一采用 **“抽象基类 + 反射自动注册 + 一物一类”**：
+- **玩法内容域（顶层目录 + `Definitions/`）**：各内容域统一采用 **“抽象基类 + 反射自动注册 + 一物一类”**：
 
 | 玩法域 | 目录与命名空间 | 抽象基类（`Abstract/`） | 注册表 | 子类目录 |
 | --- | --- | --- | --- | --- |
@@ -17,6 +17,7 @@
 | 零件 | `Parts/` (`BlackFlowSpire.Parts`) | `BlackFlowSpirePartBehavior` 及 3 个子基类 | `BlackFlowSpirePartRegistry` | `Parts/Definitions/{Processed,Natural,Concept}/` |
 | 理想域 | `Topia/` (`BlackFlowSpire.Topia`) | `BlackFlowSpireTopiaBehavior` 及 3 个子基类 | `BlackFlowSpireTopiaRegistry` | `Topia/Definitions/{Practopia,SubPractopia,Utopia}/` |
 | 不期而遇 | `Incidents/` (`BlackFlowSpire.Incidents`) | `BlackFlowSpireIncidentBehavior` | `BlackFlowSpireIncidentRegistry` | `Incidents/Definitions/` |
+| 分队 | `Squads/` (`BlackFlowSpire.Squads`) | `BlackFlowSpireSquadBehavior` | `BlackFlowSpireSquadRegistry` | `Squads/Definitions/` |
 | 关卡 | `Stages/` (`BlackFlowSpire.Stages`) | `BlackFlowSpireStageDefinition` 及 `Paired`/`Boss` 基类 | `BlackFlowSpireStageRegistry` | `Stages/Definitions/` |
 
 - **局内流程**：顶层 `Runtime/` 协调跨玩法流程。`Collectibles/Runtime/`、`Parts/Runtime/`、`Stages/Runtime/` 存放依赖游戏的域内服务，测试项目编译纯规则时排除这些子目录。
@@ -64,6 +65,7 @@
    - **恢复与格挡**：`GetAllyTurnHealing`、`GetAllyTurnHealingFraction`、`GetKillHealingFraction`、`UnhurtTurnBlock`、`LowLifeTurnBlock`、`GetHealingBonus`。
    - **攻防与速度**：`GetAllySpeedBonus`、`GetGoldSpeedBonus`、`GetAllyAttackBonus`、`GetAllyDefenseBonus`、`GetAllyLifeBonus`、`GetLowLifeAllyAttackBonusPerAlly`、`GetHighLifeAllyDefenseBonusPerAlly`、`GetBlockedAllyAttackBonus`、`GetEnemyDefenseReduction`、`GetEnemyLifeReduction`、`GetEnemyLifeMultiplier`、`GetSpecialEnemyLifeMultiplier`、`GetSpecialVictoryAttackSpeed`、`GetPlayerBonuses`、`GetEmployDeploymentMultiplier`。
    - **经济与探索**：`ModifyBattleGold`、`ModifyShopPrice`、`ModifyEmployHirePrice`、`GetWishOfferBonus`、`GetChessboxRecruits`、`GetFloorEntryRelics`、`CanReenterFloor`、`ModifyGenerationOptions`、`RevealsEntireMap`、`RevealMap`、`GetSurveyReward`。
+   - **元素损伤**：`GetBurstDamage(InjuryKind kind)` 返回我方使敌人触发指定损伤爆发时的额外伤害。每次爆发结算一次，忽略格挡，持续伤害不重复触发。
    - **零件联动**：`MakesLastPartUseFree`、`OnProcessedPartExhausted`、`ReimbursesPartDiscard`、`GetPartDiscardGold`。
 3. 如为全新编号，在 `BlackFlowSpire/Data/collectibles.json`、`BlackFlowSpire/localization/{zhs,eng}/collectibles.json` 补齐目录与文案，并将图标放入 `BlackFlowSpire/Images/Collectibles/`。
 4. 若引入了新的战斗/引擎触发点，在 `BlackFlowSpireCollectibleBehavior` 新增虚方法、在 `BlackFlowSpireCollectibleRules` 增加聚合方法，并在 `Integration/Patches/BlackFlowSpireCollectiblePatches.cs` 接入一次即可复用。
@@ -268,3 +270,22 @@ await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, ta
    - `blackflowspire_hope +10`
    - `blackflowspire_reveal` / `blackflowspire_free_move on`
 4. **本地化核对**：确认 `BlackFlowSpire/localization/zhs/` 与 `eng/` 下新增或修改的键名一致、JSON 格式合法。
+
+---
+
+## 7. 开局分队（Squads）
+
+### 新增分队
+
+1. 在 [Squads/Definitions](../BlackFlowSpireCode/Squads/Definitions) 新增一个无参类，继承 [BlackFlowSpireSquadBehavior](../BlackFlowSpireCode/Abstract/Squads/BlackFlowSpireSquadBehavior.cs)。构造参数为正整数 ID 和可选的图标编号。编号沿用原表 `rogue_6_band_` 后缀，0 保留给未选择状态。图标编号和显示顺序默认等于 ID。
+2. [注册表](../BlackFlowSpireCode/Squads/BlackFlowSpireSquadRegistry.cs) 自动发现子类并按 `Order` 排序。ID 和顺序分别唯一。单机选择、联机请求和卡片列表共用注册表，所有已注册分队均可选。
+3. 在 `BlackFlowSpire/localization/{zhs,eng}/squads.json` 中填写 `BLACK_FLOW_SPIRE.SQUAD.<id>.name` 和 `BLACK_FLOW_SPIRE.SQUAD.<id>.description`。将相应编号及图标加入 [规则测试](../tests/SquadTests.cs) 和 [界面测试](../tests/InitialBandSelection.gd) 的预期数据。
+
+### 触发顺序与状态
+
+- [SquadService](../BlackFlowSpireCode/Squads/Runtime/SquadService.cs) 仅在单机或联机主机上写入选择。联机沿用 `TeamAction.SelectBand`，由当前操作员提交。客机接收主机快照，不重复发放奖励。
+- [BlackFlowSpireSquadState](../BlackFlowSpireCode/Squads/BlackFlowSpireSquadState.cs) 随局内存档及楼层快照保存分队编号和最后进入的主区域索引。确认后先调用 `OnSelected`，再补发第一区域的 `OnFloorEntered`。后续主区域在过层结算后调用一次，读档、同层重入、误入奇境不重复触发。仅希望第二层起生效的规则须检查 `context.Map.ActIndex > 0`。
+- 回调通过 `SquadContext` 访问地图、探索进度和零件箱。定义实例跨局共享，不存放局内数据。持续效果可通过 `SquadService.Current(state)` 查询当前定义。例如，多边贸易在 `OnSelected` 扩容，开拓者在 `OnFloorEntered` 发放零件。
+- 初始藏品、希望与金币由 `SquadService.Select` 统一发放。理想源清除奖励在 `CommitProgress` 中消费，早于行动力耗尽检查。非战斗节点结算还须处理藏品产生的待领取金币。
+- 战后和留存招募券共用 `RecruitCosts` 报价。`Specialty` 决定特长券首次直升和行商权重。需要转换战后招募券时，单独启用 `CanConvertBattleTicket` 并实现 `ConvertToColorless`。每名玩家已用的直升次数和最近一次战斗的最终券种随分队状态保存。
+- 分队图标放在 `BlackFlowSpire/Images/InitialBand/`。发布前在独立 Godot 项目中挂载 PCK，执行 [分队页面测试](../tests/InitialBandSelection.gd)。

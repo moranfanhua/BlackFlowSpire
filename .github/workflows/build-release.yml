@@ -83,6 +83,12 @@ jobs:
           $pck = Get-Item -LiteralPath "$modDirectory/BlackFlowSpire.pck"
           if ($pck.Length -eq 0) { throw 'Godot produced an empty resource pack.' }
 
+          $check = New-Item -ItemType Directory -Path artifacts/pck-check -Force
+          Set-Content -Path "$check/project.godot" -Value 'config_version=5'
+          $script = (Resolve-Path tests/InitialBandSelection.gd).Path
+          & $env:GODOT4 --headless --path $check.FullName --resolution 1280x720 --max-fps 90 --script $script -- $pck.FullName | Out-Host
+          if ($LASTEXITCODE -ne 0) { throw 'Initial band PCK test failed.' }
+
           Copy-Item -LiteralPath README.md -Destination $modDirectory
           $archive = "BlackFlowSpire-$($manifest.version).zip"
           Compress-Archive -LiteralPath $modDirectory -DestinationPath "artifacts/$archive"

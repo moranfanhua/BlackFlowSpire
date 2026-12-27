@@ -39,4 +39,13 @@ internal static class TraderStock
         new StableRandom(seed, act, $"trader-collectibles/{node}/{refresh}").Shuffle(pool);
         return pool.Take(5).Select(item => new BlackFlowSpireCollectibleStock { Number = item.Number }).ToList();
     }
+
+    internal static List<BlackFlowSpireShopOfferStock> RollOffers(StableRandom rng, BlackFlowSpireShopOfferKind? specialty)
+    {
+        var kinds = Enum.GetValues<BlackFlowSpireShopOfferKind>().ToList();
+        // A second copy doubles the weight. Distinct keeps the two offers different.
+        if (specialty is { } preferred) kinds.Add(preferred);
+        rng.Shuffle(kinds);
+        return kinds.Distinct().Take(2).Select(kind => new BlackFlowSpireShopOfferStock { Kind = kind }).ToList();
+    }
 }

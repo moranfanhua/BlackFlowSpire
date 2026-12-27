@@ -67,16 +67,19 @@ internal sealed class EmployInventory
         if (stored.Count == 0) return;
 
         var cards = new List<CardModel>(stored.Count);
-        foreach (var entry in stored)
+        var reserves = 0;
+        foreach (var entry in stored.OrderByDescending(entry => entry.Permanent))
         {
             var card = EmployCombatRuntime.LoadCard(_state, player, entry);
             if (card == null) continue;
             SaveManager.Instance.MarkCardAsSeen(card);
+            if (entry.Permanent) reserves++;
             cards.Add(card);
         }
         if (cards.Count == 0) return;
 
-        var prompt = ModLocalization.CreateLocString("UI.EMPLOY.inventory_prompt");
+        var prompt = ModLocalization.CreateLocString(reserves > 0 ? "UI.EMPLOY.inventory_prompt_reserve" : "UI.EMPLOY.inventory_prompt");
+        if (reserves > 0) prompt.Add("Count", reserves);
         var prefs = new CardSelectorPrefs(prompt, minCount: 0, maxCount: 0)
         {
             RequireManualConfirmation = true

@@ -38,6 +38,7 @@ public static class BlackFlowSpireCollectibleCatalog
 public sealed class BlackFlowSpireCollectibleInventory
 {
     public HashSet<string> OwnedIds { get; set; } = new(StringComparer.Ordinal);
+    public HashSet<Map.Models.BlackFlowSpireNodeContent> SurveyedTypes { get; set; } = [];
     public HashSet<int> RewardedFloors { get; set; } = [];
     public int PendingGold { get; set; }
     public bool ThirdFloorEntered { get; set; }

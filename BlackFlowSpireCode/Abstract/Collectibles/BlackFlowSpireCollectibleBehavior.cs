@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
@@ -67,6 +68,8 @@ public abstract class BlackFlowSpireCollectibleBehavior
     // A full reveal takes precedence over partial reveals, even if the map is already visible.
     public virtual bool RevealsEntireMap(BlackFlowSpireMap map) => false;
     public virtual bool RevealMap(BlackFlowSpireMap map, BlackFlowSpireEngineInventory inventory, bool countInformation) => false;
+    public virtual void OnVisit(BlackFlowSpireCollectibleInventory inventory, BlackFlowSpireNodeContent content) { }
+    public virtual int LootChanceBonus(BlackFlowSpireCollectibleInventory inventory) => 0;
     public virtual int GetSurveyReward(BlackFlowSpireMap map, BlackFlowSpireCollectibleInventory collectibles) => 0;
 
     public virtual bool MakesLastPartUseFree => false;
@@ -77,4 +80,6 @@ public abstract class BlackFlowSpireCollectibleBehavior
 
     protected static int GradeAmount(BlackFlowSpireCollectible owned, int basic, int alpha, int beta, int gamma) =>
         owned.Grade switch { 3 => alpha, 6 => beta, 9 => gamma, _ => basic };
+
+    public virtual int GetBurstDamage(InjuryKind kind) => 0;
 }

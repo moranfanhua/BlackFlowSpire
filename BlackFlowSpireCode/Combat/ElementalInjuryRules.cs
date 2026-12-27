@@ -1,7 +1,38 @@
+using BlackFlowSpire.Abstract.Combat;
+using BlackFlowSpire.Map.Generation;
+using BlackFlowSpire.Map.Models;
+
 namespace BlackFlowSpire.Combat;
+
+internal sealed class FirstAttackInjuries
+{
+    private readonly Dictionary<ulong, int> _turns = [];
+
+    internal InjuryKind? TryRoll(BlackFlowSpireMap map, int step, ulong player, int turn)
+    {
+        if (_turns.TryGetValue(player, out var previous) && previous >= turn) return null;
+        _turns[player] = turn;
+        var rng = new StableRandom(map.Seed, map.ActIndex,
+            FormattableString.Invariant($"squads/14/injury/v1/{map.PositionNodeId}/{step}/{player}/{turn}"));
+        var kinds = Enum.GetValues<InjuryKind>();
+        return kinds[rng.Next(kinds.Length)];
+    }
+}
 
 internal static class ElementalInjuryRules
 {
+    internal static (int Turns, int BlockLost, int Vulnerable, int Frail) Erosion(bool enemy, int block) =>
+        enemy ? (2, block, 2, 0) : (1, 0, 0, 2);
+
+
+    internal static (int Turns, int Weak, int TickDamage) Necrosis(bool enemy) =>
+        enemy ? (2, 2, 3) : (1, 0, 0);
+
+
+    internal static string? NervousResumeMove(bool boss, bool canTransition, string? moveId, bool registered) =>
+        !boss && canTransition && registered && !string.IsNullOrEmpty(moveId) ? moveId : null;
+
+
     internal static int Threshold(bool boss) => boss ? 2000 : 1000;
 }
 

@@ -73,6 +73,7 @@ public static class BlackFlowSpireProcessedPartRules
         if (part.RemainingUses == 0)
             BlackFlowSpireCollectibleRules.OnProcessedPartExhausted(inventory, map, part, progress.StepsTaken);
         behavior.OnArrived(map, target);
+        BlackFlowSpireCollectibleRules.Visit(map, target, inventory);
         target.Revealed = true;
         BlackFlowSpireNaturalRules.DistanceMoved(inventory, distance);
         BlackFlowSpireFog.RevealNearby(map, inventory);
@@ -85,6 +86,14 @@ public static class BlackFlowSpireProcessedPartRules
         else BlackFlowSpireTravelRules.CompleteArrival(map, progress, target);
         var conceptEffects = BlackFlowSpireConceptRules.OnProcessedArrival(inventory, target);
         if (conceptEffects.RevealAll) BlackFlowSpireFog.RevealFrom(map, target.Id, map.Nodes.Count, inventory);
+        if (source.Id != target.Id && inventory.ProcessedRevealCount > 0)
+        {
+            var hidden = map.Nodes.Where(node => !node.Revealed).OrderBy(node => node.Id).ToList();
+            var random = new StableRandom(map.Seed, map.ActIndex,
+                FormattableString.Invariant($"squads/24/reveal/v1/{progress.StepsTaken}/{part.Id}"));
+            random.Shuffle(hidden);
+            BlackFlowSpireFog.RevealNodes(hidden.Take(inventory.ProcessedRevealCount), inventory);
+        }
         BlackFlowSpireTopiaRules.RefreshUnvisitedNodes(map, progress);
         if (!BlackFlowSpirePassageRules.IsPending(map, progress)) BlackFlowSpireResidentRules.AdvanceAfterMove(map);
         return new(target.Id, requiresRoom, progress.ActionPointsRemaining)

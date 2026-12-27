@@ -3,6 +3,7 @@ using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Shop;
+using BlackFlowSpire.Squads.Runtime;
 using BlackFlowSpire.Ui.Common;
 using BlackFlowSpire.Ui.Rewards;
 using MegaCrit.Sts2.Core.Commands;
@@ -26,6 +27,19 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
     internal const int StashOption = -2;
     internal static readonly (CardRarity? Rarity, int Cost)[] Choices =
         [(null, 0), (CardRarity.Common, 0), (CardRarity.Uncommon, 2), (CardRarity.Rare, 6)];
+
+    internal static (CardRarity? Rarity, int Cost)[] Quote(RunState run, BlackFlowSpireShopOfferKind pack)
+    {
+        if (SquadService.Current(run) is not { } squad) return Choices;
+        var costs = squad.RecruitCosts(pack);
+        return Choices.Select(choice => (choice.Rarity, choice.Rarity switch
+        {
+            CardRarity.Uncommon => costs.Uncommon,
+            CardRarity.Rare => costs.Rare,
+            _ => choice.Cost
+        })).ToArray();
+    }
+
     private (int Index, List<CardCreationResult> Cards)? _opened;
 
     protected override RewardType RewardType => RewardType.Card;
@@ -37,21 +51,46 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [new HoverTip(Description, ModLocalization.CreateLocString(TextKey + ".description"))];
 
-    public static BlackFlowSpireBattleCardPackReward? Draw(Player player, RoomType roomType)
+    public static BlackFlowSpireBattleCardPackReward? Draw(Player player, RoomType roomType, string encounter)
     {
-        List<BlackFlowSpireShopOfferKind> kinds = [BlackFlowSpireShopOfferKind.PowerPack, BlackFlowSpireShopOfferKind.SkillPack, BlackFlowSpireShopOfferKind.AttackPack];
-        var rng = player.PlayerRng.Rewards;
-        while (kinds.Count > 0)
+        var run = (RunState)player.RunState;
+        if (SquadService.Current(run)?.CanConvertBattleTicket != true) return DrawOriginal()?.Reward;
+        var squad = BlackFlowSpireGenerationService.TeamData(run).Squad;
+
+        var map = BlackFlowSpireGenerationService.GetOrGenerate(run);
+        var step = BlackFlowSpireGenerationService.GetProgress(run).StepsTaken;
+        var battle = FormattableString.Invariant($"{map.Seed}/{map.ActIndex}/{map.IsPortal}/{map.PositionNodeId}/{step}/{encounter}");
+        // Rebuilding a reward screen must not advance the player's native reward RNG again.
+        if (squad.LastBattleTickets.TryGetValue(player.NetId, out var saved) && saved.Battle == battle)
+            return Create(saved.Kind) ?? DrawOriginal()?.Reward;
+        if (DrawOriginal() is not { } original) return null;
+        BlackFlowSpireBattleCardPackReward? colorless = null;
+        var result = squad.ResolveTicket(map, battle, player.NetId, original.Kind,
+            () => (colorless = Create(BlackFlowSpireShopOfferKind.ColorlessPack)) != null);
+        BlackFlowSpireGenerationService.SaveTeamChange(run);
+        return result == original.Kind ? original.Reward : colorless;
+
+        (BlackFlowSpireShopOfferKind Kind, BlackFlowSpireBattleCardPackReward Reward)? DrawOriginal()
         {
-            var index = rng.NextInt(kinds.Count);
-            var kind = kinds[index];
-            var options = ShopCardPack.CreateBattleOptions(player, kind, roomType);
-            var pool = ShopCardPack.GetPossibleCards(player, options).ToArray();
-            if (pool.Length > 0)
-                return new BlackFlowSpireBattleCardPackReward(player, kind, options, pool.Select(card => card.Rarity).ToHashSet(), pool[0], roomType);
-            kinds.RemoveAt(index);
+            List<BlackFlowSpireShopOfferKind> kinds = [BlackFlowSpireShopOfferKind.PowerPack,
+                BlackFlowSpireShopOfferKind.SkillPack, BlackFlowSpireShopOfferKind.AttackPack];
+            while (kinds.Count > 0)
+            {
+                var index = player.PlayerRng.Rewards.NextInt(kinds.Count);
+                var pack = kinds[index];
+                if (Create(pack) is { } reward) return (pack, reward);
+                kinds.RemoveAt(index);
+            }
+            return null;
         }
-        return null;
+
+        BlackFlowSpireBattleCardPackReward? Create(BlackFlowSpireShopOfferKind pack)
+        {
+            var creation = ShopCardPack.CreateBattleOptions(player, pack, roomType);
+            var pool = ShopCardPack.GetPossibleCards(player, creation).ToArray();
+            return pool.Length == 0 ? null : new BlackFlowSpireBattleCardPackReward(player, pack, creation,
+                pool.Select(card => card.Rarity).ToHashSet(), pool[0], roomType);
+        }
     }
 
     public override void Populate() { }
@@ -59,19 +98,21 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
     protected override async Task<bool> OnSelect()
     {
         var run = (RunState)Player.RunState;
+        var choices = Quote(run, kind);
         var (choiceId, index) = await CardPackSelection.ChooseIndex(Player,
-            () => BlackFlowSpireCardPackRarityScreen.Choose(Player, TextKey, Choices, available, _opened?.Index, cardStyle, canStash: true));
+            () => BlackFlowSpireCardPackRarityScreen.Choose(Player, TextKey, choices, available, _opened?.Index, cardStyle, canStash: true));
         if (index == StashOption)
         {
             if (!StashedTicketService.TryStash(run, Player, kind, roomType, _opened)) return false;
             if (_opened is { } stashed)
                 foreach (var candidate in stashed.Cards) run.RemoveCard(candidate.Card);
             _opened = null;
+            await StashedTicketService.SaveBattleTicket(run);
             return true;
         }
-        if (index is not int option || option < 0 || option >= Choices.Length) return false;
+        if (index is not int option || option < 0 || option >= choices.Length) return false;
         if (_opened is { } opened && opened.Index != option) return false;
-        var (rarity, cost) = Choices[option];
+        var (rarity, cost) = choices[option];
         if (rarity is { } fixedRarity && !available.Contains(fixedRarity)) return false;
         var cards = _opened?.Cards;
         if (cards == null)
@@ -88,12 +129,50 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
                 if (!_opened.HasValue) BlackFlowSpireGenerationService.RefundHope(run, Player.NetId, cost);
             }
         }
-        var selected = await CardPackSelection.ChooseCard(cards, Player);
+        var selected = await CardPackSelection.ChooseCard(cards, Player,
+            card => Preview(run, Player, kind, option, card));
         if (selected == null) return false;
         var result = await CardPileCmd.Add(selected, PileType.Deck);
         if (!result.success) return false;
+        var upgraded = UpgradeRecruit(run, Player, kind, option, result.cardAdded);
         RecordChoices(selected, result.cardAdded);
+        if (upgraded) await StashedTicketService.SaveBattleTicket(run);
         return true;
+    }
+
+    private static bool Eligible(RunState run, Player player, BlackFlowSpireShopOfferKind pack, int option, CardModel card)
+    {
+        if ((uint)option >= (uint)Choices.Length || card.IsUpgraded || !card.IsUpgradable
+            || card.Rarity != Choices[option].Rarity || card.Owner != player) return false;
+        var squad = BlackFlowSpireGenerationService.TeamData(run).Squad;
+        if (!squad.CanUpgradeRecruit(player.NetId, pack, card.Rarity is CardRarity.Uncommon or CardRarity.Rare))
+            return false;
+        return pack switch
+        {
+            BlackFlowSpireShopOfferKind.AttackPack => card.Type == CardType.Attack,
+            BlackFlowSpireShopOfferKind.SkillPack => card.Type == CardType.Skill,
+            BlackFlowSpireShopOfferKind.PowerPack => card.Type == CardType.Power,
+            BlackFlowSpireShopOfferKind.ColorlessPack => card.Pool.IsColorless,
+            _ => false
+        };
+    }
+
+    internal static CardModel Preview(RunState run, Player player, BlackFlowSpireShopOfferKind pack, int option, CardModel card)
+    {
+        if (!Eligible(run, player, pack, option, card)) return card;
+        // Keep the saved roll unchanged if the player cancels or stashes this ticket.
+        var copy = CardModel.FromSerializable(card.ToSerializable());
+        copy.Owner = player;
+        copy.UpgradeInternal(silent: true);
+        copy.FinalizeUpgradeInternal();
+        return copy;
+    }
+
+    internal static bool UpgradeRecruit(RunState run, Player player, BlackFlowSpireShopOfferKind pack, int option, CardModel added)
+    {
+        if (!Eligible(run, player, pack, option, added) || added.Pile?.Type != PileType.Deck) return false;
+        CardCmd.Upgrade(added);
+        return added.IsUpgraded && BlackFlowSpireGenerationService.TeamData(run).Squad.UsedRecruitUpgrades.Add(player.NetId);
     }
 
     public override void OnSkipped() => RecordChoices(null, null);
