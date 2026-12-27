@@ -83,7 +83,7 @@ public sealed class HollowPlant : BlackFlowSpireEnemyModel
 
     public override Task AfterModifyingHpLostAfterOsty() => Reveal();
 
-    private Task Reveal()
+    internal Task Reveal()
     {
         if (ActiveDisguise is not { } disguise || MoveStateMachine?.States.GetValueOrDefault(WaitMoveId) is not MoveState wait)
             return Task.CompletedTask;
