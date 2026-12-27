@@ -400,4 +400,11 @@ public sealed class SquadTests
         Assert.Equal(Map.Models.BlackFlowSpireNodeContent.Shop, target.Content);
         Assert.Equal(target.Content, Assert.Single(engine.Collectibles.SurveyedTypes));
     }
+
+    [Fact]
+    public void OnlyDestructionEnablesBattleTicketConversion()
+    {
+        var converter = Assert.Single(BlackFlowSpireSquadRegistry.All, s => s.CanConvertBattleTicket);
+        Assert.Equal(11, converter.Id);
+    }
 }

@@ -285,4 +285,7 @@ await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, ta
 
 - [SquadService](../BlackFlowSpireCode/Squads/Runtime/SquadService.cs) 仅在单机或联机主机上写入选择。联机沿用 `TeamAction.SelectBand`，由当前操作员提交。客机接收主机快照，不重复发放奖励。
 - [BlackFlowSpireSquadState](../BlackFlowSpireCode/Squads/BlackFlowSpireSquadState.cs) 随局内存档及楼层快照保存分队编号和最后进入的主区域索引。确认后先调用 `OnSelected`，再补发第一区域的 `OnFloorEntered`。后续主区域在过层结算后调用一次，读档、同层重入、误入奇境不重复触发。仅希望第二层起生效的规则须检查 `context.Map.ActIndex > 0`。
-- 回调通过 `SquadContext` 访问地图、探索进度和零件箱。定义实例跨局共享，不存放局内数据。持续效果可通过 `SquadService.Current(state)` 查询当前定义。现有分队仅提供展示与选择，两个回调均为空实现。
+- 回调通过 `SquadContext` 访问地图、探索进度和零件箱。定义实例跨局共享，不存放局内数据。持续效果可通过 `SquadService.Current(state)` 查询当前定义。例如，多边贸易在 `OnSelected` 扩容，开拓者在 `OnFloorEntered` 发放零件。
+- 初始藏品、希望与金币由 `SquadService.Select` 统一发放。理想源清除奖励在 `CommitProgress` 中消费，早于行动力耗尽检查。非战斗节点结算还须处理藏品产生的待领取金币。
+- 战后和留存招募券共用 `RecruitCosts` 报价。`Specialty` 决定特长券首次直升和行商权重。需要转换战后招募券时，单独启用 `CanConvertBattleTicket` 并实现 `ConvertToColorless`。每名玩家已用的直升次数和最近一次战斗的最终券种随分队状态保存。
+- 分队图标放在 `BlackFlowSpire/Images/InitialBand/`。发布前在独立 Godot 项目中挂载 PCK，执行 [分队页面测试](../tests/InitialBandSelection.gd)。

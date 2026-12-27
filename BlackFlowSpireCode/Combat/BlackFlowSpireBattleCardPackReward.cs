@@ -3,6 +3,7 @@ using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Shop;
+using BlackFlowSpire.Squads.Runtime;
 using BlackFlowSpire.Ui.Common;
 using BlackFlowSpire.Ui.Rewards;
 using MegaCrit.Sts2.Core.Commands;
@@ -29,7 +30,7 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
 
     internal static (CardRarity? Rarity, int Cost)[] Quote(RunState run, BlackFlowSpireShopOfferKind pack)
     {
-        if (Squads.Runtime.SquadService.Current(run) is not { } squad) return Choices;
+        if (SquadService.Current(run) is not { } squad) return Choices;
         var costs = squad.RecruitCosts(pack);
         return Choices.Select(choice => (choice.Rarity, choice.Rarity switch
         {
@@ -53,9 +54,8 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
     public static BlackFlowSpireBattleCardPackReward? Draw(Player player, RoomType roomType, string encounter)
     {
         var run = (RunState)player.RunState;
+        if (SquadService.Current(run)?.CanConvertBattleTicket != true) return DrawOriginal()?.Reward;
         var squad = BlackFlowSpireGenerationService.TeamData(run).Squad;
-        if (squad.Current?.Specialty != BlackFlowSpireShopOfferKind.ColorlessPack)
-            return DrawOriginal()?.Reward;
 
         var map = BlackFlowSpireGenerationService.GetOrGenerate(run);
         var step = BlackFlowSpireGenerationService.GetProgress(run).StepsTaken;
