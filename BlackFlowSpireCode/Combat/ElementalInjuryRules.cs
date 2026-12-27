@@ -22,6 +22,10 @@ internal sealed class FirstAttackInjuries
 
 internal static class ElementalInjuryRules
 {
+    internal static string? NervousResumeMove(bool boss, bool canTransition, string? moveId, bool registered) =>
+        !boss && canTransition && registered && !string.IsNullOrEmpty(moveId) ? moveId : null;
+
+
     internal static int Threshold(bool boss) => boss ? 2000 : 1000;
 }
 

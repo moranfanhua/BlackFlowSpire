@@ -51,4 +51,14 @@ public class ElementalInjuryTests
         }
         Assert.Equal(5, seen.Count);
     }
+
+    [Theory]
+    [InlineData(false, true, true, "ATTACK")]
+    [InlineData(true, true, true, null)]
+    [InlineData(false, false, true, null)]
+    [InlineData(false, true, false, null)]
+    public void NervousResumesOnlyInterruptibleRegisteredMoves(bool boss, bool interruptible, bool registered, string? expected)
+    {
+        Assert.Equal(expected, ElementalInjuryRules.NervousResumeMove(boss, interruptible, "ATTACK", registered));
+    }
 }
