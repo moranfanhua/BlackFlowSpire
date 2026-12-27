@@ -106,4 +106,18 @@ public sealed class SquadTests
         Assert.Equal(5, squad.LifeAfterVictory(4, 12));
         Assert.Equal(12, squad.LifeAfterVictory(12, 12));
     }
+
+    [Fact]
+    public void SpecialOpsReservesSurviveDeploymentAlongsideConsumableCards()
+    {
+        var cards = new Persistence.BlackFlowSpireEmployedCards();
+        var count = BlackFlowSpireSquadRegistry.Get(3).ReserveCardCount;
+        Assert.Equal(3, count);
+        for (var i = 0; i < count; i++) cards.Add(JsonSerializer.SerializeToElement(i), permanent: true);
+        cards.Add(JsonSerializer.SerializeToElement(0));
+        var saved = JsonSerializer.Deserialize<Persistence.BlackFlowSpireEmployedCards>(JsonSerializer.Serialize(cards))!;
+        Assert.Equal(1, saved.Remove([1, 2, 3, 4]));
+        Assert.Equal(0, saved.Remove([1, 2, 3]));
+        Assert.Equal(3, saved.Cards.Count);
+    }
 }

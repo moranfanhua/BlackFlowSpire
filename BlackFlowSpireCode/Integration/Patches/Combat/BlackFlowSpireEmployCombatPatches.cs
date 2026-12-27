@@ -35,7 +35,7 @@ internal static class EmployCombatRuntime
     {
         if (!BlackFlowSpireGenerationService.IsEnabled(run) || CombatManager.Instance.IsEnding) return;
 
-        var playersWithCards = new List<(Player Player, List<CardModel> Cards, Dictionary<CardModel, long> Ids)>();
+        var playersWithCards = new List<(Player Player, List<CardModel> Cards, Dictionary<CardModel, long> Ids, int Reserves)>();
         foreach (var player in run.Players)
         {
             var stored = BlackFlowSpireGenerationService.GetEmployedCards(run, player.NetId);
@@ -43,26 +43,28 @@ internal static class EmployCombatRuntime
 
             var cards = new List<CardModel>(stored.Count);
             var ids = new Dictionary<CardModel, long>(ReferenceEqualityComparer.Instance);
-            foreach (var entry in stored)
+            var reserves = 0;
+            foreach (var entry in stored.OrderByDescending(entry => entry.Permanent))
             {
                 var card = LoadCard(run, player, entry);
                 if (card == null) continue;
                 if (LocalContext.IsMe(player)) SaveManager.Instance.MarkCardAsSeen(card);
+                if (entry.Permanent) reserves++;
                 cards.Add(card);
                 ids.Add(card, entry.Id);
             }
-            if (cards.Count > 0) playersWithCards.Add((player, cards, ids));
+            if (cards.Count > 0) playersWithCards.Add((player, cards, ids, reserves));
         }
 
         if (playersWithCards.Count == 0) return;
 
-        var selections = await Task.WhenAll(playersWithCards.Select(item => ChooseCards(item.Player, item.Cards)));
+        var selections = await Task.WhenAll(playersWithCards.Select(item => ChooseCards(item.Player, item.Cards, item.Reserves)));
         if (CombatManager.Instance.IsEnding) return;
 
         var deployedByPlayer = new Dictionary<ulong, long[]>();
         for (var index = 0; index < playersWithCards.Count; index++)
         {
-            var (player, _, ids) = playersWithCards[index];
+            var (player, _, ids, _) = playersWithCards[index];
             var chosen = selections[index];
             if (chosen.Count == 0) continue;
 
@@ -83,7 +85,7 @@ internal static class EmployCombatRuntime
             ActiveDeployments.Add(combat, deployedByPlayer);
             var multiplier = BlackFlowSpireCollectibleRules.EmployDeploymentMultiplier(BlackFlowSpireCollectibleService.GetInventory(run));
             if (multiplier != 1m)
-                foreach (var (player, _, _) in playersWithCards)
+                foreach (var (player, _, _, _) in playersWithCards)
                     if (HasDeployment(combat, player.Creature))
                         CombatHealthRuntime.ApplyEmployLife(combat, player, multiplier);
         }
@@ -113,9 +115,10 @@ internal static class EmployCombatRuntime
         }
     }
 
-    private static async Task<List<CardModel>> ChooseCards(Player player, List<CardModel> cards)
+    private static async Task<List<CardModel>> ChooseCards(Player player, List<CardModel> cards, int reserves)
     {
-        var prompt = ModLocalization.CreateLocString("UI.EMPLOY.deploy_prompt");
+        var prompt = ModLocalization.CreateLocString(reserves > 0 ? "UI.EMPLOY.deploy_prompt_reserve" : "UI.EMPLOY.deploy_prompt");
+        if (reserves > 0) prompt.Add("Count", reserves);
         var prefs = new CardSelectorPrefs(prompt, minCount: 0, maxCount: cards.Count)
         {
             RequireManualConfirmation = true

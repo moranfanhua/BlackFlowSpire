@@ -4,7 +4,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.1.name": "指挥分队",
   "BLACK_FLOW_SPIRE.SQUAD.1.description": "初始目标生命值和上限+2。每场作战胜利后恢复1点目标生命值。",
   "BLACK_FLOW_SPIRE.SQUAD.3.name": "特勤分队",
-  "BLACK_FLOW_SPIRE.SQUAD.3.description": "可携带干员+2，可同时部署人数+2，初始招募五名罗德岛预备干员",
+  "BLACK_FLOW_SPIRE.SQUAD.3.description": "每名玩家开局携带3张来自自身卡池的随机普通牌，战前可选用，战后保留。",
   "BLACK_FLOW_SPIRE.SQUAD.4.name": "后勤分队",
   "BLACK_FLOW_SPIRE.SQUAD.4.description": "初始源石锭+20，初始希望+2",
   "BLACK_FLOW_SPIRE.SQUAD.6.name": "矛头分队",

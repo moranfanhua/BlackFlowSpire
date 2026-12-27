@@ -24,6 +24,7 @@
     <Compile Include="../BlackFlowSpireCode/Incidents/**/*.cs" Link="Incidents/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/Map/**/*.cs" Link="Map/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/Parts/**/*.cs" Exclude="../BlackFlowSpireCode/Parts/Runtime/**/*.cs" Link="Parts/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../BlackFlowSpireCode/Persistence/BlackFlowSpireEmployedCards.cs" Link="Persistence/BlackFlowSpireEmployedCards.cs" />
     <Compile Include="../BlackFlowSpireCode/Squads/**/*.cs" Exclude="../BlackFlowSpireCode/Squads/Runtime/**/*.cs" Link="Squads/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/Stages/**/*.cs" Exclude="../BlackFlowSpireCode/Stages/Runtime/**/*.cs" Link="Stages/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/Topia/**/*.cs" Link="Topia/%(RecursiveDir)%(Filename)%(Extension)" />

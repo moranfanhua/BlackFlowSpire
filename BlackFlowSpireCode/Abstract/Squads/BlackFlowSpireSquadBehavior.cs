@@ -21,4 +21,6 @@ public abstract class BlackFlowSpireSquadBehavior(int id, int? iconId = null)
 
     public virtual (int Current, int Maximum) StartingLife(int current, int maximum) => (current, maximum);
     public virtual int LifeAfterVictory(int current, int maximum) => current;
+
+    public virtual int ReserveCardCount => 0;
 }

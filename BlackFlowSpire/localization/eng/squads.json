@@ -4,7 +4,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.1.name": "Command Squad",
   "BLACK_FLOW_SPIRE.SQUAD.1.description": "Start with 2 extra current and maximum Life Points. Restore 1 Life Point after each victory.",
   "BLACK_FLOW_SPIRE.SQUAD.3.name": "Special Operations Squad",
-  "BLACK_FLOW_SPIRE.SQUAD.3.description": "+2 squad size and deployment limit. Start with five Rhodes Island Reserve Operators.",
+  "BLACK_FLOW_SPIRE.SQUAD.3.description": "Each player starts with 3 random Common cards from their own pool. Choose which to deploy before each battle. They are never consumed.",
   "BLACK_FLOW_SPIRE.SQUAD.4.name": "Logistics Squad",
   "BLACK_FLOW_SPIRE.SQUAD.4.description": "Start with 20 extra Originium Ingots and 2 extra Hope.",
   "BLACK_FLOW_SPIRE.SQUAD.6.name": "Spearhead Squad",

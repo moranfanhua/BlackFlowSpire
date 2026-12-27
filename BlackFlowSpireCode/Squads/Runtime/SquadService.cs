@@ -1,4 +1,6 @@
 using BlackFlowSpire.Abstract.Squads;
+using BlackFlowSpire.Map.Generation;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Multiplayer;
@@ -19,11 +21,14 @@ internal static class SquadService
     internal static bool Select(RunState state, int id)
     {
         if (TeamSync.IsGuest || !Pending(state) || BlackFlowSpireSquadRegistry.Find(id) is not { } squad) return false;
+        var reserves = DrawReserves(state, squad.ReserveCardCount).ToArray();
         var selected = false;
         RunStore.Modify(state, data =>
         {
             if (!data.Squad.TrySelect(id, new(data.Maps[0], data.Progress[0], data.Engine))) return;
             (data.TargetLife, data.MaxTargetLife) = squad.StartingLife(data.TargetLife, data.MaxTargetLife);
+            foreach (var (playerId, card) in reserves)
+                BlackFlowSpireGenerationService.AddEmployedCard(data, playerId, card, permanent: true);
             selected = true;
         });
         return selected;
@@ -34,5 +39,27 @@ internal static class SquadService
         if (TeamSync.IsGuest || map.IsPortal || RunStore.GetEnabled(state) is not { } data
             || data.Squad.Id == 0 || map.ActIndex <= data.Squad.LastEnteredActIndex) return;
         RunStore.Modify(state, saved => saved.Squad.TryEnterFloor(new(map, progress, saved.Engine)));
+    }
+
+    private static IEnumerable<(ulong PlayerId, System.Text.Json.JsonElement Card)> DrawReserves(RunState state, int count)
+    {
+        if (count == 0) yield break;
+        var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
+        foreach (var player in state.Players.OrderBy(p => p.NetId))
+        {
+            var pool = player.Character.CardPool.AllCards
+                .Where(card => card.Rarity == CardRarity.Common && card.IsAllowedInRun(state))
+                .DistinctBy(card => card.Id).OrderBy(card => card.Id.Category, StringComparer.Ordinal)
+                .ThenBy(card => card.Id.Entry, StringComparer.Ordinal).ToList();
+            if (pool.Count == 0) continue;
+            var rng = new StableRandom(map.Seed, map.ActIndex, FormattableString.Invariant($"squad/reserve/v1/{player.NetId}"));
+            rng.Shuffle(pool);
+            for (var i = 0; i < count; i++)
+            {
+                var card = pool[i % pool.Count].ToMutable();
+                card.Owner = player;
+                yield return (player.NetId, BlackFlowSpireGenerationService.CaptureCard(card));
+            }
+        }
     }
 }
