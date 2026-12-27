@@ -35,5 +35,5 @@ public sealed class ParadeJazzman : HiddenPerformer
     protected override int Burn => 350;
     protected override MoveState Counter() => new("COUNTER_MOVE", _ =>
         DamageCmd.Attack(4).WithHitCount(2).FromMonster(this).WithAttackerAnim("Attack", 0.4f).Execute(null),
-        new MultiAttackIntent(4, 2));
+        new MultiAttackIntent(4, 2), new DebuffIntent());
 }

@@ -54,7 +54,7 @@ public sealed class ShadowCleaner : BlackFlowSpireEnemyModel, IBattleGaugeIntent
             return Task.CompletedTask;
         }, new BuffIntent());
         var stab = SingleTargetAttack("STAB_MOVE", () => 14, hits: 1, presentation: a => a.WithAttackerAnim("Attack", 0.35f));
-        var execute = SingleTargetAttack("EXECUTE_MOVE", () => 9, hits: 2, presentation: a => a.WithAttackerAnim("Attack", 0.35f));
+        var execute = SingleTargetAttack("EXECUTE_MOVE", () => 9, hits: 2, presentation: a => a.WithAttackerAnim("Attack", 0.35f), additionalIntents: [new DebuffIntent()]);
         var check = new ConditionalBranchState("RECKONING");
         check.AddState(execute, () => BloodDebtGauge.For(CombatState)?.Active == true);
         check.AddState(stab, () => true);

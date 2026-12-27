@@ -34,5 +34,5 @@ public sealed class FireStar : HiddenPerformer
 
     protected override int Burn => 500;
     protected override MoveState Counter() =>
-        AllTargetAttack("COUNTER_MOVE", 12, a => a.WithAttackerAnim("Attack", 0.4f));
+        AllTargetAttack("COUNTER_MOVE", 12, a => a.WithAttackerAnim("Attack", 0.4f), additionalIntents: [new DebuffIntent()]);
 }

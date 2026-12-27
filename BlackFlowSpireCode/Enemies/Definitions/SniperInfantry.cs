@@ -36,7 +36,7 @@ public sealed class SniperInfantry : BlackFlowSpireEnemyModel
     {
         var shot = SingleTargetAttack("SHOT_MOVE", () => 7, hits: 1, presentation: a => a.WithAttackerAnim("Attack", 0.35f));
         var second = SingleTargetAttack("SECOND_MOVE", () => 7, hits: 1, presentation: a => a.WithAttackerAnim("Attack", 0.35f));
-        var snipe = SingleTargetAttack("SNIPE_MOVE", () => 11, hits: 1, presentation: a => a.WithAttackerAnim("Skill", 0.35f));
+        var snipe = SingleTargetAttack("SNIPE_MOVE", () => 11, hits: 1, presentation: a => a.WithAttackerAnim("Skill", 0.35f), additionalIntents: [new StatusIntent(1)]);
         shot.FollowUpState = second;
         second.FollowUpState = snipe;
         snipe.FollowUpState = shot;

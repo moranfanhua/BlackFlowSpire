@@ -55,7 +55,7 @@ public sealed class WeepingThief : ElusivePrize
             {
                 if (victim is { IsPlayer: true, IsAlive: true })
                     await CardPileCmd.AddToCombatAndPreview<Dazed>(victim, PileType.Discard, 1, null);
-            });
+            }, additionalIntents: [new StatusIntent(1)]);
         var leave = Leave(actor);
         hide.FollowUpState = ambush;
         ambush.FollowUpState = leave;

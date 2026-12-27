@@ -51,13 +51,14 @@ public abstract class BlackFlowSpireEnemyModel : ModMonsterTemplate
     }
 
     /// <summary>Uses the native all-player attack so every eligible ally is included at execution.</summary>
-    protected internal MoveState AllTargetAttack(string moveId, int damage, Action<AttackCommand> presentation) =>
+    protected internal MoveState AllTargetAttack(string moveId, int damage, Action<AttackCommand> presentation,
+        params AbstractIntent[] additionalIntents) =>
         new(moveId, _ =>
         {
             var attack = DamageCmd.Attack(damage).FromMonster(this);
             presentation(attack);
             return attack.Execute(null);
-        }, new SingleAttackIntent(damage));
+        }, [new SingleAttackIntent(damage), .. additionalIntents]);
 
     /// <summary>Locks up to count distinct targets for a single simultaneous attack.</summary>
     protected internal MoveState MultiTargetAttack(string moveId, Func<decimal> damage, int count,

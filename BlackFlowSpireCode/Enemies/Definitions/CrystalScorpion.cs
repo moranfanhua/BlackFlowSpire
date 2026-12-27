@@ -37,8 +37,8 @@ public sealed class CrystalScorpion : BlackFlowSpireEnemyModel
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
-        var claw = SingleTargetAttack("CLAW_MOVE", () => 6, hits: 2, presentation: a => a.WithAttackerAnim("Attack", 0.35f));
-        var frenzy = SingleTargetAttack("FRENZY_MOVE", () => 4, hits: 4, presentation: a => a.WithAttackerAnim("Attack", 0.35f));
+        var claw = SingleTargetAttack("CLAW_MOVE", () => 6, hits: 2, presentation: a => a.WithAttackerAnim("Attack", 0.35f), additionalIntents: [new DebuffIntent()]);
+        var frenzy = SingleTargetAttack("FRENZY_MOVE", () => 4, hits: 4, presentation: a => a.WithAttackerAnim("Attack", 0.35f), additionalIntents: [new DebuffIntent()]);
         var devour = new MoveState("DEVOUR_MOVE", async _ =>
         {
             if (Prey is not { } beetle) return;

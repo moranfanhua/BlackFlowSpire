@@ -36,5 +36,5 @@ public sealed class LeadDancer : HiddenPerformer
     protected override MoveState HiddenMove() =>
         SingleTargetAttack("DANCE_MOVE", () => 6, presentation: a => a.WithAttackerAnim("Attack", 0.4f));
     protected override MoveState Counter() =>
-        AllTargetAttack("COUNTER_MOVE", 9, a => a.WithAttackerAnim("Attack", 0.4f));
+        AllTargetAttack("COUNTER_MOVE", 9, a => a.WithAttackerAnim("Attack", 0.4f), additionalIntents: [new DebuffIntent()]);
 }

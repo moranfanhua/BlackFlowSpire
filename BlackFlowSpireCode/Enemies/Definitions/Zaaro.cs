@@ -53,7 +53,7 @@ public sealed class Zaaro : BlackFlowSpireEnemyModel
     {
         var bite = SingleTargetAttack("BITE_MOVE", () => 14, hits: 1, presentation: a => a.WithAttackerAnim("Attack", 0.35f));
         var rend = SingleTargetAttack("REND_MOVE", () => 8, hits: 3, presentation: a => a.WithAttackerAnim("Attack", 0.35f));
-        var terror = AllTargetAttack("TERROR_MOVE", 10, a => a.WithAttackerAnim("Attack", 0.4f));
+        var terror = AllTargetAttack("TERROR_MOVE", 10, a => a.WithAttackerAnim("Attack", 0.4f), additionalIntents: [new DebuffIntent()]);
         var roar = AllTargetAttack("ROAR_MOVE", 16, a => a.WithAttackerAnim("Attack", 0.4f));
         bite.FollowUpState = terror;
         terror.FollowUpState = bite;

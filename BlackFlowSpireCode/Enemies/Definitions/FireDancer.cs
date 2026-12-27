@@ -34,7 +34,7 @@ public sealed class FireDancer : HiddenPerformer
 
     protected override int Burn => 350;
     protected override MoveState Counter() =>
-        SingleTargetAttack("COUNTER_MOVE", () => 12, presentation: a => a.WithAttackerAnim("Attack", 0.4f));
+        SingleTargetAttack("COUNTER_MOVE", () => 12, presentation: a => a.WithAttackerAnim("Attack", 0.4f), additionalIntents: [new DebuffIntent()]);
 }
 
 public abstract class HiddenPerformer : BlackFlowSpireEnemyModel
