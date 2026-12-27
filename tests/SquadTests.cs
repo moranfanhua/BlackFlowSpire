@@ -295,4 +295,13 @@ public sealed class SquadTests
         }
         Assert.InRange(hits, 400, 530);
     }
+
+    [Fact]
+    public void SkillTacticsOnlyDiscountsItsOwnPack()
+    {
+        var squad = BlackFlowSpireSquadRegistry.Get(9);
+        Assert.Equal(BlackFlowSpireShopOfferKind.SkillPack, squad.Specialty);
+        foreach (var pack in Enum.GetValues<BlackFlowSpireShopOfferKind>().Take(4))
+            Assert.Equal(pack == squad.Specialty ? (1, 4) : (2, 6), squad.RecruitCosts(pack));
+    }
 }
