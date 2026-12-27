@@ -56,10 +56,10 @@ public sealed class BlackFlowSpireSquadState
         return true;
     }
 
-    public BlackFlowSpireCollectible? TakeIdealSourceReward(SquadContext context)
+    public IReadOnlyList<BlackFlowSpireCollectible> TakeIdealSourceRewards(SquadContext context)
     {
-        if (!context.Progress.PendingIdealSourceReward) return null;
+        if (!context.Progress.PendingIdealSourceReward) return [];
         context.Progress.PendingIdealSourceReward = false;
-        return Current?.OnIdealSourceCleared(context);
+        return Current?.OnIdealSourceCleared(context) ?? [];
     }
 }

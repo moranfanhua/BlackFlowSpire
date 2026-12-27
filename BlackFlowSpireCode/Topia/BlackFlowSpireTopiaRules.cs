@@ -117,7 +117,7 @@ public static class BlackFlowSpireTopiaRules
         foreach (var node in map.Nodes.OrderBy(node => node.Id))
         {
             if (node.Id == map.StartNodeId || node.Id == map.BossNodeId || node.Id == map.PositionNodeId
-                || node.Visited || progress.HistoryIndexes.ContainsKey(node.Id) || node.Completed
+                || node.Id == map.Topia?.EyeNodeId || node.Visited || progress.HistoryIndexes.ContainsKey(node.Id) || node.Completed
                 || node.Kind is BlackFlowSpireNodeKind.Boss or BlackFlowSpireNodeKind.Exit
                 || node.Content == BlackFlowSpireNodeContent.Door || node.PairedNodeId.HasValue
                 || BlackFlowSpireResidentRules.Occupant(map, node.Id) != null || residentHomes.Contains(node.Id)) continue;
@@ -156,7 +156,7 @@ public static class BlackFlowSpireTopiaRules
     }
 
     public static bool IsTopiaEye(BlackFlowSpireMap map, int nodeId) =>
-        GetNodeTopiaKind(map, nodeId) == BlackFlowSpireTopiaPositiveKind.Bad && map.Topia?.EyeNodeId == nodeId;
+        AffectedTopia(map, nodeId)?.EyeNodeId == nodeId;
 
     public static IReadOnlyList<BlackFlowSpireTopiaAreaTile> ComputeAreaTiles(BlackFlowSpireMap map)
     {
@@ -203,25 +203,19 @@ public static class BlackFlowSpireTopiaRules
         var sub = subPractopiaId == null ? null : BlackFlowSpireTopiaCatalog.FindSubPractopia(subPractopiaId)
             ?? throw new ArgumentException($"Unknown Sub-Practopia: {subPractopiaId}.", nameof(subPractopiaId));
         var stream = seedOffset.HasValue ? FormattableString.Invariant($"weather/{seedOffset.Value}") : "weather";
-        return ApplyTopia(map, main, sub, new StableRandom(map.Seed, map.ActIndex, stream));
+        return TryApplyTopia(map, main, sub, new StableRandom(map.Seed, map.ActIndex, stream))
+            ?? throw new InvalidOperationException("A Practopia requires an available emergency combat node.");
     }
 
-    internal static BlackFlowSpireTopiaState ApplyTopia(BlackFlowSpireMap map, BlackFlowSpirePractopiaDefinition main,
+    internal static BlackFlowSpireTopiaState? TryApplyTopia(BlackFlowSpireMap map, BlackFlowSpirePractopiaDefinition main,
         BlackFlowSpireSubPractopiaDefinition? sub, StableRandom random)
     {
         var centers = map.Nodes.Where(node => node.Id != map.StartNodeId && node.Id != map.BossNodeId
-                && node.Kind is not (BlackFlowSpireNodeKind.Boss or BlackFlowSpireNodeKind.Exit)
-                && (main.IsPositive || !node.Completed || node.Repeatable))
+                && node.Kind == BlackFlowSpireNodeKind.Combat && node.Content == BlackFlowSpireNodeContent.EliteCombat
+                && (!node.Completed || node.Repeatable))
             .OrderBy(node => node.Id).ToList();
-        if (centers.Count == 0) throw new InvalidOperationException("No eligible node can anchor this Practopia on the current floor.");
+        if (centers.Count == 0) return null;
         random.Shuffle(centers);
-        if (!main.IsPositive)
-        {
-            var eliteCenters = centers.Where(node => node.Content == BlackFlowSpireNodeContent.EliteCombat).ToList();
-            centers = eliteCenters.Count > 0
-                ? eliteCenters
-                : centers.OrderByDescending(node => node.Kind == BlackFlowSpireNodeKind.Combat).ToList();
-        }
 
         var targetSize = 8 + random.Next(7);
         var minimumSize = Math.Min(8, map.Nodes.Count - 1);
@@ -241,7 +235,7 @@ public static class BlackFlowSpireTopiaRules
         return map.Topia = new()
         {
             PractopiaId = main.Id, SubPractopiaId = sub?.Id,
-            EyeNodeId = main.IsPositive ? null : center.Id, AffectedNodeIds = area
+            EyeNodeId = center.Id, AffectedNodeIds = area
         };
     }
 

@@ -52,9 +52,9 @@ public static partial class BlackFlowSpireGenerationService
         BlackFlowSpireExplorationProgress progress)
     {
         // Commit the actual clear before the zero-AP hunt check, independent of the UI notice.
-        if (!TeamSync.IsGuest && progress.PendingIdealSourceReward
-            && data.Squad.TakeIdealSourceReward(new(map, progress, data.Engine)) is { } reward)
-            GrantCollectible(state, data, map, reward);
+        if (!TeamSync.IsGuest && progress.PendingIdealSourceReward)
+            foreach (var reward in data.Squad.TakeIdealSourceRewards(new(map, progress, data.Engine)))
+                GrantCollectible(state, data, map, reward);
         if (map.IsPortal && data.ActivePortal is { } portal && portal.SourceActIndex == state.CurrentActIndex)
         {
             portal.Map = map;
@@ -129,7 +129,10 @@ public static partial class BlackFlowSpireGenerationService
         options ??= BlackFlowSpireFloorPlan.GenerationOptions(runState.CurrentActIndex);
         options = options with { IsMultiplayer = runState.Players.Count > 1 };
         options = BlackFlowSpireCollectibleRules.ModifyGenerationOptions(engine.Collectibles, options);
-        var previous = RunStore.Get(runState).Progress.GetValueOrDefault(runState.CurrentActIndex - 1);
+        var data = RunStore.Get(runState);
+        var previous = data.Progress.GetValueOrDefault(runState.CurrentActIndex - 1);
+        if (previous?.HuntPhase == BlackFlowSpireHuntPhase.Won && reentries == 0 && data.Squad.Current is { } squad)
+            options = squad.AfterHunt(options);
         options = Collectibles.Definitions.Collectible142Behavior.NextFloor(options, previous?.HuntPhase, reentries);
         var map = BlackFlowSpireMapGenerator.Generate(seed, runState.CurrentActIndex, options);
         EncounterService.Populate(runState, map);

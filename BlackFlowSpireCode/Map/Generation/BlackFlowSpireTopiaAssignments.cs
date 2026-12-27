@@ -35,6 +35,6 @@ public static class BlackFlowSpireTopiaAssignments
         var hasSub = random.Next(100) < map.Options.SubPractopiaChancePercent;
         var subChoices = BlackFlowSpireTopiaCatalog.AllSubPractopias.Where(candidate => candidate.IsPositive == main.IsPositive).ToArray();
         var sub = subChoices[random.Next(subChoices.Length)];
-        BlackFlowSpireTopiaRules.ApplyTopia(map, main, hasSub ? sub : null, random);
+        BlackFlowSpireTopiaRules.TryApplyTopia(map, main, hasSub ? sub : null, random);
     }
 }

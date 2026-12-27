@@ -135,12 +135,12 @@ public static class BlackFlowSpireConceptService
 
     internal static int CombatAttackSpeed(RunState state) => MatchesBattle(state, out var battle) ? battle.AttackSpeed : 0;
 
-    internal static async Task EndCombat(RunState state)
+    internal static async Task EndCombat(RunState state, bool won)
     {
         if (!MatchesBattle(state, out var battle)) return;
         BlackFlowSpireGenerationService.ModifyEngine(state, engine => engine.ConceptBattle = null);
         var replicated = TeamSync.IsOnline;
-        QueueRewards(state, new BlackFlowSpireConceptEffects { Relics = battle.VictoryRelics });
+        if (won) QueueRewards(state, new BlackFlowSpireConceptEffects { Relics = battle.VictoryRelics });
         await SettleRewards(state, replicated);
     }
 

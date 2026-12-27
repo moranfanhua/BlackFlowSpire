@@ -92,12 +92,13 @@ public sealed class SquadTests
         context.Map.ActIndex = 1;
         context.Map.IsPortal = true;
         Assert.False(restored.TryEnterFloor(context));
-        Assert.Equal(1, context.Engine.TotalPartCount);
+        Assert.Equal(3, context.Engine.TotalPartCount);
+        Assert.NotEmpty(context.Engine.Parts);
         context.Map.IsPortal = false;
         Assert.True(restored.TryEnterFloor(context));
         Assert.False(restored.TryEnterFloor(context));
-        Assert.Equal(2, context.Engine.TotalPartCount);
-        Assert.Empty(context.Engine.NaturalParts);
+        Assert.Equal(4, context.Engine.TotalPartCount);
+        Assert.Equal(BlackFlowSpireNaturalPartKind.TravelFluff, Assert.Single(context.Engine.NaturalParts).Kind);
         Assert.Equal(1, restored.LastEnteredActIndex);
         Assert.Equal(0, state.LastEnteredActIndex);
         Assert.False(restored.TryEnterFloor(Opening()));
@@ -107,6 +108,10 @@ public sealed class SquadTests
     public void CommandPreservesMissingLifeAndCannotReviveTheTarget()
     {
         var squad = BlackFlowSpireSquadRegistry.Get(1);
+        Assert.Equal(1, squad.ShieldAfterVictory(0));
+        Assert.Equal(5, squad.ShieldAfterVictory(4));
+        Assert.Equal(5, squad.ShieldAfterVictory(5));
+        Assert.Equal(8, squad.ShieldAfterVictory(8));
         Assert.Equal((10, 12), squad.StartingLife(8, 10));
         Assert.Equal(0, squad.LifeAfterVictory(0, 12));
         Assert.Equal(5, squad.LifeAfterVictory(4, 12));
@@ -117,20 +122,30 @@ public sealed class SquadTests
     public void SpecialOpsReservesSurviveDeploymentAlongsideConsumableCards()
     {
         var cards = new Persistence.BlackFlowSpireEmployedCards();
-        var count = BlackFlowSpireSquadRegistry.Get(3).ReserveCardCount;
-        Assert.Equal(3, count);
+        var context = Opening();
+        var squad = BlackFlowSpireSquadRegistry.Get(3);
+        squad.OnSelected(context);
+        Assert.Equal(12, context.Engine.Capacity);
+        Assert.Equal(BlackFlowSpireProcessedPartKind.StructuralPrinciple, Assert.Single(context.Engine.Parts).Kind);
+        Assert.Equal(3, squad.ReserveCardCount);
+        Assert.Equal(1, squad.UncommonReserveCardCount);
+        var count = squad.ReserveCardCount + squad.UncommonReserveCardCount;
         for (var i = 0; i < count; i++) cards.Add(JsonSerializer.SerializeToElement(i), permanent: true);
         cards.Add(JsonSerializer.SerializeToElement(0));
         var saved = JsonSerializer.Deserialize<Persistence.BlackFlowSpireEmployedCards>(JsonSerializer.Serialize(cards))!;
-        Assert.Equal(1, saved.Remove([1, 2, 3, 4]));
-        Assert.Equal(0, saved.Remove([1, 2, 3]));
-        Assert.Equal(3, saved.Cards.Count);
+        Assert.Equal(1, saved.Remove([1, 2, 3, 4, 5]));
+        Assert.Equal(0, saved.Remove([1, 2, 3, 4]));
+        Assert.Equal(4, saved.Cards.Count);
     }
 
     [Fact]
     public void LogisticsGrantsOneTeamPurseAndIndividualHope()
     {
         var squad = BlackFlowSpireSquadRegistry.Get(4);
+        var context = Opening();
+        squad.OnSelected(context);
+        Assert.Single(context.Engine.NaturalParts, p => p.Kind == BlackFlowSpireNaturalPartKind.GrowingMoss);
+        Assert.Equal(3, context.Engine.NaturalParts.Count(p => p.Kind == BlackFlowSpireNaturalPartKind.DriedMossBall));
         Assert.Equal(20, squad.StartingIngots);
         Assert.Equal(2, squad.StartingHope);
         Assert.All(BlackFlowSpireSquadRegistry.All.Where(s => s.Id != 4), s => Assert.Equal(0, s.StartingIngots));
@@ -140,6 +155,15 @@ public sealed class SquadTests
     public void SpearheadKeepsTheTargetMaximumAndUsesNonCompoundingMultipliers()
     {
         var squad = BlackFlowSpireSquadRegistry.Get(6);
+        var item = Collectibles.BlackFlowSpireCollectibleCatalog.Find(squad.StartingCollectible)!;
+        Assert.Equal("rogue_6_relic_legacy_94", item.Id);
+        var inventory = new Collectibles.BlackFlowSpireCollectibleInventory();
+        Assert.False(Collectibles.BlackFlowSpireCollectibleRules.TryAvertDefeat(inventory, false));
+        inventory.OwnedIds.Add(item.Id);
+        Assert.False(Collectibles.BlackFlowSpireCollectibleRules.TryAvertDefeat(inventory, true));
+        Assert.True(Collectibles.BlackFlowSpireCollectibleRules.TryAvertDefeat(inventory, false));
+        var saved = JsonSerializer.Deserialize<Collectibles.BlackFlowSpireCollectibleInventory>(JsonSerializer.Serialize(inventory))!;
+        Assert.False(Collectibles.BlackFlowSpireCollectibleRules.TryAvertDefeat(saved, false));
         Assert.Equal((1, 10), squad.StartingLife(10, 10));
         Assert.Equal(92m, 80 * squad.AllyStatMultiplier);
         Assert.Equal(23m, Math.Ceiling(20 * squad.AllyStatMultiplier));
@@ -152,14 +176,16 @@ public sealed class SquadTests
         var context = Opening();
         var squad = new BlackFlowSpireSquadState();
         Assert.True(squad.TrySelect(15, context));
+        Assert.True(squad.Current!.IgnoresPractopiaDirectives);
+        Assert.Equal(100, squad.Current.AfterHunt(context.Map.Options).PractopiaChancePercent);
         context.Map.Topia = new() { PractopiaId = "rogue_6_weather_1_a", EyeNodeId = 12, AffectedNodeIds = [12] };
         context.Progress.ActionPointsRemaining = 0;
         BlackFlowSpireTravelRules.NotifyNodeCompleted(context.Map, context.Progress, 12);
-        var reward = squad.TakeIdealSourceReward(context);
-        Assert.NotNull(reward);
-        Assert.True(Collectibles.BlackFlowSpireCollectibleRules.CanRollRandomReward(reward));
+        var rewards = squad.TakeIdealSourceRewards(context);
+        Assert.Equal(4, rewards.Select(item => item.Number).Distinct().Count());
+        Assert.All(rewards, reward => Assert.True(Collectibles.BlackFlowSpireCollectibleRules.CanRollRandomReward(reward)));
         BlackFlowSpireTravelRules.NotifyNodeCompleted(context.Map, context.Progress, 12);
-        Assert.Null(squad.TakeIdealSourceReward(context));
+        Assert.Empty(squad.TakeIdealSourceRewards(context));
         Assert.Equal(2, context.Progress.ActionPointsRemaining);
     }
 
@@ -169,7 +195,10 @@ public sealed class SquadTests
         var context = Opening();
         var squad = BlackFlowSpireSquadRegistry.Get(19);
         squad.OnSelected(context);
-        Assert.Equal(12, context.Engine.Capacity);
+        Assert.Equal(14, context.Engine.Capacity);
+        squad.OnTraderEntered(context);
+        squad.OnTraderEntered(context);
+        Assert.Equal(5, context.Engine.NaturalParts.Count(p => p.Kind == BlackFlowSpireNaturalPartKind.DriedMossBall));
         Assert.Equal(0, squad.SaleBonusIngots(context.Progress, 1, 2));
         var saved = JsonSerializer.Deserialize<BlackFlowSpireExplorationProgress>(JsonSerializer.Serialize(context.Progress))!;
         Assert.Equal(0, squad.SaleBonusIngots(saved, 2, 1));
@@ -368,6 +397,8 @@ public sealed class SquadTests
         var context = Opening();
         var squad = new BlackFlowSpireSquadState();
         Assert.True(squad.TrySelect(15, context));
+        Assert.True(squad.Current!.IgnoresPractopiaDirectives);
+        Assert.Equal(100, squad.Current.AfterHunt(context.Map.Options).PractopiaChancePercent);
         var (map, progress, engine) = context;
         var node = map.GetNode(7);
         node.Kind = Map.Models.BlackFlowSpireNodeKind.Event;
@@ -380,11 +411,11 @@ public sealed class SquadTests
         Assert.True(SacrificeRules.TryResolve(map, progress, engine, SacrificeAction.Leave, _ => false));
         Assert.Equal(0, progress.PendingTopiaOriginium);
         Assert.True(progress.PendingIdealSourceReward);
-        var reward = squad.TakeIdealSourceReward(context);
-        Assert.NotNull(reward);
+        var rewards = squad.TakeIdealSourceRewards(context);
+        Assert.Equal(4, rewards.Select(item => item.Number).Distinct().Count());
         Assert.Equal(2, progress.ActionPointsRemaining);
         Assert.False(BlackFlowSpireHuntRules.TryBegin(map, progress, engine));
-        Assert.Null(squad.TakeIdealSourceReward(context));
+        Assert.Empty(squad.TakeIdealSourceRewards(context));
     }
 
     [Fact]

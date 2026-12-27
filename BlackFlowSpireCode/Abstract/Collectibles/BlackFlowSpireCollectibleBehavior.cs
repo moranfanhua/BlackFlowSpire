@@ -10,6 +10,7 @@ public abstract class BlackFlowSpireCollectibleBehavior
 {
     public abstract int Number { get; }
     public virtual bool SupportsGradedUpgrades => false;
+    public virtual bool TryAvertDefeat(BlackFlowSpireCollectibleInventory inventory) => false;
     public virtual bool FixedSourceOnly => false;
     public virtual bool IsSpecialSource => false;
 

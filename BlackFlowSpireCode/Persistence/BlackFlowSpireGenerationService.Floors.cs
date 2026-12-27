@@ -54,6 +54,11 @@ public static partial class BlackFlowSpireGenerationService
     {
         var transit = progress.PendingTopiaTransit;
         if (transit == default) return false;
+        if (RunStore.Get(state).Squad.Current?.IgnoresPractopiaDirectives == true)
+        {
+            RunStore.Modify(state, _ => progress.PendingTopiaTransit = default);
+            return true;
+        }
         var owner = transit.OriginiumDelta < 0
             ? TeamSync.Owner(state) ?? throw new InvalidOperationException("No player owns the transit cost.")
             : null;

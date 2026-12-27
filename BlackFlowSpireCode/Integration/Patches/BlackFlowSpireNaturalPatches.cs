@@ -43,8 +43,9 @@ internal static class BlackFlowSpireConceptCombatEndPatch
     private static async Task SettleVictory(RunState state, CombatRoom room)
     {
         if (!BlackFlowSpireGenerationService.IsEnabled(state)) return;
-        CombatHealthRuntime.RecordSpecialVictory(state, room);
-        await BlackFlowSpireConceptService.EndCombat(state);
+        var won = CombatHealthRuntime.GetSettlement(room)?.Rescued != true;
+        if (won) CombatHealthRuntime.RecordSpecialVictory(state, room);
+        await BlackFlowSpireConceptService.EndCombat(state, won);
         TeamSync.Publish(state);
     }
 }

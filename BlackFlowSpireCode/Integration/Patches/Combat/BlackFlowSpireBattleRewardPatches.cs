@@ -35,6 +35,7 @@ internal static class BlackFlowSpirePractopiaVictoryPartPatch
     private static void Postfix(IRunState runState, CombatRoom room)
     {
         if (runState is not RunState run || BlackFlowSpireGenerationService.GetActiveMap(run) is not { } map) return;
+        if (CombatHealthRuntime.Rescued(room.CombatState)) return;
         if (EncounterFactory.TryGetFixedSetup(room.Encounter, out var setup) && setup.Incident != null
             && TeamSync.Owner(run) is { } recipient)
         {
@@ -69,6 +70,12 @@ internal static class BlackFlowSpireBattleRewardsPatch
     {
         var player = __instance.Player;
         if (room is not CombatRoom combat || player.RunState is not RunState run || !BlackFlowSpireGenerationService.IsEnabled(run)) return;
+        if (CombatHealthRuntime.GetSettlement(combat)?.Rescued == true)
+        {
+            RemoveNativeLoot(__instance.Rewards, __state, __instance.Rewards.Count, keepCards: false, keepPotions: false);
+            __instance.Rewards.RemoveRange(__state, __instance.Rewards.Count - __state);
+            return;
+        }
         combat.ExtraRewards.TryGetValue(player, out var extras);
         var rewards = __instance.Rewards;
         var extraCount = extras?.Count ?? 0;

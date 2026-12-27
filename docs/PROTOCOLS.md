@@ -291,6 +291,8 @@ await BlackFlowSpireElementalInjuryPower.Inflict<RampageInjuryPower>(context, ta
 
 ## 7. 开局分队（Squads）
 
+分队沿用基础 ID 保存和同步，效果固定采用原表同一 `normalBandId` 下最高的 `bandLevel`。指挥、特勤、后勤、矛头对应 2、22、5、7，文明开化、开拓者、多边贸易对应 25、26、27。图标编号独立于效果档位。特勤将机械师适配为每名玩家额外一张可重复部署的罕见牌，并为队伍发放结构性原理和两格零件箱容量。
+
 ### 新增分队
 
 1. 在 [Squads/Definitions](../BlackFlowSpireCode/Squads/Definitions) 新增一个无参类，继承 [BlackFlowSpireSquadBehavior](../BlackFlowSpireCode/Abstract/Squads/BlackFlowSpireSquadBehavior.cs)。构造参数为正整数 ID 和可选的图标编号。编号沿用原表 `rogue_6_band_` 后缀，0 保留给未选择状态。图标编号和显示顺序默认等于 ID。

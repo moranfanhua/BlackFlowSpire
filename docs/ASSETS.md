@@ -537,7 +537,7 @@ Torappu.Battle.AbilityStandard.DoEmitAudioSignalForSpellOn 通过 Ability.get_si
 
 | 原版方法 | BFS 实现 |
 | --- | --- |
-| RoguelikeInitBornRelicContext.Load、_AddRelic | [分队注册表](../BlackFlowSpireCode/Squads/BlackFlowSpireSquadRegistry.cs) 提供 17 个基础分队，全部可选。[选择页面](../BlackFlowSpireCode/Ui/Map/InitialBandSelection.cs) 从 squads.json 读取本地化名称与说明 |
+| RoguelikeInitBornRelicContext.Load、_AddRelic | [分队注册表](../BlackFlowSpireCode/Squads/BlackFlowSpireSquadRegistry.cs) 提供 17 个分队，全部可选并使用最高档效果。[选择页面](../BlackFlowSpireCode/Ui/Map/InitialBandSelection.cs) 从 squads.json 读取本地化名称与说明 |
 | RoguelikeInitOption.Setup、SetupDescriptionAlignment | _build_card 展示所有分队的效果说明，单行居中、多行左对齐 |
 | RoguelikeInitOption.EventActiveButtonPressed、EventSelectButtonPressed、SetOptionActive | _click 区分激活区和确认区，_animate_card 采样 init_option_active 和 init_option_disactive |
 | RoguelikeInitOptionPanel._Adjust、Update、EventBackgroundPressed | _layout、_scroll_to 和 _select 处理横向排列、右侧提示和背景取消 |

@@ -10,6 +10,30 @@ namespace BlackFlowSpire.Tests;
 
 public sealed class MapGenerationTests
 {
+    [Fact]
+    public void CivilizationHuntBonusStillRequiresAnEmergencyOnFloorTwo()
+    {
+        var squad = Squads.BlackFlowSpireSquadRegistry.Get(15);
+        var options = squad.AfterHunt(BlackFlowSpireFloorPlan.GenerationOptions(1));
+        var withoutEmergency = 0;
+        for (var i = 0; i < 100; i++)
+        {
+            var map = BlackFlowSpireMapGenerator.Generate($"hunt-{i}", 1, options);
+            var emergencies = map.Nodes.Where(n => n.Content == BlackFlowSpireNodeContent.EliteCombat).ToArray();
+            if (emergencies.Length == 0)
+            {
+                withoutEmergency++;
+                Assert.Null(map.Topia);
+                Assert.Throws<InvalidOperationException>(() => Topia.BlackFlowSpireTopiaRules.ApplyTopia(map, "rogue_6_weather_1_a"));
+                continue;
+            }
+            var eye = Assert.IsType<int>(map.Topia?.EyeNodeId);
+            Assert.Contains(emergencies, n => n.Id == eye);
+            Assert.True(Topia.BlackFlowSpireTopiaRules.IsTopiaEye(map, eye));
+        }
+        Assert.InRange(withoutEmergency, 1, 99);
+    }
+
     [Theory]
     [InlineData(0, 6)]
     [InlineData(1, 6)]

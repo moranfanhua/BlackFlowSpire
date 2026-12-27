@@ -19,7 +19,8 @@ internal static class ResidentAssignments
         var random = new StableRandom(map.Seed, map.ActIndex, "resident-stronghold/v1");
         var forced = BlackFlowSpireTopiaRules.ForcesResidentStronghold(map);
         if (random.Next(100) >= map.Options.ResidentStrongholdChancePercent && !forced) return;
-        var eligible = map.Nodes.Where(node => node.Id != map.StartNodeId && node.Kind is not (BlackFlowSpireNodeKind.Boss or BlackFlowSpireNodeKind.Exit)
+        var eligible = map.Nodes.Where(node => node.Id != map.StartNodeId && node.Id != map.Topia?.EyeNodeId
+            && node.Kind is not (BlackFlowSpireNodeKind.Boss or BlackFlowSpireNodeKind.Exit)
             && !node.Visited && !node.Completed && node.Id != map.PositionNodeId && node.PairedNodeId == null)
             .OrderBy(node => node.Id).ToArray();
         var candidates = map.IsPortal

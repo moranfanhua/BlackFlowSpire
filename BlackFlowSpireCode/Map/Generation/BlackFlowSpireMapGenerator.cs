@@ -37,11 +37,20 @@ public static class BlackFlowSpireMapGenerator
             ordinaryNodes[i].Kind = kinds[i];
 
         var combatNodes = ordinaryNodes.Where(n => n.Kind == BlackFlowSpireNodeKind.Combat).ToList();
-        var combatContents = Allocate(combatNodes.Count, content,
-            (BlackFlowSpireNodeContent.NormalCombat, 100 - settings.ElitePercent),
-            (BlackFlowSpireNodeContent.EliteCombat, settings.ElitePercent));
-        for (var i = 0; i < combatNodes.Count; i++)
-            combatNodes[i].Content = combatContents[i];
+        if (actIndex == 1)
+        {
+            // Floor two can roll no emergencies, even after a successful hunt.
+            foreach (var node in combatNodes)
+                node.Content = RollCombatContent(settings, content);
+        }
+        else
+        {
+            var combatContents = Allocate(combatNodes.Count, content,
+                (BlackFlowSpireNodeContent.NormalCombat, 100 - settings.ElitePercent),
+                (BlackFlowSpireNodeContent.EliteCombat, settings.ElitePercent));
+            for (var i = 0; i < combatNodes.Count; i++)
+                combatNodes[i].Content = combatContents[i];
+        }
 
         var eventNodes = ordinaryNodes.Where(n => n.Kind == BlackFlowSpireNodeKind.Event).ToList();
         var eventContents = AllocateEvents(eventNodes.Count, settings, content, seed, actIndex);
@@ -97,6 +106,9 @@ public static class BlackFlowSpireMapGenerator
         return map;
     }
 
+    private static BlackFlowSpireNodeContent RollCombatContent(BlackFlowSpireGenerationOptions options, StableRandom random) =>
+        random.Next(100) < options.ElitePercent ? BlackFlowSpireNodeContent.EliteCombat : BlackFlowSpireNodeContent.NormalCombat;
+
     internal static void RerollNode(BlackFlowSpireNode node, BlackFlowSpireGenerationOptions options, StableRandom random)
     {
         var kind = random.Next(options.EmptyWeight + options.CombatWeight + options.EventWeight);
@@ -104,8 +116,7 @@ public static class BlackFlowSpireMapGenerator
             : kind < options.EmptyWeight + options.CombatWeight ? BlackFlowSpireNodeKind.Combat : BlackFlowSpireNodeKind.Event;
         node.Content = node.Kind switch
         {
-            BlackFlowSpireNodeKind.Combat => random.Next(100) < options.ElitePercent
-                ? BlackFlowSpireNodeContent.EliteCombat : BlackFlowSpireNodeContent.NormalCombat,
+            BlackFlowSpireNodeKind.Combat => RollCombatContent(options, random),
             BlackFlowSpireNodeKind.Event => RollEventContent(options, random),
             _ => BlackFlowSpireNodeContent.Empty
         };

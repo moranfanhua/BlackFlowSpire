@@ -11,6 +11,9 @@ public readonly record struct BlackFlowSpireCollectibleGrant(int MaxLife = 0, in
 
 public static class BlackFlowSpireCollectibleRules
 {
+    internal static bool TryAvertDefeat(BlackFlowSpireCollectibleInventory inventory, bool finalBattle) =>
+        !finalBattle && GetOwned(inventory).Any(entry => entry.Behavior.TryAvertDefeat(inventory));
+
     public static bool CanAcquire(BlackFlowSpireCollectible item) => Find(item.Number)?.CanAcquire(item) == true;
 
     internal static bool CanRollRandomReward(BlackFlowSpireCollectible item) => IsDrawCandidate(item, excludeSpecialSources: true);

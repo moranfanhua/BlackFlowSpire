@@ -32,7 +32,7 @@ namespace BlackFlowSpire.Integration.Patches.Combat;
 
 internal static class CombatHealthRuntime
 {
-    internal readonly record struct Settlement(int Damage, int Experience, int Hope, int ShieldUsed = 0);
+    internal readonly record struct Settlement(int Damage, int Experience, int Hope, int ShieldUsed = 0, bool Rescued = false);
 
     private sealed class Battle(decimal playerAttack, decimal allyLife, BlackFlowSpireCollectibleInventory collectibles)
     {
@@ -51,6 +51,7 @@ internal static class CombatHealthRuntime
         public Settlement? Result { get; set; }
         public bool SpecialVictoryRecorded { get; set; }
         public bool BossEscaped { get; set; }
+        public bool Rescued { get; set; }
         public bool TargetDefeat { get; set; }
     }
 
@@ -255,6 +256,33 @@ internal static class CombatHealthRuntime
             await CreatureCmd.GainBlock(ally, ally.MaxHp * lifeFraction, ValueProp.Unpowered, null);
     }
 
+    internal static bool Rescued(CombatState combat) =>
+        Battles.TryGetValue(combat, out var battle) && battle.Rescued;
+
+    private static bool TryRescue(RunState run, Battle battle)
+    {
+        if (run.CurrentRoom is not CombatRoom room || BlackFlowSpireGenerationService.GetActiveMap(run) is not { } map)
+            return false;
+        var node = map.GetNode(map.PositionNodeId);
+        var final = room.RoomType == RoomType.Boss || EncounterFactory.SpecialKind(room.Encounter) == BlackFlowSpireSpecialEncounter.Hunt
+            || node.Kind is BlackFlowSpireNodeKind.Exit or BlackFlowSpireNodeKind.Boss
+            || node.Content is BlackFlowSpireNodeContent.Final or BlackFlowSpireNodeContent.Boss;
+        battle.Rescued = BlackFlowSpireCollectibleRules.TryAvertDefeat(
+            BlackFlowSpireGenerationService.GetEngine(run).Collectibles, final);
+        return battle.Rescued;
+    }
+
+    internal static async Task CheckPartyWipe(Task death, Creature player, CombatState combat)
+    {
+        await death;
+        if (combat.RunState is not RunState run || !CombatManager.Instance.IsInProgress
+            || !Battles.TryGetValue(combat, out var battle) || battle.Settled || battle.Rescued
+            || combat.Players.Any(p => p.Creature.IsAlive) || !TryRescue(run, battle)) return;
+        // CreatureCmd.Kill checks for a wipe immediately after the individual deaths.
+        BattleWaves.CancelPending(combat);
+        await player.Player!.ReviveBeforeCombatEnd();
+    }
+
     public static bool Settle(CombatState? combat, bool won)
     {
         if (combat?.RunState is not RunState run || !Battles.TryGetValue(combat, out var battle)) return false;
@@ -268,11 +296,19 @@ internal static class CombatHealthRuntime
         battle.ShieldUsed = shieldUsed;
         battle.Settled = true;
         battle.TargetDefeat = won && (lifeRemaining == 0 || battle.BossEscaped);
-        if (won && !battle.TargetDefeat && SquadService.Current(run) is { } squad)
+        if (battle.Rescued || battle.TargetDefeat && TryRescue(run, battle))
         {
-            var maximum = BlackFlowSpireGenerationService.GetTargetLife(run).Maximum;
+            battle.TargetDefeat = false;
+            battle.Result = new(battle.Damage, 0, 0, battle.ShieldUsed, Rescued: true);
+            RunStore.Modify(run, data => data.TargetLife = Math.Min(data.MaxTargetLife, lifeRemaining + 1));
+        }
+        else if (won && !battle.TargetDefeat && SquadService.Current(run) is { } squad)
+        {
+            var (_, maximum, remainingShield) = BlackFlowSpireGenerationService.GetTargetLife(run);
             var restored = squad.LifeAfterVictory(lifeRemaining, maximum);
-            if (restored != lifeRemaining) RunStore.Modify(run, data => data.TargetLife = restored);
+            var newShield = squad.ShieldAfterVictory(remainingShield);
+            if (restored != lifeRemaining || newShield != remainingShield)
+                RunStore.Modify(run, data => (data.TargetLife, data.TargetShield) = (restored, newShield));
         }
         return battle.TargetDefeat;
     }
@@ -463,6 +499,26 @@ internal static class BlackFlowSpireCombatHealthVictorySettlementPatch
             __result = __instance.CheckWinCondition();
         }
         return false;
+    }
+}
+
+[HarmonyPatch(typeof(CreatureCmd), "KillWithoutCheckingWinCondition")]
+internal static class BlackFlowSpirePartyWipePatch
+{
+    private static void Postfix(Creature creature, int recursion, ref Task __result)
+    {
+        if (recursion == 0 && creature.IsPlayer && creature.CombatState is CombatState combat && BlackFlowSpireRuntime.IsActive)
+            __result = CombatHealthRuntime.CheckPartyWipe(__result, creature, combat);
+    }
+}
+
+[HarmonyPatch(typeof(CombatManager), "IsCombatEnding")]
+internal static class BlackFlowSpireRescueEndPatch
+{
+    private static void Postfix(object __0, ref bool __result)
+    {
+        if (!__result && CombatManager.Instance.IsInProgress && BlackFlowSpireRuntime.IsActive)
+            __result = CombatHealthRuntime.Rescued(NativeTurnAccess.State(__0));
     }
 }
 

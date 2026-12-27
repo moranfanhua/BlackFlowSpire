@@ -26,7 +26,8 @@ internal static class SquadService
     internal static async Task<bool> Select(RunState state, int id)
     {
         if (TeamSync.IsGuest || !Pending(state) || BlackFlowSpireSquadRegistry.Find(id) is not { } squad) return false;
-        var reserves = DrawReserves(state, squad.ReserveCardCount).ToArray();
+        var reserves = DrawReserves(state, squad.ReserveCardCount, CardRarity.Common)
+            .Concat(DrawReserves(state, squad.UncommonReserveCardCount, CardRarity.Uncommon)).ToArray();
         var selected = false;
         RunStore.Modify(state, data =>
         {
@@ -58,18 +59,18 @@ internal static class SquadService
         RunStore.Modify(state, saved => saved.Squad.TryEnterFloor(new(map, progress, saved.Engine)));
     }
 
-    private static IEnumerable<(ulong PlayerId, System.Text.Json.JsonElement Card)> DrawReserves(RunState state, int count)
+    private static IEnumerable<(ulong PlayerId, System.Text.Json.JsonElement Card)> DrawReserves(RunState state, int count, CardRarity rarity)
     {
         if (count == 0) yield break;
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         foreach (var player in state.Players.OrderBy(p => p.NetId))
         {
             var pool = player.Character.CardPool.AllCards
-                .Where(card => card.Rarity == CardRarity.Common && card.IsAllowedInRun(state))
+                .Where(card => card.Rarity == rarity && card.IsAllowedInRun(state))
                 .DistinctBy(card => card.Id).OrderBy(card => card.Id.Category, StringComparer.Ordinal)
                 .ThenBy(card => card.Id.Entry, StringComparer.Ordinal).ToList();
             if (pool.Count == 0) continue;
-            var rng = new StableRandom(map.Seed, map.ActIndex, FormattableString.Invariant($"squad/reserve/v1/{player.NetId}"));
+            var rng = new StableRandom(map.Seed, map.ActIndex, FormattableString.Invariant($"squad/reserve/v2/{rarity}/{player.NetId}"));
             rng.Shuffle(pool);
             for (var i = 0; i < count; i++)
             {
@@ -78,6 +79,14 @@ internal static class SquadService
                 yield return (player.NetId, BlackFlowSpireGenerationService.CaptureCard(card));
             }
         }
+    }
+
+    internal static void EnterTrader(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)
+    {
+        if (TeamSync.IsGuest || progress.PendingNodeId != map.PositionNodeId
+            || map.GetNode(map.PositionNodeId).Content != BlackFlowSpireNodeContent.Shop
+            || BlackFlowSpireResidentRules.Occupant(map, map.PositionNodeId) != null) return;
+        Current(state)?.OnTraderEntered(new(map, progress, BlackFlowSpireGenerationService.GetEngine(state)));
     }
 
     internal static async Task PartsSold(RunState state, int count)

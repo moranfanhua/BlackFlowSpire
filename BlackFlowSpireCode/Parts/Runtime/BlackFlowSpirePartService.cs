@@ -33,6 +33,7 @@ public static class BlackFlowSpirePartService
 
     internal static void PrepareMovementRewards(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress, BlackFlowSpireMoveResult result)
     {
+        if (result.RequiresRoom) Squads.Runtime.SquadService.EnterTrader(state, map, progress);
         BlackFlowSpireCollectibleService.QueueSurvey(state, map);
         BlackFlowSpireConceptService.PrepareMovement(state, map, result);
         var teamEffects = TeamSync.IsOnline ? result.ConceptEffects : null;
