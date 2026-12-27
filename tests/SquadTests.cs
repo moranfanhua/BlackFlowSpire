@@ -313,4 +313,37 @@ public sealed class SquadTests
         foreach (var pack in Enum.GetValues<BlackFlowSpireShopOfferKind>().Take(4))
             Assert.Equal(pack == squad.Specialty ? (1, 4) : (2, 6), squad.RecruitCosts(pack));
     }
+
+    [Fact]
+    public void ColorlessTacticsOnlyDiscountsItsOwnPack()
+    {
+        var squad = BlackFlowSpireSquadRegistry.Get(11);
+        Assert.Equal(BlackFlowSpireShopOfferKind.ColorlessPack, squad.Specialty);
+        foreach (var pack in Enum.GetValues<BlackFlowSpireShopOfferKind>().Take(4))
+            Assert.Equal(pack == squad.Specialty ? (1, 4) : (2, 6), squad.RecruitCosts(pack));
+    }
+
+    [Fact]
+    public void ColorlessConversionPersistsFinalKindPerPlayerAndFallsBackOnEmptyPool()
+    {
+        var context = Opening();
+        var squad = new BlackFlowSpireSquadState();
+        Assert.True(squad.TrySelect(11, context));
+        const BlackFlowSpireShopOfferKind original = BlackFlowSpireShopOfferKind.SkillPack;
+        var hits = 0;
+        for (var i = 0; i < 1000; i++)
+        {
+            var key = $"battle/{i}";
+            var result = squad.ResolveTicket(context.Map, key, 1, original, () => true);
+            if (result == BlackFlowSpireShopOfferKind.ColorlessPack) hits++;
+            else Assert.Equal(original, result);
+            Assert.Equal(original, squad.ResolveTicket(context.Map, key, 2, original, () => false));
+            Assert.Equal(result, squad.ResolveTicket(context.Map, key, 1, BlackFlowSpireShopOfferKind.PowerPack,
+                () => throw new InvalidOperationException("Repeated conversion.")));
+        }
+        Assert.InRange(hits, 280, 390);
+        var restored = JsonSerializer.Deserialize<BlackFlowSpireSquadState>(JsonSerializer.Serialize(squad))!;
+        Assert.Equal(squad.LastBattleTickets[1], restored.LastBattleTickets[1]);
+        Assert.Equal(original, restored.ResolveTicket(context.Map, "battle/999", 2, BlackFlowSpireShopOfferKind.AttackPack, () => true));
+    }
 }

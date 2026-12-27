@@ -50,21 +50,47 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [new HoverTip(Description, ModLocalization.CreateLocString(TextKey + ".description"))];
 
-    public static BlackFlowSpireBattleCardPackReward? Draw(Player player, RoomType roomType)
+    public static BlackFlowSpireBattleCardPackReward? Draw(Player player, RoomType roomType, string encounter)
     {
-        List<BlackFlowSpireShopOfferKind> kinds = [BlackFlowSpireShopOfferKind.PowerPack, BlackFlowSpireShopOfferKind.SkillPack, BlackFlowSpireShopOfferKind.AttackPack];
-        var rng = player.PlayerRng.Rewards;
-        while (kinds.Count > 0)
+        var run = (RunState)player.RunState;
+        var squad = BlackFlowSpireGenerationService.TeamData(run).Squad;
+        if (squad.Current?.Specialty != BlackFlowSpireShopOfferKind.ColorlessPack)
+            return DrawOriginal()?.Reward;
+
+        var map = BlackFlowSpireGenerationService.GetOrGenerate(run);
+        var step = BlackFlowSpireGenerationService.GetProgress(run).StepsTaken;
+        var battle = FormattableString.Invariant($"{map.Seed}/{map.ActIndex}/{map.IsPortal}/{map.PositionNodeId}/{step}/{encounter}");
+        // Rebuilding a reward screen must not advance the player's native reward RNG again.
+        if (squad.LastBattleTickets.TryGetValue(player.NetId, out var saved) && saved.Battle == battle)
+            return Create(saved.Kind) ?? DrawOriginal()?.Reward;
+        if (DrawOriginal() is not { } original) return null;
+        BlackFlowSpireBattleCardPackReward? colorless = null;
+        var result = squad.ResolveTicket(map, battle, player.NetId, original.Kind,
+            () => (colorless = Create(BlackFlowSpireShopOfferKind.ColorlessPack)) != null);
+        BlackFlowSpireGenerationService.SaveTeamChange(run);
+        return result == original.Kind ? original.Reward : colorless;
+
+        (BlackFlowSpireShopOfferKind Kind, BlackFlowSpireBattleCardPackReward Reward)? DrawOriginal()
         {
-            var index = rng.NextInt(kinds.Count);
-            var kind = kinds[index];
-            var options = ShopCardPack.CreateBattleOptions(player, kind, roomType);
-            var pool = ShopCardPack.GetPossibleCards(player, options).ToArray();
-            if (pool.Length > 0)
-                return new BlackFlowSpireBattleCardPackReward(player, kind, options, pool.Select(card => card.Rarity).ToHashSet(), pool[0], roomType);
-            kinds.RemoveAt(index);
+            List<BlackFlowSpireShopOfferKind> kinds = [BlackFlowSpireShopOfferKind.PowerPack,
+                BlackFlowSpireShopOfferKind.SkillPack, BlackFlowSpireShopOfferKind.AttackPack];
+            while (kinds.Count > 0)
+            {
+                var index = player.PlayerRng.Rewards.NextInt(kinds.Count);
+                var pack = kinds[index];
+                if (Create(pack) is { } reward) return (pack, reward);
+                kinds.RemoveAt(index);
+            }
+            return null;
         }
-        return null;
+
+        BlackFlowSpireBattleCardPackReward? Create(BlackFlowSpireShopOfferKind pack)
+        {
+            var creation = ShopCardPack.CreateBattleOptions(player, pack, roomType);
+            var pool = ShopCardPack.GetPossibleCards(player, creation).ToArray();
+            return pool.Length == 0 ? null : new BlackFlowSpireBattleCardPackReward(player, pack, creation,
+                pool.Select(card => card.Rarity).ToHashSet(), pool[0], roomType);
+        }
     }
 
     public override void Populate() { }
