@@ -304,4 +304,13 @@ public sealed class SquadTests
         foreach (var pack in Enum.GetValues<BlackFlowSpireShopOfferKind>().Take(4))
             Assert.Equal(pack == squad.Specialty ? (1, 4) : (2, 6), squad.RecruitCosts(pack));
     }
+
+    [Fact]
+    public void PowerTacticsOnlyDiscountsItsOwnPack()
+    {
+        var squad = BlackFlowSpireSquadRegistry.Get(10);
+        Assert.Equal(BlackFlowSpireShopOfferKind.PowerPack, squad.Specialty);
+        foreach (var pack in Enum.GetValues<BlackFlowSpireShopOfferKind>().Take(4))
+            Assert.Equal(pack == squad.Specialty ? (1, 4) : (2, 6), squad.RecruitCosts(pack));
+    }
 }
