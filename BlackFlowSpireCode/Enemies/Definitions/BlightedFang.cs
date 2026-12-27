@@ -31,19 +31,20 @@ public sealed class BlightedFang : BlackFlowSpireEnemyModel
     private bool _spent;
     private int _until;
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ICombatState, Blight> Fields = new();
-    private sealed class Blight { public int Until; }
+    private static int Window(ICombatState combat) =>
+        Blight.Window(combat.RoundNumber, combat.CurrentSide == CombatSide.Enemy);
 
     internal static void Pollute(ICombatState combat, int layers)
     {
         var field = Fields.GetOrCreateValue(combat);
-        field.Until = Math.Max(combat.RoundNumber, field.Until) + layers;
+        field.Add(Window(combat), layers);
         foreach (var enemy in combat.Enemies)
             if (enemy.Monster is BlightedFang fang && enemy.IsAlive) fang.Hide();
     }
 
     public override Task AfterAddedToRoom()
     {
-        if (Fields.TryGetValue(CombatState, out var field) && field.Until > CombatState.RoundNumber) Hide();
+        if (Fields.TryGetValue(CombatState, out var field) && field.Active(Window(CombatState))) Hide();
         return Task.CompletedTask;
     }
 
@@ -51,7 +52,7 @@ public sealed class BlightedFang : BlackFlowSpireEnemyModel
     {
         if (_spent) return;
         _spent = true;
-        _until = CombatState.RoundNumber + 1;
+        _until = Window(CombatState) + 1;
     }
 
     internal bool Concealed => _until > CombatState.RoundNumber;
