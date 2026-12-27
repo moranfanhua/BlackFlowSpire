@@ -240,5 +240,7 @@
   "BLACK_FLOW_SPIRE.MAP.STAGE.GRAND_OPENING.title": "开业剪彩",
   "BLACK_FLOW_SPIRE.MAP.STAGE.GRAND_OPENING.description": "拦住高普尼克。紧急作战还会出现鸭爵和聆风猎手。",
   "BLACK_FLOW_SPIRE.MAP.STAGE.PARTNER_MEETING.title": "合伙人会议",
-  "BLACK_FLOW_SPIRE.MAP.STAGE.PARTNER_MEETING.description": "多波敌人中混有空植体。击败真身可获取额外藏品。"
+  "BLACK_FLOW_SPIRE.MAP.STAGE.PARTNER_MEETING.description": "多波敌人中混有空植体。击败真身可获取额外藏品。",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.LAKE_NIGHTMARE.title": "湖中魇",
+  "BLACK_FLOW_SPIRE.MAP.STAGE.LAKE_NIGHTMARE.description": "侦测器每轮揭露一名隐匿敌人，被揭露的敌人会反击并造成灼燃。"
 }

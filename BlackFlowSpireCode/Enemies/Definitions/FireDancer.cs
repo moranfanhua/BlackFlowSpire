@@ -58,6 +58,7 @@ public abstract class HiddenPerformer : BlackFlowSpireEnemyModel
     public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combat)
     {
         if (side != CombatSide.Player || !Creature.IsAlive) return Task.CompletedTask;
+        if (BattleDevices.Definitions.LakeSensor.Scan(combat)) return Task.CompletedTask;
         if (BloodDebtGauge.For(combat)?.Active == true) Reveal();
         else if (combat.Enemies.Where(c => c.IsAlive).All(c => c.Monster is HiddenPerformer { Concealed: true }) &&
             combat.Enemies.Where(c => c.IsAlive).MinBy(c => c.CombatId) == Creature) Reveal();

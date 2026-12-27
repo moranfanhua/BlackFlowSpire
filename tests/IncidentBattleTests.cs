@@ -16,6 +16,8 @@ public class IncidentBattleTests
     [InlineData("bat3", 2, 5, "ro6_e_t_3")]
     [InlineData("bat4", 1, 3, "ro6_t_4")]
     [InlineData("bat4", 2, 5, "ro6_e_t_4")]
+    [InlineData("bat5", 3, 5, "ro6_t_5")]
+    [InlineData("bat5", 7, 9, "ro6_e_t_5")]
     public void FightInPlaceSurvivesSaveAndCompletesOnce(string id, int stage, int action, string version)
     {
         var map = MapFixture.Create();
