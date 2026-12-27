@@ -227,7 +227,12 @@ public static class BlackFlowSpireTravelRules
         var node = map.GetNode(map.PositionNodeId);
         var completedContent = BlackFlowSpireResidentRules.Occupant(map, node.Id) == null
             ? node.Content : BlackFlowSpireNodeContent.BattleSavage;
-        if (!BlackFlowSpireResidentRules.CompleteCombat(map, node)) node.Completed = true;
+        if (node.CombatSetup?.Incident != null && completedContent != BlackFlowSpireNodeContent.BattleSavage)
+        {
+            completedContent = BlackFlowSpireNodeContent.Event;
+            BlackFlowSpireNodeLifecycle.MakeEmpty(node, createdByCompletion: true);
+        }
+        else if (!BlackFlowSpireResidentRules.CompleteCombat(map, node)) node.Completed = true;
         progress.PendingNodeId = null;
         NotifyNodeCompleted(map, progress, node.Id, completedContent);
         return true;

@@ -263,5 +263,14 @@
   "BLACK_FLOW_SPIRE.UI.INCIDENT.surprise.choice.8.title": "目送豹子们远去",
   "BLACK_FLOW_SPIRE.UI.INCIDENT.surprise.choice.8.description": "获得 1 件随机珍贵加工品。",
   "BLACK_FLOW_SPIRE.UI.INCIDENT.surprise.choice.10.title": "安静观察",
-  "BLACK_FLOW_SPIRE.UI.INCIDENT.surprise.choice.10.description": "获得 20 点希望。"
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.surprise.choice.10.description": "获得 20 点希望。",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.title": "划算买卖",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.scene.0": "一只鼠拦住了你的去路，它想收购你身上的所有东西——手电筒、防护服、雇主资料，甚至一段准备带进坟墓的经历。它的言辞没有一点礼貌可言，仿佛已经认定你无法走出这片树海，唯一能做的就是给家里寄去一些抚恤金。",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.scene.1": "它见你来者不善，利索地从身后掏出了武器。看来已经有不少人跟它达成了收购协议，无论是自愿的还是被迫的。",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.choice.1.title": "让它闭嘴",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.choice.1.description": "质疑商人的买卖。",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.choice.2.title": "装没听到",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.choice.2.description": "离开。",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.choice.3.title": "为客户群体发声！",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.choice.3.description": "进入安保措施。击败圆仔真身可额外获得一件藏品。"
 }

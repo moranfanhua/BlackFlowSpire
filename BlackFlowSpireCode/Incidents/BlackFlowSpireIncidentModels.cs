@@ -15,7 +15,7 @@ public readonly record struct IncidentReward(int Hope = 0, int Gold = 0, int Max
 public sealed record IncidentChoice(int Id, string Icon, int[] NextStages, IncidentReward Reward = default,
     int GoldCost = 0, int LifeCost = 0, bool HalfLife = false, IncidentDestination Destination = IncidentDestination.None,
     int ActionPointCost = 0, int ProcessedPartCost = 0, int CollectibleCost = 0, bool RequiresCageController = false,
-    int ShowWithCollectible = 0, int HideWithCollectible = 0)
+    int ShowWithCollectible = 0, int HideWithCollectible = 0, string? Battle = null, bool Emergency = false)
 {
     public int TargetLifeCost(int current) => HalfLife ? current / 2 : LifeCost;
 }

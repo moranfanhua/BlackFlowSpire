@@ -62,7 +62,8 @@ public static partial class BlackFlowSpireRuntime
             : !CanChooseIncident(state, map, progress, incident, choice, destination)) return false;
 
         var manager = RunManager.Instance;
-        var visit = choice?.Destination == IncidentDestination.Enter;
+        var battle = choice?.Battle != null;
+        var visit = battle || choice?.Destination == IncidentDestination.Enter;
         var enteringRoom = false;
         try
         {
@@ -83,7 +84,13 @@ public static partial class BlackFlowSpireRuntime
                     await PlayerCmd.LoseGold(choice.GoldCost, owner, GoldLossType.Spent);
                     TeamSync.RecordGold(state, -choice.GoldCost, owner);
                 }
-                travel = BlackFlowSpireGenerationService.ApplyIncidentChoice(state, map, progress, incident, choice, destination, random, recruits);
+                if (battle)
+                {
+                    var assignment = IncidentBattle.Select(map, choice, random);
+                    var setup = Stages.Runtime.EncounterFactory.CreateSetup(state, assignment.Stage, assignment.Seed);
+                    travel = IncidentBattle.Prepare(map, progress, incident, choice, setup);
+                }
+                else travel = BlackFlowSpireGenerationService.ApplyIncidentChoice(state, map, progress, incident, choice, destination, random, recruits);
             }
 
             ((BlackFlowSpireActMap)state.Map).RefreshPointTypes();
@@ -91,7 +98,7 @@ public static partial class BlackFlowSpireRuntime
             if (travel is { } arrival)
             {
                 enteringRoom = true;
-                await EnterIncidentDestination(state, map, progress, arrival);
+                await EnterIncidentDestination(state, map, progress, arrival, battle);
             }
             else
             {
@@ -121,21 +128,24 @@ public static partial class BlackFlowSpireRuntime
     }
 
     private static async Task EnterIncidentDestination(RunState state, BlackFlowSpireMap map,
-        BlackFlowSpireExplorationProgress progress, BlackFlowSpireMoveResult arrival)
+        BlackFlowSpireExplorationProgress progress, BlackFlowSpireMoveResult arrival, bool battle)
     {
-        PrepareEmployStock(state, map, progress);
-        BlackFlowSpirePartService.PrepareMovementRewards(state, map, progress, arrival);
+        if (!battle)
+        {
+            PrepareEmployStock(state, map, progress);
+            BlackFlowSpirePartService.PrepareMovementRewards(state, map, progress, arrival);
+        }
         BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
         var node = map.GetNode(arrival.NodeId);
         TeamSync.Emit(state, ForestBoundary.EnterNode);
         var coord = new MapCoord(node.X, node.Y);
-        Visited(state).Add(coord);
+        if (!battle) Visited(state).Add(coord);
         AccessTools.PropertySetter(typeof(RunState), nameof(RunState.NextRoomId)).Invoke(state, [0]);
         await RunManager.Instance.EnterMapPointInternal(progress.StepsTaken, state.Map.GetPoint(coord)!.PointType, null, true);
         var history = state.MapPointHistory.ElementAtOrDefault(state.CurrentActIndex);
         if (history != null) progress.HistoryIndexes[node.Id] = history.Count - 1;
         BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
-        await BlackFlowSpirePartService.SettleMovementRewards(state, map, progress);
+        if (!battle) await BlackFlowSpirePartService.SettleMovementRewards(state, map, progress);
         if (!arrival.RequiresRoom) await SaveManager.Instance.SaveRun(null);
     }
 

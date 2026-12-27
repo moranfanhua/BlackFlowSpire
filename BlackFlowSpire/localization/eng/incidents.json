@@ -277,5 +277,14 @@
   "BLACK_FLOW_SPIRE.UI.INCIDENT.surprise.choice.8.title": "Watch the leopards run",
   "BLACK_FLOW_SPIRE.UI.INCIDENT.surprise.choice.8.description": "Gain 1 random precious processed part.",
   "BLACK_FLOW_SPIRE.UI.INCIDENT.surprise.choice.10.title": "Keep a quiet watch",
-  "BLACK_FLOW_SPIRE.UI.INCIDENT.surprise.choice.10.description": "Gain 20 Hope."
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.surprise.choice.10.description": "Gain 20 Hope.",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.title": "A Good Deal",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.scene.0": "A merchant offers a bargain and an unsolicited warning about the forest.",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.scene.1": "The merchant draws a weapon. A familiar silhouette steps out beside it.",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.choice.1.title": "Silence the merchant",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.choice.1.description": "Challenge the merchant.",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.choice.2.title": "Ignore it",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.choice.2.description": "Leave.",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.choice.3.title": "Stand up for customers",
+  "BLACK_FLOW_SPIRE.UI.INCIDENT.bat2.choice.3.description": "Fight Security Measures. Defeat the real cub for an extra collectible."
 }

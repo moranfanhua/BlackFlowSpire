@@ -204,7 +204,7 @@ internal static class EncounterFactory
     public static BlackFlowSpireCombatSetup Copy(BlackFlowSpireCombatSetup setup) => new()
     {
         EncounterId = setup.EncounterId, Seed = setup.Seed, Enemies = setup.Enemies.ToList(),
-        Stage = setup.Stage?.Copy(), Special = setup.Special
+        Stage = setup.Stage?.Copy(), Special = setup.Special, Incident = setup.Incident
     };
 
     public static void ScaleCreatedEnemy(Creature creature)
