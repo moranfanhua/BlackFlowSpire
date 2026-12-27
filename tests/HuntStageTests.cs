@@ -100,8 +100,22 @@ public sealed class HuntStageTests
             var saved = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map)).HuntSetup!;
             Assert.Equal(snapshot.VersionId, saved.Stage!.VersionId);
             Assert.Equal(snapshot.Devices, saved.Stage.Devices);
+            Assert.Equal(snapshot.Waves.Select(w => w.UniqueActive), saved.Stage.Waves.Select(w => w.UniqueActive));
             Assert.Equal(snapshot.Gauges, saved.Stage.Gauges);
         }
         Assert.Equal(["ro6_c_5", "ro6_c_6", "ro6_c_7", "ro6_c_9"], versions.Order());
+    }
+
+    [Fact]
+    public void WrathReinforcementsCheckLiveAndQueuedModelsByExactId()
+    {
+        var wave = BlackFlowSpireStageCatalog.Get("WRATH").GetVersion(BlackFlowSpireBattleVariant.Normal)
+            .BuildWaves(1).Single(w => w.RepeatOnGauge != null);
+        var id = Assert.Single(wave.Enemies).MonsterId;
+        Assert.False(wave.CanQueue(id, [id], []));
+        Assert.False(wave.CanQueue(id, [], [id]));
+        Assert.True(wave.CanQueue(id, ["OTHER_" + id], []));
+        Assert.True((wave with { UniqueActive = false }).CanQueue(id, [id], [id]));
+        Assert.Throws<InvalidDataException>(() => (wave with { RepeatOnGauge = null }).Validate());
     }
 }

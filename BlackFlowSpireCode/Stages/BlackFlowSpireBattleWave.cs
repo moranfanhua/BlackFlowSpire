@@ -6,15 +6,20 @@ namespace BlackFlowSpire.Stages;
 public sealed record BlackFlowSpireBattleWave(
     IReadOnlyList<BlackFlowSpireEnemySlot> Enemies, int EarliestRound = 0, bool WaitForClear = true, string? Signal = null,
     bool AdvanceAfterFirstDeath = false, bool AdvanceOnClear = false, string? RepeatOnGauge = null, int? MaxActiveMainEnemies = null,
-    bool WaitOnArrival = false)
+    bool WaitOnArrival = false, bool UniqueActive = false)
 {
     internal bool IsReady(int round, bool battlefieldClear, IReadOnlySet<string> signals, int? firstDeathRound = null) =>
         AdvanceOnClear && battlefieldClear
         || (round >= EarliestRound || AdvanceAfterFirstDeath && firstDeathRound < round)
         && (!WaitForClear || battlefieldClear) && (Signal == null || signals.Contains(Signal));
 
+    internal bool CanQueue(string id, IEnumerable<string> living, IEnumerable<string> pending) =>
+        !UniqueActive || (!living.Contains(id, StringComparer.Ordinal) && !pending.Contains(id, StringComparer.Ordinal));
+
     internal void Validate()
     {
+        if (UniqueActive && RepeatOnGauge == null)
+            throw new InvalidDataException("UniqueActive requires a gauge reinforcement.");
         if (RepeatOnGauge != null && (string.IsNullOrWhiteSpace(RepeatOnGauge) || WaitForClear ||
             EarliestRound != 0 || Signal != null || AdvanceAfterFirstDeath || AdvanceOnClear || MaxActiveMainEnemies != null || WaitOnArrival))
             throw new InvalidDataException("Gauge reinforcements cannot have scheduled wave conditions.");

@@ -22,7 +22,7 @@ internal sealed class WrathVersion(bool blackBirth = false) : BlackFlowSpireFore
     public override IReadOnlyList<BlackFlowSpireBattleWave> BuildWaves(ulong seed) =>
         [
             new([Enemy("PARADE_JAZZMAN"), Enemy("ELITE_FAMILY_ARCHER"), Enemy("ELITE_FAMILY_SOLDIER")], EarliestRound: 3, WaitForClear: false, AdvanceOnClear: true, MaxActiveMainEnemies: 3),
-            new([Enemy("SHADOW_CLEANER")], WaitForClear: false, RepeatOnGauge: "BLOOD_DEBT")
+            new([Enemy("SHADOW_CLEANER")], WaitForClear: false, RepeatOnGauge: "BLOOD_DEBT", UniqueActive: true)
         ];
 
     public override IReadOnlyList<BlackFlowSpireBattleDeviceSlot> BuildDevices(ulong seed) =>
