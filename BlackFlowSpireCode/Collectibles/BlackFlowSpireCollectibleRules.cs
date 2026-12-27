@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Parts;
@@ -203,4 +204,9 @@ public static class BlackFlowSpireCollectibleRules
     internal static int LootChance(BlackFlowSpireCollectibleInventory inventory, int chance) =>
         chance is <= 0 or >= 10000 ? chance : Math.Min(10000,
             chance + GetOwned(inventory).Sum(entry => entry.Behavior.LootChanceBonus(inventory)));
+
+    internal static int BurstDamage(BlackFlowSpireCollectibleInventory inventory, InjuryKind kind,
+        bool alliedSource, bool enemyTarget) => alliedSource && enemyTarget
+        ? GetOwned(inventory).Sum(entry => entry.Behavior.GetBurstDamage(kind))
+        : 0;
 }

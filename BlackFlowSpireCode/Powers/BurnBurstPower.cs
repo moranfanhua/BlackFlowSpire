@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,6 +13,7 @@ namespace BlackFlowSpire.Powers;
 [RegisterPower]
 public sealed class BurnBurstPower : BlackFlowSpireElementalBurstPower
 {
+    internal override InjuryKind Injury => InjuryKind.Burn;
     public override string CustomIconPath => ModelDb.Power<DemonFormPower>().PackedIconPath;
     public override string CustomBigIconPath => ModelDb.Power<DemonFormPower>().ResolvedBigIconPath;
     public override LocString Title => ModLocalization.CreateLocString("POWERS.BURN_BURST.title");

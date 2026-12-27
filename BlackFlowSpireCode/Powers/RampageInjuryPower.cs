@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
@@ -35,6 +36,7 @@ public sealed class RampageInjuryPower : BlackFlowSpireElementalInjuryPower
 [RegisterPower]
 public sealed class RampageBurstPower : BlackFlowSpireElementalBurstPower
 {
+    internal override InjuryKind Injury => InjuryKind.Rampage;
     private RampageProgress Progress => GetInternalData<RampageProgress>();
     protected override object InitInternalData() => new RampageProgress();
 

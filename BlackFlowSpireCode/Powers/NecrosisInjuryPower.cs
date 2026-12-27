@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -36,6 +37,7 @@ public sealed class NecrosisInjuryPower : BlackFlowSpireElementalInjuryPower
 [RegisterPower]
 public sealed class NecrosisBurstPower : BlackFlowSpireElementalBurstPower
 {
+    internal override InjuryKind Injury => InjuryKind.Necrosis;
     public override string CustomIconPath => ModelDb.Power<SlowPower>().PackedIconPath;
     public override string CustomBigIconPath => ModelDb.Power<SlowPower>().ResolvedBigIconPath;
     public override LocString Title => ModLocalization.CreateLocString("POWERS.NECROSIS_BURST.title");

@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Commands;
@@ -47,6 +48,7 @@ public sealed class NervousInjuryPower : BlackFlowSpireElementalInjuryPower
 [RegisterPower]
 public sealed class NervousBurstPower : BlackFlowSpireElementalBurstPower
 {
+    internal override InjuryKind Injury => InjuryKind.Nervous;
     public override string CustomIconPath => ModelDb.Power<AsleepPower>().PackedIconPath;
     public override string CustomBigIconPath => ModelDb.Power<AsleepPower>().ResolvedBigIconPath;
     public override LocString Title => ModLocalization.CreateLocString("POWERS.NERVOUS_BURST.title");

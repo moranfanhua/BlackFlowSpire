@@ -1,9 +1,8 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
 
 namespace BlackFlowSpire.Combat;
-
-internal enum InjuryKind { Burn, Rampage, Nervous, Necrosis, Erosion }
 
 internal sealed class FirstAttackInjuries
 {

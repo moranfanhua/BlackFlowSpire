@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Combat;
 using BlackFlowSpire.Ui.Common;
 using MegaCrit.Sts2.Core.Combat;
@@ -37,6 +38,7 @@ public sealed class ErosionInjuryPower : BlackFlowSpireElementalInjuryPower
 [RegisterPower]
 public sealed class ErosionBurstPower : BlackFlowSpireElementalBurstPower
 {
+    internal override InjuryKind Injury => InjuryKind.Erosion;
     public override string CustomIconPath => ModelDb.Power<FrailPower>().PackedIconPath;
     public override string CustomBigIconPath => ModelDb.Power<FrailPower>().ResolvedBigIconPath;
     public override LocString Title => ModLocalization.CreateLocString("ENEMIES.SINGING_BOATSWAIN.burst");

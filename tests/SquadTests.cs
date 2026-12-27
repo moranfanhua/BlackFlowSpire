@@ -346,4 +346,19 @@ public sealed class SquadTests
         Assert.Equal(squad.LastBattleTickets[1], restored.LastBattleTickets[1]);
         Assert.Equal(original, restored.ResolveTicket(context.Map, "battle/999", 2, BlackFlowSpireShopOfferKind.AttackPack, () => true));
     }
+
+    [Fact]
+    public void OriginResearchDiscountsOnlyPowerTicketsWithoutAFreeUpgrade()
+    {
+        var squad = BlackFlowSpireSquadRegistry.Get(14);
+        Assert.Equal(500, squad.FirstAttackInjury);
+        Assert.Null(squad.Specialty);
+        Assert.Equal((1, 5), squad.RecruitCosts(BlackFlowSpireShopOfferKind.PowerPack));
+        Assert.Equal((2, 6), squad.RecruitCosts(BlackFlowSpireShopOfferKind.AttackPack));
+        Assert.Equal((2, 6), squad.RecruitCosts(BlackFlowSpireShopOfferKind.SkillPack));
+        Assert.Equal((2, 6), squad.RecruitCosts(BlackFlowSpireShopOfferKind.ColorlessPack));
+        var item = Collectibles.BlackFlowSpireCollectibleCatalog.Find(squad.StartingCollectible)!;
+        Assert.Equal("rogue_6_relic_fight_22", item.Id);
+        Assert.True(Collectibles.BlackFlowSpireCollectibleRules.CanAcquire(item));
+    }
 }

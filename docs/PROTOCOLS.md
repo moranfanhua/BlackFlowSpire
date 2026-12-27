@@ -65,6 +65,7 @@
    - **恢复与格挡**：`GetAllyTurnHealing`、`GetAllyTurnHealingFraction`、`GetKillHealingFraction`、`UnhurtTurnBlock`、`LowLifeTurnBlock`、`GetHealingBonus`。
    - **攻防与速度**：`GetAllySpeedBonus`、`GetGoldSpeedBonus`、`GetAllyAttackBonus`、`GetAllyDefenseBonus`、`GetAllyLifeBonus`、`GetLowLifeAllyAttackBonusPerAlly`、`GetHighLifeAllyDefenseBonusPerAlly`、`GetBlockedAllyAttackBonus`、`GetEnemyDefenseReduction`、`GetEnemyLifeReduction`、`GetEnemyLifeMultiplier`、`GetSpecialEnemyLifeMultiplier`、`GetSpecialVictoryAttackSpeed`、`GetPlayerBonuses`、`GetEmployDeploymentMultiplier`。
    - **经济与探索**：`ModifyBattleGold`、`ModifyShopPrice`、`ModifyEmployHirePrice`、`GetWishOfferBonus`、`GetChessboxRecruits`、`GetFloorEntryRelics`、`CanReenterFloor`、`ModifyGenerationOptions`、`RevealsEntireMap`、`RevealMap`、`GetSurveyReward`。
+   - **元素损伤**：`GetBurstDamage(InjuryKind kind)` 返回我方使敌人触发指定损伤爆发时的额外伤害。每次爆发结算一次，忽略格挡，持续伤害不重复触发。
    - **零件联动**：`MakesLastPartUseFree`、`OnProcessedPartExhausted`、`ReimbursesPartDiscard`、`GetPartDiscardGold`。
 3. 如为全新编号，在 `BlackFlowSpire/Data/collectibles.json`、`BlackFlowSpire/localization/{zhs,eng}/collectibles.json` 补齐目录与文案，并将图标放入 `BlackFlowSpire/Images/Collectibles/`。
 4. 若引入了新的战斗/引擎触发点，在 `BlackFlowSpireCollectibleBehavior` 新增虚方法、在 `BlackFlowSpireCollectibleRules` 增加聚合方法，并在 `Integration/Patches/BlackFlowSpireCollectiblePatches.cs` 接入一次即可复用。

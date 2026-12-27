@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
@@ -79,4 +80,6 @@ public abstract class BlackFlowSpireCollectibleBehavior
 
     protected static int GradeAmount(BlackFlowSpireCollectible owned, int basic, int alpha, int beta, int gamma) =>
         owned.Grade switch { 3 => alpha, 6 => beta, 9 => gamma, _ => basic };
+
+    public virtual int GetBurstDamage(InjuryKind kind) => 0;
 }

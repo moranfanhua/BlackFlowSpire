@@ -1,3 +1,4 @@
+using BlackFlowSpire.Abstract.Combat;
 using BlackFlowSpire.Combat;
 
 namespace BlackFlowSpire.Tests;
@@ -78,5 +79,26 @@ public class ElementalInjuryTests
     {
         Assert.Equal((2, block, 2, 0), ElementalInjuryRules.Erosion(true, block));
         Assert.Equal((1, 0, 0, 2), ElementalInjuryRules.Erosion(false, block));
+    }
+
+    [Fact]
+    public void ValleyPrayerOnlyEnhancesAlliedBurstsOnEnemiesWhileOwned()
+    {
+        var inventory = new Collectibles.BlackFlowSpireCollectibleInventory();
+        var item = Collectibles.BlackFlowSpireCollectibleCatalog.Find(134)!;
+        int Bonus(InjuryKind kind, bool allied = true, bool enemy = true) =>
+            Collectibles.BlackFlowSpireCollectibleRules.BurstDamage(inventory, kind, allied, enemy);
+
+        Assert.Equal(0, Bonus(InjuryKind.Burn));
+        inventory.OwnedIds.Add(item.Id);
+        foreach (var kind in Enum.GetValues<InjuryKind>())
+        {
+            Assert.Equal(kind == InjuryKind.Rampage ? 0 : 4, Bonus(kind));
+            Assert.Equal(0, Bonus(kind, allied: false));
+            Assert.Equal(0, Bonus(kind, enemy: false));
+            Assert.Equal(0, Bonus(kind, allied: false, enemy: false));
+        }
+        inventory.OwnedIds.Remove(item.Id);
+        Assert.Equal(0, Bonus(InjuryKind.Erosion));
     }
 }
