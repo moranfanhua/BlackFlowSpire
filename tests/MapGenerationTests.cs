@@ -11,6 +11,19 @@ namespace BlackFlowSpire.Tests;
 public sealed class MapGenerationTests
 {
     [Theory]
+    [InlineData(0, 6)]
+    [InlineData(1, 6)]
+    [InlineData(2, 7)]
+    [InlineData(3, 8)]
+    [InlineData(4, 8)]
+    public void NewFloorStartsWithItsBaseActionPoints(int floor, int expected)
+    {
+        var map = BlackFlowSpireMapGenerator.Generate("floor-ap", floor);
+        Assert.Equal(expected, map.Options.InitialActionPoints);
+        Assert.Equal(expected, BlackFlowSpireTravelRules.CreateProgress(map).ActionPointsRemaining);
+    }
+
+    [Theory]
     [InlineData(0, 3, 11, 13, 1, 2, BlackFlowSpireNodeContent.Final)]
     [InlineData(1, 10, 16, 20, 2, 2, BlackFlowSpireNodeContent.Final)]
     [InlineData(2, 10, 26, 32, 1, 1, BlackFlowSpireNodeContent.Boss)]
@@ -38,7 +51,7 @@ public sealed class MapGenerationTests
                 Assert.Equal(expectedExit == BlackFlowSpireNodeContent.Final, exit.Repeatable);
                 Assert.Equal(exit.Repeatable, BlackFlowSpireFloorExitRules.IsChoice(map, exit));
                 var path = map.FindShortestPath(map.StartNodeId, exit.Id);
-                Assert.InRange((path.Count - 1) * map.Options.MoveCost, 1, map.Options.InitialActionPoints);
+                Assert.True(path.Count > 1);
             }
             var saved = BlackFlowSpireMapJson.Serialize(map);
             Assert.Equal(saved, BlackFlowSpireMapJson.Serialize(BlackFlowSpireMapGenerator.Generate(seed, floor)));
@@ -236,13 +249,13 @@ public sealed class MapGenerationTests
     }
 
     [Fact]
-    public void GenerationRejectsActionPointBudgetTooSmallToReachAnyExit()
+    public void LayoutSelectionIgnoresInitialActionPoints()
     {
         var options = BlackFlowSpireFloorPlan.GenerationOptions(0) with { InitialActionPoints = 1 };
 
-        var error = Assert.Throws<ArgumentException>(() => BlackFlowSpireMapGenerator.Generate("no-exit", 0, options));
-
-        Assert.Equal("options", error.ParamName);
+        var map = BlackFlowSpireMapGenerator.Generate("no-exit", 0, options);
+        Assert.Equal(BlackFlowSpireMapGenerator.Generate("no-exit", 0).LayoutId, map.LayoutId);
+        BlackFlowSpireMapValidator.Validate(map);
     }
 
     [Fact]

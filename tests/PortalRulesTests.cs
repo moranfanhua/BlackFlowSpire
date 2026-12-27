@@ -22,6 +22,7 @@ public sealed class PortalRulesTests
         Assert.True(restored.IsPortal);
         Assert.True(restored.Options.IsPortalMap);
         Assert.Equal(zoneId, restored.PortalZoneId);
+        Assert.Equal(3, restored.Options.InitialActionPoints);
         Assert.Equal(utopiaId, Assert.Single(restored.Utopias));
         Assert.Equal(15, restored.Nodes.Count);
         Assert.Equal(restored.StartNodeId, restored.PositionNodeId);

@@ -15,11 +15,8 @@ public static class BlackFlowSpireMapGenerator
         ArgumentOutOfRangeException.ThrowIfNegative(actIndex);
         var floor = BlackFlowSpireFloorPlan.Get(actIndex);
         var settings = options ?? BlackFlowSpireFloorPlan.GenerationOptions(actIndex);
-        var candidates = FloorLayout.ForFloor(actIndex)
-            .Where(item => (long)item.ShortestExitDistance * settings.MoveCost <= settings.InitialActionPoints).ToArray();
-        if (candidates.Length == 0)
-            throw new ArgumentException("No layout has an exit within the action-point budget.", nameof(options));
-        var layout = candidates[new StableRandom(seed, actIndex, "layout").Next(candidates.Length)];
+        var candidates = FloorLayout.ForFloor(actIndex);
+        var layout = candidates[new StableRandom(seed, actIndex, "layout").Next(candidates.Count)];
         settings = settings with { Width = layout.Width, Height = layout.Height, NodeCount = layout.Roads.Count };
         settings.Validate();
         var content = new StableRandom(seed, actIndex, "content");

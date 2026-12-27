@@ -6,7 +6,7 @@ public sealed record BlackFlowSpireGenerationOptions
     public int Height { get; init; } = 9;
     // Main map dimensions and node count are filled from the selected layout.
     public int NodeCount { get; init; } = 49;
-    public int InitialActionPoints { get; init; } = 20;
+    public int InitialActionPoints { get; init; } = BlackFlowSpireFloorPlan.Get(0).InitialActionPoints;
     public int MoveCost { get; init; } = 1;
     public int RevealRadius { get; init; } = 3;
     public int ExtraConnections { get; init; } = 4;

@@ -13,7 +13,6 @@ internal sealed class FloorLayout
     public int Start { get; }
     public int[] Exits { get; }
     public IReadOnlyDictionary<int, int[]> Roads { get; }
-    public int ShortestExitDistance { get; }
 
     private FloorLayout(string id, (int Row, int Col) start, (int Row, int Col)[] exits, params string[] rows)
     {
@@ -40,13 +39,6 @@ internal sealed class FloorLayout
             if (symbol is 'v' or '+') Connect(node, node - Width);
         }
         Roads = roads.ToDictionary(pair => pair.Key, pair => pair.Value.Order().ToArray());
-        var distance = new Dictionary<int, int> { [Start] = 0 };
-        var queue = new Queue<int>();
-        queue.Enqueue(Start);
-        while (queue.TryDequeue(out var node))
-            foreach (var next in Roads[node])
-                if (distance.TryAdd(next, distance[node] + 1)) queue.Enqueue(next);
-        ShortestExitDistance = Exits.Min(exit => distance[exit]);
     }
 
     public static IReadOnlyList<FloorLayout> ForFloor(int actIndex) => Floors[actIndex];

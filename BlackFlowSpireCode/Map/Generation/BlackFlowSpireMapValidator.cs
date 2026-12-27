@@ -160,12 +160,5 @@ public static class BlackFlowSpireMapValidator
                 if (reached.Add(neighbor)) pending.Enqueue(neighbor);
         if (reached.Count != map.Nodes.Count)
             throw new InvalidDataException("Map contains disconnected nodes.");
-        if (!map.IsPortal)
-        {
-            var steps = exits.Length == 0 ? map.FindShortestPath(start.Id, boss.Id).Count - 1
-                : exits.Min(exit => map.FindShortestPath(start.Id, exit.Id).Count - 1);
-            if (steps < 1 || (long)steps * map.Options.MoveCost > map.Options.InitialActionPoints)
-                throw new InvalidDataException("No exit is reachable within the initial action-point budget.");
-        }
     }
 }
