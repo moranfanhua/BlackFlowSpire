@@ -27,6 +27,13 @@ internal static class BattleEnvironmentRuntime
         if (added) RefreshIntents(combat);
     }
 
+    internal static void Remove<T>(ICombatState combat) where T : BlackFlowSpireBattleEnvironment
+    {
+        if (!Battles.TryGetValue(combat, out var effects) || !effects.Remove(typeof(T), out var effect)) return;
+        effect.Hide();
+        RefreshIntents(combat);
+    }
+
     internal static decimal EnemyAttackMultiplier(ICombatState combat)
     {
         decimal multiplier = 1m;
