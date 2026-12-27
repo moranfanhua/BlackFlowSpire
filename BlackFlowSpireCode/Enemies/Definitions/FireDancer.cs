@@ -75,7 +75,7 @@ public abstract class HiddenPerformer : BlackFlowSpireEnemyModel
 
     public override async Task AfterAttack(PlayerChoiceContext context, AttackCommand command)
     {
-        if (command.Attacker != Creature) return;
+        if (command.Attacker != Creature || NextMove.Id != "COUNTER_MOVE") return;
         _revealed = false;
         foreach (var target in command.Results.SelectMany(h => h).Where(r => r.UnblockedDamage > 0)
                      .Select(r => r.Receiver).Distinct())
