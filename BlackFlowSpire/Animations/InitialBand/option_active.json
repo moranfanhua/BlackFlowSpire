@@ -1,0 +1,209 @@
+[
+  {
+    "kind": "m_FloatCurves",
+    "path": "content/choice_content_part/select_panel",
+    "attribute": "m_Alpha",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 0.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.2666666805744171,
+        "value": 1.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  },
+  {
+    "kind": "m_FloatCurves",
+    "path": "content/choice_content_part/select_panel",
+    "attribute": "m_IsActive",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 0.0,
+        "inSlope": "Infinity",
+        "outSlope": "Infinity",
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.01666666753590107,
+        "value": 1.0,
+        "inSlope": "Infinity",
+        "outSlope": "Infinity",
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  },
+  {
+    "kind": "m_FloatCurves",
+    "path": "content/hidden_choice_bg_part/select_bg",
+    "attribute": "m_Alpha",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 0.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.2666666805744171,
+        "value": 1.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  },
+  {
+    "kind": "m_FloatCurves",
+    "path": "content/hidden_choice_bg_part/select_bg",
+    "attribute": "m_IsActive",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 1.0,
+        "inSlope": "Infinity",
+        "outSlope": "Infinity",
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  },
+  {
+    "kind": "m_FloatCurves",
+    "path": "content/normal_choice_bg_part/select_bg",
+    "attribute": "m_Alpha",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 0.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.2666666805744171,
+        "value": 1.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  },
+  {
+    "kind": "m_FloatCurves",
+    "path": "content/normal_choice_bg_part/select_bg",
+    "attribute": "m_IsActive",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 1.0,
+        "inSlope": "Infinity",
+        "outSlope": "Infinity",
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  },
+  {
+    "kind": "m_FloatCurves",
+    "path": "content",
+    "attribute": "m_AnchoredPosition.y",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 0.0,
+        "inSlope": 406.0799865722656,
+        "outSlope": 406.0799865722656,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.10000000149011612,
+        "value": 40.60799789428711,
+        "inSlope": 200.88002014160156,
+        "outSlope": 200.88002014160156,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.2666666805744171,
+        "value": 54.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  },
+  {
+    "kind": "m_FloatCurves",
+    "path": "effect",
+    "attribute": "m_IsActive",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 1.0,
+        "inSlope": "Infinity",
+        "outSlope": "Infinity",
+        "weightedMode": 0,
+        "inWeight": 0.0,
+        "outWeight": 0.0
+      }
+    ]
+  },
+  {
+    "kind": "m_FloatCurves",
+    "path": "effect",
+    "attribute": "m_Alpha",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 0.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.2666666805744171,
+        "value": 1.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  }
+]

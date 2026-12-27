@@ -1,4 +1,3 @@
-using Environment = System.Environment;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Runtime;
@@ -15,17 +14,6 @@ namespace BlackFlowSpire.Ui.Map;
 internal static class InitialBandSelection
 {
     private const string Scene = "res://BlackFlowSpire/Scenes/Map/InitialBandSelection.tscn";
-
-    // Resolve the local theme without shipping a developer's absolute source path in the DLL.
-    private static string ThemeDirectory()
-    {
-        if (Environment.GetEnvironmentVariable("BFS_RL06_ASSETS") is { Length: > 0 } configured)
-            return configured;
-        const string relative = "artifacts/unpacked/arknights-rogue6";
-        var project = ProjectSettings.GlobalizePath("res://" + relative);
-        if (Directory.Exists(project)) return project;
-        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "BFS", relative);
-    }
 
     internal static Control? Show(NMapScreen screen, RunState state, string inspectionMeta)
     {
@@ -51,7 +39,7 @@ internal static class InitialBandSelection
                 ["name"] = BlackFlowSpireText.Get(squad.NameKey),
                 ["description"] = BlackFlowSpireText.Get(squad.DescriptionKey)
             });
-        root.Call("setup", ThemeDirectory().Replace('\\', '/'), rows,
+        root.Call("setup", rows,
             BlackFlowSpireText.Get("SQUAD.title"), BlackFlowSpireText.Get("SQUAD.confirm"));
         return root.Call("set_operator", TeamSync.IsOperator(state)).AsGodotObject() as Control;
 

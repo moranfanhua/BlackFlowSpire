@@ -27,52 +27,37 @@ var origin := Vector2.ZERO
 var start_scroll := 0.0
 var velocity := 0.0
 
-func setup(directory: String, choices: Array, title: String, confirm: String) -> void:
+const IMAGES := "res://BlackFlowSpire/Images/InitialBand/"
+
+func setup(choices: Array, title: String, confirm: String) -> void:
 	rows = choices
 	$InitialBandSelection/StepHint.text = title
-	var theme_found := FileAccess.file_exists(directory + "/atlases/InitAtlas_rl06.json")
-	if theme_found:
-		$Background.texture = _texture(directory + "/sprites/init_bg_rl06.png")
-		_read_atlas(directory)
-		for clip in ["card_born", "card_recycle", "option_active", "option_disactive"]:
-			var path: String = directory + "/animations/init_" + clip + "/curves.json"
-			if FileAccess.file_exists(path):
-				clips[clip] = JSON.parse_string(FileAccess.get_file_as_string(path)).tracks
-	else:
-		push_warning("Missing external RL06 theme: " + directory)
-		$Background.texture = load("res://BlackFlowSpire/Images/Map/Backgrounds/rogue_6_map_1.png")
+	$Background.texture = load(IMAGES + "init_bg_rl06.png")
+	_read_atlas()
+	for clip in ["card_born", "card_recycle", "option_active", "option_disactive"]:
+		var path := "res://BlackFlowSpire/Animations/InitialBand/%s.json" % clip
+		clips[clip] = JSON.parse_string(FileAccess.get_file_as_string(path))
 	for row in rows:
-		var icon_path := directory + "/sprites/rogue_6_band_%d.png" % int(row.icon)
-		if not FileAccess.file_exists(icon_path):
-			icon_path = icon_path.replace("/sprites/", "/textures/")
-		_build_card(row, _texture(icon_path), confirm)
+		_build_card(row, load(IMAGES + "rogue_6_band_%d.png" % int(row.icon)), confirm)
 	resized.connect(_layout)
 	_layout()
 	born = _play("card_born", 0.5, _born)
 
-func _texture(path: String) -> Texture2D:
-	if not FileAccess.file_exists(path):
-		return null
-	var image := Image.load_from_file(path)
-	return ImageTexture.create_from_image(image) if image != null else null
-
 # Unity stores the atlas rectangles from the bottom left, with opacity in a separate page.
-func _read_atlas(directory: String) -> void:
-	var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(directory + "/atlases/InitAtlas_rl06.json"))
+func _read_atlas() -> void:
+	var atlas: Array = JSON.parse_string(FileAccess.get_file_as_string("res://BlackFlowSpire/Data/InitialBandAtlas.json"))
 	var pages := {}
 	var shader := Shader.new()
 	shader.code = """shader_type canvas_item;
 	uniform sampler2D opacity : filter_linear;
 	void fragment() { COLOR.a *= texture(opacity, UV).r; }"""
-	for s in atlas._sprites:
-		if s.name not in ["option_bg", "option_bg_select", "select_check"]:
-			continue
+	for s in atlas:
 		if not pages.has(s.atlas):
-			var base := directory + "/textures/InitAtlas_rl06#%d" % int(s.atlas)
+			var base := IMAGES + "InitAtlas_rl06_%d" % int(s.atlas)
 			var material := ShaderMaterial.new()
 			material.shader = shader
-			material.set_shader_parameter("opacity", _texture(base + "a.png"))
-			pages[s.atlas] = [_texture(base + ".png"), material]
+			material.set_shader_parameter("opacity", load(base + "a.png"))
+			pages[s.atlas] = [load(base + ".png"), material]
 		var region := AtlasTexture.new()
 		region.atlas = pages[s.atlas][0]
 		if not region.atlas:

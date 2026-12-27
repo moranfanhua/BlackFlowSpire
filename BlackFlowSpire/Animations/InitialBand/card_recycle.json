@@ -1,0 +1,111 @@
+[
+  {
+    "kind": "m_FloatCurves",
+    "path": "",
+    "attribute": "m_Alpha",
+    "keys": [
+      {
+        "time": 0.4166666567325592,
+        "value": 1.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.75,
+        "value": 0.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  },
+  {
+    "kind": "m_FloatCurves",
+    "path": "",
+    "attribute": "m_SizeDelta.x",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 264.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.3333333432674408,
+        "value": 235.5196990966797,
+        "inSlope": -189.86866760253906,
+        "outSlope": -189.86866760253906,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.6000000238418579,
+        "value": 8.697149276733398,
+        "inSlope": -229.5771484375,
+        "outSlope": -229.5771484375,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.8333333134651184,
+        "value": -20.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  },
+  {
+    "kind": "m_FloatCurves",
+    "path": "content",
+    "attribute": "m_AnchoredPosition.y",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 54.0,
+        "inSlope": 157.1294403076172,
+        "outSlope": 157.1294403076172,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  },
+  {
+    "kind": "m_FloatCurves",
+    "path": "effect/group_recycle_brust",
+    "attribute": "m_IsActive",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 0.0,
+        "inSlope": "Infinity",
+        "outSlope": "Infinity",
+        "weightedMode": 0,
+        "inWeight": 0.0,
+        "outWeight": 0.0
+      },
+      {
+        "time": 0.01666666753590107,
+        "value": 1.0,
+        "inSlope": "Infinity",
+        "outSlope": "Infinity",
+        "weightedMode": 0,
+        "inWeight": 0.0,
+        "outWeight": 0.0
+      }
+    ]
+  }
+]

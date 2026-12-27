@@ -1,0 +1,61 @@
+[
+  {
+    "kind": "m_FloatCurves",
+    "path": "",
+    "attribute": "m_Alpha",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": 0.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.25,
+        "value": 1.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  },
+  {
+    "kind": "m_FloatCurves",
+    "path": "content",
+    "attribute": "m_AnchoredPosition.x",
+    "keys": [
+      {
+        "time": 0.0,
+        "value": -100.0,
+        "inSlope": 372.92303466796875,
+        "outSlope": 372.92303466796875,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.20000000298023224,
+        "value": -25.415390014648438,
+        "inSlope": 200.0,
+        "outSlope": 200.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      },
+      {
+        "time": 0.5,
+        "value": 0.0,
+        "inSlope": 0.0,
+        "outSlope": 0.0,
+        "weightedMode": 0,
+        "inWeight": 0.3333333432674408,
+        "outWeight": 0.3333333432674408
+      }
+    ]
+  }
+]

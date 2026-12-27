@@ -14,9 +14,6 @@ func run() -> void:
 	root.size = Vector2i(1280,720)
 	var page = load("res://BlackFlowSpire/Scenes/Map/InitialBandSelection.tscn").instantiate()
 	root.add_child(page)
-	var path := OS.get_environment("BFS_RL06_ASSETS")
-	if path.is_empty():
-		path = ProjectSettings.globalize_path("res://artifacts/unpacked/arknights-rogue6")
 	var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://BlackFlowSpire/localization/zhs/squads.json"))
 	var prefix := "BLACK_FLOW_SPIRE.SQUAD."
 	var rows := []
@@ -24,7 +21,12 @@ func run() -> void:
 		var key := prefix + str(id)
 		var icon: int = {4: 5, 6: 7, 15: 16, 17: 18, 19: 20}.get(id, id)
 		rows.append({"id": id, "icon": icon, "name": catalog[key + ".name"], "description": catalog[key + ".description"]})
-	page.setup(path, rows, catalog[prefix + "title"], catalog[prefix + "confirm"])
+	page.setup(rows, catalog[prefix + "title"], catalog[prefix + "confirm"])
+	assert(page.get_node("Background").texture)
+	for sprite in page.sprites.values():
+		assert(sprite[0].atlas and sprite[1].get_shader_parameter("opacity"))
+	for tracks in page.clips.values():
+		assert(not tracks.is_empty())
 	page.confirmed.connect(func(id): ids.append(id))
 	page.set_operator(true)
 	await create_timer(0.6).timeout
