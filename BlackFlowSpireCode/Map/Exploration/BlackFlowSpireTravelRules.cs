@@ -9,6 +9,8 @@ namespace BlackFlowSpire.Map.Exploration;
 
 public sealed class BlackFlowSpireExplorationProgress
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool PendingIdealSourceReward { get; set; }
     public int ActionPointsRemaining { get; set; }
     public int StepsTaken { get; set; }
     public int? PendingNodeId { get; set; }
@@ -242,6 +244,7 @@ public static class BlackFlowSpireTravelRules
         progress.PendingTopiaOriginium += BlackFlowSpireTopiaRules.CompletionOriginium(map, nodeId,
             completedContent ?? map.GetNode(nodeId).Content);
         BlackFlowSpireTopiaRegistry.DispatchNodeCompleted(map, progress, nodeId);
-        BlackFlowSpireTopiaRules.TryClearOnNodeCompleted(map, progress, nodeId);
+        if (BlackFlowSpireTopiaRules.TryClearOnNodeCompleted(map, progress, nodeId))
+            progress.PendingIdealSourceReward = true;
     }
 }

@@ -139,4 +139,21 @@ public sealed class SquadTests
         Assert.Equal(23m, Math.Ceiling(20 * squad.AllyStatMultiplier));
         Assert.Equal(18m, Math.Ceiling(20 / squad.AllyStatMultiplier));
     }
+
+    [Fact]
+    public void CivilizationPaysOnlyOnceForAnActualIdealSourceClear()
+    {
+        var context = Opening();
+        var squad = new BlackFlowSpireSquadState();
+        Assert.True(squad.TrySelect(15, context));
+        context.Map.Topia = new() { PractopiaId = "rogue_6_weather_1_a", EyeNodeId = 12, AffectedNodeIds = [12] };
+        context.Progress.ActionPointsRemaining = 0;
+        BlackFlowSpireTravelRules.NotifyNodeCompleted(context.Map, context.Progress, 12);
+        var reward = squad.TakeIdealSourceReward(context);
+        Assert.NotNull(reward);
+        Assert.True(Collectibles.BlackFlowSpireCollectibleRules.CanRollRandomReward(reward));
+        BlackFlowSpireTravelRules.NotifyNodeCompleted(context.Map, context.Progress, 12);
+        Assert.Null(squad.TakeIdealSourceReward(context));
+        Assert.Equal(2, context.Progress.ActionPointsRemaining);
+    }
 }

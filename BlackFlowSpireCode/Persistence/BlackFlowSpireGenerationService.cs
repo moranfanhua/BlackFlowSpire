@@ -47,6 +47,10 @@ public static partial class BlackFlowSpireGenerationService
     {
         RunStore.Modify(state, data =>
         {
+            // Commit the actual clear before the zero-AP hunt check, independent of the UI notice.
+            if (!TeamSync.IsGuest && progress.PendingIdealSourceReward
+                && data.Squad.TakeIdealSourceReward(new(map, progress, data.Engine)) is { } reward)
+                GrantCollectible(state, data, map, reward);
             if (map.IsPortal && data.ActivePortal is { } portal && portal.SourceActIndex == state.CurrentActIndex)
             {
                 portal.Map = map;

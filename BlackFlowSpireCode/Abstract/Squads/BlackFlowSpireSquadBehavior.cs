@@ -1,3 +1,4 @@
+using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Parts;
@@ -28,4 +29,6 @@ public abstract class BlackFlowSpireSquadBehavior(int id, int? iconId = null)
     public virtual int StartingHope => 0;
 
     public virtual decimal AllyStatMultiplier => 1m;
+
+    public virtual BlackFlowSpireCollectible? OnIdealSourceCleared(SquadContext context) => null;
 }

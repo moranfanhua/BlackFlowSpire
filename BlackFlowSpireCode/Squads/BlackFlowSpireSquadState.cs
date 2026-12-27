@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using BlackFlowSpire.Abstract.Squads;
+using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
 
@@ -33,5 +34,12 @@ public sealed class BlackFlowSpireSquadState
         LastEnteredActIndex = map.ActIndex;
         squad.OnFloorEntered(context);
         return true;
+    }
+
+    public BlackFlowSpireCollectible? TakeIdealSourceReward(SquadContext context)
+    {
+        if (!context.Progress.PendingIdealSourceReward) return null;
+        context.Progress.PendingIdealSourceReward = false;
+        return Current?.OnIdealSourceCleared(context);
     }
 }
