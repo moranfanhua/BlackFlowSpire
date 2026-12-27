@@ -58,9 +58,8 @@ internal sealed class ShopInventory
         var nodeId = map.PositionNodeId;
         if (refresh || !progress.ShopOffers.TryGetValue(nodeId, out var offers))
         {
-            var kinds = Enum.GetValues<BlackFlowSpireShopOfferKind>().ToList();
-            new StableRandom(map.Seed, map.ActIndex, $"trader-offers/{nodeId}/{Part?.RefreshCount ?? 0}").Shuffle(kinds);
-            offers = kinds.Take(2).Select(kind => new BlackFlowSpireShopOfferStock { Kind = kind }).ToList();
+            var rng = new StableRandom(map.Seed, map.ActIndex, $"trader-offers/{nodeId}/{Part?.RefreshCount ?? 0}");
+            offers = TraderStock.RollOffers(rng, Squads.Runtime.SquadService.Current(state)?.Specialty);
             progress.ShopOffers[nodeId] = offers;
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
         }

@@ -3,6 +3,7 @@ using BlackFlowSpire.Abstract.Squads;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
+using BlackFlowSpire.Parts;
 
 namespace BlackFlowSpire.Squads;
 
@@ -11,6 +12,11 @@ public sealed class BlackFlowSpireSquadState
     [JsonInclude] public int Id { get; private set; }
     [JsonInclude] public int LastEnteredActIndex { get; private set; } = -1;
     [JsonIgnore] public BlackFlowSpireSquadBehavior? Current => Id == 0 ? null : BlackFlowSpireSquadRegistry.Get(Id);
+
+    public HashSet<ulong> UsedRecruitUpgrades { get; set; } = [];
+
+    internal bool CanUpgradeRecruit(ulong player, BlackFlowSpireShopOfferKind pack, bool paidTier) =>
+        paidTier && Current?.Specialty == pack && !UsedRecruitUpgrades.Contains(player);
 
     public bool IsPending(BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress) =>
         Id == 0 && map.ActIndex == 0 && !map.IsPortal && progress.StepsTaken == 0 && progress.PendingNodeId == null;

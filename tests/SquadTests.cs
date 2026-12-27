@@ -253,4 +253,46 @@ public sealed class SquadTests
         foreach (var pack in Enum.GetValues<BlackFlowSpireShopOfferKind>().Take(4))
             Assert.Equal((1, 6), BlackFlowSpireSquadRegistry.Get(13).RecruitCosts(pack));
     }
+
+    [Fact]
+    public void AttackTacticsOnlyDiscountsItsOwnPack()
+    {
+        var squad = BlackFlowSpireSquadRegistry.Get(8);
+        Assert.Equal(BlackFlowSpireShopOfferKind.AttackPack, squad.Specialty);
+        foreach (var pack in Enum.GetValues<BlackFlowSpireShopOfferKind>().Take(4))
+            Assert.Equal(pack == squad.Specialty ? (1, 4) : (2, 6), squad.RecruitCosts(pack));
+    }
+
+    [Fact]
+    public void FirstUpgradeIsPerPlayerAndSurvivesSave()
+    {
+        var squad = new BlackFlowSpireSquadState();
+        Assert.True(squad.TrySelect(8, Opening()));
+        const BlackFlowSpireShopOfferKind pack = BlackFlowSpireShopOfferKind.AttackPack;
+        Assert.False(squad.CanUpgradeRecruit(1, pack, false));
+        Assert.False(squad.CanUpgradeRecruit(1, BlackFlowSpireShopOfferKind.SkillPack, true));
+        Assert.True(squad.CanUpgradeRecruit(1, pack, true));
+        Assert.True(squad.CanUpgradeRecruit(1, pack, true));
+        squad.UsedRecruitUpgrades.Add(1);
+        var saved = JsonSerializer.Deserialize<BlackFlowSpireSquadState>(JsonSerializer.Serialize(squad))!;
+        Assert.False(saved.CanUpgradeRecruit(1, pack, true));
+        Assert.True(saved.CanUpgradeRecruit(2, pack, true));
+        Assert.Equal((1, 4), saved.Current!.RecruitCosts(pack));
+    }
+
+    [Fact]
+    public void TraderKeepsOriginalRollWithoutSpecialtyAndWeightsDistinctOffers()
+    {
+        var hits = 0;
+        for (var seed = 0; seed < 1000; seed++)
+        {
+            var original = Enum.GetValues<BlackFlowSpireShopOfferKind>().ToList();
+            new Map.Generation.StableRandom("offers", seed, "shop").Shuffle(original);
+            Assert.Equal(original.Take(2), TraderStock.RollOffers(new("offers", seed, "shop"), null).Select(o => o.Kind));
+            var offers = TraderStock.RollOffers(new("offers", seed, "shop"), BlackFlowSpireShopOfferKind.AttackPack);
+            Assert.NotEqual(offers[0].Kind, offers[1].Kind);
+            if (offers.Any(o => o.Kind == BlackFlowSpireShopOfferKind.AttackPack)) hits++;
+        }
+        Assert.InRange(hits, 400, 530);
+    }
 }

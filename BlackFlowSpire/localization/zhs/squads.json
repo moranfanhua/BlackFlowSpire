@@ -10,7 +10,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.6.name": "矛头分队",
   "BLACK_FLOW_SPIRE.SQUAD.6.description": "初始目标生命值变为1，上限不变。所有我方单位攻击、防御与战斗生命上限+15%。",
   "BLACK_FLOW_SPIRE.SQUAD.8.name": "突击战术分队",
-  "BLACK_FLOW_SPIRE.SQUAD.8.description": "招募和进阶4星以上的【近卫】或【先锋】干员时希望降低2点和1点，首次招募时为直升状态，并更容易购买到相应职业的招募券",
+  "BLACK_FLOW_SPIRE.SQUAD.8.description": "攻击招募券指定罕见/稀有牌消耗1/4点希望。每人首张符合条件的牌直升。行商更常出售攻击包。",
   "BLACK_FLOW_SPIRE.SQUAD.9.name": "堡垒战术分队",
   "BLACK_FLOW_SPIRE.SQUAD.9.description": "招募和进阶4星以上的【重装】或【辅助】干员时希望降低2点和1点，首次招募时为直升状态，并更容易购买到相应职业的招募券",
   "BLACK_FLOW_SPIRE.SQUAD.10.name": "远程战术分队",

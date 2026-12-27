@@ -102,11 +102,14 @@ internal static class StashedTicketService
             return false;
         var tickets = BlackFlowSpireGenerationService.TeamData(state).StashedTickets.GetValueOrDefault(playerId)?.Tickets;
         var ticket = tickets?.Find(item => item.Id == id);
-        if (ticket == null || index < 0 || index >= ticket.Cards.Length) return false;
+        if (ticket?.OpenedOption is not int option || index < 0 || index >= ticket.Cards.Length) return false;
         var card = state.LoadCard(ReadCard(ticket.Cards[index]), player);
         var result = await CardPileCmd.Add(card, PileType.Deck);
         if (result.success)
+        {
+            BlackFlowSpireBattleCardPackReward.UpgradeRecruit(state, player, ticket.Kind, option, result.cardAdded);
             state.CurrentMapPointHistoryEntry?.GetEntry(playerId).CardChoices.Add(new CardChoiceHistoryEntry(result.cardAdded, wasPicked: true));
+        }
         else
             state.RemoveCard(card); // A native replacement benefit can already have been granted.
         tickets!.Remove(ticket);

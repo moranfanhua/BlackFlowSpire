@@ -302,6 +302,8 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
             var cardIndex = index;
             var card = CardModel.FromSerializable(StashedTicketService.ReadCard(ticket.Cards[index]));
             card.Owner = player;
+            if (ticket.OpenedOption is int option)
+                card = BlackFlowSpireBattleCardPackReward.Preview(state, player, ticket.Kind, option, card);
             SaveManager.Instance.MarkCardAsSeen(card);
             var cardNode = NCard.Create(card)!;
             var holder = NGridCardHolder.Create(cardNode)!;

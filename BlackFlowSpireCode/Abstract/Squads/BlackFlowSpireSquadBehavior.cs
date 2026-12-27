@@ -40,5 +40,7 @@ public abstract class BlackFlowSpireSquadBehavior(int id, int? iconId = null)
 
     public virtual int FirstAttackInjury => 0;
 
-    public virtual (int Uncommon, int Rare) RecruitCosts(BlackFlowSpireShopOfferKind kind) => (2, 6);
+    public virtual BlackFlowSpireShopOfferKind? Specialty => null;
+    public virtual (int Uncommon, int Rare) RecruitCosts(BlackFlowSpireShopOfferKind kind) =>
+        kind == Specialty ? (1, 4) : (2, 6);
 }

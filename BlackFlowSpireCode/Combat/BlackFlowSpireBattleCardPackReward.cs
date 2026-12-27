@@ -102,12 +102,51 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
                 if (!_opened.HasValue) BlackFlowSpireGenerationService.RefundHope(run, Player.NetId, cost);
             }
         }
-        var selected = await CardPackSelection.ChooseCard(cards, Player);
+        var selected = await CardPackSelection.ChooseCard(cards, Player,
+            card => Preview(run, Player, kind, option, card));
         if (selected == null) return false;
         var result = await CardPileCmd.Add(selected, PileType.Deck);
         if (!result.success) return false;
+        UpgradeRecruit(run, Player, kind, option, result.cardAdded);
         RecordChoices(selected, result.cardAdded);
         return true;
+    }
+
+    private static bool Eligible(RunState run, Player player, BlackFlowSpireShopOfferKind pack, int option, CardModel card)
+    {
+        if ((uint)option >= (uint)Choices.Length || card.IsUpgraded || !card.IsUpgradable
+            || card.Rarity != Choices[option].Rarity || card.Owner != player) return false;
+        var squad = BlackFlowSpireGenerationService.TeamData(run).Squad;
+        if (!squad.CanUpgradeRecruit(player.NetId, pack, card.Rarity is CardRarity.Uncommon or CardRarity.Rare))
+            return false;
+        return pack switch
+        {
+            BlackFlowSpireShopOfferKind.AttackPack => card.Type == CardType.Attack,
+            BlackFlowSpireShopOfferKind.SkillPack => card.Type == CardType.Skill,
+            BlackFlowSpireShopOfferKind.PowerPack => card.Type == CardType.Power,
+            BlackFlowSpireShopOfferKind.ColorlessPack => card.Pool.IsColorless,
+            _ => false
+        };
+    }
+
+    internal static CardModel Preview(RunState run, Player player, BlackFlowSpireShopOfferKind pack, int option, CardModel card)
+    {
+        if (!Eligible(run, player, pack, option, card)) return card;
+        // Keep the saved roll unchanged if the player cancels or stashes this ticket.
+        var copy = CardModel.FromSerializable(card.ToSerializable());
+        copy.Owner = player;
+        copy.UpgradeInternal(silent: true);
+        copy.FinalizeUpgradeInternal();
+        return copy;
+    }
+
+    internal static void UpgradeRecruit(RunState run, Player player, BlackFlowSpireShopOfferKind pack, int option, CardModel added)
+    {
+        if (!Eligible(run, player, pack, option, added) || added.Pile?.Type != PileType.Deck) return;
+        CardCmd.Upgrade(added);
+        if (!added.IsUpgraded) return;
+        BlackFlowSpireGenerationService.TeamData(run).Squad.UsedRecruitUpgrades.Add(player.NetId);
+        BlackFlowSpireGenerationService.SaveTeamChange(run);
     }
 
     public override void OnSkipped() => RecordChoices(null, null);
