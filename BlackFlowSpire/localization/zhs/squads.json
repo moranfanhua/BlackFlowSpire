@@ -28,7 +28,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.17.name": "开拓者分队",
   "BLACK_FLOW_SPIRE.SQUAD.17.description": "每进入一个新区域，获得1个随机加工品或概念体",
   "BLACK_FLOW_SPIRE.SQUAD.19.name": "多边贸易分队",
-  "BLACK_FLOW_SPIRE.SQUAD.19.description": "零件箱容量+2，在同一个行商节点中卖出3个零件后获得8源石锭",
+  "BLACK_FLOW_SPIRE.SQUAD.19.description": "零件箱容量+2。每个行商节点累计卖出3个零件后，额外获得80金币，每个节点限一次",
   "BLACK_FLOW_SPIRE.SQUAD.21.name": "地质调查分队",
   "BLACK_FLOW_SPIRE.SQUAD.21.description": "可通过探访不同类型的节点，提升战斗后获得收藏品的概率",
   "BLACK_FLOW_SPIRE.SQUAD.23.name": "团结阵线分队",

@@ -68,4 +68,18 @@ internal static class SquadService
             }
         }
     }
+
+    internal static async Task PartsSold(RunState state, int count)
+    {
+        if (TeamSync.IsGuest || count <= 0 || Current(state) is not { } squad) return;
+        if (BlackFlowSpireGenerationService.GetActiveMap(state) is not { } map) return;
+        var progress = BlackFlowSpireGenerationService.GetProgress(state);
+        var bonus = 0;
+        RunStore.Modify(state, data =>
+        {
+            bonus = squad.SaleBonusIngots(progress, map.PositionNodeId, count);
+            data.Engine.Collectibles.PendingGold += bonus * BlackFlowSpirePartService.GoldPerOriginium;
+        });
+        if (bonus > 0) await BlackFlowSpireCollectibleService.SettleGold(state, map);
+    }
 }

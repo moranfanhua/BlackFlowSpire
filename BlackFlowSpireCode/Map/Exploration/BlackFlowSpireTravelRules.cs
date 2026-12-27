@@ -10,6 +10,7 @@ namespace BlackFlowSpire.Map.Exploration;
 public sealed class BlackFlowSpireExplorationProgress
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Dictionary<int, int> PartsSoldByTrader { get; set; } = [];
     public bool PendingIdealSourceReward { get; set; }
     public int ActionPointsRemaining { get; set; }
     public int StepsTaken { get; set; }

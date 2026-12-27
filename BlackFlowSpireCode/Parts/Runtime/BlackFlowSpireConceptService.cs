@@ -52,6 +52,7 @@ public static class BlackFlowSpireConceptService
         await PlayerCmd.GainGold(gold, LocalContext.GetMe(state) ?? throw new InvalidOperationException("No local player."));
         if (TeamSync.InCommand(state)) TeamSync.RecordGold(state, gold);
         else RunManager.Instance.RewardSynchronizer.SyncLocalObtainedGold(gold);
+        await Squads.Runtime.SquadService.PartsSold(state, 1);
         await BlackFlowSpirePartService.SaveAndRefresh(state);
     }
 

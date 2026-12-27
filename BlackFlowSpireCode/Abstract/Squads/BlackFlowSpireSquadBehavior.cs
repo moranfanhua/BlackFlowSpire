@@ -31,4 +31,6 @@ public abstract class BlackFlowSpireSquadBehavior(int id, int? iconId = null)
     public virtual decimal AllyStatMultiplier => 1m;
 
     public virtual BlackFlowSpireCollectible? OnIdealSourceCleared(SquadContext context) => null;
+
+    public virtual int SaleBonusIngots(BlackFlowSpireExplorationProgress progress, int nodeId, int sold) => 0;
 }

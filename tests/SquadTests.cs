@@ -161,4 +161,20 @@ public sealed class SquadTests
         Assert.Null(squad.TakeIdealSourceReward(context));
         Assert.Equal(2, context.Progress.ActionPointsRemaining);
     }
+
+    [Fact]
+    public void TradeTracksCompletedSalesPerMerchantAcrossSaves()
+    {
+        var context = Opening();
+        var squad = BlackFlowSpireSquadRegistry.Get(19);
+        squad.OnSelected(context);
+        Assert.Equal(12, context.Engine.Capacity);
+        Assert.Equal(0, squad.SaleBonusIngots(context.Progress, 1, 2));
+        var saved = JsonSerializer.Deserialize<BlackFlowSpireExplorationProgress>(JsonSerializer.Serialize(context.Progress))!;
+        Assert.Equal(0, squad.SaleBonusIngots(saved, 2, 1));
+        Assert.Equal(8, squad.SaleBonusIngots(saved, 1, 1));
+        Assert.Equal(0, squad.SaleBonusIngots(saved, 1, 6));
+        Assert.Equal(8, squad.SaleBonusIngots(saved, 3, 6));
+        Assert.Equal(3, saved.PartsSoldByTrader[3]);
+    }
 }

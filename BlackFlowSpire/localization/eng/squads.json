@@ -28,7 +28,7 @@
   "BLACK_FLOW_SPIRE.SQUAD.17.name": "Pioneer Squad",
   "BLACK_FLOW_SPIRE.SQUAD.17.description": "Gain a random processed or concept part on entering a new area.",
   "BLACK_FLOW_SPIRE.SQUAD.19.name": "Multilateral Trade Squad",
-  "BLACK_FLOW_SPIRE.SQUAD.19.description": "+2 parts capacity. Gain 8 Originium Ingots after selling 3 parts at the same merchant node.",
+  "BLACK_FLOW_SPIRE.SQUAD.19.description": "Part capacity +2. Sell 3 parts at the same trader to gain 80 extra gold, once per trader.",
   "BLACK_FLOW_SPIRE.SQUAD.21.name": "Geological Survey Squad",
   "BLACK_FLOW_SPIRE.SQUAD.21.description": "Visiting different node types increases the chance of finding a collectible after battle.",
   "BLACK_FLOW_SPIRE.SQUAD.23.name": "United Front Squad",
