@@ -246,4 +246,11 @@ public sealed class SquadTests
             Assert.Equal((2, 6), BlackFlowSpireSquadRegistry.Get(1).RecruitCosts(pack));
         }
     }
+
+    [Fact]
+    public void GroundDiscountsOnlyUncommonOnAllTickets()
+    {
+        foreach (var pack in Enum.GetValues<BlackFlowSpireShopOfferKind>().Take(4))
+            Assert.Equal((1, 6), BlackFlowSpireSquadRegistry.Get(13).RecruitCosts(pack));
+    }
 }
