@@ -306,5 +306,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.GOPNIK.name": "Gopnik",
   "BLACK_FLOW_SPIRE.ENEMIES.MAKESHIFT_CATAPULT.name": "Makeshift Catapult",
   "BLACK_FLOW_SPIRE.ENEMIES.FIRE_DANCER.name": "Street Fire Dancer",
-  "BLACK_FLOW_SPIRE.ENEMIES.FIRE_STAR.name": "Street Fire Star"
+  "BLACK_FLOW_SPIRE.ENEMIES.FIRE_STAR.name": "Street Fire Star",
+  "BLACK_FLOW_SPIRE.ENEMIES.SPRING_DRIFTER.name": "Hot Spring Drifter"
 }
