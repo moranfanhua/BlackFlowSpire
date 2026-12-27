@@ -296,5 +296,6 @@
   "BLACK_FLOW_SPIRE.ENEMIES.ELITE_PATHFINDER_CASTER.name": "Elite Pathfinder Caster",
   "BLACK_FLOW_SPIRE.ENEMIES.GUERRILLA_MINER.name": "Guerrilla Miner",
   "BLACK_FLOW_SPIRE.ENEMIES.ILION_PACK_BEAST.name": "Ilion Pack Beast",
-  "BLACK_FLOW_SPIRE.ENEMIES.FARMED_SLUG.name": "Farmed Originium Slug"
+  "BLACK_FLOW_SPIRE.ENEMIES.FARMED_SLUG.name": "Farmed Originium Slug",
+  "BLACK_FLOW_SPIRE.ENEMIES.SNIPER_INFANTRY.name": "Sniper Infantry"
 }
