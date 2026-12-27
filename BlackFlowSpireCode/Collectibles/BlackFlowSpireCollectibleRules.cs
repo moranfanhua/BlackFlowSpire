@@ -17,7 +17,7 @@ public static class BlackFlowSpireCollectibleRules
 
     private static bool IsDrawCandidate(BlackFlowSpireCollectible item, bool excludeSpecialSources) =>
         item.Kind == "RELIC" && Find(item.Number) is { } behavior && behavior.CanAcquire(item)
-        && (!excludeSpecialSources || !behavior.IsSpecialSource);
+        && !behavior.FixedSourceOnly && (!excludeSpecialSources || !behavior.IsSpecialSource);
 
     internal static BlackFlowSpireCollectible? Draw(StableRandom random, HashSet<string> excluded, bool rare,
         bool battleReward = false)
@@ -112,7 +112,8 @@ public static class BlackFlowSpireCollectibleRules
         GetOwned(collectibles).Any(entry => entry.Behavior.ShufflesCardCosts);
 
     internal static decimal HoundAttackMultiplier(BlackFlowSpireCollectibleInventory collectibles) =>
-        GetOwned(collectibles).Aggregate(1m, (factor, entry) => factor * entry.Behavior.GetHoundAttackMultiplier());
+        GetOwned(collectibles).Aggregate(Definitions.Collectible142Behavior.HoundMultiplier(collectibles),
+            (factor, entry) => factor * entry.Behavior.GetHoundAttackMultiplier());
 
     internal static int OtherBondStacks(BlackFlowSpireCollectibleInventory collectibles) =>
         GetOwned(collectibles).Sum(entry => entry.Behavior.GetOtherBondStacks());

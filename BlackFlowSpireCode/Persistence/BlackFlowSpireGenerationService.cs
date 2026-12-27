@@ -129,6 +129,8 @@ public static partial class BlackFlowSpireGenerationService
         options ??= BlackFlowSpireFloorPlan.GenerationOptions(runState.CurrentActIndex);
         options = options with { IsMultiplayer = runState.Players.Count > 1 };
         options = BlackFlowSpireCollectibleRules.ModifyGenerationOptions(engine.Collectibles, options);
+        var previous = RunStore.Get(runState).Progress.GetValueOrDefault(runState.CurrentActIndex - 1);
+        options = Collectibles.Definitions.Collectible142Behavior.NextFloor(options, previous?.HuntPhase, reentries);
         var map = BlackFlowSpireMapGenerator.Generate(seed, runState.CurrentActIndex, options);
         EncounterService.Populate(runState, map);
         BlackFlowSpireNaturalRules.NodesRevealed(engine, map.Nodes.Count(node => node.Revealed && node.Kind != BlackFlowSpireNodeKind.Empty));

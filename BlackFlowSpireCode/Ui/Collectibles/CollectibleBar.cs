@@ -67,11 +67,17 @@ internal sealed class CollectibleBar
         entry.Show();
     }
 
-    public void Refresh(IReadOnlySet<string> ownedIds)
+    private int _pioneerStacks;
+    private string DisplayTitle(BlackFlowSpireCollectible item) =>
+        item.Number == 142 ? $"{item.Title} ×{_pioneerStacks}" : item.Title;
+
+    public void Refresh(BlackFlowSpireCollectibleInventory inventory)
     {
+        var ownedIds = inventory.OwnedIds;
         var initial = !_inventoryInitialized;
         _inventoryInitialized = true;
-        if (_ownedIds.SetEquals(ownedIds)) return;
+        if (_ownedIds.SetEquals(ownedIds) && _pioneerStacks == inventory.PioneerStacks) return;
+        _pioneerStacks = inventory.PioneerStacks;
         var opening = _ownedIds.Count == 0;
         var newItems = ownedIds.Except(_ownedIds).ToHashSet();
         _ownedIds.Clear();
@@ -147,7 +153,7 @@ internal sealed class CollectibleBar
         var icon = MapAssets.Image(MapAssets.Texture(item.IconPath), new Vector2(70, 70));
         icon.Position = new(12, 15);
         notice.AddChild(icon);
-        var title = new Label { Text = item.Title, Position = new(96, 12), Size = new(256, 32),
+        var title = new Label { Text = DisplayTitle(item), Position = new(96, 12), Size = new(256, 32),
             TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis };
         title.AddThemeFontOverride("font", UiFonts.Title);
         title.AddThemeFontSizeOverride("font_size", 22);
@@ -243,7 +249,7 @@ internal sealed class CollectibleBar
         {
             var card = (Button)_cardTemplate.Duplicate(0);
             card.GetNode<TextureRect>("Icon").Texture = MapAssets.Texture(item.IconPath);
-            card.GetNode<Label>("Title").Text = item.Title;
+            card.GetNode<Label>("Title").Text = DisplayTitle(item);
             card.GetNode<Label>("Effect").Text = item.Description;
             card.Pressed += () => { if (IsOpen) _inspect(item); };
             _grid.AddChild(card);

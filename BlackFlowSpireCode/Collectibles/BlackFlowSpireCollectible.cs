@@ -43,6 +43,7 @@ public sealed class BlackFlowSpireCollectibleInventory
     public int PendingGold { get; set; }
     public bool ThirdFloorEntered { get; set; }
     public bool ReminiscenceUsed { get; set; }
+    public int PioneerStacks { get; set; }
     public int SpecialVictoryAttackSpeed { get; set; }
 
     public bool Has(int number) => FindOwned(number) != null;

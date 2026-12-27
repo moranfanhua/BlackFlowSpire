@@ -224,6 +224,8 @@ internal static class EncounterFactory
                 * BlackFlowSpireCollectibleRules.SpecialEnemyLifeMultiplier(collectibles, SpecialKind(combat.Encounter));
             var map = BlackFlowSpireGenerationService.GetActiveMap(run);
             var (practopia, level) = BlackFlowSpireTopiaRules.GetCurrentPractopia(map);
+            if (creature.Monster is HoundProto)
+                multiplier *= Collectibles.Definitions.Collectible142Behavior.HoundMultiplier(collectibles);
             if (practopia != null) multiplier *= practopia.GetEnemyLifeMultiplier(level);
             if (map is { Utopias.Count: > 0 }) multiplier *= TopiaCombat.EnemyStatMultiplier(run, map);
             if (multiplier != 1m)
