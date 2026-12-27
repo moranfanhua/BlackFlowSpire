@@ -213,4 +213,26 @@ public sealed class SquadTests
         Assert.Equal(1, stock.RemainingHires);
         Assert.Equal(40, EmployRules.RefreshGold(new()));
     }
+
+    [Fact]
+    public void TrailblazerRevealsOnlyAfterMovementAndCompletesSurveyOnce()
+    {
+        var context = Opening();
+        var squad = BlackFlowSpireSquadRegistry.Get(24);
+        squad.OnSelected(context);
+        var engine = context.Engine;
+        var map = context.Map;
+        var item = Collectibles.BlackFlowSpireCollectibleCatalog.Find(squad.StartingCollectible)!;
+        engine.Collectibles.OwnedIds.Add(item.Id);
+        engine.Load(engine.Add(Parts.BlackFlowSpireProcessedPartKind.DisposableJetpack).Id);
+        BlackFlowSpireTravelRules.PlanMove(map, context.Progress, 8, engine);
+        Assert.Equal(4, map.Nodes.Count(node => !node.Revealed));
+        BlackFlowSpireTravelRules.Move(map, context.Progress, 8, inventory: engine);
+        Assert.All(map.Nodes, node => Assert.True(node.Revealed));
+        Assert.False(map.GetNode(2).Visited);
+        Assert.False(map.GetNode(2).Completed);
+        Assert.Equal(15, Collectibles.BlackFlowSpireCollectibleRules.SurveyReward(map, engine.Collectibles));
+        engine.Collectibles.RewardedFloors.Add(0);
+        Assert.Equal(0, Collectibles.BlackFlowSpireCollectibleRules.SurveyReward(map, engine.Collectibles));
+    }
 }

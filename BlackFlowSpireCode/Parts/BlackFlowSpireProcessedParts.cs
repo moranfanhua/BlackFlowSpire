@@ -42,6 +42,7 @@ public sealed class BlackFlowSpireProcessedPart
 public sealed class BlackFlowSpireEngineInventory
 {
     public BlackFlowSpireCollectibleInventory Collectibles { get; set; } = new();
+    public int ProcessedRevealCount { get; set; }
     public int Capacity { get; set; } = 10;
     public int NextId { get; set; }
     public int LastFloorIndex { get; set; } = -1;
