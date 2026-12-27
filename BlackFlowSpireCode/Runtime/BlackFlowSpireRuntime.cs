@@ -156,6 +156,7 @@ public static partial class BlackFlowSpireRuntime
     public static void CloseMap(NMapScreen screen, bool animateOut = true)
     {
         if (!screen.IsOpen || (animateOut && IsTraveling && CanContinueRun)) return;
+        if (animateOut && CanContinueRun && InitialBandSelection.Pending(State!)) return;
         if (IsActive && BlackFlowSpireHuntRules.BlocksMapClose(BlackFlowSpireGenerationService.GetProgress(State!).HuntPhase,
                 animateOut, IsTraveling, CanContinueRun)) return;
         if (IsActive && BlackFlowSpirePortalRules.BlocksMapClose(BlackFlowSpireGenerationService.GetOrGenerate(State!),

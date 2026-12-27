@@ -30,6 +30,8 @@ internal partial class BlackFlowSpireZoneEntryUi : CanvasLayer
 
     private static void TryShowFloor(int floor, int actIndex, BlackFlowSpireMap? explicitMap, bool playTransitionSound)
     {
+        if (explicitMap == null && BlackFlowSpireRuntime.State is { } stateForEntry
+            && InitialBandSelection.Pending(stateForEntry)) return;
         if (NRun.Instance is not { } run || !run.IsInsideTree()) return;
         BlackFlowSpireZoneEntryUi? overlay = null;
         try

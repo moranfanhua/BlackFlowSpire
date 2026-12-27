@@ -9,6 +9,7 @@ public sealed partial class BlackFlowSpireRunData
 {
     internal const int CurrentSchemaVersion = 2;
     public int SchemaVersion { get; set; } = CurrentSchemaVersion;
+    public int InitialBandId { get; set; }
     public bool Enabled { get; set; }
     public ulong? TeamOwnerId { get; set; }
     public bool TeamGoldPooled { get; set; }

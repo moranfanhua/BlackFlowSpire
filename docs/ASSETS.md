@@ -470,3 +470,18 @@ Torappu.Battle.AbilityStandard.DoEmitAudioSignalForSpellOn 通过 Ability.get_si
 [OriginiumAltar](../BlackFlowSpireCode/BattleDevices/Definitions/OriginiumAltar.cs) 在敌方轮末用 CreatureCmd.Damage 结算无施加者的可格挡伤害。普通偶数轮、紧急奇数轮。术师按预制体 Mode/Rage 的 Idle_2 切换姿态，吸收脉冲后下次群攻从 11 提升到 14，重复吸收不叠加。回合间隔、伤害和强化数值为尖塔化设定。
 
 祭坛详情复用尖塔 NHoverTipSet.CreateAndShow 与 Remove。OriginiumAltar.BuildVisual 在模型范围内添加鼠标悬停区域，ShowDetails 使用本地化 HoverTip。鼠标离开即移除，停留时 UpdatePreview 根据下一轮的脉冲间隔刷新。NHoverTipSet.CreateAndRegister 注册的退出回调负责战斗节点释放时的清理。
+
+## 开局选择分队
+
+[页面](../BlackFlowSpire/Scenes/Map/InitialBandSelection.tscn) 和 [交互脚本](../BlackFlowSpire/Scripts/Map/InitialBandSelection.gd) 对照共用的 `roguelike_init_process_state.prefab`、主题 `init_style` 与 `roguelike_init_option`。运行时从本地解包目录读取 `sprites/init_bg_rl06.png`、`atlases/InitAtlas_rl06.json`、两页纹理及其透明通道、分队图标与四个动画的 curves.json。可用环境变量 `BFS_RL06_ASSETS` 指定 arknights-rogue6 目录。默认查找工程下的 `artifacts/unpacked/arknights-rogue6` 及系统文档目录下的 `BFS/artifacts/unpacked/arknights-rogue6`。这些外部文件不在 PCK 内，缺失时仅保留地图背景和文字交互。分队 4、6、15、17、19 使用本地可用的同系列图标 5、7、16、18、20。右侧滚动提示复用项目已有的 Collectibles/arrow.png。
+
+| 原版方法 | BFS 实现 |
+| --- | --- |
+| RoguelikeInitBornRelicContext.Load、_AddRelic | [基础分队表](../BlackFlowSpire/Data/initial_bands.json) 取 bandRef 等级 0，17 个分队均可选择 |
+| RoguelikeInitOption.Setup、SetupDescriptionAlignment | _build_card 展示所有分队的效果说明，单行居中、多行左对齐 |
+| RoguelikeInitOption.EventActiveButtonPressed、EventSelectButtonPressed、SetOptionActive | _click 区分激活区和确认区，_animate_card 采样 init_option_active 和 init_option_disactive |
+| RoguelikeInitOptionPanel._Adjust、Update、EventBackgroundPressed | _layout、_scroll_to 和 _select 处理横向排列、右侧提示和背景取消 |
+| RoguelikeInitCardBase、RoguelikeInitOptionPanel._RecycleOption | _born 和 _recycle 采样 init_card_born 和 init_card_recycle，未移植粒子发射器 |
+| RoguelikeInitBornRelicContext.OnSelect | [InitialBandSelection.Commit](../BlackFlowSpireCode/Ui/Map/InitialBandSelection.cs) 仅保存 InitialBandId，联机由当前操作员确认并由主机验证 |
+
+[交互测试](../tests/InitialBandSelection.gd) 使用 Godot 4.5.1 的 `--headless --path . --script res://tests/InitialBandSelection.gd` 运行，依赖本地解包目录。测试覆盖 17 个图标、全分队可选、选中位移、取消、确认去重、旁观模式和拖动。
