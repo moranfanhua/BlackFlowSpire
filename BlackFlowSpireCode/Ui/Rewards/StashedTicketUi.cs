@@ -254,7 +254,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
                 var pool = ShopCardPack.GetPossibleCards(player, options).ToArray();
                 if (pool.Length == 0) return;
                 var option = await BlackFlowSpireCardPackRarityScreen.Choose(player, ShopCardPack.TextKey(ticket.Kind),
-                    BlackFlowSpireBattleCardPackReward.Choices, pool.Select(card => card.Rarity).ToHashSet(), null, pool[0], embeddedIn: this);
+                    BlackFlowSpireBattleCardPackReward.Quote(state, ticket.Kind), pool.Select(card => card.Rarity).ToHashSet(), null, pool[0], embeddedIn: this);
                 if (!IsInsideTree() || option == null
                     || !await StashedTicketService.OpenForPlayer(state, player, ticket.Id, option.Value)) return;
                 if (await WaitForOpenedTicket(ticket.Id) is not { } opened) return;

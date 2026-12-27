@@ -72,13 +72,14 @@ internal static class StashedTicketService
 
     internal static bool Open(RunState state, ulong playerId, long id, int option)
     {
-        if (option < 0 || option >= BlackFlowSpireBattleCardPackReward.Choices.Length
-            || !TryGetEvent(state, playerId, out _) || state.Players.FirstOrDefault(p => p.NetId == playerId) is not { } player)
+        if (!TryGetEvent(state, playerId, out _) || state.Players.FirstOrDefault(p => p.NetId == playerId) is not { } player)
             return false;
         var tickets = BlackFlowSpireGenerationService.TeamData(state).StashedTickets.GetValueOrDefault(playerId)?.Tickets;
         var index = tickets?.FindIndex(ticket => ticket.Id == id) ?? -1;
         if (index < 0 || tickets![index] is not { OpenedOption: null } ticket) return false;
-        var (rarity, cost) = BlackFlowSpireBattleCardPackReward.Choices[option];
+        var choices = BlackFlowSpireBattleCardPackReward.Quote(state, ticket.Kind);
+        if ((uint)option >= (uint)choices.Length) return false;
+        var (rarity, cost) = choices[option];
         if (BlackFlowSpireGenerationService.GetHopeStatus(state, playerId).Balance < cost) return false;
         var options = ShopCardPack.CreateBattleOptions(player, ticket.Kind, ticket.RoomType);
         var drawn = ShopCardPack.Draw(player, options, rarity);

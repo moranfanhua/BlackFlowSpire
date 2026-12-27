@@ -26,6 +26,19 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
     internal const int StashOption = -2;
     internal static readonly (CardRarity? Rarity, int Cost)[] Choices =
         [(null, 0), (CardRarity.Common, 0), (CardRarity.Uncommon, 2), (CardRarity.Rare, 6)];
+
+    internal static (CardRarity? Rarity, int Cost)[] Quote(RunState run, BlackFlowSpireShopOfferKind pack)
+    {
+        if (Squads.Runtime.SquadService.Current(run) is not { } squad) return Choices;
+        var costs = squad.RecruitCosts(pack);
+        return Choices.Select(choice => (choice.Rarity, choice.Rarity switch
+        {
+            CardRarity.Uncommon => costs.Uncommon,
+            CardRarity.Rare => costs.Rare,
+            _ => choice.Cost
+        })).ToArray();
+    }
+
     private (int Index, List<CardCreationResult> Cards)? _opened;
 
     protected override RewardType RewardType => RewardType.Card;
@@ -59,8 +72,9 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
     protected override async Task<bool> OnSelect()
     {
         var run = (RunState)Player.RunState;
+        var choices = Quote(run, kind);
         var (choiceId, index) = await CardPackSelection.ChooseIndex(Player,
-            () => BlackFlowSpireCardPackRarityScreen.Choose(Player, TextKey, Choices, available, _opened?.Index, cardStyle, canStash: true));
+            () => BlackFlowSpireCardPackRarityScreen.Choose(Player, TextKey, choices, available, _opened?.Index, cardStyle, canStash: true));
         if (index == StashOption)
         {
             if (!StashedTicketService.TryStash(run, Player, kind, roomType, _opened)) return false;
@@ -69,9 +83,9 @@ internal sealed class BlackFlowSpireBattleCardPackReward(Player player, BlackFlo
             _opened = null;
             return true;
         }
-        if (index is not int option || option < 0 || option >= Choices.Length) return false;
+        if (index is not int option || option < 0 || option >= choices.Length) return false;
         if (_opened is { } opened && opened.Index != option) return false;
-        var (rarity, cost) = Choices[option];
+        var (rarity, cost) = choices[option];
         if (rarity is { } fixedRarity && !available.Contains(fixedRarity)) return false;
         var cards = _opened?.Cards;
         if (cards == null)

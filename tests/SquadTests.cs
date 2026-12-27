@@ -1,4 +1,5 @@
 using System.Text.Json;
+using BlackFlowSpire.Parts;
 using BlackFlowSpire.Abstract.Squads;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Presentation;
@@ -234,5 +235,15 @@ public sealed class SquadTests
         Assert.Equal(15, Collectibles.BlackFlowSpireCollectibleRules.SurveyReward(map, engine.Collectibles));
         engine.Collectibles.RewardedFloors.Add(0);
         Assert.Equal(0, Collectibles.BlackFlowSpireCollectibleRules.SurveyReward(map, engine.Collectibles));
+    }
+
+    [Fact]
+    public void HighGroundDiscountsRareOnAllTickets()
+    {
+        foreach (var pack in Enum.GetValues<BlackFlowSpireShopOfferKind>().Take(4))
+        {
+            Assert.Equal((2, 4), BlackFlowSpireSquadRegistry.Get(12).RecruitCosts(pack));
+            Assert.Equal((2, 6), BlackFlowSpireSquadRegistry.Get(1).RecruitCosts(pack));
+        }
     }
 }

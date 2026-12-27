@@ -39,4 +39,6 @@ public abstract class BlackFlowSpireSquadBehavior(int id, int? iconId = null)
     public virtual bool FreeEmployRefresh => false;
 
     public virtual int FirstAttackInjury => 0;
+
+    public virtual (int Uncommon, int Rare) RecruitCosts(BlackFlowSpireShopOfferKind kind) => (2, 6);
 }
