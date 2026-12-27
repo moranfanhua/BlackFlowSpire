@@ -386,4 +386,18 @@ public sealed class SquadTests
         Assert.False(BlackFlowSpireHuntRules.TryBegin(map, progress, engine));
         Assert.Null(squad.TakeIdealSourceReward(context));
     }
+
+    [Fact]
+    public void SurveyRecordsTheTraderAfterCannotExpressConvertsAnIncident()
+    {
+        var (map, progress, engine) = Opening();
+        var target = map.GetNode(7);
+        target.Kind = Map.Models.BlackFlowSpireNodeKind.Event;
+        target.Content = Map.Models.BlackFlowSpireNodeContent.Event;
+        engine.Collectibles.OwnedIds.Add(Collectibles.BlackFlowSpireCollectibleCatalog.Find(211)!.Id);
+        engine.Load(engine.Add(BlackFlowSpireProcessedPartKind.CannotExpress).Id);
+        BlackFlowSpireTravelRules.Move(map, progress, target.Id, inventory: engine);
+        Assert.Equal(Map.Models.BlackFlowSpireNodeContent.Shop, target.Content);
+        Assert.Equal(target.Content, Assert.Single(engine.Collectibles.SurveyedTypes));
+    }
 }

@@ -72,8 +72,8 @@ public static class BlackFlowSpireProcessedPartRules
         inventory.ConsumeLoadedPart();
         if (part.RemainingUses == 0)
             BlackFlowSpireCollectibleRules.OnProcessedPartExhausted(inventory, map, part, progress.StepsTaken);
-        Collectibles.BlackFlowSpireCollectibleRules.Visit(map, target, inventory);
         behavior.OnArrived(map, target);
+        BlackFlowSpireCollectibleRules.Visit(map, target, inventory);
         target.Revealed = true;
         BlackFlowSpireNaturalRules.DistanceMoved(inventory, distance);
         BlackFlowSpireFog.RevealNearby(map, inventory);
