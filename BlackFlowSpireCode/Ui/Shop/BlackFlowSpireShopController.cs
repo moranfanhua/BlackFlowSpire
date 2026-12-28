@@ -488,15 +488,16 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         if (_busy || _disposed || !TeamSync.CanOperate || !_stock.IsSecret || _inventory.Player.RunState is not RunState state
             || MegaCrit.Sts2.Core.Nodes.Screens.Overlays.NOverlayStack.Instance is not { } overlays) return;
         foreach (var goods in _goods) NHoverTipSet.Remove(goods.Button);
-        Speak(ShopDialogueGroup.Browse);
+        Speak(ShopDialogueGroup.SeedEntry);
         _busy = true;
         Refresh();
         SetCultivationVisible(true);
-        overlays.Push(new BlackFlowSpireCultivationScreen(state, () =>
+        overlays.Push(new BlackFlowSpireCultivationScreen(state, harvested =>
         {
             if (_disposed || !GodotObject.IsInstanceValid(this)) return;
             _busy = false;
             SetCultivationVisible(false);
+            if (harvested) Speak(ShopDialogueGroup.SeedConfirm);
             Refresh();
             ActiveScreenContext.Instance.Update();
         }) { Name = "BlackFlowSpireCultivation" });

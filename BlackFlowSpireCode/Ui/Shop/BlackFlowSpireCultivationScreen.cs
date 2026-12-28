@@ -16,7 +16,7 @@ using MegaCrit.Sts2.Core.Saves;
 
 namespace BlackFlowSpire.Ui.Shop;
 
-internal partial class BlackFlowSpireCultivationScreen(RunState state, Action closed) : Control, IOverlayScreen
+internal partial class BlackFlowSpireCultivationScreen(RunState state, Action<bool> closed) : Control, IOverlayScreen
 {
     private const double GrowthSeconds = 3.366666555404663;
     private Control _view = null!;
@@ -208,7 +208,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
     public void AfterOverlayOpened() { }
     public void AfterOverlayClosed()
     {
-        if (!_notified) { _notified = true; closed(); }
+        if (!_notified) { _notified = true; closed(_stage == 2); }
         this.QueueFreeSafely();
     }
     public void AfterOverlayShown() => Show();
