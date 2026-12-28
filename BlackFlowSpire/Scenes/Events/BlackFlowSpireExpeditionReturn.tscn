@@ -509,10 +509,10 @@ theme_override_constants/outline_size = 5
 autowrap_mode = 3
 
 [node name="Continue" type="Button" parent="Canvas"]
-offset_left = 611.200
-offset_top = 514.200
-offset_right = 682.200
-offset_bottom = 585.200
+offset_left = 363.165
+offset_top = 478.815
+offset_right = 935.455
+offset_bottom = 624.325
 disabled = true
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("invisible")
@@ -523,14 +523,13 @@ theme_override_styles/focus = SubResource("focus")
 
 [node name="Mark" type="TextureRect" parent="Canvas/Continue"]
 pivot_offset = Vector2(25.5, 25.5)
-offset_left = 10.000
-offset_top = 10.000
-offset_right = 61.000
-offset_bottom = 61.000
+offset_left = 258.035
+offset_top = 45.385
+offset_right = 309.035
+offset_bottom = 96.385
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("confirm")
-pivot_offset = Vector2(25.5, 25.5)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {&"": SubResource("animations")}
