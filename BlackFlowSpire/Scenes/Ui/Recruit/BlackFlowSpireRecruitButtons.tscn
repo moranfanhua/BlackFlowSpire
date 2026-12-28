@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/image_btn_bkg_cancel.png" id="image_btn_bkg_cancel"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/image_btn_bkg_confirm_blue.png" id="image_btn_bkg_confirm_blue"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/icon_right.png" id="icon_right"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/icon_wrong.png" id="icon_wrong"]
+
+[node name="Buttons" type="Control"]
+offset_left = 0
+offset_top = 0
+offset_right = 425
+offset_bottom = 75
+mouse_filter = 2
+
+[node name="Skip" type="Button" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 180
+offset_bottom = 75
+
+[node name="Bg" type="TextureRect" parent="Skip"]
+offset_left = 0
+offset_top = 0
+offset_right = 180
+offset_bottom = 75
+mouse_filter = 2
+texture = ExtResource("image_btn_bkg_cancel")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="Skip"]
+offset_left = 25
+offset_top = 10
+offset_right = 55
+offset_bottom = 40
+mouse_filter = 2
+texture = ExtResource("icon_wrong")
+expand_mode = 1
+
+[node name="Confirm" type="Button" parent="."]
+offset_left = 193
+offset_top = 0
+offset_right = 415
+offset_bottom = 75
+
+[node name="Normal" type="TextureRect" parent="Confirm"]
+offset_left = 0
+offset_top = 0
+offset_right = 222
+offset_bottom = 75
+mouse_filter = 2
+texture = ExtResource("image_btn_bkg_confirm_blue")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="Confirm"]
+offset_left = 23
+offset_top = 10
+offset_right = 54
+offset_bottom = 41
+mouse_filter = 2
+texture = ExtResource("icon_right")
+expand_mode = 1

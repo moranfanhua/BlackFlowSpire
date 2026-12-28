@@ -18,7 +18,7 @@ public sealed partial class BlackFlowSpireRunData
     public bool TeamGoldHasPersonalSpending { get; set; }
     public BlackFlowSpireOperatorTurn Turn { get; set; } = new();
     public List<BlackFlowSpireShopTicket> ShopTickets { get; set; } = [];
-    public Dictionary<ulong, BlackFlowSpireStashedTickets> StashedTickets { get; set; } = [];
+    public long LastShopPurchase { get; set; }
     public Dictionary<ulong, BlackFlowSpireEmployedCards> EmployedCards { get; set; } = [];
     public long TeamCommandId { get; set; }
     public int TargetLife { get; set; } = CombatHealth.InitialTargetLife;

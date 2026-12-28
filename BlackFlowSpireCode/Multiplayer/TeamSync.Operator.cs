@@ -1,3 +1,4 @@
+using BlackFlowSpire.Recruitment;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Persistence;
@@ -53,12 +54,12 @@ internal static partial class TeamSync
     }
 
     internal static async Task<bool> Operate(RunState state, TeamAction action, int argument = 0,
-        int[]? items = null, long ticket = 0, string? key = null)
+        int[]? items = null, long ticket = 0, string? key = null, RecruitDecision? recruit = null)
     {
         var session = SessionFor(state);
         if (!IsOnline || !Net.IsConnected || !IsPersonalAction(action) && !IsOperator(state)) return false;
         var command = new TeamCommand(action, argument, session.Completed + 1, RoomKey.From(state),
-            Net.NetId, items, ticket, key);
+            Net.NetId, items, ticket, key, recruit);
         var request = new OperatorRequest(++session.RequestId, BlackFlowSpireGenerationService.TeamData(state).Turn.Number, command);
         if (IsHost) return await Accept(state, Net.NetId, request);
         var reply = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);

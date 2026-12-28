@@ -7,7 +7,6 @@ using BlackFlowSpire.Ui.Rewards;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Gold;
 using MegaCrit.Sts2.Core.Entities.Merchant;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -24,7 +23,6 @@ internal sealed class ShopOfferEntry : MerchantEntry
 {
     private readonly BlackFlowSpireShopOfferStock _stock;
     private readonly bool _replicated;
-    private List<CardCreationResult>? _cards;
 
     public BlackFlowSpireShopOfferKind Kind => _stock.Kind;
     public override bool IsStocked => !_stock.Purchased;
@@ -76,6 +74,12 @@ internal sealed class ShopOfferEntry : MerchantEntry
             OnMerchantInventoryUpdated();
             return (true, price);
         }
+        if (Kind is BlackFlowSpireShopOfferKind.AttackPack or BlackFlowSpireShopOfferKind.SkillPack
+            or BlackFlowSpireShopOfferKind.PowerPack or BlackFlowSpireShopOfferKind.ColorlessPack)
+        {
+            var data = BlackFlowSpireGenerationService.TeamData((RunState)_player.RunState);
+            TeamSync.IssueShopRecruit(_player, ++data.LastShopPurchase, Kind);
+        }
         if (LocalContext.IsMe(_player)) await Save();
         OnMerchantInventoryUpdated();
         if (Kind == BlackFlowSpireShopOfferKind.PotionPack)
@@ -98,21 +102,6 @@ internal sealed class ShopOfferEntry : MerchantEntry
                 if (Kind == BlackFlowSpireShopOfferKind.RemoveCard) await CardPileCmd.RemoveFromDeck(card);
                 else CardCmd.Upgrade(card);
                 WasClaimed = true;
-            }
-        }
-        else
-        {
-            _cards ??= ShopCardPack.Draw(_player, Kind, _player.PlayerRng.Shops);
-            var card = await CardPackSelection.ChooseCard(_cards, _player);
-            if (card != null)
-            {
-                if ((await CardPileCmd.Add(card, PileType.Deck)).success)
-                {
-                    WasClaimed = true;
-                    if (!_replicated) RunManager.Instance.RewardSynchronizer.SyncLocalObtainedCard(card);
-                    if (card.Pool.IsColorless)
-                        _player.RunState.CurrentMapPointHistoryEntry?.GetEntry(_player.NetId).BoughtColorless.Add(card.Id);
-                }
             }
         }
         return (true, price);
@@ -159,7 +148,6 @@ internal sealed class ShopOfferEntry : MerchantEntry
     {
         // Like native removal, deck services remain single-use even with restock relics.
         _stock.Purchased = Kind is BlackFlowSpireShopOfferKind.RemoveCard or BlackFlowSpireShopOfferKind.UpgradeCard;
-        _cards = null;
         Persist();
     }
 }

@@ -6,6 +6,7 @@ using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Shop;
 using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Map;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Merchant;
 using MegaCrit.Sts2.Core.Commands;
@@ -32,6 +33,16 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
     private Button _leave = null!;
     private Button _refresh = null!;
     private bool _busy;
+    private Action? _resume;
+
+    internal void SetResume(Action resume)
+    {
+        if (_resume != null) return;
+        _resume = resume;
+        _confirmLeave = false;
+        Refresh();
+        _leave.GrabFocus();
+    }
     private bool _confirmLeave;
     private bool _shownLeaveConfirmation;
     private Tween? _leavePlayback;
@@ -40,9 +51,9 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
     private Texture2D? _removalArtwork;
     private string _dialogueKey = "UI.SHOP.DIALOGUE.BUY_SELECT.NONE.00";
 
-    private bool WaitingForClaims => TeamSync.IsOnline && _inventory.Player.RunState is RunState state
+    private bool WaitingForClaims => _inventory.Player.RunState is RunState state
         && BlackFlowSpireGenerationService.TeamData(state).ShopTickets.Any(t =>
-            RunManager.Instance.RunLobby?.PlayerIds.Contains(t.Player) == true);
+            !TeamSync.IsOnline || RunManager.Instance.RunLobby?.PlayerIds.Contains(t.Player) == true);
 
     internal bool IsSecret => _stock.IsSecret;
 
@@ -139,8 +150,13 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         RefreshDialogue();
         RefreshLeaveConfirmation();
         var waiting = WaitingForClaims;
-        _leave.Disabled = _busy || !TeamSync.CanOperate || waiting;
-        _leave.TooltipText = waiting ? BlackFlowSpireText.Get("UI.TEAM.shop_claims") : "";
+        _leave.Disabled = _busy || _resume == null && (!TeamSync.CanOperate || waiting);
+        _leave.AddThemeFontOverride("font", MapAssets.Font);
+        _leave.AddThemeFontSizeOverride("font_size", 18);
+        _leave.Text = _resume != null ? BlackFlowSpireText.Get("UI.RECRUIT.resume") : "";
+        if (_leavePlayback == null) _leave.GetNode<Control>("Image").Visible = _resume == null && !_confirmLeave;
+        if (_resume != null) _leave.GetNode<Control>("Confirm").Hide();
+        _leave.TooltipText = waiting && _resume == null ? BlackFlowSpireText.Get("UI.TEAM.shop_claims") : "";
         _refresh.TooltipText = TeamSync.CanOperate ? "" : BlackFlowSpireText.Get("UI.TEAM.shop");
         _view.GetNode<Button>("Canvas/BuySell/SellButton").TooltipText = _refresh.TooltipText;
         _refresh.Disabled = _busy || !TeamSync.CanOperate || !_stock.CanRefresh || _inventory.Player.Gold < _stock.RefreshGold;
@@ -380,7 +396,15 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
 
     private void RequestLeave()
     {
-        if (_busy || _leavePlayback != null || !TeamSync.CanOperate || WaitingForClaims) return;
+        if (_busy || _leavePlayback != null) return;
+        if (_resume != null)
+        {
+            _resume();
+            _resume = null;
+            Refresh();
+            return;
+        }
+        if (!TeamSync.CanOperate || WaitingForClaims) return;
         if (_confirmLeave) Leave();
         else
         {

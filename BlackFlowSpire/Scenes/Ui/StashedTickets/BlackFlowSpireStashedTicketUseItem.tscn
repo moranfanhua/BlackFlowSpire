@@ -1,10 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/use_item-img_bkg.png" id="res_1"]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/use_item-img_mask_select.png" id="res_2"]
 
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/BattleSettlement/draft.png" id="res_3"]
 
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="res_4"]
 
@@ -44,7 +43,6 @@ offset_top = 17.500
 offset_right = 123.000
 offset_bottom = 134.500
 mouse_filter = 2
-texture = ExtResource("res_3")
 expand_mode = 1
 stretch_mode = 5
 

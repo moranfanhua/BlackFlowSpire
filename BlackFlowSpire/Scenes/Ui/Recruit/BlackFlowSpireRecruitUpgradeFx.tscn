@@ -1,0 +1,270 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/icon_fill.png" id="icon"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/glow_ver.png" id="vertical"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Portal/img_uifx_basicglow_01__-715772181057795273.png" id="glow"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/img_uifx_basicmask_07.png" id="dot"]
+
+[sub_resource type="CanvasItemMaterial" id="additive"]
+blend_mode = 1
+
+[node name="UpgradeFx" type="Control"]
+offset_left = -16.107
+offset_top = 20.905
+offset_right = 83.893
+offset_bottom = 120.905
+mouse_filter = 2
+
+[node name="group_ready" type="Control" parent="."]
+visible = false
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 100.0
+offset_bottom = 100.0
+mouse_filter = 2
+
+[node name="glow_global" type="TextureRect" parent="group_ready"]
+self_modulate = Color(1.0, 0.37647, 0.0, 0.32601)
+offset_left = -15.255
+offset_top = -15.255
+offset_right = 115.255
+offset_bottom = 115.255
+mouse_filter = 2
+texture = ExtResource("glow")
+expand_mode = 1
+pivot_offset = Vector2(65.255, 65.255)
+scale = Vector2(0.905, 0.905)
+
+[node name="icon_glow" type="TextureRect" parent="group_ready"]
+self_modulate = Color(0.4355, 0.36511, 0.2169, 0.55007)
+offset_left = 33.0
+offset_top = 33.0
+offset_right = 67.0
+offset_bottom = 67.0
+mouse_filter = 2
+texture = ExtResource("icon")
+expand_mode = 1
+
+[node name="icon" type="TextureRect" parent="group_ready"]
+self_modulate = Color(1.0, 1.0, 1.0, 0.20238)
+material = SubResource("additive")
+offset_left = 33.0
+offset_top = 33.0
+offset_right = 67.0
+offset_bottom = 67.0
+mouse_filter = 2
+texture = ExtResource("icon")
+expand_mode = 1
+
+[node name="glow_1" type="TextureRect" parent="group_ready"]
+visible = false
+self_modulate = Color(1.0, 0.37647, 0.0, 0.20939)
+material = SubResource("additive")
+offset_left = 37.0
+offset_top = -10.0
+offset_right = 63.0
+offset_bottom = 110.0
+mouse_filter = 2
+texture = ExtResource("vertical")
+expand_mode = 1
+pivot_offset = Vector2(13.0, 60.0)
+scale = Vector2(1.0, 0.8009)
+
+[node name="glow_2" type="TextureRect" parent="group_ready"]
+self_modulate = Color(1.0, 0.636, 0.0, 0.166)
+material = SubResource("additive")
+offset_left = 3.48
+offset_top = 3.48
+offset_right = 96.52
+offset_bottom = 96.52
+mouse_filter = 2
+texture = ExtResource("glow")
+expand_mode = 1
+
+[node name="group_finish" type="Control" parent="."]
+visible = false
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 100.0
+offset_bottom = 100.0
+mouse_filter = 2
+
+[node name="matte" type="TextureRect" parent="group_finish"]
+self_modulate = Color(0.0, 0.0, 0.0, 0.359)
+offset_left = -0.7
+offset_top = -0.7
+offset_right = 100.7
+offset_bottom = 100.7
+mouse_filter = 2
+texture = ExtResource("glow")
+expand_mode = 1
+
+[node name="glow_global" type="TextureRect" parent="group_finish"]
+self_modulate = Color(1.0, 0.37647, 0.0, 0.47059)
+offset_left = -15.255
+offset_top = -15.255
+offset_right = 115.255
+offset_bottom = 115.255
+mouse_filter = 2
+texture = ExtResource("glow")
+expand_mode = 1
+
+[node name="glow_ver1" type="TextureRect" parent="group_finish"]
+self_modulate = Color(1.0, 0.37647, 0.0, 0.19216)
+material = SubResource("additive")
+offset_left = 37.0
+offset_top = -10.0
+offset_right = 63.0
+offset_bottom = 110.0
+mouse_filter = 2
+texture = ExtResource("vertical")
+expand_mode = 1
+pivot_offset = Vector2(13.0, 60.0)
+scale = Vector2(1.0, 0.8)
+
+[node name="glow_ver2" type="TextureRect" parent="group_finish"]
+self_modulate = Color(0.39623, 0.14969, 0.0, 0.75295)
+material = SubResource("additive")
+offset_left = 41.585
+offset_top = 3.48
+offset_right = 56.415
+offset_bottom = 96.52
+mouse_filter = 2
+texture = ExtResource("vertical")
+expand_mode = 1
+pivot_offset = Vector2(7.415, 46.52)
+scale = Vector2(1.0, 0.76)
+
+[node name="icon" type="TextureRect" parent="group_finish"]
+self_modulate = Color(1.0, 1.0, 1.0, 1.0)
+offset_left = 33.0
+offset_top = 33.0
+offset_right = 67.0
+offset_bottom = 67.0
+mouse_filter = 2
+texture = ExtResource("icon")
+expand_mode = 1
+
+[node name="glow_3" type="TextureRect" parent="group_finish"]
+self_modulate = Color(1.0, 0.636, 0.0, 0.0)
+material = SubResource("additive")
+offset_left = 3.48
+offset_top = 3.48
+offset_right = 96.52
+offset_bottom = 96.52
+mouse_filter = 2
+texture = ExtResource("glow")
+expand_mode = 1
+
+[node name="glow_4" type="TextureRect" parent="group_finish/glow_3"]
+self_modulate = Color(1.0, 0.636, 0.0, 0.241)
+material = SubResource("additive")
+offset_left = 12.865
+offset_top = 12.865
+offset_right = 80.175
+offset_bottom = 80.175
+mouse_filter = 2
+texture = ExtResource("glow")
+expand_mode = 1
+
+[node name="root_point" type="Control" parent="group_finish"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 100.0
+offset_bottom = 100.0
+mouse_filter = 2
+
+[node name="1" type="TextureRect" parent="group_finish/root_point"]
+self_modulate = Color(1.0, 0.66613, 0.0, 0.6)
+material = SubResource("additive")
+offset_left = 58.273
+offset_top = 39.076
+offset_right = 64.273
+offset_bottom = 45.076
+mouse_filter = 2
+texture = ExtResource("dot")
+expand_mode = 1
+
+[node name="4" type="TextureRect" parent="group_finish/root_point"]
+self_modulate = Color(1.0, 0.66613, 0.0, 0.6)
+material = SubResource("additive")
+offset_left = 37.604
+offset_top = 36.831
+offset_right = 39.604
+offset_bottom = 38.831
+mouse_filter = 2
+texture = ExtResource("dot")
+expand_mode = 1
+
+[node name="5" type="TextureRect" parent="group_finish/root_point"]
+self_modulate = Color(1.0, 0.66613, 0.0, 0.6)
+material = SubResource("additive")
+offset_left = 61.584
+offset_top = 56.276
+offset_right = 65.584
+offset_bottom = 60.276
+mouse_filter = 2
+texture = ExtResource("dot")
+expand_mode = 1
+
+[node name="6" type="TextureRect" parent="group_finish/root_point"]
+self_modulate = Color(1.0, 0.66613, 0.0, 0.6)
+material = SubResource("additive")
+offset_left = 34.188
+offset_top = 58.87
+offset_right = 39.188
+offset_bottom = 63.87
+mouse_filter = 2
+texture = ExtResource("dot")
+expand_mode = 1
+
+[node name="root_point2" type="Control" parent="group_finish"]
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 100.0
+offset_bottom = 100.0
+mouse_filter = 2
+
+[node name="1" type="TextureRect" parent="group_finish/root_point2"]
+self_modulate = Color(1.0, 0.66613, 0.0, 0.6)
+material = SubResource("additive")
+offset_left = 50.925
+offset_top = 41.306
+offset_right = 56.925
+offset_bottom = 47.306
+mouse_filter = 2
+texture = ExtResource("dot")
+expand_mode = 1
+
+[node name="2" type="TextureRect" parent="group_finish/root_point2"]
+self_modulate = Color(1.0, 0.66613, 0.0, 0.6)
+material = SubResource("additive")
+offset_left = 53.619
+offset_top = 59.768
+offset_right = 56.619
+offset_bottom = 62.768
+mouse_filter = 2
+texture = ExtResource("dot")
+expand_mode = 1
+
+[node name="3" type="TextureRect" parent="group_finish/root_point2"]
+self_modulate = Color(1.0, 0.66613, 0.0, 0.6)
+material = SubResource("additive")
+offset_left = 38.65
+offset_top = 40.946
+offset_right = 43.65
+offset_bottom = 45.946
+mouse_filter = 2
+texture = ExtResource("dot")
+expand_mode = 1
+
+[node name="6" type="TextureRect" parent="group_finish/root_point2"]
+self_modulate = Color(1.0, 0.66613, 0.0, 0.6)
+material = SubResource("additive")
+offset_left = 40.169
+offset_top = 58.193
+offset_right = 45.169
+offset_bottom = 63.193
+mouse_filter = 2
+texture = ExtResource("dot")
+expand_mode = 1

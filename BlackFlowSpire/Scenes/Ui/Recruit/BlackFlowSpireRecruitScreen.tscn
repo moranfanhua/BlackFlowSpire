@@ -1,0 +1,190 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/image_empty_v2.png" id="image_empty_v2"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/sprite_background.png" id="sprite_background"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/left_back.png" id="left_back"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/img_btn_back.png" id="img_btn_back"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/alpha_back.png" id="hope_alpha"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/TopBar/hope-icon.png" id="hope_icon"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/TopBar/hope-marker.png" id="hope_marker"]
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Bender.tres" id="bender"]
+
+[node name="Recruit" type="Control"]
+offset_left = 0
+offset_top = 0
+offset_right = 1280
+offset_bottom = 720
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 1280
+offset_bottom = 720
+mouse_filter = 2
+texture = ExtResource("sprite_background")
+expand_mode = 1
+
+[node name="LeftBack" type="TextureRect" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 560.4
+offset_bottom = 720
+mouse_filter = 2
+texture = ExtResource("left_back")
+expand_mode = 1
+
+[node name="Hope" type="Control" parent="."]
+offset_left = 444
+offset_top = 20
+offset_right = 754
+offset_bottom = 47
+mouse_filter = 2
+
+
+[node name="Alpha" type="TextureRect" parent="Hope"]
+offset_left = 110
+offset_top = 0
+offset_right = 298
+offset_bottom = 27
+mouse_filter = 2
+texture = ExtResource("hope_alpha")
+
+[node name="Back" type="ColorRect" parent="Hope"]
+offset_left = 0
+offset_top = 0
+offset_right = 106
+offset_bottom = 27
+mouse_filter = 2
+color = Color(0.514, 0.306, 0, 1)
+
+[node name="Icon" type="TextureRect" parent="Hope"]
+offset_left = 9
+offset_top = -14
+offset_right = 41
+offset_bottom = 21
+mouse_filter = 2
+texture = ExtResource("hope_icon")
+
+[node name="Capacity" type="ColorRect" parent="Hope"]
+offset_left = 106
+offset_top = 0
+offset_right = 237
+offset_bottom = 27
+mouse_filter = 2
+color = Color(0.29, 0.227, 0.133, 1)
+
+[node name="Fill" type="ColorRect" parent="Hope"]
+offset_left = 106
+offset_top = 0
+offset_right = 237
+offset_bottom = 27
+mouse_filter = 2
+color = Color(1, 0.847, 0, 1)
+
+[node name="Balance" type="Label" parent="Hope"]
+offset_left = 251
+offset_top = -2
+offset_right = 251
+offset_bottom = 28
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bender")
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+modulate = Color(1, 0.847, 0, 1)
+
+[node name="Marker" type="TextureRect" parent="Hope/Balance"]
+offset_left = -13
+offset_top = 9
+offset_right = -1
+offset_bottom = 23
+mouse_filter = 2
+texture = ExtResource("hope_marker")
+flip_h = true
+flip_v = true
+
+[node name="Maximum" type="Label" parent="Hope"]
+offset_left = 251
+offset_top = -2
+offset_right = 251
+offset_bottom = 28
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bender")
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+
+[node name="Marker" type="TextureRect" parent="Hope/Maximum"]
+offset_left = -13
+offset_top = 9
+offset_right = -1
+offset_bottom = 23
+mouse_filter = 2
+texture = ExtResource("hope_marker")
+flip_h = true
+flip_v = true
+
+[node name="Rule" type="ColorRect" parent="."]
+offset_left = 411
+offset_top = 61
+offset_right = 781
+offset_bottom = 63
+mouse_filter = 2
+color = Color(0.192, 0.192, 0.192, 0.4)
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+offset_left = 347
+offset_top = 74
+offset_right = 1280
+offset_bottom = 622
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+follow_focus = true
+
+[node name="Cards" type="HBoxContainer" parent="Scroll"]
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Preview" type="Control" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 354
+offset_bottom = 720
+mouse_filter = 2
+
+[node name="Empty" type="TextureRect" parent="Preview"]
+offset_left = 0
+offset_top = 100
+offset_right = 354
+offset_bottom = 275
+mouse_filter = 2
+texture = ExtResource("image_empty_v2")
+expand_mode = 1
+
+[node name="Back" type="Button" parent="."]
+offset_left = 10
+offset_top = 9
+offset_right = 167
+offset_bottom = 78
+
+[node name="Image" type="TextureRect" parent="Back"]
+offset_left = 0
+offset_top = 0
+offset_right = 157
+offset_bottom = 69
+mouse_filter = 2
+texture = ExtResource("img_btn_back")
+expand_mode = 1
+
+[node name="Actions" type="Control" parent="."]
+offset_left = 852
+offset_top = 647
+offset_right = 1277
+offset_bottom = 722
+mouse_filter = 2

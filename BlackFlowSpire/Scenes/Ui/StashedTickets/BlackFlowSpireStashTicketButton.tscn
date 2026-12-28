@@ -1,10 +1,18 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/button-img_bg.png" id="res_1"]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/button-img_bg_grey.png" id="res_2"]
 
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="res_3"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/button-matte_grey.png" id="matte"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/button-tex_sweep.png" id="ramp"]
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Ui/BlackFlowSpire_ticket_sweep.gdshader" id="sweep"]
+
+[sub_resource type="ShaderMaterial" id="Sheen"]
+shader = ExtResource("sweep")
+shader_parameter/sweep = ExtResource("ramp")
 
 [node name="BlackFlowSpireStashTicketButton" type="Button"]
 offset_right = 258
@@ -22,6 +30,17 @@ mouse_filter = 2
 texture = ExtResource("res_1")
 expand_mode = 1
 stretch_mode = 0
+
+[node name="Sheen" type="TextureRect" parent="."]
+material = SubResource("Sheen")
+self_modulate = Color(0, 0.3, 0.92, 0)
+offset_left = 12.85
+offset_top = 7.12
+offset_right = 245.15
+offset_bottom = 60.68
+mouse_filter = 2
+texture = ExtResource("matte")
+expand_mode = 1
 
 [node name="Full" type="TextureRect" parent="."]
 layout_mode = 0
@@ -62,3 +81,14 @@ theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 3
+
+[node name="FullMatte" type="TextureRect" parent="."]
+visible = false
+offset_left = 11.75
+offset_top = 6.4
+offset_right = 246.25
+offset_bottom = 61.8
+mouse_filter = 2
+texture = ExtResource("matte")
+expand_mode = 1
+self_modulate = Color(0, 0, 0, 0.5)

@@ -13,7 +13,7 @@ internal sealed class StashedTicketInventory
     private readonly Button _button;
     private readonly Control _panel;
     private readonly Control _tickets;
-    private BlackFlowSpireStashedTicket[] _shown = [];
+    private RecruitTicket[] _shown = [];
 
     internal bool IsOpen => _panel.Visible;
 

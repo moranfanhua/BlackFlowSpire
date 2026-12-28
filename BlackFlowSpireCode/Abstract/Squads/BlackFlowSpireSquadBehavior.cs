@@ -50,6 +50,12 @@ public abstract class BlackFlowSpireSquadBehavior(int id, int? iconId = null)
     public virtual (int Uncommon, int Rare) RecruitCosts(BlackFlowSpireShopOfferKind kind) =>
         kind == Specialty ? (1, 4) : (2, 6);
 
+    public virtual (int Uncommon, int Rare) UpgradeCosts(BlackFlowSpireShopOfferKind kind)
+    {
+        var costs = RecruitCosts(kind);
+        return (Math.Max(0, costs.Uncommon / 2), Math.Max(0, costs.Rare / 2));
+    }
+
     public virtual bool CanConvertBattleTicket => false;
     public virtual bool ConvertToColorless(BlackFlowSpireMap map, string battle, ulong player) => false;
 }

@@ -1,6 +1,6 @@
+using BlackFlowSpire.Recruitment;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
-using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.RecruitSets;
 using BlackFlowSpire.Runtime;
@@ -8,7 +8,6 @@ using BlackFlowSpire.Shop;
 using BlackFlowSpire.Ui.Rewards;
 using Godot;
 using MegaCrit.Sts2.Core.Context;
-using MegaCrit.Sts2.Core.ControllerInput;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -37,7 +36,7 @@ internal sealed class InitialRecruitPage(NMapScreen screen, RunState state, Play
         if (LocalContext.GetMe(state) is not { } player) return null;
         var entry = BlackFlowSpireGenerationService.TeamData(state).InitialRecruits[player.NetId];
         // Opening a voucher and other players' actions must preserve the local overlay.
-        var key = $"{player.NetId}/{entry.SetId}/{string.Join(',', entry.Tickets.Select(t => t.Id))}";
+        var key = $"{player.NetId}/{entry.SetId}/{string.Join(',', entry.Tickets)}";
         var animate = true;
         if (screen.GetNodeOrNull<Control>("BlackFlowSpireMap") is { } old)
         {
@@ -96,20 +95,19 @@ internal sealed class InitialRecruitPage(NMapScreen screen, RunState state, Play
                 rows.Add(new Row { ["taken"] = card.Title });
                 continue;
             }
-            var ticket = entry.Tickets.Single(t => t.Id == id);
-            var temporary = id == entry.TemporaryId;
-            var icon = ticket.Kind switch
+            if (!entry.Tickets.Contains(id))
             {
-                BlackFlowSpireShopOfferKind.AttackPack => "warrior",
-                BlackFlowSpireShopOfferKind.SkillPack => "tank",
-                BlackFlowSpireShopOfferKind.PowerPack => "support",
-                _ => "all"
-            };
+                rows.Add(new Row { ["taken"] = BlackFlowSpireText.Get("UI.RECRUIT.prevented") });
+                continue;
+            }
+            var ticket = InitialRecruitService.Ticket(state, player.NetId, id)!;
+            var temporary = id == entry.TemporaryId;
+            var icon = StashedTicketUi.IconName(ticket.Kind);
             rows.Add(new Row
             {
                 ["icon"] = icon, ["name"] = Text(ticket.Kind.ToString()), ["temporary"] = temporary,
                 ["description"] = temporary ? Text("temporary") : BlackFlowSpireText.Get(ShopCardPack.TextKey(ticket.Kind) + ".description"),
-                ["hint"] = Text(ticket.OpenedOption == null ? "recruit" : "resume")
+                ["hint"] = Text("recruit")
             });
         }
         var focus = root.Call("setup_tickets", rows, Text("title"), Text("skip"), Text("confirm"),
@@ -125,11 +123,11 @@ internal sealed class InitialRecruitPage(NMapScreen screen, RunState state, Play
         return focus;
     }
 
-    private async Task<bool> Submit(TeamAction action, int value, long id = 0)
+    private async Task<bool> Submit(TeamAction action, int value, long id = 0, RecruitDecision? decision = null)
     {
         if (!Active) return false;
-        if (TeamSync.IsOnline) return await TeamSync.Operate(state, action, value, ticket: id);
-        if (!await InitialRecruitService.Apply(state, player.NetId, action, value, id)) return false;
+        if (TeamSync.IsOnline) return await TeamSync.Operate(state, action, value, ticket: id, recruit: decision);
+        if (!await InitialRecruitService.Apply(state, player.NetId, action, value, id, decision)) return false;
         await SaveManager.Instance.SaveRun(null);
         if (Active) BlackFlowSpireMapUi.Show(screen, state, false);
         return true;
@@ -148,28 +146,11 @@ internal sealed class InitialRecruitPage(NMapScreen screen, RunState state, Play
                 resume = !await Submit(selecting ? TeamAction.SelectRecruitSet : TeamAction.SkipInitial, id);
                 return;
             }
-            if (Entry.Tickets.Find(t => t.Id == id) is not { } ticket) return;
+            if (!Entry.Tickets.Contains(id) || InitialRecruitService.Ticket(state, player.NetId, id) is not { } ticket) return;
             _focus = root.GetNode<Control>($"InitialBandSelection/Content/Slot{id}/Hotspot");
-            if (ticket.OpenedOption == null)
-            {
-                var options = ShopCardPack.CreateBattleOptions(player, ticket.Kind, ticket.RoomType);
-                var pool = ShopCardPack.GetPossibleCards(player, options).ToArray();
-                if (pool.Length == 0) return;
-                var option = await BlackFlowSpireCardPackRarityScreen.Choose(player, ShopCardPack.TextKey(ticket.Kind),
-                    StashedTicketService.Quote(state, ticket, Entry.TemporaryId == id),
-                    pool.Select(c => c.Rarity).ToHashSet(), null, pool[0], embeddedIn: root);
-                if (option == null || !await Submit(TeamAction.OpenInitial, option.Value, id)) return;
-                // The host can acknowledge the request before the guest receives the final snapshot.
-                var until = Time.GetTicksMsec() + 5000;
-                while (Active && TeamSync.IsGuest && Entry.Tickets.Find(t => t.Id == id)?.OpenedOption == null
-                    && Time.GetTicksMsec() < until)
-                    await root.ToSignal(root.GetTree(), SceneTree.SignalName.ProcessFrame);
-                if (!Active || Entry.Tickets.Find(t => t.Id == id) is not { OpenedOption: not null } opened) return;
-                ticket = opened;
-                root.GetNode<Label>($"InitialBandSelection/Content/Slot{id}/Hint").Text = Text("resume");
-            }
-            ShowPicker(ticket);
-            resume = false;
+            var selection = await BlackFlowSpireRecruitScreen.Choose(player, ticket, embeddedIn: root);
+            if (selection?.Decision is { } decision && Active)
+                resume = !await Submit(TeamAction.RedeemInitial, 0, id, decision);
         }
         finally
         {
@@ -186,35 +167,5 @@ internal sealed class InitialRecruitPage(NMapScreen screen, RunState state, Play
     {
         root.Call("resume_tickets");
         _focus?.GrabFocus();
-    }
-
-    private void ShowPicker(BlackFlowSpireStashedTicket ticket)
-    {
-        var layer = new Control { Name = "Picker", Size = StashedTicketUi.CanvasSize };
-        root.GetNode<Control>("InitialBandSelection").AddChild(layer);
-        layer.Position = new(-640, 0);
-        StashedTicketUi.PopulatePicker(layer, state, player, ticket, Redeem, Close);
-        layer.GuiInput += input =>
-        {
-            if (!input.IsActionPressed(MegaInput.cancel) && !input.IsActionPressed(MegaInput.back)) return;
-            layer.AcceptEvent();
-            Close();
-        };
-
-        void Close()
-        {
-            if (_busy || !Active) return;
-            layer.Hide();
-            layer.QueueFree();
-            Resume();
-        }
-
-        async Task Redeem(long id, int choice)
-        {
-            if (_busy || !Active || !layer.IsVisibleInTree()) return;
-            _busy = true;
-            try { await Submit(TeamAction.RedeemInitial, choice, id); }
-            finally { _busy = false; }
-        }
     }
 }
