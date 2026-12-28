@@ -4,7 +4,6 @@
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Title.tres" id="bf_font_Title"]
 
 [ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Map/BlackFlowSpireHuntLayout.gd" id="layout"]
-[ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Map/Hunt/BlackFlowSpireHuntArtwork.tscn" id="art"]
 [ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Map/Hunt/BlackFlowSpireHuntVfx.tscn" id="vfx"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/icon_step_empty_focus_view_node.png" id="icon"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_btn_enemy.png" id="enemy"]
@@ -68,17 +67,6 @@ layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
-
-[node name="Artwork" parent="Canvas" instance=ExtResource("art")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = -130.0
-offset_top = 30.0
-offset_right = 1150.0
-offset_bottom = 750.0
-scale = Vector2(0.9, 0.9)
-auto_play = false
-show_confirmation = false
 
 [node name="Background" type="TextureRect" parent="Canvas"]
 layout_mode = 0

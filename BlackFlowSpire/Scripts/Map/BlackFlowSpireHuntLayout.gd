@@ -30,15 +30,6 @@ func _ready() -> void:
 		_side_title.minimum_size_changed.connect(_queue_text_layout)
 	_layout()
 	if details_entry:
-		var canvas := get_node("Canvas") as Control
-		var art := canvas.get_node("Artwork") as Control
-		var target_position := art.position
-		var target_scale := art.scale
-		art.position = Vector2.ZERO
-		art.scale = Vector2.ONE
-		var transition := create_tween().set_parallel(true)
-		transition.tween_property(art,"position",target_position,0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		transition.tween_property(art,"scale",target_scale,0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		play_node_details()
 
 static func _detail_track(clip: Dictionary, path: String, attribute: String) -> Dictionary:
