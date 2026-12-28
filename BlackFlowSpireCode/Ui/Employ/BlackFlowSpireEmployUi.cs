@@ -25,11 +25,11 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
     private const string ShopScenes = "res://BlackFlowSpire/Scenes/Shop/";
     private const string CardScene = "res://scenes/cards/card.tscn";
     private static readonly Color RefreshActive = new("23d0b3");
-    private static readonly Color RefreshInactive = new("bcbcbc");
+    private static readonly Color RefreshInactive = new("606060");
     private static readonly Color HireActive = new("3d3d3d");
-    private static readonly Color HireInactive = new("ededed");
-    private static readonly Color RemainActive = new("181818");
-    private static readonly Color RemainInactive = Colors.White;
+    private static readonly Color HireInactive = new("5a5a5a");
+    private static readonly Color RemainActive = new("313131");
+    private static readonly Color RemainInactive = new("181818");
     private static readonly Color BlockedStatus = new("ffd3bd");
     private static readonly Color HiredStatus = new("c4e1d0");
 
