@@ -82,8 +82,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
     private bool _confirmLeave;
     private bool _shownLeaveCheck;
     private Tween? _leavePlayback;
-    private Label _leaveCheckText = null!;
-    private float _leaveWidth;
+    private Button _cancelLeave = null!;
     private bool _busy;
 
     internal Control? DefaultFocus => GetNodeOrNull<BlackFlowSpireRecruitScreen>("BlackFlowSpireRecruitScreen")
@@ -97,12 +96,11 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         AddChild(_canvas);
         _tickets = _canvas.GetNode<Control>("Tickets");
         _confirm = _canvas.GetNode<Button>("Confirm");
-        _leave = _canvas.GetNode<Button>("Leave");
-        _leaveWidth = _leave.Size.X;
-        _leaveCheckText = (Label)_leave.GetNode<Label>("Text").Duplicate(0);
-        _leaveCheckText.AddThemeFontSizeOverride("font_size", 18);
-        _leaveCheckText.Modulate = new(1, 1, 1, 0);
-        _leave.AddChild(_leaveCheckText);
+        _leave = _canvas.GetNode<Button>("LeaveSlot/Leave");
+        _cancelLeave = _canvas.GetNode<Button>("CancelLeave");
+        MapAssets.ClearButtonStyle(_cancelLeave);
+        _cancelLeave.Pressed += CancelLeave;
+        RenderLeaveCheck(0);
         _confirm.Pressed += () => TaskHelper.RunSafely(Confirm());
         _leave.Pressed += Leave;
         Resized += Layout;
@@ -120,7 +118,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         _canvas.Modulate = new Color(1, 1, 1, 0);
         var slide = CreateTween().SetParallel();
         slide.TweenProperty(_canvas, "modulate:a", 1f, 0.5833);
-        foreach (var node in new[] { _tickets, _confirm, _leave, _canvas.GetNode<Control>("EmptyIcon"),
+        foreach (var node in new[] { _tickets, _confirm, _canvas.GetNode<Control>("LeaveSlot"), _canvas.GetNode<Control>("EmptyIcon"),
                      _canvas.GetNode<Control>("EmptyBackground"), _canvas.GetNode<Control>("EmptyText") })
         {
             var x = node.Position.X;
@@ -185,9 +183,10 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         _confirm.GetNode<TextureRect>("Available").Visible = !_confirm.Disabled;
         _confirm.GetNode<TextureRect>("Unavailable").Visible = _confirm.Disabled;
         _leave.Disabled = _busy;
+        _cancelLeave.Visible = _confirmLeave;
         var leave = StashedTicketUi.Text(_confirmLeave ? "leave_confirm" : "leave");
         _leave.GetNode<Label>("Text").Text = StashedTicketUi.Text("leave");
-        _leaveCheckText.Text = StashedTicketUi.Text("leave_confirm");
+        _leave.GetNode<Label>("CheckText").Text = StashedTicketUi.Text("leave_confirm");
         if (_shownLeaveCheck != _confirmLeave) PlayLeaveCheck();
         StashedTicketUi.Configure(_leave, leave);
         foreach (var (ticket, item) in _items)
@@ -202,21 +201,31 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         _shownLeaveCheck = _confirmLeave;
         _leavePlayback?.Kill();
         var clip = PresentationClip.Load("stashed-ticket", "rl6_stashed_ticket_use_exit_check");
-        var normal = _leave.GetNode<Control>("Normal");
-        var confirmation = _leave.GetNode<Control>("Confirmation");
-        var text = _leave.GetNode<Control>("Text");
-        confirmation.Show();
-        var firstWidth = clip.Sample("", "m_SizeDelta.x", 0);
-        _leavePlayback = clip.Play(_leave, time =>
-        {
-            _leave.Size = new(_leaveWidth + clip.Sample("", "m_SizeDelta.x", time) - firstWidth, _leave.Size.Y);
-            text.Modulate = new(1, 1, 1, clip.Sample("text_exit", "m_Color.a", time));
-            _leaveCheckText.Modulate = new(1, 1, 1, clip.Sample("text_exit_check", "m_Color.a", time));
-            var alpha = clip.Sample("exit_check", "m_Color.a", time);
-            confirmation.Modulate = new(1, 1, 1, alpha);
-            normal.Modulate = new(1, 1, 1, 1 - alpha);
-        }, reverse: !_confirmLeave);
+        _leavePlayback = clip.Play(_leave, RenderLeaveCheck, reverse: !_confirmLeave);
         _leavePlayback.Finished += () => _leavePlayback = null;
+    }
+
+    private void RenderLeaveCheck(float time)
+    {
+        var clip = PresentationClip.Load("stashed-ticket", "rl6_stashed_ticket_use_exit_check");
+        float Sample(string path, string key) => clip.Sample(path, key, time);
+        _leave.OffsetLeft = -Sample("", "m_SizeDelta.x");
+        var normal = _leave.GetNode<Control>("Normal");
+        normal.OffsetLeft = normal.OffsetRight - Sample("exit_back", "m_SizeDelta.x");
+        var icon = _leave.GetNode<Control>("Icon");
+        icon.Position = new((_leave.Size.X - icon.Size.X) / 2 + Sample("exit_icon", "m_AnchoredPosition.x"), icon.Position.Y);
+        icon.Modulate = new(Sample("exit_icon", "m_Color.r"), Sample("exit_icon", "m_Color.g"),
+            Sample("exit_icon", "m_Color.b"), Sample("exit_icon", "m_Color.a"));
+        _leave.GetNode<Label>("Text").Modulate = new(1, 1, 1, Sample("text_exit", "m_Color.a"));
+        _leave.GetNode<Label>("CheckText").Modulate = new(1, 1, 1, Sample("text_exit_check", "m_Color.a"));
+        _leave.GetNode<Control>("Confirmation").Modulate = new(1, 1, 1, Sample("exit_check", "m_Color.a"));
+    }
+
+    private void CancelLeave()
+    {
+        _confirmLeave = false;
+        RefreshState();
+        _leave.GrabFocus();
     }
 
     private void Leave()
@@ -274,11 +283,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         if (_busy || !IsVisibleInTree()) return;
         if (input.IsActionPressed(MegaInput.cancel) || input.IsActionPressed(MegaInput.back))
         {
-            if (_confirmLeave)
-            {
-                _confirmLeave = false;
-                RefreshState();
-            }
+            if (_confirmLeave) CancelLeave();
             else Leave();
         }
         else if (input.IsActionPressed(MegaInput.select) && GetViewport().GuiGetFocusOwner() is Button button

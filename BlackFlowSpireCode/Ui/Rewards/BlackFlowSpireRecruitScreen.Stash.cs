@@ -77,7 +77,6 @@ internal sealed partial class BlackFlowSpireRecruitScreen
         BindStashDialog();
         UiSound.Play(this, "g_ui_save_rl6");
         PlayStashDialogEntry(dialog);
-        cancel.GrabFocus();
     }
 
     private static void PlayStashDialogEntry(Control dialog)
@@ -109,9 +108,18 @@ internal sealed partial class BlackFlowSpireRecruitScreen
             Path: $"panel_content/group_deco/root_bird/bird ({i})")).ToArray();
         var tree = dialog.GetNode<Control>("Tree");
         var glow = dialog.GetNode<Control>("TreeGlow");
+        var cancel = dialog.GetNode<Button>("Cancel");
+        var confirm = dialog.GetNode<Button>("Confirm");
+        var backdrop = dialog.GetNode<Button>("Backdrop");
         clip.Play(dialog, time =>
         {
             float Sample(string path, string key) => clip.Sample(path, key, time);
+            var locked = Sample("", "m_Interactable") == 0;
+            if (cancel.Disabled != locked)
+            {
+                cancel.Disabled = confirm.Disabled = backdrop.Disabled = locked;
+                if (!locked) cancel.GrabFocus();
+            }
             foreach (var (node, path, key) in fades)
                 node.Modulate = new Color(Colors.White, Sample(path, key));
             float shift = 14 - Sample("panel_content/group_content", "m_AnchoredPosition.y");
@@ -148,7 +156,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen
 
     private void CloseStashDialog()
     {
-        if (_stashDialog is not { } dialog) return;
+        if (_stashDialog is not { } dialog || dialog.GetNode<Button>("Cancel").Disabled) return;
         _stashDialog = null;
         dialog.Hide();
         dialog.QueueFree();
