@@ -31,7 +31,7 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
     private Control _hopeBar = null!;
     private Label _targetLife = null!;
     private Label _maxTargetLife = null!;
-    private HBoxContainer _shield = null!;
+    private TextureRect _shield = null!;
     private Label _shieldCount = null!;
     private Label _level = null!;
     private Label _experience = null!;
@@ -77,11 +77,11 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
         AddChild(_view);
         var collectibles = _view.GetNode<Button>("Canvas/Collectibles");
         collectibles.Pressed += () => BlackFlowSpireCollectibleScreen.Open(_state);
-        _floorTitle = _view.GetNode<TextureRect>("Canvas/FloorTitle");
+        _floorTitle = _view.GetNode<TextureRect>("Canvas/Region/FloorTitle");
         _hopeBar = _view.GetNode<Control>("Canvas/Hope");
         _targetLife = _view.GetNode<Label>("Canvas/LifeValue/Current");
         _maxTargetLife = _view.GetNode<Label>("Canvas/LifeValue/Maximum");
-        _shield = _view.GetNode<HBoxContainer>("Canvas/LifeValue/Shield");
+        _shield = _view.GetNode<TextureRect>("Canvas/Shield");
         _shieldCount = _shield.GetNode<Label>("Count");
         _level = _view.GetNode<Label>("Canvas/Level");
         _experience = _view.GetNode<Label>("Canvas/Experience/Current");
@@ -90,7 +90,7 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
         _levelArrow = _view.GetNode<TextureRect>("Canvas/LevelArrow");
         _gold = _view.GetNode<Label>("Canvas/Gold");
         _goldFontSize = _gold.GetThemeFontSize("font_size");
-        _topiaIconSlot = _view.GetNode<Control>("Canvas/WeatherIconSlot");
+        _topiaIconSlot = _view.GetNode<Control>("Canvas/Region/WeatherIconSlot");
         _topiaHotspot = _view.GetNode<Button>("Canvas/WeatherHotspot");
         _topiaWindow = TopiaUi.CreateHudWindow(_view);
         _topiaHotspot.Pressed += () => _topiaWindow.Call("toggle_window");
