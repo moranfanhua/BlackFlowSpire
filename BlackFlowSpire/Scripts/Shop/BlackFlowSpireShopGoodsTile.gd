@@ -1,6 +1,7 @@
 @tool
 extends Button
 
+const PartIcon = preload("res://BlackFlowSpire/Scripts/Shop/BlackFlowSpireShopPartIcon.gd")
 const NORMAL := preload("res://BlackFlowSpire/Images/Shop/goods-buy.png")
 const UNAFFORDABLE := preload("res://BlackFlowSpire/Images/Shop/goods-unaffordable.png")
 const SELL := preload("res://BlackFlowSpire/Images/Shop/goods-sell.png")
@@ -42,12 +43,14 @@ func bind_part(category: String, uses: int, max_uses: int, loaded: bool) -> void
 	for child in $PartUses.get_children():
 		$PartUses.remove_child(child)
 		child.queue_free()
-	for index in max_uses:
+	for index in mini(max_uses, PartIcon.CENTERS.size()):
 		var star := TextureRect.new()
 		star.texture = USED if index < uses else EMPTY_USE
 		star.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		star.position = Vector2(149 + (index % 2) * 13, 44 + floori(index / 2.0) * 15)
-		star.size = Vector2(14, 15.4)
+		star.size = Vector2(20, 22)
+		star.pivot_offset = star.size / 2
+		star.position = Vector2(98, 104) + PartIcon.CENTERS[index] - star.pivot_offset
+		star.rotation_degrees = PartIcon.ANGLES[index]
 		star.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		$PartUses.add_child(star)
 

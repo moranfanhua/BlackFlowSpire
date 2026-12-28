@@ -72,10 +72,10 @@ mouse_filter = 2
 
 [node name="PartType" type="TextureRect" parent="."]
 visible = false
-offset_left = 10
-offset_top = 45
-offset_right = 43
-offset_bottom = 78
+offset_left = -1
+offset_top = 34
+offset_right = 54
+offset_bottom = 89
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
@@ -83,14 +83,15 @@ mouse_filter = 2
 [node name="PartUses" type="Control" parent="."]
 mouse_filter = 2
 
-[node name="PartLoaded" type="TextureRect" parent="."]
+[node name="PartLoaded" type="NinePatchRect" parent="."]
 visible = false
 offset_left = 60
 offset_top = 83
 offset_right = 139
 offset_bottom = 124
 texture = ExtResource("loaded")
-expand_mode = 1
+patch_margin_left = 17
+patch_margin_right = 18
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="PartLoaded"]
