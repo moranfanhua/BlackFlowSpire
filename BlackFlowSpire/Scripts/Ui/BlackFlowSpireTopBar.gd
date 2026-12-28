@@ -8,6 +8,8 @@ const MASK_HEIGHT := 161.0
 func _ready() -> void:
 	if not Engine.is_editor_hint():
 		_apply_scalable_fonts()
+		$DismissStatus.pressed.connect(close_status)
+		visibility_changed.connect(close_status)
 	resized.connect(_layout)
 	_layout()
 
@@ -34,3 +36,20 @@ func _layout() -> void:
 	$Canvas.scale = Vector2.ONE * factor
 	$Canvas.size = Vector2(size.x / factor, ROW_HEIGHT)
 	$TopMask.offset_bottom = MASK_HEIGHT * factor
+
+func show_status(level: bool, message: String) -> void:
+	var panel := $Canvas/Status as PanelContainer
+	panel.position.x = 299.8 if level else 146.0
+	var label := panel.get_node("Text") as Label
+	var width := 295 if level else 350
+	label.size.x = width - 60
+	label.text = message
+	panel.size = Vector2(width, 0)
+	panel.custom_minimum_size.x = width
+	panel.reset_size.call_deferred()
+	panel.show()
+	$DismissStatus.show()
+
+func close_status() -> void:
+	$Canvas/Status.hide()
+	$DismissStatus.hide()

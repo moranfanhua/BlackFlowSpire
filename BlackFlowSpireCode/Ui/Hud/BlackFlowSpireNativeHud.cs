@@ -94,8 +94,11 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
         _topiaHotspot = _view.GetNode<Button>("Canvas/WeatherHotspot");
         _topiaWindow = TopiaUi.CreateHudWindow(_view);
         _topiaHotspot.Pressed += () => _topiaWindow.Call("toggle_window");
+        _view.GetNode<Button>("Canvas/LifeHotspot").Pressed += () => ShowStatus(false);
+        _view.GetNode<Button>("Canvas/LevelHotspot").Pressed += () => ShowStatus(true);
         void RefreshText()
         {
+            _view.Call("close_status");
             ModLocalization.BindStaticText(_view);
             collectibles.TooltipText = BlackFlowSpireText.Get("UI.COLLECTIBLES.title");
             _shownTopiaKey = null;
@@ -146,6 +149,28 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
         finally { _updating = false; }
     }
 
+    private void ShowStatus(bool level)
+    {
+        if (!level)
+        {
+            var (life, maximum, shield) = BlackFlowSpireGenerationService.GetTargetLife(_state);
+            _view.Call("show_status", false, BlackFlowSpireText.Get("UI.STATUS.life_detail",
+                ("Life", life), ("Max", maximum), ("Shield", shield)));
+            return;
+        }
+
+        var experience = BlackFlowSpireGenerationService.GetCommandExperience(_state);
+        var current = CommandLevel.FromExperience(experience);
+        if (current.ExperienceToNext == 0) return;
+        var remaining = current.ExperienceToNext - current.Experience;
+        var next = CommandLevel.FromExperience(experience + remaining);
+        var text = BlackFlowSpireText.Get("UI.STATUS.level_detail", ("Level", next.Level),
+            ("Exp", remaining), ("Hope", next.HopeEarned - current.HopeEarned));
+        if (next.HandSizeBonus > current.HandSizeBonus)
+            text += "\n" + BlackFlowSpireText.Get("UI.STATUS.hand_bonus", ("Count", next.HandSizeBonus - current.HandSizeBonus));
+        _view.Call("show_status", true, text);
+    }
+
     private void RefreshValues()
     {
         var map = BlackFlowSpireGenerationService.GetOrGenerate(_state);
@@ -173,6 +198,7 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
             _experienceGoal.Text = hasNextLevel ? $"/{command.ExperienceToNext}" : "";
             _experienceRing.Value = hasNextLevel ? (double)command.Experience / command.ExperienceToNext : 1;
             _levelArrow.Visible = hasNextLevel;
+            _view.GetNode<Button>("Canvas/LevelHotspot").Visible = hasNextLevel;
         }
         if (_shown?.Gold != gold) SetCounterText(_gold, gold, _goldFontSize);
         var topiaKey = $"{map.ActIndex}|{map.IsPortal}|{map.Topia?.PractopiaId}|{map.Topia?.SubPractopiaId}|{map.Topia?.Cleared}|{map.Topia?.TopiaStep}|{string.Join(',', map.Utopias)}";

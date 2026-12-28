@@ -18,6 +18,15 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/hud/img-gold-back-0756fdb9.png" id="gold_background"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/currency-icon.png" id="gold_icon"]
 
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="status_panel"]
+bg_color = Color(0.06, 0.06, 0.06, 0.96)
+content_margin_left = 30
+content_margin_right = 30
+content_margin_top = 24
+content_margin_bottom = 24
+
 [node name="BlackFlowSpireTopBar" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -328,3 +337,41 @@ text = "14"
 clip_text = true
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="LifeHotspot" type="Button" parent="Canvas"]
+offset_left = 146.5
+offset_top = 9.0
+offset_right = 325.5
+offset_bottom = 59.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="LevelHotspot" type="Button" parent="Canvas"]
+offset_left = 325.5
+offset_top = 9.0
+offset_right = 474.5
+offset_bottom = 59.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="DismissStatus" type="Button" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+flat = true
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+theme_override_styles/pressed = SubResource("empty")
+theme_override_styles/focus = SubResource("empty")
+
+[node name="Status" type="PanelContainer" parent="Canvas"]
+visible = false
+z_index = 1
+offset_top = 72.0
+theme_override_styles/panel = SubResource("status_panel")
+
+[node name="Text" type="Label" parent="Canvas/Status"]
+theme_override_fonts/font = ExtResource("body")
+theme_override_font_sizes/font_size = 19
+theme_override_constants/line_spacing = 7
+autowrap_mode = 3
