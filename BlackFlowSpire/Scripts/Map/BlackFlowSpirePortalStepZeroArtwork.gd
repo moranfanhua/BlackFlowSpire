@@ -73,6 +73,7 @@ func seek_entry(at: float) -> void:
 		elif attribute == "m_SizeDelta.x":
 			node.size.x = maxf(0, binding["size"][0] + float(value) - binding.size_delta[0])
 			node.pivot_offset.x = node.size.x * binding.pivot[0]
+			node.position.x = binding.position[0] + (binding["size"][0] - node.size.x) * binding.pivot[0]
 		elif attribute == "m_FillAmount":
 			node.get_node("Image").material.set_shader_parameter("amount", clampf(float(value), 0.0, 1.0))
 		elif attribute.begins_with("m_Color."):

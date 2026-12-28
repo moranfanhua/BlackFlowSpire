@@ -1,4 +1,8 @@
-[gd_scene load_steps=57 format=3]
+[gd_scene format=3]
+
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="body"]
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Title.tres" id="title"]
+[ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Map/HuntEntryParticles.gd" id="particles"]
 
 [ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Map/BlackFlowSpirePortalStepZeroArtwork.gd" id="script"]
 
@@ -106,11 +110,8 @@
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Portal/gold_2__9091778560154561314.png" id="image_52"]
 
-[sub_resource type="SystemFont" id="font"]
-font_names = PackedStringArray("Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI")
-
 [sub_resource type="Theme" id="theme"]
-default_font = SubResource("font")
+default_font = ExtResource("body")
 
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
@@ -202,10 +203,12 @@ stretch_mode = 0
 self_modulate = Color(1, 1, 1, 1)
 
 [node name="bg_right" type="Control" parent="group_bg/root_back"]
-layout_mode = 0
-offset_left = 577.5
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -702.5
 offset_top = -27.999998092651367
-offset_right = 1305.5
+offset_right = 25.5
 offset_bottom = 800.0000019073486
 pivot_offset = Vector2(364, 414)
 scale = Vector2(1, 1)
@@ -236,6 +239,26 @@ scale = Vector2(1, 1)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
 
+[node name="dust_1" type="Control" parent="group_bg/particle_ctrl_behind"]
+offset_left = -57.5
+offset_right = -57.5
+offset_top = 50
+offset_bottom = 50
+scale = Vector2(-100, 100)
+mouse_filter = 2
+script = ExtResource("particles")
+portal = true
+
+[node name="dust_2" type="Control" parent="group_bg/particle_ctrl_behind"]
+offset_left = 119.1
+offset_right = 119.1
+offset_top = 50
+offset_bottom = 50
+scale = Vector2(100, 100)
+mouse_filter = 2
+script = ExtResource("particles")
+portal = true
+
 [node name="right1" type="Control" parent="group_bg/particle_ctrl_behind"]
 layout_mode = 0
 offset_left = 47.90000009536743
@@ -246,6 +269,8 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="left1" type="Control" parent="group_bg/particle_ctrl_behind"]
 layout_mode = 0
@@ -257,6 +282,8 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="right2" type="Control" parent="group_bg/particle_ctrl_behind"]
 layout_mode = 0
@@ -268,6 +295,8 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="left2" type="Control" parent="group_bg/particle_ctrl_behind"]
 layout_mode = 0
@@ -279,6 +308,8 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="behind1" type="Control" parent="group_bg/particle_ctrl_behind"]
 layout_mode = 0
@@ -290,6 +321,8 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="behind2" type="Control" parent="group_bg/particle_ctrl_behind"]
 layout_mode = 0
@@ -301,6 +334,8 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="shiny1" type="Control" parent="group_bg/particle_ctrl_behind"]
 layout_mode = 0
@@ -312,6 +347,8 @@ pivot_offset = Vector2(50, 50)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="shiny2" type="Control" parent="group_bg/particle_ctrl_behind"]
 layout_mode = 0
@@ -323,6 +360,8 @@ pivot_offset = Vector2(50, 50)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="bg_sand" type="Control" parent="group_bg"]
 layout_mode = 0
@@ -359,6 +398,8 @@ scale = Vector2(100, 100)
 mouse_filter = 2
 visible = false
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="fx_circle2" type="Control" parent="group_bg"]
 layout_mode = 0
@@ -1202,6 +1243,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 text = "BLACK_FLOW_SPIRE.UI.PORTAL.step_zero.title"
 metadata/loc_key = "UI.PORTAL.step_zero.title"
+theme_override_fonts/font = ExtResource("title")
 theme_override_font_sizes/font_size = 30
 theme_override_colors/font_color = Color(0.8628, 0.71069998, 0.28080001, 1)
 horizontal_alignment = 1
@@ -1289,6 +1331,8 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="small1" type="Control" parent="partcle_front_loop_ctrl"]
 layout_mode = 0
@@ -1300,6 +1344,8 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="up1" type="Control" parent="partcle_front_loop_ctrl"]
 layout_mode = 0
@@ -1311,6 +1357,8 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="up2" type="Control" parent="partcle_front_loop_ctrl"]
 layout_mode = 0
@@ -1322,6 +1370,8 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+portal = true
 
 [node name="group_gold" type="Control" parent="."]
 layout_mode = 0

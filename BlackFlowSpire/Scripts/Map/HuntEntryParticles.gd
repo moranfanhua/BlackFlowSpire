@@ -6,7 +6,11 @@ const GLOW = preload("res://BlackFlowSpire/Images/Map/Hunt/particle_glow1.png")
 const RAINBOW = preload("res://BlackFlowSpire/Images/Map/Hunt/t_rainbow.png")
 const SHINY = preload("res://BlackFlowSpire/Images/Events/Exit/uifx_particle_point_1__-3530555679136046623.png")
 
-# rogue_6_common_step_zero_dialog. Time in seconds, distances in local units.
+const DUST = preload("res://BlackFlowSpire/Images/Map/Hunt/paeri_dust.png")
+const LARGE_GLOW = preload("res://BlackFlowSpire/Images/Map/Passage/particle_glow_1__04aae6857a72.png")
+@export var portal := false
+
+# Common and portal step-zero dialogs. Time in seconds, distances in local units.
 const EMITTERS := {
 	"smoke1": {
 		"texture": SMOKE, "seed": -36102436, "limit": 13, "rate": Vector2(10, 10),
@@ -88,6 +92,57 @@ const EMITTERS := {
 		"alpha": [[0.0, 0.0], [0.2322, 1.0], [0.4773, 0.3333], [0.7243, 1.0], [1.0, 0.0]],
 		"growth": [[0.0, 0.0], [0.2217, 1.0], [0.4487, 0.3896], [0.7005, 0.7469], [1.0, 0.0]],
 	},
+	"dust_1": {
+		"texture": DUST, "seed": -1126738308, "limit": 20, "rate": Vector2(15, 10),
+		"life": Vector2(1.2, 2), "size": Vector2(1.2, 0.7), "speed": Vector2(0.3, 0.6),
+		"alpha": [[0.0, 0.0], [0.2, 1.0], [0.6, 1.0], [1.0, 0.0]],
+	},
+	"dust_2": {
+		"texture": DUST, "seed": 844162807, "limit": 20, "rate": Vector2(15, 10),
+		"life": Vector2(1.2, 2), "size": Vector2(1.2, 0.7), "speed": Vector2(0.3, 0.6),
+		"alpha": [[0.0, 0.0], [0.2, 1.0], [0.6, 1.0], [1.0, 0.0]],
+	},
+	"right1": {
+		"texture": LARGE_GLOW, "seed": -292892132, "limit": 2, "rate": Vector2(4, 7),
+		"life": Vector2(4, 6), "size": Vector2(0.3, 0.6), "speed": Vector2(0.1, 0.2),
+		"alpha": [[0.0, 0.0], [0.1215, 1.0], [0.2816, 0.4627], [0.4338, 0.8863], [0.5919, 0.3333], [0.7441, 1.0], [1.0, 0.0]],
+		"growth": [[0.0, 0.1515], [0.2217, 1.0], [0.7005, 0.8635], [1.0, 0.3961]],
+	},
+	"left1": {
+		"texture": LARGE_GLOW, "seed": -142010287, "limit": 2, "rate": Vector2(4, 7),
+		"life": Vector2(4, 6), "size": Vector2(0.3, 0.6), "speed": Vector2(0.1, 0.2),
+		"alpha": [[0.0, 0.0], [0.1215, 1.0], [0.2816, 0.4627], [0.4338, 0.8863], [0.5919, 0.3333], [0.7441, 1.0], [1.0, 0.0]],
+		"growth": [[0.0, 0.1515], [0.2217, 1.0], [0.7005, 0.8635], [1.0, 0.3961]],
+	},
+	"right2": {
+		"texture": GLOW, "seed": 481877073, "limit": 3, "rate": Vector2(4, 7),
+		"life": Vector2(4, 6), "size": Vector2(0.2, 0.3), "speed": Vector2(0.1, 0.2),
+		"alpha": [[0.0, 0.0], [0.1215, 1.0], [0.2816, 0.4627], [0.4338, 0.8863], [0.5919, 0.3333], [0.7441, 1.0], [1.0, 0.0]],
+		"growth": [[0.0, 0.1515], [0.2217, 1.0], [0.7005, 0.8635], [1.0, 0.3961]],
+	},
+	"left2": {
+		"texture": GLOW, "seed": -333521568, "limit": 3, "rate": Vector2(4, 7),
+		"life": Vector2(4, 6), "size": Vector2(0.2, 0.3), "speed": Vector2(0.1, 0.2),
+		"alpha": [[0.0, 0.0], [0.1215, 1.0], [0.2816, 0.4627], [0.4338, 0.8863], [0.5919, 0.3333], [0.7441, 1.0], [1.0, 0.0]],
+		"growth": [[0.0, 0.1515], [0.2217, 1.0], [0.7005, 0.8635], [1.0, 0.3961]],
+	},
+}
+
+const PORTAL_COLORS := {
+	"dust_1": [Color(1, 0.878721, 0, 1), Color(1, 0.621236, 0, 1)],
+	"dust_2": [Color(1, 0.878721, 0, 1), Color(1, 0.621236, 0, 1)],
+	"right1": [Color(1, 1, 1, 0.623529), Color(1, 1, 1, 1)],
+	"left1": [Color(1, 1, 1, 0.623529), Color(1, 1, 1, 1)],
+	"right2": [Color(1, 1, 1, 0.623529), Color(1, 1, 1, 1)],
+	"left2": [Color(1, 1, 1, 0.623529), Color(1, 1, 1, 1)],
+	"behind1": [Color(1, 0.710314, 0.35283, 0.427451), Color(1, 0.710314, 0.35283, 0.427451)],
+	"behind2": [Color(1, 0.710314, 0.35283, 0.427451), Color(1, 0.710314, 0.35283, 0.427451)],
+	"shiny1": [Color(1, 0.905649, 0.533962, 0.407843), Color(1, 0.660567, 0.215686, 0.666667)],
+	"shiny2": [Color(1, 0.905649, 0.533962, 0.407843), Color(1, 0.660567, 0.215686, 0.666667)],
+	"big1": [Color(1, 0.599743, 0, 0.262745), Color(1, 0.796045, 0.307547, 0.254902)],
+	"small1": [Color(1, 0.599743, 0, 0.262745), Color(1, 0.796045, 0.307547, 0.254902)],
+	"up1": [Color(1, 0.637159, 0.186792, 0.278431), Color(1, 0.824138, 0, 0.203922)],
+	"up2": [Color(1, 1, 1, 0.623529), Color(1, 1, 1, 1)],
 }
 
 class Particle:
@@ -121,6 +176,8 @@ func _ready() -> void:
 		var additive := CanvasItemMaterial.new()
 		additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		material = additive
+	if _texture == DUST: _noise.frequency = 0.2
+	if name.begins_with("left") or name.begins_with("right"): _noise.frequency = 0.8
 	for key in _spec.get("growth", []):
 		_growth.add_point(Vector2(key[0], key[1]))
 	if name == "particle_burst":
@@ -129,7 +186,7 @@ func _ready() -> void:
 		if visible: _restart_burst()
 		return
 	if _spec.has("rate"): _next = 1.0 / _range(_spec.rate)
-	if _texture != SHINY: _advance(10.0)
+	if _texture != SHINY and _texture != DUST: _advance(10.0)
 
 func _restart_burst() -> void:
 	_particles.clear()
@@ -156,12 +213,23 @@ func _emit() -> void:
 		if name == "particle_burst":
 			p.origin = direction * Vector2(1.04, 0.7) * 2.67
 			p.velocity = direction * speed
-			var red := Color(0.3585, 0, 0, 0.314)
-			var gold := Color(0.3057, 0.0712, 0, 0.502)
-			p.tint = red.lerp(gold, p.variation / 0.4595) if p.variation < 0.4595 else gold.lerp(Color(0.2453, 0, 0, 0.502), (p.variation - 0.4595) / 0.5405)
+			var red := Color(0.2453, 0, 0, 0.314) if portal else Color(0.3585, 0, 0, 0.314)
+			var gold := Color(0.08694, 0.17736, 0, 0.502) if portal else Color(0.3057, 0.0712, 0, 0.502)
+			var end_color := Color(0.366, 0.197, 0, 0.502) if portal else Color(0.2453, 0, 0, 0.502)
+			p.tint = red.lerp(gold, p.variation / 0.4595) if p.variation < 0.4595 else gold.lerp(end_color, (p.variation - 0.4595) / 0.5405)
 		else:
-			p.tint = _spec.from.lerp(_spec.to, _rng.randf())
+			if portal:
+				var colors: Array = PORTAL_COLORS[String(name)]
+				p.tint = colors[0].lerp(colors[1], _rng.randf())
+			else:
+				p.tint = _spec.from.lerp(_spec.to, _rng.randf())
 			match String(name):
+				"dust_1", "dust_2":
+					p.origin.y = direction.y * sqrt(_rng.randf()) * 0.5
+					p.velocity = Vector2(speed, 0).rotated(direction.y * deg_to_rad(7.98))
+				"left1", "left2", "right1", "right2":
+					p.origin.y = direction.y * sqrt(_rng.randf()) * 0.18
+					p.velocity.x = -speed if name.begins_with("left") else speed
 				"smoke1", "smoke2":
 					p.origin.y = direction.y * sqrt(_rng.randf()) * 1.17
 					p.velocity = Vector2(-speed if name == "smoke1" else speed, 0).rotated(direction.y * deg_to_rad(9))
@@ -241,7 +309,7 @@ func _position(p: Particle, t: float) -> Vector2:
 			pos += Vector2(0.6*_integral(FRONT_X, t), -0.5*_integral(FRONT_Y, t)) * p.life
 		"up1":
 			pos.y -= 0.014715 * p.age * p.age
-		"up2": pass
+		"up2", "dust_1", "dust_2", "left1", "left2", "right1", "right2": pass
 		_: return pos
 	var phase := p.variation * TAU
 	var drift := Vector2(_noise.get_noise_2d(p.age, phase), _noise.get_noise_2d(phase, p.age))
