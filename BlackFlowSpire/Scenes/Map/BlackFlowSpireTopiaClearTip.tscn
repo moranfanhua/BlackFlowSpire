@@ -13,6 +13,11 @@
 [ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_sprite_mix.gdshader" id="sprite_mix"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_disturb_01__6175310872434934060.png" id="img_uifx_disturb_01__6175310872434934060"]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Ui/bad_weather_bg_add.png" id="bad_add"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
 [sub_resource type="ShaderMaterial" id="clear_line_mat"]
 shader = ExtResource("flow_shader")
 shader_parameter/flow_texture = ExtResource("flow_01")
@@ -91,9 +96,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -300.0
-offset_top = 138.0
+offset_top = 107.0
 offset_right = 300.0
-offset_bottom = 238.0
+offset_bottom = 207.0
 grow_horizontal = 2
 mouse_filter = 2
 
@@ -137,14 +142,24 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -250.4
-offset_top = -75.7
-offset_right = -106.4
-offset_bottom = 68.3
+offset_left = -253.4
+offset_top = -78.7
+offset_right = -103.4
+offset_bottom = 71.3
 mouse_filter = 2
 texture = ExtResource("weather_bg")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Add" type="TextureRect" parent="Canvas/Banner/IconBg"]
+material = SubResource("add")
+offset_left = -10.4
+offset_top = 10.4
+offset_right = 133.6
+offset_bottom = 154.4
+mouse_filter = 2
+texture = ExtResource("bad_add")
+expand_mode = 1
 
 [node name="MainIcon" type="TextureRect" parent="Canvas/Banner"]
 material = SubResource("icon_show")
@@ -186,12 +201,12 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -114.2
-offset_top = -14.0
+offset_top = -28.5
 offset_right = 166.7
-offset_bottom = 26.0
+offset_bottom = 33.34
 theme_override_colors/default_color = Color(0.05, 0.05, 0.05, 1)
 theme_override_fonts/normal_font = ExtResource("bf_font_Title")
 theme_override_font_sizes/normal_font_size = 19
 bbcode_enabled = true
-fit_content = true
+vertical_alignment = 1
 scroll_active = false

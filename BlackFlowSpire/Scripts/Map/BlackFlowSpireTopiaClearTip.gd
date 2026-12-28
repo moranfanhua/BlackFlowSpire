@@ -20,7 +20,7 @@ func play_notice(main_texture: Texture2D, sub_texture: Texture2D, message: Strin
 	$Canvas/Banner/MainIcon.visible = main_texture != null
 	$Canvas/Banner/SubIcon.texture = sub_texture
 	$Canvas/Banner/SubIcon.visible = sub_texture != null
-	$Canvas/Banner/TextInfo.text = "[center]" + message + "[/center]"
+	$Canvas/Banner/TextInfo.text = message
 	if not is_inside_tree():
 		return
 	var clips: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://BlackFlowSpire/Data/Presentation/map.json"))
@@ -33,6 +33,7 @@ func play_notice(main_texture: Texture2D, sub_texture: Texture2D, message: Strin
 		"line": $Canvas/Banner/Line, "img_icon": $Canvas/Banner/MainIcon,
 		"sub_weather_icon": $Canvas/Banner/SubIcon, "text_info": $Canvas/Banner/TextInfo,
 		"img_icon_bg_dissolve_bad": $Canvas/Banner/IconBg,
+		"img_icon_bg_dissolve_bad/add": $Canvas/Banner/IconBg/Add,
 	}
 	var bindings: Array = []
 	for track: Dictionary in clip.tracks:
@@ -45,7 +46,8 @@ func play_notice(main_texture: Texture2D, sub_texture: Texture2D, message: Strin
 			var track: Dictionary = binding[1]
 			var amount := float(Curves.sample(track, time))
 			match track.attribute:
-				"m_Alpha", "m_Color.a": target.modulate.a = clampf(amount, 0.0, 1.0)
+				"m_Alpha": target.modulate.a = clampf(amount, 0.0, 1.0)
+				"m_Color.a": target.self_modulate.a = clampf(amount, 0.0, 1.0)
 				"m_Color.r", "m_Color.g", "m_Color.b": Curves.apply_rgb(target, track.attribute, amount)
 				"m_AnchoredPosition.x":
 					var reference := float(track.keys[0].value) if track.path.is_empty() else float(track.keys[-1].value)
