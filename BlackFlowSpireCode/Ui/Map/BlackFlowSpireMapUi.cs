@@ -279,11 +279,7 @@ public static class BlackFlowSpireMapUi
             }
             TopiaUi.AttachNodeMarker(visual, glyph, map, node.Id);
             if (occupied)
-            {
-                var marker = MapAssets.NodeImage(BlackFlowSpireNodeVisuals.BATTLE_SAVAGE_BUOY, 54, details: true);
-                marker.Position = new Vector2(43, -15);
-                visual.AddChild(marker);
-            }
+                visual.AddChild(ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapBuoy.tscn").Instantiate<Control>());
             var captionText = BlackFlowSpireNodePresentation.CaptionForIcon(view.IconKey);
             Control? caption = null;
             if (!string.IsNullOrWhiteSpace(captionText))
