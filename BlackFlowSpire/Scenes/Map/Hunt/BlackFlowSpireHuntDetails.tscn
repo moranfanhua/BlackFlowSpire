@@ -11,6 +11,15 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/text_pending_battle.png" id="travel"]
 [ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_dust.gdshader" id="dust_shader"]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/bg_stage_name.png" id="title_band"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/bg_info_white.png" id="info_band"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/icon_info_deco.png" id="info_text"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/Themes/deco_color3_red.png" id="bloom"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/Themes/deco_color2_red.png" id="vine"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/Themes/deco_color1_red.png" id="spots"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/grad_bg.png" id="grad"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/bg_right.png" id="bg"]
+
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
 [sub_resource type="Theme" id="theme"]
@@ -71,6 +80,29 @@ scale = Vector2(0.9, 0.9)
 auto_play = false
 show_confirmation = false
 
+[node name="Background" type="TextureRect" parent="Canvas"]
+layout_mode = 0
+offset_left = 720.0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("grad")
+self_modulate = Color(0, 0, 0, 1)
+expand_mode = 1
+
+[node name="Paper" type="TextureRect" parent="Canvas/Background"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -473.0
+offset_top = -120.0
+offset_bottom = 120.0
+mouse_filter = 2
+self_modulate = Color(0, 0, 0, 1)
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 0
+
 [node name="Dust" type="ColorRect" parent="Canvas"]
 layout_mode = 0
 offset_right = 1280.0
@@ -78,13 +110,44 @@ offset_bottom = 720.0
 mouse_filter = 2
 material = SubResource("dust")
 
-[node name="TitleBand" type="ColorRect" parent="Canvas"]
-offset_left = 913.0
-offset_top = 75.0
-offset_right = 1280.0
-offset_bottom = 168.0
+[node name="ThemeBloom" type="TextureRect" parent="Canvas"]
+offset_left = 710.7
+offset_top = -81.8
+offset_right = 1232.7
+offset_bottom = 396.2
+texture = ExtResource("bloom")
+expand_mode = 1
 mouse_filter = 2
-color = Color(0,0,0,0.78)
+modulate = Color(1,1,1,0.7)
+
+[node name="ThemeVine" type="TextureRect" parent="Canvas"]
+offset_left = 967.58
+offset_top = 97.95
+offset_right = 1100.58
+offset_bottom = 275.95
+texture = ExtResource("vine")
+expand_mode = 1
+mouse_filter = 2
+modulate = Color(1,1,1,0.22)
+
+[node name="ThemeSpots" type="TextureRect" parent="Canvas"]
+offset_left = 765.4
+offset_top = 61.9
+offset_right = 892.4
+offset_bottom = 183.9
+texture = ExtResource("spots")
+expand_mode = 1
+mouse_filter = 2
+modulate = Color(1,1,1,0.25)
+
+[node name="TitleBand" type="TextureRect" parent="Canvas"]
+offset_left = 842
+offset_top = 80
+offset_right = 1280
+offset_bottom = 158
+mouse_filter = 2
+texture = ExtResource("title_band")
+expand_mode = 1
 
 [node name="HuntIcon" type="TextureRect" parent="Canvas"]
 offset_left = 821.0
@@ -117,12 +180,23 @@ metadata/loc_key = "UI.HUNT.title"
 theme_override_font_sizes/font_size = 31
 mouse_filter = 2
 
-[node name="InfoBand" type="ColorRect" parent="Canvas"]
+[node name="InfoBand" type="TextureRect" parent="Canvas"]
 offset_left = 870.0
 offset_top = 183.0
-offset_right = 927.0
-offset_bottom = 194.0
-color = Color(0.63,0.02,0.02,1)
+offset_right = 933.0
+offset_bottom = 195.0
+texture = ExtResource("info_band")
+expand_mode = 1
+self_modulate = Color(0.596078,0,0,1)
+mouse_filter = 2
+
+[node name="Decoration" type="TextureRect" parent="Canvas/InfoBand"]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 26.0
+offset_bottom = 10.0
+texture = ExtResource("info_text")
+expand_mode = 1
 mouse_filter = 2
 
 [node name="Description" type="Label" parent="Canvas"]
@@ -161,7 +235,7 @@ offset_right = 146.0
 offset_bottom = 49.0
 text = "BLACK_FLOW_SPIRE.UI.ENEMY_INTEL.title"
 metadata/loc_key = "UI.ENEMY_INTEL.title"
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
 mouse_filter = 2
 

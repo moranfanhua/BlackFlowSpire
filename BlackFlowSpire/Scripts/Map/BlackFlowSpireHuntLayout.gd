@@ -57,7 +57,7 @@ func play_node_details() -> void:
 	var palette: Dictionary = _clips.entry_node_detail_color
 	var button := get_node_or_null("%MoveToSelectedNode") as CanvasItem
 	if not button: button = get_node_or_null("%StartHuntBattle") as CanvasItem
-	var bg := get_node_or_null("Background") as CanvasItem
+	var bg := get_node_or_null("Canvas/Background" if details_entry else "Background") as CanvasItem
 	var button_alpha := _detail_track(content, "button_confirm", "m_Alpha")
 	var bg_alpha := _detail_track(background, "group_bg/bg_right2", "m_Color.a")
 	var accents := {}
