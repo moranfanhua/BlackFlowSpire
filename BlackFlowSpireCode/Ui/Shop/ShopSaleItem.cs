@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Runs;
 namespace BlackFlowSpire.Ui.Shop;
 
 internal sealed record ShopSaleItem(int Id, string Title, string Description, string IconId,
-    string Category, int Gold, int Uses = 0, int MaxUses = 0, bool Loaded = false, int? Activations = null)
+    string Category, int Gold, int Uses = 0, int MaxUses = 0, bool Loaded = false, int? Activations = null, int OriginalAppraisal = BlackFlowSpirePartService.FixedSaleOriginium)
 {
     public int Appraisal => Gold / BlackFlowSpirePartService.GoldPerOriginium;
 
@@ -27,7 +27,8 @@ internal sealed record ShopSaleItem(int Id, string Title, string Description, st
                 PartsUi.Description(part.Kind), BlackFlowSpireShopParts.IconId(part.Kind), "processed",
                 fixedPrice, part.RemainingUses, BlackFlowSpireProcessedParts.Get(part.Kind).Uses, engine.LoadedPartId == part.Id))
             .Concat(engine.NaturalParts.Select(part => new ShopSaleItem(part.Id, PartsUi.NaturalTitle(part.Kind),
-                PartsUi.NaturalDescription(part.Kind), BlackFlowSpireShopParts.IconId(part.Kind), "natural", BlackFlowSpireNaturalService.SaleGold(part, map))))
+                PartsUi.NaturalDescription(part.Kind), BlackFlowSpireShopParts.IconId(part.Kind), "natural", BlackFlowSpireNaturalService.SaleGold(part, map),
+                OriginalAppraisal: BlackFlowSpireNaturalParts.Get(part.Kind).BaseAppraisal)))
             .Concat(engine.ConceptParts.Select(part => new ShopSaleItem(part.Id, PartsUi.ConceptTitle(part.Kind),
                 PartsUi.ConceptDescription(part.Kind), BlackFlowSpireShopParts.IconId(part.Kind), "concept", fixedPrice,
                 Activations: part.RemainingActivations)))

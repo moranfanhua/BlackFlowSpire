@@ -19,6 +19,12 @@
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Warehouse/loaded.png" id="loaded"]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/spark_inlight.png" id="spark"]
+
+[sub_resource type="Gradient" id="edge_fade"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1,1,1,0, 1,1,1,1, 1,1,1,0)
+
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
 [sub_resource type="StyleBoxFlat" id="card_mask"]
@@ -84,6 +90,66 @@ stretch_mode = 5
 mouse_filter = 2
 visible = false
 
+[node name="Top" type="CPUParticles2D" parent="Equipped"]
+position = Vector2(208.8, 86.95)
+texture = ExtResource("spark")
+amount = 8
+lifetime = 8.32
+preprocess = 8.32
+direction = Vector2(1, 0)
+spread = 1.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 25.0
+color_ramp = SubResource("edge_fade")
+scale_amount_min = 0.25
+scale_amount_max = 0.6
+
+[node name="Bottom" type="CPUParticles2D" parent="Equipped"]
+position = Vector2(245.8, 237.15)
+texture = ExtResource("spark")
+amount = 8
+lifetime = 8.32
+preprocess = 8.32
+direction = Vector2(-1, 0)
+spread = 1.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 25.0
+color_ramp = SubResource("edge_fade")
+scale_amount_min = 0.25
+scale_amount_max = 0.6
+
+[node name="Left" type="CPUParticles2D" parent="Equipped"]
+position = Vector2(44.4, 142.1)
+texture = ExtResource("spark")
+amount = 3
+lifetime = 3
+preprocess = 3
+direction = Vector2(0, -1)
+spread = 1.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 25.0
+color_ramp = SubResource("edge_fade")
+scale_amount_min = 0.25
+scale_amount_max = 0.6
+
+[node name="Right" type="CPUParticles2D" parent="Equipped"]
+position = Vector2(466.4, 94.6)
+texture = ExtResource("spark")
+amount = 3
+lifetime = 3
+preprocess = 3
+direction = Vector2(0, 1)
+spread = 1.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 25.0
+color_ramp = SubResource("edge_fade")
+scale_amount_min = 0.25
+scale_amount_max = 0.6
+
 [node name="Content" type="Control" parent="."]
 offset_left = 0
 offset_top = 0
@@ -92,28 +158,26 @@ offset_bottom = 151.5
 mouse_filter = 2
 
 [node name="Icon" parent="Content" instance=ExtResource("part_icon")]
-offset_left = 11.6
-offset_top = 12.3
-offset_right = 171.6
-offset_bottom = 172.3
-scale = Vector2(0.75,0.75)
+offset_left = 16.6
+offset_top = 18.38
+offset_right = 176.6
+offset_bottom = 178.38
+scale = Vector2(0.6875,0.6875)
 
 [node name="Type" type="TextureRect" parent="Content"]
-offset_left = 0.75
-offset_top = 2
-offset_right = 49.75
-offset_bottom = 51
+offset_left = -6
+offset_top = 1.78
+offset_right = 54
+offset_bottom = 61.78
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 
 [node name="Name" type="Label" parent="Content"]
-offset_left = 4.73
-offset_top = 113.5
-offset_right = 141.81
-offset_bottom = 141.5
-scale = Vector2(0.92,1)
-pivot_offset = Vector2(68.54,14)
+offset_left = 3.06
+offset_top = 118.755
+offset_right = 140.14
+offset_bottom = 144.005
 theme_override_font_sizes/font_size = 18
 mouse_filter = 2
 horizontal_alignment = 1
@@ -121,9 +185,9 @@ vertical_alignment = 1
 
 [node name="Description" type="RichTextLabel" parent="Content"]
 offset_left = 143
-offset_top = 48.5
+offset_top = 53.2
 offset_right = 417
-offset_bottom = 142.66
+offset_bottom = 147.36
 theme_override_font_sizes/normal_font_size = 18
 theme_override_colors/default_color = Color(0.69,0.69,0.69,1)
 bbcode_enabled = true
@@ -131,10 +195,10 @@ scroll_active = false
 mouse_filter = 2
 
 [node name="Price" type="NinePatchRect" parent="Content"]
-offset_left = 256.66
-offset_top = 7.1
-offset_right = 399.51
-offset_bottom = 40.47
+offset_left = 256.665
+offset_top = 12.66
+offset_right = 399.515
+offset_bottom = 46.04
 texture = ExtResource("price")
 patch_margin_left = 17
 patch_margin_right = 18
@@ -161,6 +225,23 @@ mouse_filter = 2
 text = "0"
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="Original" type="Label" parent="Content/Price"]
+visible = false
+offset_left = 45
+offset_right = 91
+offset_bottom = 30
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Strike" type="ColorRect" parent="Content/Price/Original"]
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_bottom = 1
+mouse_filter = 2
 
 [node name="Empty" type="Control" parent="."]
 offset_left = 0
@@ -208,7 +289,8 @@ offset_left = 0
 offset_top = 0
 offset_right = 143
 offset_bottom = 37
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.07,0.07,0.07,1)
 mouse_filter = 2
 metadata/loc_key = "UI.SHOP.part_loaded"
 horizontal_alignment = 1

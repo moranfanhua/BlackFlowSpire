@@ -193,7 +193,7 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
             if (index >= _parts.Length) { card.Call("bind_empty"); continue; }
             var part = _parts[index];
             card.Call("bind_part", part.Title, part.Activations.HasValue ? part.BatchDescription : part.Description, part.IconId, part.Category,
-                part.Uses, part.MaxUses, part.Loaded, part.Appraisal);
+                part.Uses, part.MaxUses, part.Loaded, part.Appraisal, part.OriginalAppraisal);
             _cards.Add(part.Id, card);
             card.Pressed += () => Select(part.Id);
         }
