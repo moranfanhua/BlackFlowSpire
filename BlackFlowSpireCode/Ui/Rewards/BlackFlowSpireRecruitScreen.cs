@@ -103,7 +103,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
         _inspect = _preview.GetNode<Button>("Inspect");
         foreach (var button in new[] { _back, _skip, _confirm, _compare, _inspect }) Style(button);
         _skipText = Label(_skip, "", 55, 0, 113, 50, 18, alignment: HorizontalAlignment.Center);
-        _confirmText = Label(_confirm, "", 53, 0, 151, 50, 19, alignment: HorizontalAlignment.Center);
+        _confirmText = Label(_confirm, "", 52, 0, 160, 52, 22, alignment: HorizontalAlignment.Center);
         var ink = new Color("303030");
         _backText = Label(_back, "", 59, 0, 82, 52, 18);
         _inspectText = Label(_inspect, "", 63, 0, 94, 52, 18);
@@ -115,10 +115,6 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
         _hint = Label(_preview, "", 21, 558, 312, 40, 17);
         _cost = Label(_preview, "", 23, 620, 193, 41, 20, ink);
         _amount = Label(_preview, "", 274, 620, 63, 41, 26, ink);
-        var ambient = _confirm.GetNode<Control>("Ambient");
-        ambient.Position = new(10, 0);
-        ambient.Size = new(202, 51);
-        ambient.Modulate = new Color(1, 1, 1, 0.65f);
         _empty = Label(_canvas, "", 360, 300, 900, 55, 25, new Color("262f31"), HorizontalAlignment.Center);
         _hopeBar = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Ui/BlackFlowSpireHopeBar.tscn").Instantiate<Control>();
         _hopeBar.Size = new(310, 27);
@@ -290,14 +286,9 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
         _filterButton.FocusNeighborLeft = _stash is { Disabled: false } ? topRight : (_inspect.Visible ? _inspect : _back).GetPath();
         _confirm.Modulate = _confirm.Disabled ? new Color("929292") : Colors.White;
         _amount.AddThemeColorOverride("font_color", shortfall ? UnaffordableCost : new Color("303030"));
-        _confirmText.Text = T(_selected?.DeckIndex != null ? "upgrade" : "new")
-            + (_selected == null ? "" : "   " + _selected.Price.HopeCost);
+        _confirmText.Text = T(_selected?.DeckIndex != null ? "confirmUpgrade" : "confirmRecruit");
         _confirm.AccessibilityName = _confirmText.Text;
         _skip.AccessibilityName = _skipText.Text;
-        bool active = _selected?.IsDirectUpgrade == true;
-        _confirm.GetNode<Control>("Normal").Visible = !active;
-        _confirm.GetNode<Control>("Active").Visible = _confirm.GetNode<Control>("Ambient").Visible = active;
-        _confirmText.Modulate = active ? new Color("10342d") : Colors.White;
     }
 
     private void InspectSelected()

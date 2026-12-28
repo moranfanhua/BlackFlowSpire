@@ -2,8 +2,6 @@
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/image_btn_bkg_cancel.png" id="image_btn_bkg_cancel"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/image_btn_bkg_confirm_blue.png" id="image_btn_bkg_confirm_blue"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/image_btn_bkg_comfirm_activation.png" id="image_btn_bkg_comfirm_activation"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/btn_confirm_activation_back_ambient.png" id="btn_confirm_activation_back_ambient"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/icon_right.png" id="icon_right"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/icon_wrong.png" id="icon_wrong"]
 
@@ -52,26 +50,6 @@ offset_bottom = 75
 mouse_filter = 2
 texture = ExtResource("image_btn_bkg_confirm_blue")
 expand_mode = 1
-
-[node name="Ambient" type="TextureRect" parent="Confirm"]
-offset_left = -18
-offset_top = -12
-offset_right = 237
-offset_bottom = 75
-mouse_filter = 2
-texture = ExtResource("btn_confirm_activation_back_ambient")
-expand_mode = 1
-visible = false
-
-[node name="Active" type="TextureRect" parent="Confirm"]
-offset_left = 0
-offset_top = 0
-offset_right = 222
-offset_bottom = 75
-mouse_filter = 2
-texture = ExtResource("image_btn_bkg_comfirm_activation")
-expand_mode = 1
-visible = false
 
 [node name="Icon" type="TextureRect" parent="Confirm"]
 offset_left = 23

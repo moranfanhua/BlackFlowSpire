@@ -2,6 +2,8 @@
   "BLACK_FLOW_SPIRE.UI.RECRUIT.hope": "Hope",
   "BLACK_FLOW_SPIRE.UI.RECRUIT.filter": "Filter",
   "BLACK_FLOW_SPIRE.UI.RECRUIT.all": "All",
+  "BLACK_FLOW_SPIRE.UI.RECRUIT.confirmRecruit": "Recruit",
+  "BLACK_FLOW_SPIRE.UI.RECRUIT.confirmUpgrade": "Upgrade",
   "BLACK_FLOW_SPIRE.UI.RECRUIT.new": "Recruit",
   "BLACK_FLOW_SPIRE.UI.RECRUIT.upgrade": "Upgrade",
   "BLACK_FLOW_SPIRE.UI.RECRUIT.direct": "Direct upgrade",
