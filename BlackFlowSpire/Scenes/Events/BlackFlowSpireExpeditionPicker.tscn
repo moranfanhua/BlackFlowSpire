@@ -111,27 +111,27 @@ expand_mode = 1
 texture = ExtResource("mask")
 
 [node name="LeftDecoration" type="TextureRect" parent="Canvas"]
-offset_left = 106.000
+offset_left = 93.200
 offset_top = 121.000
-offset_right = 620.000
+offset_right = 607.200
 offset_bottom = 731.000
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("left_decor")
 
 [node name="BirdLeft" type="TextureRect" parent="Canvas"]
-offset_left = -122.000
+offset_left = 11.200
 offset_top = 93.000
-offset_right = 170.000
+offset_right = 303.200
 offset_bottom = 303.000
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("bird")
 
 [node name="BirdRight" type="TextureRect" parent="Canvas"]
-offset_left = 493.000
+offset_left = 334.200
 offset_top = 93.000
-offset_right = 785.000
+offset_right = 626.200
 offset_bottom = 303.000
 mouse_filter = 2
 expand_mode = 1
@@ -139,59 +139,59 @@ texture = ExtResource("bird")
 flip_h = true
 
 [node name="DecoOne" type="TextureRect" parent="Canvas"]
-offset_left = 269.000
+offset_left = 288.200
 offset_top = 265.000
-offset_right = 333.000
+offset_right = 352.200
 offset_bottom = 301.000
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deco_one")
 
 [node name="DecoTwo" type="TextureRect" parent="Canvas"]
-offset_left = 81.000
+offset_left = 126.200
 offset_top = 308.000
-offset_right = 197.000
+offset_right = 242.200
 offset_bottom = 371.000
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deco_two")
 
 [node name="DecoThree" type="TextureRect" parent="Canvas"]
-offset_left = 350.000
+offset_left = 395.200
 offset_top = 308.000
-offset_right = 466.000
+offset_right = 511.200
 offset_bottom = 371.000
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deco_three")
 
 [node name="Title" type="TextureRect" parent="Canvas"]
-offset_left = 229.000
+offset_left = 216.200
 offset_top = 118.000
-offset_right = 437.000
+offset_right = 424.200
 offset_bottom = 188.000
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("title")
 
 [node name="Before" type="Control" parent="Canvas"]
-offset_left = 178.000
+offset_left = 165.200
 offset_top = 344.000
-offset_right = 178.000
+offset_right = 165.200
 offset_bottom = 344.000
 mouse_filter = 2
 
 [node name="After" type="Control" parent="Canvas"]
-offset_left = 485.000
+offset_left = 472.200
 offset_top = 344.000
-offset_right = 485.000
+offset_right = 472.200
 offset_bottom = 344.000
 mouse_filter = 2
 
 [node name="Prompt" type="Label" parent="Canvas"]
-offset_left = 113.000
+offset_left = 100.200
 offset_top = 493.000
-offset_right = 583.000
+offset_right = 570.200
 offset_bottom = 530.000
 mouse_filter = 2
 horizontal_alignment = 1
@@ -203,9 +203,9 @@ theme_override_colors/font_outline_color = Color(0.025, 0.09, 0.11, 1)
 theme_override_constants/outline_size = 4
 
 [node name="Description" type="Label" parent="Canvas"]
-offset_left = 78.000
+offset_left = 65.200
 offset_top = 548.000
-offset_right = 618.000
+offset_right = 605.200
 offset_bottom = 628.000
 mouse_filter = 2
 horizontal_alignment = 1

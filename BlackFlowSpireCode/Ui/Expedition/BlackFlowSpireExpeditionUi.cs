@@ -99,7 +99,7 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
             _continue = _returnCanvas.GetNode<Button>("Continue");
             _continue.Pressed += closeNotice;
             var animation = panel.GetNode<AnimationPlayer>("AnimationPlayer");
-            animation.AnimationFinished += _ => _continue.Disabled = false;
+            // The clip unlocks Continue at 1 s while the remaining effects finish.
             animation.Play("entry_expedition");
         }
         else
