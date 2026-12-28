@@ -70,6 +70,18 @@ func bind_story(background: Texture2D, title: String, description: String) -> vo
 	$Canvas/Story/Title.text = title
 	_description.text = description
 	_first_story = true
+	_layout_story()
+	_layout_story.call_deferred()
+
+func _layout_story() -> void:
+	var title := $Canvas/Story/Title as Label
+	var line := $Canvas/Story/Line as TextureRect
+	var height := maxf(80.0, _description.get_content_height())
+	_description.size.y = height
+	_description.position.y = 692.18 - height
+	title.size.x = title.get_minimum_size().x
+	title.position.y = _description.position.y - title.size.y - 8.0
+	line.position = Vector2(title.get_rect().end.x + 10.8, title.get_rect().get_center().y - line.size.y / 2)
 
 func configure_choices(count: int) -> void:
 	if _leaving:
@@ -287,7 +299,7 @@ func _update_intro() -> void:
 	var option_panel: Control = _choice_scroll if _choice_scroll.visible else _choices
 	if not _result:
 		option_panel.position.x = DESIGN.x - _choice_area_size.x * _choice_area_scale.x + 650.0 * (1.0 - intro)
-	$Canvas/Story.position.x = 168.0 * (1.0 - intro)
+	$Canvas/Story.position.x = -168.0 * intro
 	if _result:
 		_description.visible_characters = floori(_result_elapsed / TEXT_INTERVAL)
 	else:
