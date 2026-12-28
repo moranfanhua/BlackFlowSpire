@@ -90,5 +90,3 @@ func seek_entry(at: float) -> void:
 				var tint := graphic.self_modulate
 				tint[channel] = float(value)
 				graphic.self_modulate = tint
-	var confirm := get_node_or_null("%ConfirmLeavePortal") as Button
-	if confirm != null: confirm.disabled = at < _duration
