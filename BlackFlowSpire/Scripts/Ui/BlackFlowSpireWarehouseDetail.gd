@@ -37,10 +37,9 @@ func bind_part(title: String, description: String, icon: String, category: Strin
 	$Panel/Category.text = category_title
 	$Panel/Description.text = description if flavor.is_empty() else description + "\n\n[color=#a6a6a6][i]" + flavor + "[/i][/color]"
 	$Panel/Price/Amount.text = str(value)
-	$Panel/Icon.bind_part(icon, category, uses, maximum, loaded)
+	$Panel/Icon.bind_part(icon, category, uses, maximum, loaded, true)
 	$Panel/CategoryIcon.texture = $Panel/Icon/Type.texture
 	$Panel/Icon/Type.hide()
-	$Panel/Icon/Uses.hide()
 	$Panel/Uses.visible = maximum > 0
 	$Panel/Uses/Text.text = uses_text
 	$Panel/CategoryGlow.visible = category == "processed"
