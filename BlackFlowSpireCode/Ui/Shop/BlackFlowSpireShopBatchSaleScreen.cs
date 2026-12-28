@@ -30,8 +30,6 @@ internal partial class BlackFlowSpireShopBatchSaleScreen(RunState state, Func<IR
         MouseFilter = MouseFilterEnum.Stop;
         _layout = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopBatchSale.tscn").Instantiate<Control>();
         AddChild(_layout);
-        if (SecretShop.IsCurrent(state))
-            _layout.GetNode<TextureRect>("Canvas/Background").Texture = ResourceLoader.Load<Texture2D>("res://BlackFlowSpire/Images/Shop/Secret/bg_scrap_shop.png");
         ModLocalization.BindStaticText(_layout);
         _parts = ShopSaleItem.Get(state);
         var scene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopGoodsTile.tscn");
@@ -88,12 +86,18 @@ internal partial class BlackFlowSpireShopBatchSaleScreen(RunState state, Func<IR
                 var glow = (Control)divider.Duplicate(0);
                 glow.Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
                 row.AddChild(glow);
+                var top = row.GetNode<Control>("TopLine");
+                var topGlow = (Control)top.Duplicate(0);
+                topGlow.Material = glow.Material;
+                row.AddChild(topGlow);
                 var clip = PresentationClip.Load("shop", "select_item_view_show");
                 clip.Play(row, time =>
                 {
                     row.Modulate = new(1, 1, 1, clip.Sample("", "m_Alpha", time));
                     glow.Modulate = new(1, 1, 1, clip.Sample("panel_item/down_line/glow", "m_Color.a", time));
-                }).Finished += glow.QueueFree;
+                    top.SelfModulate = new(1, 1, 1, clip.Sample("panel_item/top_line", "m_Color.a", time));
+                    topGlow.SelfModulate = new(1, 1, 1, clip.Sample("panel_item/top_line/glow", "m_Color.a", time));
+                }).Finished += () => { glow.QueueFree(); topGlow.QueueFree(); };
             }
         }
         foreach (var pair in _tiles)
@@ -104,7 +108,8 @@ internal partial class BlackFlowSpireShopBatchSaleScreen(RunState state, Func<IR
         var total = _parts.Where(part => _selected.Contains(part.Id)).Aggregate(0L, (sum, part) => sum + part.Gold);
         _layout.GetNode<Label>("Canvas/Panel/Confirm/Content/Total").Text = total.ToString();
         _layout.GetNode<Button>("Canvas/Panel/Confirm").Disabled = _busy || _selected.Count == 0;
-        _layout.GetNode<Control>("Canvas/Panel/Confirm/Content").Modulate = new Color(1, 1, 1, _selected.Count == 0 ? 0.4f : 1);
+        foreach (var label in _layout.GetNode<Control>("Canvas/Panel/Confirm/Content").GetChildren().OfType<Label>())
+            label.Modulate = new Color(1, 1, 1, _selected.Count == 0 ? 0.4f : 1);
         _layout.GetNode<Control>("Canvas/Panel/Empty").Visible = _selected.Count == 0;
         _layout.GetNode<Button>("Canvas/Reset").Disabled = _busy || _selected.Count == 0;
         _layout.GetNode<Button>("Canvas/Panel/Cancel").Disabled = _busy;
