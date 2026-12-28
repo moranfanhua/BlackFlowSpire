@@ -143,6 +143,7 @@
   "BLACK_FLOW_SPIRE.UI.PARTS.use": "使用",
   "BLACK_FLOW_SPIRE.UI.PARTS.overloaded": "零件箱超载",
   "BLACK_FLOW_SPIRE.UI.PARTS.value_help": "总估价为零件箱内所有零件的当前估价之和。单件估价会随零件效果变化。",
+  "BLACK_FLOW_SPIRE.UI.PARTS.read_only": "当前无法操作零件。",
   "BLACK_FLOW_SPIRE.UI.PARTS.warehouse_help": "点击零件查看详情。加工品可以装载或卸下。点击类型或估价切换排序，再次点击可反转顺序。",
   "BLACK_FLOW_SPIRE.UI.NATURAL.appraisal": "估价 {Value}",
   "BLACK_FLOW_SPIRE.UI.PARTS.sell_gold": "出售 {Gold}金币",

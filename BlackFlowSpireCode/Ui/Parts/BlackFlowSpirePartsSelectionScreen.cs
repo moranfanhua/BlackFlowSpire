@@ -26,8 +26,15 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
     private readonly Dictionary<int, Button> _cards = [];
     private ShopSaleItem[] _parts = [];
     private int? _selected;
-    private bool _sortValue;
-    private bool _descending;
+    private sealed class SortPreference
+    {
+        public bool ByValue;
+        public bool Descending = true;
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<RunState, SortPreference> Preferences = new();
+    private readonly SortPreference _sort = Preferences.GetValue(state, static _ => new());
+    private bool ReadOnly => !TeamSync.CanOperate || (inspection && state.CurrentRoom is not MerchantRoom);
     private Control? _judge;
     private bool _busy;
     private bool _closed;
@@ -78,6 +85,7 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
         Detail.GetNode<Button>("Panel/Actions/Discard").Pressed += () =>
         {
             if (Selected is not { } part || _busy || _judge != null) return;
+            if (WarnIfReadOnly()) return;
             if (part.Loaded) ConfirmDiscard(part);
             else Discard(part);
         };
@@ -152,8 +160,8 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
     private void Sort(bool value)
     {
         if (_busy) return;
-        _descending = _sortValue == value ? !_descending : value;
-        _sortValue = value;
+        _sort.Descending = _sort.ByValue == value ? !_sort.Descending : true;
+        _sort.ByValue = value;
         Refresh();
     }
 
@@ -165,18 +173,22 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
         var inventory = BlackFlowSpireGenerationService.GetEngine(state);
         var items = ShopSaleItem.Get(state);
         static int Category(ShopSaleItem part) => part.Category switch { "processed" => 0, "natural" => 1, _ => 2 };
-        _parts = (_sortValue ? (_descending ? items.OrderByDescending(part => part.Appraisal) : items.OrderBy(part => part.Appraisal))
-            : (_descending ? items.OrderByDescending(Category) : items.OrderBy(Category))).ThenBy(part => part.Id).ToArray();
+        // Type-down uses the natural category order. Instance IDs increase in acquisition order.
+        var ordered = _sort.ByValue
+            ? items.OrderBy(part => _sort.Descending ? -part.Appraisal : part.Appraisal).ThenBy(Category)
+            : items.OrderBy(part => _sort.Descending ? Category(part) : -Category(part));
+        _parts = ordered.ThenByDescending(part => part.Id).ThenByDescending(part => part.Appraisal)
+            .ThenBy(part => part.IconId, StringComparer.Ordinal).ToArray();
         var columns = _view.GetNode<HBoxContainer>("Canvas/Items/Padding/Columns");
         foreach (var child in columns.GetChildren()) { columns.RemoveChild(child); child.QueueFree(); }
         _cards.Clear();
         var scene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Ui/BlackFlowSpireWarehouseCard.tscn");
         var categories = new Godot.Collections.Array<string>();
-        foreach (var part in _parts) categories.Add(part.Category);
+        foreach (var part in items.OrderBy(Category)) categories.Add(part.Category);
         var loadedIcon = _parts.FirstOrDefault(part => part.Loaded)?.IconId ?? "";
         _view.Call("bind_inventory", BlackFlowSpirePartService.TotalAppraisal(inventory), inventory.TotalPartCount,
             inventory.Capacity, categories, loadedIcon);
-        _view.Call("bind_sort", _sortValue, _descending);
+        _view.Call("bind_sort", _sort.ByValue, _sort.Descending);
         var slots = Math.Max(inventory.Capacity, _parts.Length);
         VBoxContainer? column = null;
         for (var index = 0; index < slots; index++)
@@ -249,14 +261,14 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
         Detail.GetNode<Button>("Panel/Previous").Visible = index > 0;
         Detail.GetNode<Button>("Panel/Next").Visible = index + 1 < _parts.Length;
         var equip = Detail.GetNode<Button>("Panel/Actions/Equip");
-        equip.Visible = part.Category == "processed" && TeamSync.CanOperate;
+        equip.Visible = part.Category == "processed";
         equip.GetNode<Label>("Text").Text = BlackFlowSpireText.Get(part.Loaded ? "UI.PARTS.detail_unequip" : "UI.PARTS.detail_equip");
-        Detail.GetNode<Button>("Panel/Actions/Sell").Visible = state.CurrentRoom is MerchantRoom && TeamSync.CanOperate;
+        Detail.GetNode<Button>("Panel/Actions/Sell").Visible = state.CurrentRoom is MerchantRoom;
         Detail.GetNode<Label>("Panel/Actions/Sell/Text").Text = BlackFlowSpireText.Get("UI.PARTS.sell_gold", ("Gold", part.Gold));
         var processed = BlackFlowSpireGenerationService.GetEngine(state).Parts.FirstOrDefault(item => item.Id == part.Id);
-        Detail.GetNode<Button>("Panel/Actions/Discard").Visible = TeamSync.CanOperate;
+        Detail.GetNode<Button>("Panel/Actions/Discard").Visible = true;
         var use = Detail.GetNode<Button>("Panel/Actions/Use");
-        use.Visible = processed != null && part.Loaded && TeamSync.CanOperate && BlackFlowSpireProcessedParts.Get(processed.Kind).RandomDestination;
+        use.Visible = processed != null && part.Loaded && BlackFlowSpireProcessedParts.Get(processed.Kind).RandomDestination;
         if (use.Visible)
         {
             var progress = BlackFlowSpireGenerationService.GetProgress(state);
@@ -264,7 +276,10 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
                 || progress.PendingNodeId.HasValue || progress.HuntPhase != BlackFlowSpireHuntPhase.None;
         }
         foreach (var button in Detail.GetNode<Control>("Panel/Actions").GetChildren().OfType<Button>())
-            if (button != use) button.Disabled = _busy;
+        {
+            button.Modulate = ReadOnly ? new Color(0.6f, 0.6f, 0.6f) : Colors.White;
+            if (button != use || ReadOnly) button.Disabled = _busy;
+        }
         Detail.GetNode<Button>("Panel/Back").Disabled = _busy;
         Detail.Call("layout_actions", animateActions);
     }
@@ -274,9 +289,16 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
         if (!_busy && !_closed && IsNodeReady()) Refresh();
     }
 
+    private bool WarnIfReadOnly()
+    {
+        if (!ReadOnly) return false;
+        STS2RitsuLib.Ui.Toast.RitsuToastService.Show(new(BlackFlowSpireText.Get("UI.PARTS.read_only")));
+        return true;
+    }
+
     private async Task Apply(Func<Task> action, bool closeBefore = false)
     {
-        if (_busy || _closed || Detail.Call("is_switching").AsBool() || !BlackFlowSpireRuntime.CanContinueRun
+        if (_busy || _closed || WarnIfReadOnly() || Detail.Call("is_switching").AsBool() || !BlackFlowSpireRuntime.CanContinueRun
             || BlackFlowSpireRuntime.IsTraveling || !TeamSync.CanOperate) return;
         if (closeBefore)
         {
