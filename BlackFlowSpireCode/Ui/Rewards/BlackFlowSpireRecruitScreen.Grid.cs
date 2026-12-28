@@ -144,10 +144,10 @@ internal sealed partial class BlackFlowSpireRecruitScreen
             var selection = button.GetNode<Control>("Selection");
             selection.Modulate = new Color(1, 1, 1, 0.4f);
             selection.CreateTween().TweenProperty(selection, "modulate:a", 1f, 0.14);
-            _selected = entry;
+            _selected = _selected == entry ? null : entry;
             _before = false;
             _skipping = false;
-            foreach (var slot in _slots) slot.Button.GetNode<Control>("Selection").Visible = slot.Button == button;
+            foreach (var slot in _slots) slot.Button.GetNode<Control>("Selection").Visible = slot.Entry == _selected;
             UpdatePreview();
         };
         button.MouseEntered += () =>

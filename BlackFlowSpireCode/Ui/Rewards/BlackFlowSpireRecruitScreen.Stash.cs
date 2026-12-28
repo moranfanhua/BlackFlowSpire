@@ -18,14 +18,11 @@ internal sealed partial class BlackFlowSpireRecruitScreen
         _stash.Position = new(933, -8);
         _canvas.AddChild(_stash);
         _stash.Pressed += OpenStashDialog;
-        var sheen = (Control)_stash.GetNode<Control>("Available").Duplicate(0);
-        sheen.Name = "Sheen";
-        sheen.MouseFilter = MouseFilterEnum.Ignore;
-        sheen.Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
-        _stash.AddChild(sheen);
+        var sheen = _stash.GetNode<TextureRect>("Sheen");
         var loop = PresentationClip.Load("stashed-ticket", "loop_ticket");
         loop.Play(_stash, time =>
-            sheen.Modulate = new Color(1, 1, 1, loop.Sample("fx", "m_Color.a", time))).SetLoops();
+            sheen.SelfModulate = new Color(0, loop.Sample("fx", "m_Color.g", time),
+                loop.Sample("fx", "m_Color.b", time), loop.Sample("fx", "m_Color.a", time))).SetLoops();
     }
 
     private int StashedCount => StashedTicketService.For((RunState)player.RunState, player.NetId).Count;

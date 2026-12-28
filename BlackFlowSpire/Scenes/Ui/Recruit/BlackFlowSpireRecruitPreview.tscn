@@ -1,7 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/char_buff_expand_button.png" id="char_buff_expand_button"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/char_buff_expand_button_highlight.png" id="char_buff_expand_button_highlight"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/image_empty_v2.png" id="image_empty_v2"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/img_title_bar.png" id="img_title_bar"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/TopBar/hope-icon.png" id="hope-icon"]
@@ -12,31 +10,6 @@ offset_top = 0
 offset_right = 354
 offset_bottom = 720
 mouse_filter = 2
-
-[node name="Inspect" type="Button" parent="."]
-offset_left = 165
-offset_top = 9
-offset_right = 343
-offset_bottom = 74
-
-[node name="Image" type="TextureRect" parent="Inspect"]
-offset_left = 0
-offset_top = 0
-offset_right = 178
-offset_bottom = 73
-mouse_filter = 2
-texture = ExtResource("char_buff_expand_button")
-expand_mode = 1
-
-[node name="Highlight" type="TextureRect" parent="Inspect"]
-offset_left = 0
-offset_top = -9
-offset_right = 190
-offset_bottom = 63
-mouse_filter = 2
-texture = ExtResource("char_buff_expand_button_highlight")
-expand_mode = 1
-visible = false
 
 [node name="Rule" type="ColorRect" parent="."]
 offset_left = 12

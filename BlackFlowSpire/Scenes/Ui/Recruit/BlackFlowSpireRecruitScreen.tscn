@@ -8,6 +8,11 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/bar_bg.png" id="bar_bg"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/select_prof_bg.png" id="select_prof_bg"]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/alpha_back.png" id="hope_alpha"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/TopBar/hope-icon.png" id="hope_icon"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/TopBar/hope-marker.png" id="hope_marker"]
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Bender.tres" id="bender"]
+
 [node name="Recruit" type="Control"]
 offset_left = 0
 offset_top = 0
@@ -33,13 +38,102 @@ mouse_filter = 2
 texture = ExtResource("left_back")
 expand_mode = 1
 
+[node name="Hope" type="Control" parent="."]
+offset_left = 444
+offset_top = 20
+offset_right = 754
+offset_bottom = 47
+mouse_filter = 2
+
+
+[node name="Alpha" type="TextureRect" parent="Hope"]
+offset_left = 110
+offset_top = 0
+offset_right = 298
+offset_bottom = 27
+mouse_filter = 2
+texture = ExtResource("hope_alpha")
+
+[node name="Back" type="ColorRect" parent="Hope"]
+offset_left = 0
+offset_top = 0
+offset_right = 106
+offset_bottom = 27
+mouse_filter = 2
+color = Color(0.514, 0.306, 0, 1)
+
+[node name="Icon" type="TextureRect" parent="Hope"]
+offset_left = 9
+offset_top = -14
+offset_right = 41
+offset_bottom = 21
+mouse_filter = 2
+texture = ExtResource("hope_icon")
+
+[node name="Capacity" type="ColorRect" parent="Hope"]
+offset_left = 106
+offset_top = 0
+offset_right = 237
+offset_bottom = 27
+mouse_filter = 2
+color = Color(0.29, 0.227, 0.133, 1)
+
+[node name="Fill" type="ColorRect" parent="Hope"]
+offset_left = 106
+offset_top = 0
+offset_right = 237
+offset_bottom = 27
+mouse_filter = 2
+color = Color(1, 0.847, 0, 1)
+
+[node name="Balance" type="Label" parent="Hope"]
+offset_left = 251
+offset_top = -2
+offset_right = 251
+offset_bottom = 28
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bender")
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+modulate = Color(1, 0.847, 0, 1)
+
+[node name="Marker" type="TextureRect" parent="Hope/Balance"]
+offset_left = -13
+offset_top = 9
+offset_right = -1
+offset_bottom = 23
+mouse_filter = 2
+texture = ExtResource("hope_marker")
+flip_h = true
+flip_v = true
+
+[node name="Maximum" type="Label" parent="Hope"]
+offset_left = 251
+offset_top = -2
+offset_right = 251
+offset_bottom = 28
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bender")
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+
+[node name="Marker" type="TextureRect" parent="Hope/Maximum"]
+offset_left = -13
+offset_top = 9
+offset_right = -1
+offset_bottom = 23
+mouse_filter = 2
+texture = ExtResource("hope_marker")
+flip_h = true
+flip_v = true
+
 [node name="Rule" type="ColorRect" parent="."]
-offset_left = 446
-offset_top = 62
-offset_right = 746
+offset_left = 411
+offset_top = 61
+offset_right = 781
 offset_bottom = 63
 mouse_filter = 2
-color = Color(0.2,0.2,0.2,0.4)
+color = Color(0.192, 0.192, 0.192, 0.4)
 
 [node name="Scroll" type="ScrollContainer" parent="."]
 offset_left = 347

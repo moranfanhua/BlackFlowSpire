@@ -10,7 +10,6 @@ using MegaCrit.Sts2.Core.ControllerInput;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Runs;
@@ -27,7 +26,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
     private readonly List<Button> _filters = [];
     private readonly List<(Button Button, RecruitEntry Entry)> _slots = [];
     private Control _canvas = null!, _preview = null!, _hopeBar = null!;
-    private Button _back = null!, _skip = null!, _confirm = null!, _compare = null!, _inspect = null!;
+    private Button _back = null!, _skip = null!, _confirm = null!, _compare = null!;
     private Label _title = null!, _hint = null!, _empty = null!, _cost = null!, _amount = null!, _hopeTitle = null!;
     private Label _skipText = null!, _confirmText = null!;
     private BlackFlowSpireHope? _shownHope;
@@ -40,7 +39,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
 
     private Button _filterButton = null!;
     private Control _menu = null!;
-    private Label _filterText = null!, _name = null!, _inspectText = null!, _backText = null!;
+    private Label _filterText = null!, _name = null!, _backText = null!;
     private int _filter;
     private bool _before, _skipping;
     private string PackKey => ShopCardPack.TextKey(ticket.Kind);
@@ -100,31 +99,19 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
         _skip = buttons.GetNode<Button>("Skip");
         _confirm = buttons.GetNode<Button>("Confirm");
         _compare = _preview.GetNode<Button>("Compare");
-        _inspect = _preview.GetNode<Button>("Inspect");
-        foreach (var button in new[] { _back, _skip, _confirm, _compare, _inspect }) Style(button);
+        foreach (var button in new[] { _back, _skip, _confirm, _compare }) Style(button);
         _skipText = Label(_skip, "", 55, 0, 113, 50, 18, alignment: HorizontalAlignment.Center);
         _confirmText = Label(_confirm, "", 52, 0, 160, 52, 22, alignment: HorizontalAlignment.Center);
         var ink = new Color("303030");
         _backText = Label(_back, "", 59, 0, 82, 52, 18);
-        _inspectText = Label(_inspect, "", 63, 0, 94, 52, 18);
-        var highlight = _inspect.GetNode<Control>("Highlight");
-        _inspect.MouseEntered += highlight.Show;
-        _inspect.MouseExited += highlight.Hide;
         _title = Label(_preview, "", 13, 66, 320, 21, 14, new Color("686868"));
         _name = Label(_preview, "", 12, 85, 322, 37, 26, ink);
         _hint = Label(_preview, "", 21, 558, 312, 40, 17);
         _cost = Label(_preview, "", 23, 620, 193, 41, 20, ink);
         _amount = Label(_preview, "", 274, 620, 63, 41, 26, ink);
         _empty = Label(_canvas, "", 360, 300, 900, 55, 25, new Color("262f31"), HorizontalAlignment.Center);
-        _hopeBar = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Ui/BlackFlowSpireHopeBar.tscn").Instantiate<Control>();
-        _hopeBar.Size = new(310, 27);
-        _hopeBar.Position = new(444, 20);
-        _hopeBar.Set("fill_start", 105.0);
-        _hopeBar.Set("fill_length", 131.0);
-        Rect(_canvas, new Color("312a21dd"), 549, 20, 205, 27);
-        _canvas.AddChild(_hopeBar);
-        _hopeBar.GetNode<Label>("Maximum").AddThemeColorOverride("font_color", new Color("dddddd"));
-        _hopeTitle = Label(_hopeBar, "", 47, 0, 56, 27, 16, Hope, HorizontalAlignment.Center);
+        _hopeBar = _canvas.GetNode<Control>("Hope");
+        _hopeTitle = Label(_hopeBar, "", 49, 2, 56, 30, 20, new Color("ffd800"), HorizontalAlignment.Center);
         if (External) CreateStash();
         _back.Pressed += () => Finish(null);
         _skip.Visible = External;
@@ -140,7 +127,6 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
                 Finish(new(choice.Decision));
         };
         _compare.Pressed += () => { _before = !_before; UpdatePreview(); };
-        _inspect.Pressed += InspectSelected;
         CreateFilter();
         foreach (var entry in offer.Entries.Where(e => e.DeckIndex == null))
             SaveManager.Instance.MarkCardAsSeen(entry.Card);
@@ -230,11 +216,8 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
         _title.Text = BlackFlowSpireText.Get(PackKey + ".title");
         _backText.Text = _back.AccessibilityName = T("back");
         _hopeTitle.Text = T("hope");
-        _inspectText.Text = _inspect.AccessibilityName = T("inspect");
         _empty.Text = T("empty");
         _cost.Text = T("cost");
-        _shownHope = PlayerHope;
-        _hopeBar.Call("set_hope", PlayerHope.Balance, PlayerHope.Maximum, false);
         RefreshStash();
         BindStashDialog();
         string[] titles = [T("all"), T("upgrade"), CardRarity.Common.ToLocString().GetFormattedText(),
@@ -246,12 +229,53 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
         UpdatePreview();
     }
 
+    // select_char_state/pop_container previews the selected cost without changing run data.
+    private int _previewBalance;
+    private float _displayedBalance;
+    private Tween? _hopeTween;
+
+    private void UpdateHopePreview()
+    {
+        var hope = PlayerHope;
+        int cost = _selected?.Price.HopeCost ?? 0;
+        int target = cost <= hope.Balance ? hope.Balance - cost : hope.Balance;
+        if (_shownHope == hope && target == _previewBalance) return;
+
+        bool animate = _shownHope?.Maximum == hope.Maximum;
+        _shownHope = hope;
+        _previewBalance = target;
+        _hopeTween?.Kill();
+        var fill = _hopeBar.GetNode<ColorRect>("Fill");
+        var balance = _hopeBar.GetNode<Label>("Balance");
+        var maximum = _hopeBar.GetNode<Label>("Maximum");
+        var track = _hopeBar.GetNode<ColorRect>("Capacity");
+        maximum.Text = hope.Maximum.ToString();
+
+        void Draw(float value)
+        {
+            _displayedBalance = value;
+            fill.Size = new(track.Size.X * value / Math.Max(1, hope.Maximum), track.Size.Y);
+            balance.Text = Mathf.RoundToInt(value).ToString();
+            float left = track.Position.X + fill.Size.X + 14;
+            balance.Position = new(left, balance.Position.Y);
+            float end = track.Position.X + track.Size.X + 14;
+            float adjacent = left + balance.GetMinimumSize().X + 14;
+            maximum.Position = new(Math.Max(end, adjacent), maximum.Position.Y);
+            var tint = adjacent > end ? new Color("cccccc") : new Color("898989");
+            maximum.Modulate = tint;
+        }
+
+        if (!animate) { Draw(target); return; }
+        _hopeTween = CreateTween().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        _hopeTween.TweenMethod(Callable.From<float>(Draw), _displayedBalance, (float)target, 0.3);
+    }
+
     private void UpdatePreview()
     {
+        UpdateHopePreview();
         var holder = _preview.GetNode<Control>("Card");
         Clear(holder);
         _compare.Visible = _selected?.DeckIndex != null;
-        _inspect.Visible = _selected != null;
         _amount.Visible = _cost.Visible = _preview.GetNode<Control>("Hope").Visible = _selected != null;
         _preview.GetNode<Control>("Empty").Visible = _selected == null;
         _name.Text = (_before ? _selected?.Card : _selected?.Preview)?.Title ?? T("pick");
@@ -277,23 +301,17 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
                 _slots[i].Button.FocusNeighborBottom = (!_confirm.Disabled ? _confirm : External ? _skip : _back).GetPath();
         var current = (_slots.FirstOrDefault(s => s.Entry == _selected).Button ?? _slots.FirstOrDefault().Button ?? _filterButton).GetPath();
         _skip.FocusNeighborTop = _confirm.FocusNeighborTop = current;
-        _inspect.FocusNeighborBottom = _compare.Visible ? _compare.GetPath() : current;
-        _compare.FocusNeighborTop = _inspect.GetPath();
-        _compare.FocusNeighborRight = _back.FocusNeighborBottom = current;
+        _compare.FocusNeighborTop = _back.GetPath();
+        _compare.FocusNeighborRight = current;
+        _back.FocusNeighborBottom = _compare.Visible ? _compare.GetPath() : current;
         var topRight = (_stash is { Disabled: false } ? _stash : _filterButton).GetPath();
-        _back.FocusNeighborRight = _inspect.Visible ? _inspect.GetPath() : topRight;
-        _inspect.FocusNeighborRight = topRight;
-        _filterButton.FocusNeighborLeft = _stash is { Disabled: false } ? topRight : (_inspect.Visible ? _inspect : _back).GetPath();
+        _back.FocusNeighborRight = topRight;
+        _filterButton.FocusNeighborLeft = _stash is { Disabled: false } ? topRight : _back.GetPath();
         _confirm.Modulate = _confirm.Disabled ? new Color("929292") : Colors.White;
         _amount.AddThemeColorOverride("font_color", shortfall ? UnaffordableCost : new Color("303030"));
         _confirmText.Text = T(_selected?.DeckIndex != null ? "confirmUpgrade" : "confirmRecruit");
         _confirm.AccessibilityName = _confirmText.Text;
         _skip.AccessibilityName = _skipText.Text;
-    }
-
-    private void InspectSelected()
-    {
-        if (_selected != null) NGame.Instance?.GetInspectCardScreen().Open([_before ? _selected.Card : _selected.Preview], 0);
     }
 
     public override void _Process(double delta)
