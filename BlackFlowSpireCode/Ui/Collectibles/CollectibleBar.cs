@@ -41,6 +41,9 @@ internal sealed class CollectibleBar
     private bool _short;
     private bool _inventoryInitialized;
     private Tween? _pulse;
+    private Tween? _reveal;
+    private readonly Vector2 _entryOrigin;
+    private readonly Vector2 _previewOrigin;
     private float _progress;
     private Tween? _transition;
 
@@ -53,6 +56,8 @@ internal sealed class CollectibleBar
         var entry = _entry = view.GetNode<Control>("Canvas/Collectibles");
         _toggle = entry.GetNode<Button>("Toggle");
         _previews = entry.GetNode<Button>("Previews");
+        _entryOrigin = entry.Position;
+        _previewOrigin = _previews.Position;
         _icons = _previews.GetNode<HBoxContainer>("Icons");
         _count = _toggle.GetNode<Label>("CountDisplay/Count");
         _dismiss = view.GetNode<Control>("DismissCollectibles");
@@ -120,13 +125,18 @@ internal sealed class CollectibleBar
         }
         _entry.Visible = hasItems;
         _previews.Visible = hasItems;
+        if (!hasItems) _reveal?.Kill();
         if (opening && hasItems)
         {
             var clip = PresentationClip.Load("relic", "relic_object_show");
-            var origin = _entry.Position;
-            clip.Play(_entry, time =>
+            var full = clip.Sample("", "m_PreferredWidth", clip.Length);
+            _reveal = clip.Play(_entry, time =>
             {
-                _entry.Position = origin - new Vector2(0, clip.Sample("pnl_content", "m_AnchoredPosition.y", time));
+                var width = clip.Sample("", "m_PreferredWidth", time);
+                _toggle.Size = new(_previewOrigin.X * width / full, _toggle.Size.Y);
+                _previews.Position = _previewOrigin - Vector2.Right * (full - width);
+                _toggle.Visible = clip.Sample("pnl_content", "m_IsActive", time) > 0;
+                _entry.Position = _entryOrigin - new Vector2(0, clip.Sample("pnl_content", "m_AnchoredPosition.y", time));
                 _entry.Modulate = new(1, 1, 1, clip.Sample("pnl_content", "m_Alpha", time));
             });
         }
