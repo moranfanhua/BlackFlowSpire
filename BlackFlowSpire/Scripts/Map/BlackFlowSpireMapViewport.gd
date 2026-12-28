@@ -2,12 +2,12 @@ extends Control
 
 signal background_clicked
 
-@export var default_zoom := 1.2
+@export var default_zoom := 1.0
 @export var fit_margins := Vector4(72.0,32.0,540.0,40.0)
 @export var drag_threshold := 6.0
 @export var pan_padding := 48.0
 
-var _zoom := 1.2
+var _zoom := 1.0
 var _pan := Vector2.ZERO
 var _base_position := Vector2.ZERO
 var _scale := 1.0

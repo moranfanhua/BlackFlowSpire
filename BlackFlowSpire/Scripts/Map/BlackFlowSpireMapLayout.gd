@@ -7,7 +7,9 @@ const ACTION_POINTS_TOP := 67.0
 
 @export var top_inset := 0.0
 @export var bottom_inset := 50.0
-@export var grid_spacing := Vector2(176.0,128.0)
+# RL06DungeonZoneGridLayoutConfig: 100-unit nodes with 80-unit gutters.
+@export var grid_node_size := Vector2(100, 100)
+@export var grid_spacing := Vector2(180, 180)
 var _layout_queued := false
 var _movement: Control
 

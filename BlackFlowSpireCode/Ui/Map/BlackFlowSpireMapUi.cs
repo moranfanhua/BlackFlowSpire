@@ -124,13 +124,15 @@ public static class BlackFlowSpireMapUi
         var field = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapViewport.tscn").Instantiate<Control>();
         root.AddChild(field);
         var spacing = root.Get("grid_spacing").AsVector2();
-        var worldSize = new Vector2((map.Options.Width - 1) * spacing.X + 160, (map.Options.Height - 1) * spacing.Y + 160);
+        var nodeSize = root.Get("grid_node_size").AsVector2();
+        var origin = nodeSize / 2;
+        var worldSize = nodeSize + new Vector2(map.Options.Width - 1, map.Options.Height - 1) * spacing;
         var world = field.GetNode<Control>("RoadsAndRooms");
         world.Size = worldSize;
-        TopiaUi.RenderAreaLayer(world, map, spacing);
+        TopiaUi.RenderAreaLayer(world, map, spacing, origin);
 
-        Vector2 Position(BlackFlowSpireNode node) => new(80 + node.X * spacing.X,
-            80 + (map.Options.Height - 1 - node.Y) * spacing.Y);
+        Vector2 Position(BlackFlowSpireNode node) => new(origin.X + node.X * spacing.X,
+            origin.Y + (map.Options.Height - 1 - node.Y) * spacing.Y);
         var routes = BlackFlowSpireTravelRules.FindRoutes(map, engine);
         var roadScene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapRoad.tscn");
         var roads = new List<(Control Visual, int From, int To)>();

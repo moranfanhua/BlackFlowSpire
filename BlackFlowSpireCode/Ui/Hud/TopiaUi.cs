@@ -31,7 +31,7 @@ internal static class TopiaUi
         return ResourceLoader.Exists(path) ? ResourceLoader.Load<Texture2D>(path) : null;
     }
 
-    public static void RenderAreaLayer(Control world, BlackFlowSpireMap map, Vector2 spacing)
+    public static void RenderAreaLayer(Control world, BlackFlowSpireMap map, Vector2 spacing, Vector2 origin)
     {
         var tiles = BlackFlowSpireTopiaRules.ComputeAreaTiles(map);
         if (tiles.Count == 0 || map.Topia is not { Cleared: false } topia
@@ -51,8 +51,8 @@ internal static class TopiaUi
             var path = $"{AreaTileDirectory}area_tile_{tile.Mask}.png";
             if (!ResourceLoader.Exists(path)) continue;
             var texture = ResourceLoader.Load<Texture2D>(path);
-            var centerX = 80f + (tile.GridX - 0.5f) * spacing.X;
-            var centerY = 80f + (map.Options.Height - 0.5f - tile.GridY) * spacing.Y;
+            var centerX = origin.X + (tile.GridX - 0.5f) * spacing.X;
+            var centerY = origin.Y + (map.Options.Height - 0.5f - tile.GridY) * spacing.Y;
             var rect = new TextureRect
             {
                 Texture = texture,
