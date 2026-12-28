@@ -210,6 +210,22 @@ func _confirm() -> void:
 		born.kill()
 		_born("card_born", 0.5, 1.0)
 	velocity = 0
+	var burst := CPUParticles2D.new()
+	burst.position = cards[selected].position + cards[selected].size / 2
+	burst.one_shot = true
+	burst.explosiveness = 1.0
+	burst.amount = 60
+	burst.lifetime = 0.65
+	burst.spread = 180
+	burst.gravity = Vector2.ZERO
+	burst.initial_velocity_min = 90
+	burst.initial_velocity_max = 370
+	burst.scale_amount_min = 1.0
+	burst.scale_amount_max = 4.0
+	burst.color = Color(0.6, 1, 0.8, 0.9)
+	content.add_child(burst)
+	burst.finished.connect(burst.queue_free)
+	burst.restart()
 	await _play("card_recycle", 50.0 / 60, _recycle).finished
 	confirmed.emit(int(rows[selected].id))
 
