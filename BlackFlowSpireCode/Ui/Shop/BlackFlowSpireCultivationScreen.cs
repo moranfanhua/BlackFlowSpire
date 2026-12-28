@@ -65,6 +65,8 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action cl
         ModLocalization.BindStaticText(_view);
         _view.GetNode<Label>("Canvas/Entry/Counter/Number").Text = _quantity.ToString();
         _view.GetNode<Label>("Canvas/Entry/Stock").Text = BlackFlowSpireText.Get("UI.SECRET_SHOP.stock", ("Count", SeedCount));
+        _view.GetNode<Label>("Canvas/Entry/Stock").AddThemeColorOverride("font_color",
+            SeedCount == 0 ? new Color(1, 0.25f, 0.25f) : new Color(0.6f, 0.6f, 0.6f));
         foreach (var child in _view.GetNode<Control>("Canvas/Entry/Counter").GetChildren().OfType<Button>())
             child.Disabled = _busy || SeedCount == 0 || (child.Name.ToString() is "Minimum" or "Minus" ? _quantity <= 1 : _quantity >= SeedCount);
         _view.GetNode<Button>("Canvas/Entry/Confirm").Disabled = _busy || SeedCount == 0;

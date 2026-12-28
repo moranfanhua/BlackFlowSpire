@@ -62,10 +62,10 @@ offset_bottom = 800
 mouse_filter = 2
 
 [node name="Entry" type="Control" parent="Canvas"]
-offset_left = 510
-offset_top = 160
-offset_right = 1232
-offset_bottom = 580
+offset_left = 524.611
+offset_top = 165.525
+offset_right = 1246.611
+offset_bottom = 585.495
 
 [node name="Background" type="ColorRect" parent="Canvas/Entry"]
 anchors_preset = 15
@@ -350,10 +350,10 @@ offset_bottom = 420
 mouse_default_cursor_shape = 2
 
 [node name="Background" type="TextureRect" parent="Canvas/Entry/Confirm"]
-offset_left = -10
-offset_top = -10
-offset_right = 371
-offset_bottom = 60
+offset_left = -8.5
+offset_top = -13
+offset_right = 369.5
+offset_bottom = 64
 texture = ExtResource("r10")
 expand_mode = 1
 mouse_filter = 2
@@ -394,17 +394,26 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Skip" type="Button" parent="Canvas/Playback"]
-offset_left = 1244
-offset_top = 28
-offset_right = 1386
-offset_bottom = 74
+offset_left = 1222.222
+offset_top = 0
+offset_right = 1422.222
+offset_bottom = 100
 mouse_default_cursor_shape = 2
 
+[node name="Arrow" type="TextureRect" parent="Canvas/Playback/Skip"]
+offset_left = 119.1
+offset_top = 37
+offset_right = 141.1
+offset_bottom = 63
+texture = ExtResource("r6")
+expand_mode = 1
+mouse_filter = 2
+
 [node name="Text" type="Label" parent="Canvas/Playback/Skip"]
-offset_left = 0
-offset_top = 0
-offset_right = 142
-offset_bottom = 46
+offset_left = 38
+offset_top = 33
+offset_right = 116
+offset_bottom = 67
 theme_override_font_sizes/font_size = 25
 mouse_filter = 2
 metadata/loc_key = "UI.SECRET_SHOP.skip"
@@ -418,6 +427,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 visible = false
+mouse_filter = 2
+
+[node name="Tree" type="TextureRect" parent="Canvas/Playback/Results"]
+offset_left = 545.111
+offset_right = 877.111
+offset_bottom = 350
+texture = ExtResource("r2")
+expand_mode = 1
 mouse_filter = 2
 
 [node name="TitleBackground" type="TextureRect" parent="Canvas/Playback/Results"]
@@ -460,17 +477,18 @@ layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="Confirm" type="Button" parent="Canvas/Playback/Results"]
-offset_left = 678.61
-offset_top = 705
-offset_right = 743.61
-offset_bottom = 770
+offset_left = 611.111
+offset_top = 672
+offset_right = 811.111
+offset_bottom = 772
 mouse_default_cursor_shape = 2
 
 [node name="Icon" type="TextureRect" parent="Canvas/Playback/Results/Confirm"]
-offset_left = 0
-offset_top = 0
-offset_right = 65
-offset_bottom = 65
+offset_left = 67.5
+offset_top = 17.5
+offset_right = 132.5
+offset_bottom = 82.5
+pivot_offset = Vector2(32.5, 32.5)
 texture = ExtResource("r14")
 expand_mode = 1
 mouse_filter = 2
