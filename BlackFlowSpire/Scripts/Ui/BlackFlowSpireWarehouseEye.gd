@@ -14,6 +14,9 @@ func bind_box(icon: String, overloaded: bool) -> void:
 		_finish_recovery()
 		if _overloaded: _play_recovery()
 		_overloaded = overloaded
+		$Ball.position.x = 20.2 if overloaded else 19.7
+		$Ball.size.x = 294 if overloaded else 293
+		$Iris.position = Vector2(4.5, 86.6) if overloaded else Vector2(-1.9, 80.4)
 		for index in _layers.size():
 			_layers[index].texture = load(ART % (LAYERS[index] + ("-overflow" if overloaded else "")))
 	var has_item := not icon.is_empty()
