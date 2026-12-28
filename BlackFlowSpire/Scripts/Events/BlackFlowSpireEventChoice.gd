@@ -279,7 +279,10 @@ func _update_intro() -> void:
 		return
 	# _IntroCoroutine waits for the typewriter, then for a click or the
 	# serialized timeout, before starting the cubic slide.
-	var intro := 0.0 if _intro_slide_at < 0.0 else clampf((_elapsed - _intro_slide_at) / INTRO_SLIDE_DURATION, 0.0, 1.0)
+	# A restored result skips the choice intro entirely.
+	var intro := 1.0
+	if not _result:
+		intro = 0.0 if _intro_slide_at < 0.0 else clampf((_elapsed - _intro_slide_at) / INTRO_SLIDE_DURATION, 0.0, 1.0)
 	intro = 1.0 - pow(1.0 - intro, 3)
 	var option_panel: Control = _choice_scroll if _choice_scroll.visible else _choices
 	if not _result:
@@ -311,7 +314,7 @@ func _gui_input(event: InputEvent) -> void:
 
 func _update_buttons() -> void:
 	var intro_blocked := _intro_slide_at < 0.0 or _elapsed - _intro_slide_at < INTRO_SLIDE_DURATION
-	_leave.disabled = _busy or _leaving or intro_blocked
+	_leave.disabled = _busy or _leaving or (not _result and intro_blocked)
 	for i in _choices.get_child_count():
 		var option := get_choice(i)
 		option.disabled = _busy or _leaving or _result or intro_blocked or not option.get_meta("available", true)
