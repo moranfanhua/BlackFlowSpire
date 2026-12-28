@@ -35,9 +35,13 @@ func _fit_label(path: String, base_size: int) -> void:
 	label.add_theme_font_size_override("font_size", clampi(floori(base_size * maxf(1.0, label.size.x - 4.0) / maxf(1.0, width)), 12, base_size))
 
 func bind_refresh(valid: bool, paid: bool) -> void:
-	var cost := get_node_or_null("Canvas/Refresh/CostBackground") as TextureRect
-	if not cost: return
+	var cost := $Canvas/Refresh/CostBackground as TextureRect
 	cost.visible = paid
 	$Canvas/Refresh/Price.visible = paid
 	cost.texture = preload("res://BlackFlowSpire/Images/Shop/Employ/img_refresh_cost_valid.png") if valid else preload("res://BlackFlowSpire/Images/Shop/Employ/img_refresh_cost_invalid.png")
+	if has_node("Canvas/Refresh/Icon"):
+		$Canvas/Refresh/Icon.visible = valid
+		$Canvas/Refresh/Image.position = Vector2(-4.8, 0) if valid else Vector2(-9, -1)
+		$Canvas/Refresh/Image.texture = preload("res://BlackFlowSpire/Images/Shop/Secret/bg_scrap_shop_refresh.png") if valid else preload("res://BlackFlowSpire/Images/Shop/refresh-disabled.png")
+		return
 	$Canvas/Refresh/Image.texture = preload("res://BlackFlowSpire/Images/Shop/refresh.png") if valid else preload("res://BlackFlowSpire/Images/Shop/refresh-disabled.png")
