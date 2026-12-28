@@ -41,8 +41,6 @@ func _fade_previous() -> void:
 	previous.position=position
 	get_parent().add_child(previous)
 	get_parent().move_child(self,get_parent().get_child_count()-1)
-	var current := get_parent().get_node_or_null("CurrentPositionMarker")
-	if current: get_parent().move_child(current,get_parent().get_child_count()-1)
 	_outgoing.append({"node":previous,"time":0.0,"alpha":$Artwork.modulate.a,"scale":$Artwork/variant_normal.scale})
 
 func _process(delta: float) -> void:

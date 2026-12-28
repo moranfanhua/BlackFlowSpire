@@ -11,9 +11,14 @@ var _delay := 0.0
 var _active_branch: Node = null
 var _route_bottoms: Dictionary
 
+@onready var _route: Control = $Route
+@onready var _bad: Control = $BadWeather
+@onready var _vertical: Control = $GoodWeatherVertical
+@onready var _horizontal: Control = $GoodWeatherHorizon
+
 func _ready() -> void:
 	material = material.duplicate()
-	$Route.material = $Route.material.duplicate()
+	_route.material = _route.material.duplicate()
 	for branch in _weather_branches():
 		for child in branch.get_children():
 			if child is CanvasItem and child.material != null:
@@ -22,15 +27,28 @@ func _ready() -> void:
 	_grow_tween = create_tween()
 	_grow_tween.tween_method(_grow, 0.0, 0.5, 0.5)
 
+# The base road draws below nodes. Its highlighted branches share a separate
+# world-space layer above the nodes, below both cursors and the detail panel.
+func attach_path(layer: Control) -> void:
+	var overlay := Control.new()
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(overlay)
+	overlay.size = size
+	overlay.pivot_offset = pivot_offset
+	overlay.position = position
+	overlay.rotation = rotation
+	for branch in [_route, _bad, _vertical, _horizontal]:
+		branch.reparent(overlay, false)
+
 func _weather_branches() -> Array[Control]:
-	return [$BadWeather, $GoodWeatherVertical, $GoodWeatherHorizon]
+	return [_bad, _vertical, _horizontal]
 
 func _branch_for(weather_kind: int) -> Control:
 	if weather_kind == 2:
-		return $BadWeather
+		return _bad
 	if weather_kind == 1:
-		return $GoodWeatherHorizon if absf(sin(rotation)) > absf(cos(rotation)) else $GoodWeatherVertical
-	return $Route
+		return _horizontal if absf(sin(rotation)) > absf(cos(rotation)) else _vertical
+	return _route
 
 func configure(is_passable: bool, shape_index: int, phase: float) -> void:
 	set_passable(is_passable)
@@ -52,7 +70,7 @@ func _grow(time: float) -> void:
 	material.set_shader_parameter("grow_b", value)
 
 func _reset_branch(branch: Control) -> void:
-	if branch == $Route:
+	if branch == _route:
 		branch.material.set_shader_parameter("opacity", 0.0)
 		branch.material.set_shader_parameter("threshold", 1.0)
 		return
@@ -74,10 +92,10 @@ func set_selected(selected: bool, weather_kind: int = 0, forward: bool = true, d
 
 	var target := _branch_for(weather_kind) if selected else (_active_branch as Control)
 	if target == null:
-		target = $Route
+		target = _route
 
 	if selected:
-		for other in [$Route, $BadWeather, $GoodWeatherVertical, $GoodWeatherHorizon]:
+		for other in [_route, _bad, _vertical, _horizontal]:
 			if other != target:
 				_reset_branch(other)
 		_active_branch = target
@@ -89,10 +107,10 @@ func set_selected(selected: bool, weather_kind: int = 0, forward: bool = true, d
 		return
 
 	_route_tween = create_tween().set_parallel(true)
-	if target == $Route:
-		$Route.material.set_shader_parameter("weather_tint", Color(1.0, 1.0, 1.0, 1.0))
-		_route_tween.tween_property($Route.material, "shader_parameter/opacity", 0.0, 0.2)
-		_route_tween.tween_property($Route.material, "shader_parameter/threshold", 1.0, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if target == _route:
+		_route.material.set_shader_parameter("weather_tint", Color(1.0, 1.0, 1.0, 1.0))
+		_route_tween.tween_property(_route.material, "shader_parameter/opacity", 0.0, 0.2)
+		_route_tween.tween_property(_route.material, "shader_parameter/threshold", 1.0, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	else:
 		for child in target.get_children():
 			if not (child is CanvasItem and child.material is ShaderMaterial):
@@ -121,7 +139,7 @@ func _play_route_entry(target: Control) -> void:
 		_: paths = {"normal": target}
 	for layer: Control in paths.values():
 		layer.material.set_shader_parameter("opacity", 1.0)
-		if layer != $Route: layer.material.set_shader_parameter("threshold_one", 0.348)
+		if layer != _route: layer.material.set_shader_parameter("threshold_one", 0.348)
 		if not _route_bottoms.has(layer): _route_bottoms[layer] = layer.offset_bottom
 	var sample := func(time: float) -> void:
 		for track: Dictionary in _route_clip.tracks:
@@ -131,7 +149,7 @@ func _play_route_entry(target: Control) -> void:
 			match track.attribute:
 				"m_Color.a": layer.material.set_shader_parameter("opacity", value)
 				"m_Color.g":
-					layer.material.set_shader_parameter("threshold" if layer == $Route else "threshold_one", value)
+					layer.material.set_shader_parameter("threshold" if layer == _route else "threshold_one", value)
 				"m_Color.b": layer.material.set_shader_parameter("threshold_two", value)
 				"m_SizeDelta.y":
 					layer.offset_bottom = float(_route_bottoms[layer]) + value - float(track.keys[-1].value)
@@ -148,13 +166,13 @@ func freeze_preview(time: float, selected: bool, weather_kind: int = 0) -> void:
 	material.set_shader_parameter("animate", false)
 	material.set_shader_parameter("preview_time", time)
 	material.set_shader_parameter("grow_b", 0.43921569)
-	for other in [$Route, $BadWeather, $GoodWeatherVertical, $GoodWeatherHorizon]:
+	for other in [_route, _bad, _vertical, _horizontal]:
 		_reset_branch(other)
 	var target := _branch_for(weather_kind)
-	if target == $Route:
-		$Route.visible = true
-		$Route.material.set_shader_parameter("opacity", 1.0 if selected else 0.0)
-		$Route.material.set_shader_parameter("threshold", 0.348 if selected else 1.0)
+	if target == _route:
+		_route.visible = true
+		_route.material.set_shader_parameter("opacity", 1.0 if selected else 0.0)
+		_route.material.set_shader_parameter("threshold", 0.348 if selected else 1.0)
 	else:
 		target.visible = selected
 		for child in target.get_children():
@@ -164,5 +182,5 @@ func freeze_preview(time: float, selected: bool, weather_kind: int = 0) -> void:
 				mat.set_shader_parameter("preview_time", time)
 				mat.set_shader_parameter("opacity", 1.0 if selected else 0.0)
 				mat.set_shader_parameter("threshold_one", 0.348 if selected else 1.0)
-				if target == $GoodWeatherVertical and child.name == "Bg":
+				if target == _vertical and child.name == "Bg":
 					mat.set_shader_parameter("threshold_two", 0.621)

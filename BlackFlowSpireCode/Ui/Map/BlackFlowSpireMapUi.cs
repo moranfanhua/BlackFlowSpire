@@ -135,6 +135,8 @@ public static class BlackFlowSpireMapUi
             origin.Y + (map.Options.Height - 1 - node.Y) * spacing.Y);
         var routes = BlackFlowSpireTravelRules.FindRoutes(map, engine);
         var roadScene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapRoad.tscn");
+        var paths = new Control { Name = "Paths", Size = worldSize, MouseFilter = Control.MouseFilterEnum.Ignore };
+        world.AddChild(paths);
         var roads = new List<(Control Visual, int From, int To)>();
         foreach (var node in map.Nodes)
         foreach (var id in node.Neighbors.Where(id => id > node.Id))
@@ -148,6 +150,7 @@ public static class BlackFlowSpireMapUi
             road.PivotOffset = road.Size / 2;
             road.Rotation = (Position(other) - start).Angle() - Mathf.Pi / 2;
             world.AddChild(road);
+            road.Call("attach_path", paths);
             var passable = engine.LoadedPart == null && !engine.IsOverloaded
                 && BlackFlowSpireRoadPresentation.IsPassable(map, progress, node, other, routes, BlackFlowSpireRuntime.IsTraveling);
             road.Call("configure", passable, 1 + (node.Id * 17 + id * 31) % 7, (node.Id * 43 + id * 17) % 97 / 29f);
@@ -309,10 +312,11 @@ public static class BlackFlowSpireMapUi
         // The location marker is independent of selection and is rebuilt only
         // from the saved current position, never from the node being inspected.
         // Use sibling order so both markers stay below detail/modal UI layers.
-        world.MoveChild(selectionMarker, world.GetChildCount() - 1);
+        world.MoveChild(paths, world.GetChildCount() - 1);
         var currentMarker = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapCurrentMarker.tscn").Instantiate<Control>();
         currentMarker.Position = Position(map.GetNode(map.PositionNodeId));
         world.AddChild(currentMarker);
+        world.MoveChild(selectionMarker, world.GetChildCount() - 1);
         if (!inspection)
         {
             if (sameRegion && prior.Node != map.PositionNodeId)
