@@ -42,77 +42,16 @@ theme_override_styles/pressed = SubResource("empty")
 theme_override_styles/focus = SubResource("empty")
 flat = true
 
-[node name="PanelWeather" type="Control" parent="Canvas"]
-visible = false
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -162.5
-offset_top = 72.0
-offset_right = 162.5
-offset_bottom = 131.0
-grow_horizontal = 2
-
-[node name="Row" type="HBoxContainer" parent="Canvas/PanelWeather"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-theme_override_constants/separation = 6
-alignment = 1
-
-[node name="IconSlot" type="Control" parent="Canvas/PanelWeather/Row"]
-custom_minimum_size = Vector2(59, 59)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="WeatherIconItem" parent="Canvas/PanelWeather/Row/IconSlot" instance=ExtResource("icon_item")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -40.0
-offset_right = 40.0
-offset_bottom = 40.0
-scale = Vector2(0.6, 0.6)
-
-[node name="TitleLabel" type="Label" parent="Canvas/PanelWeather/Row"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.96, 0.95, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 2
-theme_override_fonts/font = ExtResource("bf_font_Title")
-theme_override_font_sizes/font_size = 20
-text = ""
-vertical_alignment = 1
-
-[node name="Hotspot" type="Button" parent="Canvas/PanelWeather"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_styles/normal = SubResource("empty")
-theme_override_styles/hover = SubResource("empty")
-theme_override_styles/pressed = SubResource("empty")
-theme_override_styles/focus = SubResource("empty")
-flat = true
-
 [node name="PanelWeatherWindow" type="Control" parent="Canvas"]
 visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -282.5
-offset_top = 80.0
-offset_right = 282.5
-offset_bottom = 592.0
+offset_left = -252.5
+offset_top = 72.0
+offset_right = 312.5
+offset_bottom = 584.0
 grow_horizontal = 2
 mouse_filter = 2
 
@@ -120,8 +59,6 @@ mouse_filter = 2
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 6.0
-offset_bottom = 6.0
 mouse_filter = 2
 
 [node name="Layout" type="VBoxContainer" parent="Canvas/PanelWeatherWindow/WeatherView"]
@@ -236,18 +173,23 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 31
 theme_override_constants/margin_bottom = 20
 
-[node name="DescBox" type="VBoxContainer" parent="Canvas/PanelWeatherWindow/WeatherView/Layout/DescMargin"]
+[node name="Scroll" type="ScrollContainer" parent="Canvas/PanelWeatherWindow/WeatherView/Layout/DescMargin"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="DescBox" type="VBoxContainer" parent="Canvas/PanelWeatherWindow/WeatherView/Layout/DescMargin/Scroll"]
+size_flags_horizontal = 3
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="ConstText" type="Label" parent="Canvas/PanelWeatherWindow/WeatherView/Layout/DescMargin/DescBox"]
+[node name="ConstText" type="Label" parent="Canvas/PanelWeatherWindow/WeatherView/Layout/DescMargin/Scroll/DescBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.77, 0.77, 0.77, 0.4)
 theme_override_fonts/font = ExtResource("bf_font_Body")
 theme_override_font_sizes/font_size = 20
 autowrap_mode = 3
 
-[node name="EffectText" type="RichTextLabel" parent="Canvas/PanelWeatherWindow/WeatherView/Layout/DescMargin/DescBox"]
+[node name="EffectText" type="RichTextLabel" parent="Canvas/PanelWeatherWindow/WeatherView/Layout/DescMargin/Scroll/DescBox"]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.78, 0.78, 0.78, 1)
 theme_override_fonts/normal_font = ExtResource("bf_font_Body")
@@ -256,7 +198,7 @@ bbcode_enabled = true
 fit_content = true
 scroll_active = false
 
-[node name="DescText" type="Label" parent="Canvas/PanelWeatherWindow/WeatherView/Layout/DescMargin/DescBox"]
+[node name="DescText" type="Label" parent="Canvas/PanelWeatherWindow/WeatherView/Layout/DescMargin/Scroll/DescBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.77, 0.77, 0.77, 0.4)
 theme_override_fonts/font = ExtResource("bf_font_Body")
@@ -345,8 +287,6 @@ visible = false
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 6.0
-offset_bottom = 6.0
 mouse_filter = 2
 
 [node name="Layout" type="VBoxContainer" parent="Canvas/PanelWeatherWindow/VariationView"]
@@ -409,25 +349,30 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 31
 theme_override_constants/margin_bottom = 28
 
-[node name="DescBox" type="VBoxContainer" parent="Canvas/PanelWeatherWindow/VariationView/Layout/DescMargin"]
+[node name="Scroll" type="ScrollContainer" parent="Canvas/PanelWeatherWindow/VariationView/Layout/DescMargin"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="DescBox" type="VBoxContainer" parent="Canvas/PanelWeatherWindow/VariationView/Layout/DescMargin/Scroll"]
+size_flags_horizontal = 3
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="ConstText" type="Label" parent="Canvas/PanelWeatherWindow/VariationView/Layout/DescMargin/DescBox"]
+[node name="ConstText" type="Label" parent="Canvas/PanelWeatherWindow/VariationView/Layout/DescMargin/Scroll/DescBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.77, 0.77, 0.77, 0.4)
 theme_override_fonts/font = ExtResource("bf_font_Body")
 theme_override_font_sizes/font_size = 20
 autowrap_mode = 3
 
-[node name="EffectText" type="Label" parent="Canvas/PanelWeatherWindow/VariationView/Layout/DescMargin/DescBox"]
+[node name="EffectText" type="Label" parent="Canvas/PanelWeatherWindow/VariationView/Layout/DescMargin/Scroll/DescBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.78, 0.78, 0.78, 1)
 theme_override_fonts/font = ExtResource("bf_font_Body")
 theme_override_font_sizes/font_size = 20
 autowrap_mode = 3
 
-[node name="DescText" type="Label" parent="Canvas/PanelWeatherWindow/VariationView/Layout/DescMargin/DescBox"]
+[node name="DescText" type="Label" parent="Canvas/PanelWeatherWindow/VariationView/Layout/DescMargin/Scroll/DescBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.77, 0.77, 0.77, 0.4)
 theme_override_fonts/font = ExtResource("bf_font_Body")
