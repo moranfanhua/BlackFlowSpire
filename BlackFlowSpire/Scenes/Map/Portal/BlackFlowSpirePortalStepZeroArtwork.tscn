@@ -961,6 +961,7 @@ stretch_mode = 0
 self_modulate = Color(1, 1, 1, 1)
 
 [node name="mask" type="Control" parent="group_main/group_rabbit"]
+clip_contents = true
 layout_mode = 0
 offset_left = -0.0050048828125
 offset_top = -7.62939453125e-06

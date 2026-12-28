@@ -850,6 +850,7 @@ mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
 
 [node name="root_mask4" type="Control" parent="group_wolf"]
+clip_contents = true
 layout_mode = 0
 offset_left = 250.0
 offset_top = 1.0
@@ -885,6 +886,7 @@ stretch_mode = 0
 self_modulate = Color(1, 1, 1, 1)
 
 [node name="root_mask3" type="Control" parent="group_wolf"]
+clip_contents = true
 layout_mode = 0
 offset_left = 174.0
 offset_top = 0.0
@@ -945,6 +947,7 @@ stretch_mode = 0
 material = ExtResource("mat_31")
 
 [node name="root_mask2" type="Control" parent="group_wolf"]
+clip_contents = true
 layout_mode = 0
 offset_left = 0.0
 offset_top = 1.0
@@ -1004,6 +1007,7 @@ stretch_mode = 0
 self_modulate = Color(1, 1, 1, 1)
 
 [node name="root_mask" type="Control" parent="group_wolf"]
+clip_contents = true
 layout_mode = 0
 offset_left = 96.0054988861084
 offset_top = 6.999992370605469
