@@ -1,0 +1,120 @@
+# 黑流尖塔 UI 对齐复核
+
+按 ui_alignment_audit.md 第三节的二级条目连续编号。第 20 项提交 e2884826 为本轮基线。表中“成立”指基线问题成立且已处理，“部分成立”包含旧提交已覆盖的子项、原文判断偏差或仍有差异。“已修复”指已有提交覆盖，无重复改动。未证实的运行分支不按静态节点名推断。
+
+原始证据取自本地 artifacts/unpacked/arknights-rogue6/prefabs 和 artifacts/arknights-blackflow 下各域 prefab、动画、native/asm 或 native-code/asm。表中省略项目文件名前缀 BlackFlowSpire。场景在 BlackFlowSpire/Scenes，脚本在 BlackFlowSpire/Scripts，C# 入口主要在 BlackFlowSpireCode/Ui。每行提交可用 `git show --stat <提交>` 定位完整改动。
+
+## 已处理范围
+
+原文第二节实际列出 18 项 P0。以下按原顺序索引已有提交，本轮仅补查重复条目中的独立差异。
+
+- P0 1–6　b96dd8da、b86daacd、0fcf568f、cf939b28、c3e3bf5f、10bcba21。
+- P0 7–12　f32e6e85、1d41bb14、6e54cadd、9d0d3426、8b77a50b、c586fa84 / 1f65a87a / bec08326。
+- P0 13–18　55ba18a2、5dcb750c（光柱另见 78）、7dc6d978、8c6d9f84、7c26a4de、cc79b1eb。
+- 分域 1–5　0f75601b、201f5f9f、fac3b8f7、2d041556、e6961c98。
+- 分域 6–10　15973935、1d41bb14 / 7c5950f1、00c19467、60b021c3、888db1af。
+- 分域 11–15　02da9914、2b9f0899、f85fb2e7、8222acb4、a1f1a9f2。
+- 分域 16–20　16、17 对照 6e54cadd，18 对照 7c26a4de，19 的按下音效与排序见 acb16194，20 的追猎图层见 e2884826。
+
+## 分域 21–94
+
+| 项 | 判定 | 原版依据、项目处理与验证要点 | 提交 |
+|---|---|---|---|
+| 21 | 部分成立 | focus_view、focus_scene_effect 的 panel_red 与 RL06DungeonFocusEffectPlugin.RenderView / _TriggerColorEffect 对应 HuntDetails 和 HuntLayout。补标题底板、红色前景，情报字号 14。后景及红粒子仍有差异。 | 09e6d89f |
+| 22 | 成立 | RL06GridZoneStepZeroDialog.OnRender / OnConfirmClicked 未要求等待整段入场。HuntUi 取消定时锁，进入详情时清除开场图。 | cf7aa630 |
+| 23 | 已修复 | PortalStepZero 的兔子遮罩已有裁剪。 | 8b77a50b |
+| 24 | 部分成立 | PortalStepZeroArtwork 按入口背景和字体调整，HuntEntryParticles 对应 17 组中启用的 15 组，金尘与大光晕用现有纹理近似。 | 3bfd557c |
+| 25 | 部分成立 | 同 22 的确认逻辑。PortalStepZero 保留已有溯源、离开音效与提交后禁用，去掉入场硬锁。 | 9fd35121 |
+| 26 | 部分成立 | weather_clear_tip 对应 TopiaClearTip，恢复纵坐标 107、左对齐和独立 add 层，保留已修曲线。 | 56004eb0 |
+| 27 | 部分成立 | RL06GridZoneNodeView._SetWeatherAndIconView 只对负面源显示眼眸。TopiaEye 双层改为 200.55 × 190.36 并校正中心。 | 3d290098 |
+| 28 | 成立 | TopiaIconItem 恢复 68 × 68 副图标、247.82 眼眸尺寸和正面底图。 | 974c5814 |
+| 29 | 成立 | TopiaHud 依天气窗口移至水平偏移 30、纵向 72，去掉空层。长说明滚动高度上限 512。 | 95042309 |
+| 30 | 成立 | RL06FocusViewDetailPanel.WeatherInput.OnRender / SetShow 对应 NodeTopiaOverlay，恢复高 226、滚动和可中断的 0.16 秒淡变。 | 0272b12f |
+| 31 | 部分成立 | TopiaTransition 三组主体偏移改为 -220，树洞遮罩改为 622.23，保留既有溶解修复。 | cc8452c4 |
+| 32 | 部分成立 | weather_area_view、dungeon_custom_zone_container 与 RL06DungeonWeatherAreaAspectBuilder.CustomOnDungeonShow、TileView.OnRender 对应 TopiaUi、MapUi、WeatherArea。仅新区域淡入 1.5 秒，未采用推测的距离延时。 | 18ed55a1 |
+| 33 | 已修复 | RL06WeatherClearNotify.Render 的天气消除音效已接入用户导入资源。 | bec08326 |
+| 34 | 已修复 | _SetWeatherAndIconView 正负面分支同 27。 | b86daacd |
+| 35 | 成立 | RL06MenuWeatherWindow.Render 按 isInPortal 选择图标，TopiaUi 和 TopiaHud 同步。 | e671ad57 |
+| 36 | 待确认 | RL06ResUtil.GetVariationTransitionIconId 确实生成 {0}_trans，但 RL06TransitionWeatherView.Render 调用 LoadTransitionWeatherIconSprite，尚未证实当前分支使用该键。项目也缺对应变体图，保留常规图。 | — |
+| 37 | 部分成立 | panel_menu 对应 TopBar 和 NativeHud，固定护盾，按天气显隐居中区域标题。未找到所述左上退出按钮绑定，未新增操作。 | 9aac8e9b |
+| 38 | 部分成立 | HopeBar 三角缩放恢复 0.6，条纹理已有颜色，移除重复调色。 | f40d5626 |
+| 39 | 部分成立 | RoguelikeStatusBarLevelWindow.Render 对应 TopBar 和 NativeHud。补生命、护盾和下一级手牌上限与希望提示，面板用现有样式。招募保留独立希望预览。 | 0d0350cc |
+| 40 | 部分成立 | RoguelikePopBarView.RenderTween、RoguelikeRewardEntryView.EffectPart 对应 BattleSettlementArt。固定消耗量，同步补间上限和余额 1 秒。数字事件已接，缺 g_ui_tick.wav。 | 4cb6aebe |
+| 41 | 部分成立 | panel_menu 的 PartsBar 恢复九宫格、箭头文字、连接流线和四组 CPU 粒子。流线材质近似。 | 85370667 |
+| 42 | 原判断误报 | fold_out 作用于留存券、藏品和分队等宿主节点，仓库页没有这些目标。WarehouseLayout 移除额外压暗。 | ecaf871f |
+| 43 | 部分成立 | RL06WarehouseMainView._RefreshTipPartShow / OnClickTipPartBtn、RL06WarehouseScrapDialog.OnClickBackBtn 对应 WarehouseLayout、PartsSelectionScreen。补容量字、视口、超载、说明和返回，使用项目本地化简版说明。 | 71c8275d |
+| 44 | 部分成立 | RL06ScrapValueShowView.Render、get_forecastValue / get_originValue 对应 WarehouseCard、ShopSaleItem。补估价方向与原价删除线，校正装载标签，四边光效近似。 | 809f4228 |
+| 45 | 部分成立 | simple_scrap_view 和 detail_scrap_view 有别。ShopPartIcon 与 WarehouseDetail 校准五颗星的弧度和旋转，详情不重复装载贴条。 | 642e10e8 |
+| 46 | 成立 | detail_scrap_view 对应 WarehouseDetail，调整使用次数、说明、分类尘粒、左右植被轨道及背景关闭，装载透明度 0.7。 | 646ec9bc |
+| 47 | 部分成立 | RL06WarehouseEyeView.Render / _GenerateChangeAnim 的静态中心原已正确，item_float 覆盖了位置。WarehouseEye 修正纵坐标至 136.1，补双闪光及超载位移，烟与根系用近似材质。 | cf20777d |
+| 48 | 部分成立 | _ScrapTypeSortFunc / _ScrapValueSortFunc 和 _SortSmallScrapList 对应 PartsSelectionScreen、WarehouseLayout。类别、估价与圆点分别排序，实例 ID 代替取得时间。偏好仅局内保持，商店外只读提示。 | 4bb8f2e5 |
+| 49 | 成立 | WarehouseEye 采样 warehouse_eye_overtonormal 全部 22 轨。中断恢复时旧图层由 7 清至 0，材质差异同 47。 | 8d9d3b7f |
+| 50 | 部分成立 | 独立获得页和通用消耗页缺失，已装载零件有 ConfirmDiscard 二次确认。见第四节前两行。 | — |
+| 51 | 部分成立 | ShopGoodsTile 按 simple_scrap_view 校正 55 × 55 分类图标、贴条和星标。售罄已修，当前商品无实际折扣数据。 | 151d19b1 |
+| 52 | 部分成立 | roguelike_common_shop_controller 对应 ShopScreen、ShopLayout。补刷新禁用、123 × 62 费用底图、对话框拉伸和批量入口偏移。仍缺 img_empty。 | ff5a1de0 |
+| 53 | 成立 | shop_batch_recycle_view 和 select_item_view_show 对应 ShopBatchSale、ShopBatchSaleItem。恢复 427 × 800 面板、蒙版、按钮与上下分隔线动画。 | 54001bd2 |
+| 54 | 已修复 | ShopController.Sale 的 shop_switch 与阴影已改绑。 | c3e3bf5f |
+| 55 | 成立 | RoguelikeShopControllerBase.OnRefreshBtnClick、RoguelikeShopLeaveBtnView.OnBtnConfirmLeaveShow 对应 ShopController、ShopCostPanel。两店离开滑动 71，支持背景取消。刷新确认后复核价格和余额。 | 533138a0 |
+| 56 | 成立 | rogue_6_scrap_shop_controller、RL06ScrapShopGoodsSeedModeView._RenderSeedEntryView 对应 SecretShopScreen、ShopLayout，校准 448 × 112 和 198 × 82 区域及付费状态。 | 1ee5ddbd |
+| 57 | 已修复 | SeedGrowth 的粒子上下限和容器已修。 | 10bcba21 |
+| 58 | 部分成立 | 培育及收获页对应 Cultivation、HarvestCard。树为 332 × 350，确认以中心缩放，光环近似，数量按钮仍缺原图。 | e5fc1985 |
+| 59 | 成立 | RL06ScrapShopDialogViewModelPlugin.OverrideDialogData 与主题表 scrapShopDialogData 对应 ShopDialogue、ShopController.Dialogue。按 10 组轮换，中英文各 39 条，文案为适配改写。 | c0a4ab2c |
+| 60 | 成立 | RL06ScrapShopSeedEntryView.SetShow 从 (165,-30) 到 (165,30)。按 _RenderDarkCanvas 和 RL06ScrapShopSeedGrowDialog.OnClickBackdrop 补顶部暗化、无种子提示及收获背景确认。 | c76ae0eb |
+| 61 | 已修复 | RL06EmployShopController 余量颜色已按可用状态区分。 | cc79b1eb |
+| 62 | 部分成立 | rogue_6_employ_shop_controller 的 cost_panel 对应 EmployScreen、EmployLayout 和共用 ShopCostPanel。补提示、阴影、渐变尘粒和 111 滑距，仍缺部分装饰与名称图。 | 55ff148b |
+| 63 | 部分成立 | roguelike_employ_shop_char_card 对应 EmploySlot，选框 350 × 160，价格字号 38。218 × 90 不可负担遮罩用色块近似。 | d35e799c |
+| 64 | 成立 | RL06EmployShopController._OnGoodsClicked / _OnConfirmClicked、_RenderCostInfoPanel 对应 EmployUi。免费隐藏价格，提示未选与余额不足。 | 7f74a603 |
+| 65 | 成立 | PotionPackSelection 按 STS2 NChooseACardSelectionScreen 从中心展开 340，0.5 秒指数缓出，黑幕用三次缓动。 | d8deeb38 |
+| 66 | 成立 | choice_view 对应 EventChoice。恢复原比例与底部阴影，按标题和正文定位。长文测试打字前后内容高均为 176。 | 559dfa86 |
+| 67 | 部分成立 | choice_item 对应 EventOption、EventChoice、EventView、WishUi。区分物品与功能图，恢复 140 遮罩、217 × 175 热区、提示与四次缓动，火花近似。 | 13a20f76 |
+| 68 | 已修复 | EventChoice 直达结果页可离开。 | b96dd8da |
+| 69 | 成立 | RoguelikeChoiceView._RefreshView 对应 EventChoice，结果居中，故事发生变化才重播打字，禁用底板亮度 0.6。 | dee7edff |
+| 70 | 成立 | FloorExitUi 复用 EventView.ShowResult 与选项说明，等待 leave_pressed 再提交，取消时清除选择。 | 399aaf40 |
+| 71 | 部分成立 | sacrifice_item_icon、judge_dialog 对应 SacrificePicker 和判定页。校正星标与装载标签，Tips 无数据时留空。 | ae95d79f |
+| 72 | 成立 | RL06SacrificeConfirmBehaviour.OnConfirmClick、RoguelikeSacrificeListItem.Render 对应 SacrificePicker，未选提示，选框与确认渐变。 | 40574050 |
+| 73 | 部分成立 | expedition_view 对应 ExpeditionPicker、ExpeditionCard。恢复网格边距、150 高选框与尘粒。upgrade_flag 触发条件和图未核实，保留卡牌升级预览。 | d4820cba |
+| 74 | 部分成立 | panel_exped_return_dialog 的 _lastPanel 为 tip_certain，_nonLastPanel 为 tip_continue。单次通知保留确认。ExpeditionReturn 和藏品弹窗共享 DeerBackdrop 八组鹿影，动画近似。 | e24ed4ce |
+| 75 | 部分成立 | group_tip/hotspot 绑定 UIRoguelikeExpeditionReturnDialogBase.OnConfirmed。ExpeditionUi 恢复 572.29 × 145.51 热区，未发现全屏依据。0.4 秒锁定，1.1 秒可点。 | 4fff9822 |
+| 76 | 部分成立 | roguelike_init_process_state、roguelike_init_option 对应 InitialBandSelection。恢复步骤灰度、微光和回收粒子，方向与三菱形原已具备。 | 9683cf30 |
+| 77 | 部分成立 | RoguelikeInitOptionPanel._Adjust 对应 InitialBandSelection，补居中、错峰、滚动锁和 0.3 秒步骤补间。与 OnUpdateContext 有别，项目 SkipInitial 消耗剩余券，故保留跳过，耗尽自动结束。 | ef5fcbf1 |
+| 78 | 成立 | RecruitUpgradeFx 的 group_ready 在 PlayReadyUpgrade 时显示 loop_ascend_ready 所需 glow_1。 | 4580449d |
+| 79 | 成立 | rogue_6_char_select_menu_button_recruit 对应 RecruitButtons 和 RecruitScreen，校准锚点与希望标记 0.6 缩放。 | b69fe2a6 |
+| 80 | 成立 | RoguelikeCharCardPopulationPluginContext.CheckCharSelectValid 对应 RecruitScreen.Grid。希望不足提示并保留原选择，右键仍可查看。 | 0f442e84 |
+| 81 | 部分成立 | popup_stash_ticket 对应 StashTicketDialog，补装饰条擦除、中心底纹缩放、尘粒与近似极坐标底环。 | ce55c99e/5e3cfc9b |
+| 82 | 部分成立 | stashed_ticket_use_view 及票面对应 StashedTicketUse，校准字号、离开字色与双渐变尘粒，标题装饰仍有差异。 | a70d48a2 |
+| 83 | 成立 | stashed_ticket_title_item 和 stashed_ticket_item 对应 StashedTicketInventory，分开显示数量与容量，字号 52 / 36，说明透明度 0.298 / 0.4。 | f7c2e6e5 |
+| 84 | 已修复 | StashTicketDialog 已拦截内部点击并在动画解锁后接受操作。 | 0fcf568f |
+| 85 | 部分成立 | RoguelikeStashedTicketUseView.OnLeaveClick 对应 StashedTicketUi。已有取消层，补 g_ui_btn_n 和剩余次数，按 TryGetEvent 继续使用或退出。 | 30271fa8 |
+| 86 | 成立 | RL06MenuStashedTicketObject._RenderShowStatus 对应 StashedTicketInventory，无券时隐藏并关闭清单。 | b826365d |
+| 87 | 部分成立 | BattleSettlementScreen.AddCard 单普通藏品改用 #26f4c6。19_reward_scrap_item 已接，完成态见 91。当前藏品类型未区分诅咒。 | 384a4925 |
+| 88 | 部分成立 | 01_result 和 10_reward_leave 对应 BattleSettlementArt、BattleSettlementScreen。补受损闪光、希望指示图与升级扩散，确认纵坐标 362.2，粒子近似。 | 4b34e08c |
+| 89 | 已修复 | BattleSettlementArt 已读取 PerfectChain。 | 7dc6d978 |
+| 90 | 成立 | RoguelikeRewardEntryLevelAndExpView.DealWithAnimation 对应 BattleSettlementArt。比较战前战后 CommandLevel，按 show / show2 / show3 切位移并展示手牌上限奖励。 | 86bd2174 |
+| 91 | 部分成立 | RoguelikeRewardListView._CheckIfFinish / _Dismiss 对应 BattleSettlementScreen。NRewardsScreen.IsComplete 触发 08_reward_btn_complete 与遮罩。救援已有文案，未完整复刻失败面板。_TryToRenderExDropTag 缺掉落来源，诅咒同 87。 | 2e0e9d4f |
+| 92 | 部分成立 | panel_relic_confirm_dialog 与 relic_panel 已由 8c6d9f84 接入。CollectibleDialog 补底环和鹿影尘粒，材质近似。 | 5e3cfc9b |
+| 93 | 成立 | relic_menu_item_obj、relic_item_obj 与 RelicPart.Render 对应 CollectibleBar、PartsBar。54 宽槽容纳 63 图标，补溢出、堆叠与消耗标记、长说明提示。 | 80e1b6a1 |
+| 94 | 部分成立 | RoguelikeMenuRelicObject._RenderNewRelic 的计数高亮、阴影、音效、空栏隐藏与详情已接入。CollectibleBar 补 104 宽和激活轨道。 | 8d2d09c9 |
+
+## 第四节独立预制体
+
+| 原资源 | 复核结论 |
+|---|---|
+| panel_gain_scrap_dialog、gain_scrap_dialog_item | 成立。原页两个入口绑定 OnNextClicked。战利品有卡片，事件与探索没有独立全屏页。未找到能确认何时合并展示、何时阻塞流程的调用方。 |
+| panel_cost_item_dialog | 部分成立。独立页绑定 OnCancel / EventOnConfirm。PartsSelectionScreen.ConfirmDiscard 复用 SacrificeJudge，确认后复核装载状态和实例 ID。丢弃已装载零件无确认的说法为误报。 |
+| panel_relic_confirm_dialog、relic_panel | 已接入，见 92–94。 |
+| door_anim_dialog | 已接入，见 888db1af 的 PassageUi 与跳过处理。 |
+| common_toast | 部分成立。项目使用 RitsuToastService，未统一实现普通、超重、获得零件三分支。 |
+| battle_toast_emergency、gold_steal、model_steal、step_steal | 四个独立战斗提示未接入。未核实与项目战斗事件一一对应的触发点。 |
+| special_buoy_appear_tip、zone_mission_tip、shadvr_die_tip | 三个独立横幅未接入。天气消除提示不能证明这三类的触发条件。 |
+| panel_ending_dialog、topic_ending_view、ending_report | 独立结局及统计页未接入。沿用 STS2 终局流程，区别于第 87–91 项单场战利品。 |
+| panel_battle_start、29_duel_result | 对决模式待定。后者位于 battle-victory-ui，现有 TiacauhDuelist 的 DuelPower 属敌人机制，不能作为模式入口。 |
+
+## 第五节 STS2 适配
+
+- 保留原生入口与交互。EnemyIntelModal 使用 NVerticalPopup 和 monster.CreateVisuals()，ModeMenu 使用 NSubmenuButton，PotionPackSelectionScreen 参照原生选卡。TeamEventUi、BugPopup、EmployInventory 分别承接多人镜像、错误和已雇佣列表。保留 NHoverTipSet 和手柄焦点。
+- 保留玩法裁剪。塔防地形预览、干员立绘与气泡、职业筛选和佣兵装饰、派遣冲突标识、分队强化锁态与结局章、构想及探索工具分支均不因预制体存在而添加。战斗继续用 STS2 角色表现。
+- 核对已有 ZoneEntry00–07、BlackFlowSpire_map_road.gdshader、cultivation.json（121 条 tracks）、StashTicketButton 和 BloodDebtGauge。此处记录对应实现，不代表逐帧一致。
+
+## 验证范围
+
+本轮以 e2884826 为基线。检查 .NET 9 构建、变更场景在 Godot 4.5.1 无窗口下加载并实例化、双语 JSON 解析及提交差异。交互抽查包括长文本布局、仓库恢复中断、派遣确认锁定与事件退出信号。无窗口测试不覆盖着色器最终画面、音频实播、STS2 完整跑局或联机同步。待补资源、未证实的调用关系和玩法取舍保留在对应行。
