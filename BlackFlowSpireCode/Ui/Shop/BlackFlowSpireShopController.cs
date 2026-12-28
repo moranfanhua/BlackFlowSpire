@@ -161,7 +161,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         _view.GetNode<Button>("Canvas/BuySell/SellButton").TooltipText = _refresh.TooltipText;
         _refresh.Disabled = _busy || !TeamSync.CanOperate || !_stock.CanRefresh || _inventory.Player.Gold < _stock.RefreshGold;
         _refresh.GetNode<Label>("Price/Content/Cost").Text = BlackFlowSpireText.Get("UI.COST.amount", ("Amount", _stock.RefreshGold));
-        _refresh.Modulate = _refresh.Disabled ? new Color(0.65f, 0.65f, 0.65f) : Colors.White;
+        _view.Call("bind_refresh", !_refresh.Disabled, _stock.RefreshGold > 0);
         RefreshSellingControls();
         if (_stock.IsSecret && _inventory.Player.RunState is RunState state)
         {

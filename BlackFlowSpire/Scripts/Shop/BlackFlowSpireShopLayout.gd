@@ -21,7 +21,7 @@ func layout_dialogue() -> void:
 	_fit_label("Canvas/GoodsViewport/Padding/Grid/Garden/Title", 20)
 	_fit_label("Canvas/Refresh/Text", 19)
 	var text := get_node_or_null("Canvas/Dialogue/Text") as Label
-	var background := get_node_or_null("Canvas/Dialogue/Background") as TextureRect
+	var background := get_node_or_null("Canvas/Dialogue/Background") as Control
 	if not text or not background: return
 	# The green name strip stays fixed. Grow only the dark body for longer lines,
 	# rather than leaving the name underneath the strip or clipping the dialogue.
@@ -33,3 +33,11 @@ func _fit_label(path: String, base_size: int) -> void:
 	if label == null: return
 	var width := label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, base_size).x
 	label.add_theme_font_size_override("font_size", clampi(floori(base_size * maxf(1.0, label.size.x - 4.0) / maxf(1.0, width)), 12, base_size))
+
+func bind_refresh(valid: bool, paid: bool) -> void:
+	var cost := get_node_or_null("Canvas/Refresh/CostBackground") as TextureRect
+	if not cost: return
+	cost.visible = paid
+	$Canvas/Refresh/Price.visible = paid
+	cost.texture = preload("res://BlackFlowSpire/Images/Shop/Employ/img_refresh_cost_valid.png") if valid else preload("res://BlackFlowSpire/Images/Shop/Employ/img_refresh_cost_invalid.png")
+	$Canvas/Refresh/Image.texture = preload("res://BlackFlowSpire/Images/Shop/refresh.png") if valid else preload("res://BlackFlowSpire/Images/Shop/refresh-disabled.png")
