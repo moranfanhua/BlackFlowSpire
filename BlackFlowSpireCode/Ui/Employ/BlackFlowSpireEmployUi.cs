@@ -195,17 +195,17 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
         var collectibles = BlackFlowSpireCollectibleService.GetInventory(state);
         var hireEnabled = _interactive && _stock != null && _selected is int selected
             && EmployRules.CanHire(_stock, slots[selected], player.Gold, collectibles);
-        _refresh.Disabled = !refreshEnabled;
+        _refresh.Disabled = !_interactive || nextPrice == null || slots.Length == 0;
         _refresh.TooltipText = nextPrice == null ? Text("refresh_limit")
             : player.Gold < nextPrice ? Text("unaffordable") : Text("refresh");
-        _hire.Disabled = !hireEnabled;
+        _hire.Disabled = !_interactive || _stock == null || hires == 0;
         _leave.Disabled = !_canLeave;
         _leave.TooltipText = TeamSync.IsOperator(state) ? Text("leave") : Text("leader_leaves");
         _leaveConfirm.Disabled = !_canLeave || !_leaveRequested || !_leaveMenuSettled;
         SetArt(_hire, hireEnabled);
         SetArt(_refresh, refreshEnabled);
         SetArt(_refreshCost, refreshEnabled);
-        _refreshCost.Visible = nextPrice.HasValue;
+        _refreshCost.Visible = nextPrice is > 0;
         _refreshCost.GetNode<Label>("Amount").Text = nextPrice == 0 ? Text("free") : nextPrice?.ToString() ?? "";
         _refresh.GetNode<Label>("Caption").AddThemeColorOverride("font_color", refreshEnabled ? RefreshActive : RefreshInactive);
         _hire.GetNode<Label>("Caption").AddThemeColorOverride("font_color", hireEnabled ? HireActive : HireInactive);
@@ -304,7 +304,11 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
             _selected = index;
             _message = PickDialogue("select", 8);
         }
-        else _message = slot.Hired ? "hired" : _stock.RemainingHires == 0 ? "hire_limit" : PickDialogue("unaffordable", 3);
+        else
+        {
+            _message = slot.Hired ? "hired" : _stock.RemainingHires == 0 ? "hire_limit" : PickDialogue("unaffordable", 3);
+            if (!slot.Hired && _stock.RemainingHires > 0) ShowHint("unaffordable");
+        }
         UpdateView();
     }
 
@@ -316,6 +320,11 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
     private void OpenRefresh()
     {
         if (_refresh.Disabled || _stock == null || _leaveLayer.Visible) return;
+        if (EmployRules.RefreshGold(_stock) > player.Gold)
+        {
+            ShowHint("unaffordable");
+            return;
+        }
         _refreshQuote = EmployRules.RefreshGold(_stock);
         _content.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Disabled;
         _refreshLayer.Show();
@@ -351,10 +360,22 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
         (_leave.Disabled || show ? DefaultFocus : _leave)?.GrabFocus();
     }
 
+    private static void ShowHint(string key) => STS2RitsuLib.Ui.Toast.RitsuToastService.Show(new(Text(key)));
+
     private async Task Submit(TeamAction action)
     {
         if (_busy) return;
         var index = _selected ?? -1;
+        if (action == TeamAction.EmployHire)
+        {
+            if (index < 0) { ShowHint("select_first"); return; }
+            if (_stock?.Candidates.GetValueOrDefault(player.NetId) is not { } slots || index >= slots.Length) return;
+            if (!EmployRules.CanHire(_stock, slots[index], player.Gold, BlackFlowSpireCollectibleService.GetInventory(state)))
+            {
+                ShowHint(_stock.RemainingHires == 0 ? "hire_limit" : "unaffordable");
+                return;
+            }
+        }
         var refreshes = _displayedRefreshes;
         var card = action == TeamAction.EmployHire ? _tiles.ElementAtOrDefault(index)?.Card : null;
         _busy = true;
