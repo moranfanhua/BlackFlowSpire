@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Bender.tres" id="bf_font_Bender"]
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Numbers.tres" id="bf_font_Numbers"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="bf_font_Body"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/NumbersNormal.tres" id="bf_font_NumbersNormal"]
 
@@ -75,10 +75,10 @@ offset_bottom = 800
 mouse_filter = 2
 
 [node name="Eye" parent="Canvas" instance=ExtResource("eye")]
-offset_left = -10
-offset_top = 100
-offset_right = 340
-offset_bottom = 450
+offset_left = -0.7
+offset_top = 91.87
+offset_right = 349.3
+offset_bottom = 441.87
 
 [node name="EyeButton" type="Button" parent="Canvas"]
 offset_left = 12
@@ -105,16 +105,16 @@ mouse_filter = 2
 metadata/loc_key = "UI.PARTS.capacity_label"
 
 [node name="Current" type="Label" parent="Canvas/Count"]
-theme_override_fonts/font = ExtResource("bf_font_Bender")
+theme_override_fonts/font = ExtResource("bf_font_Numbers")
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 33
 theme_override_colors/font_color = Color(1,1,1,1)
 vertical_alignment = 1
 mouse_filter = 2
 text = "0"
 
 [node name="Slash" type="Label" parent="Canvas/Count"]
-theme_override_fonts/font = ExtResource("bf_font_Bender")
+theme_override_fonts/font = ExtResource("bf_font_Numbers")
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(0.35,0.35,0.35,1)
@@ -123,7 +123,7 @@ mouse_filter = 2
 text = "/"
 
 [node name="Capacity" type="Label" parent="Canvas/Count"]
-theme_override_fonts/font = ExtResource("bf_font_Bender")
+theme_override_fonts/font = ExtResource("bf_font_Numbers")
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(0.35,0.35,0.35,1)
@@ -190,10 +190,10 @@ text = "0"
 mouse_filter = 2
 
 [node name="Items" type="ScrollContainer" parent="Canvas"]
-offset_left = 360
-offset_top = 142
-offset_right = 1422.222222
-offset_bottom = 631
+offset_left = 312
+offset_top = 138.82
+offset_right = 1414.222222
+offset_bottom = 692.48
 horizontal_scroll_mode = 1
 vertical_scroll_mode = 0
 follow_focus = true
@@ -202,13 +202,50 @@ mouse_filter = 0
 [node name="Padding" type="MarginContainer" parent="Canvas/Items"]
 layout_mode = 2
 theme_override_constants/margin_top = 0
-theme_override_constants/margin_left = 0
+theme_override_constants/margin_left = 8
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 8
 
 [node name="Columns" type="HBoxContainer" parent="Canvas/Items/Padding"]
 layout_mode = 2
 theme_override_constants/separation = 10
+
+[node name="Back" type="Button" parent="Canvas"]
+offset_left = 10
+offset_top = 9.5
+offset_right = 80
+offset_bottom = 78.5
+text = "←"
+theme_override_font_sizes/font_size = 34
+mouse_default_cursor_shape = 2
+
+[node name="Guide" type="Button" parent="Canvas"]
+offset_left = 80
+offset_top = 9.5
+offset_right = 150
+offset_bottom = 78.5
+text = "?"
+theme_override_font_sizes/font_size = 30
+mouse_default_cursor_shape = 2
+
+[node name="Overflow" type="Label" parent="Canvas"]
+visible = false
+offset_left = 366.4
+offset_top = 66.4
+offset_right = 971.21
+offset_bottom = 106.15
+theme_override_colors/font_color = Color(1,0.45,0.45,1)
+theme_override_font_sizes/font_size = 22
+metadata/loc_key = "UI.PARTS.overloaded"
+mouse_filter = 2
+
+[node name="EstimateButton" type="Button" parent="Canvas"]
+offset_left = 51
+offset_top = 575
+offset_right = 285
+offset_bottom = 662
+flat = true
+mouse_default_cursor_shape = 2
 
 [node name="Sort" type="Control" parent="Canvas"]
 offset_left = 1188.222222
@@ -312,6 +349,32 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="TipDismiss" type="Button" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+flat = true
+
+[node name="Tip" type="ColorRect" parent="Canvas"]
+visible = false
+z_index = 2
+offset_left = 0
+offset_top = 402.4
+offset_right = 338
+offset_bottom = 583.87
+color = Color(0.08,0.08,0.08,0.98)
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Canvas/Tip"]
+offset_left = 22
+offset_top = 12
+offset_right = 316
+offset_bottom = 169
+autowrap_mode = 3
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+mouse_filter = 2
 
 [node name="Detail" parent="." instance=ExtResource("detail")]
 layout_mode = 3

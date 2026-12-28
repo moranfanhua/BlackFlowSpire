@@ -56,6 +56,11 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
         _view = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Ui/BlackFlowSpireWarehouse.tscn").Instantiate<Control>();
         AddChild(_view);
         Collapse.Pressed += Close;
+        _view.GetNode<Button>("Canvas/Back").Pressed += Close;
+        _view.GetNode<Button>("Canvas/Guide").Pressed += () =>
+            _view.Call("show_tip", BlackFlowSpireText.Get("UI.PARTS.warehouse_help"), true);
+        _view.GetNode<Button>("Canvas/EstimateButton").Pressed += () =>
+            _view.Call("show_tip", BlackFlowSpireText.Get("UI.PARTS.value_help"), false);
         _view.GetNode<Button>("Canvas/Sort/Type").Pressed += () => Sort(false);
         _view.GetNode<Button>("Canvas/Sort/Value").Pressed += () => Sort(true);
         _view.GetNode<Button>("Canvas/EyeButton").Pressed += () =>
