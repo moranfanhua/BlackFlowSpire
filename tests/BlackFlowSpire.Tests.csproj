@@ -26,6 +26,11 @@
     <Compile Include="../BlackFlowSpireCode/Map/**/*.cs" Link="Map/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/Parts/**/*.cs" Exclude="../BlackFlowSpireCode/Parts/Runtime/**/*.cs" Link="Parts/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/Persistence/BlackFlowSpireEmployedCards.cs" Link="Persistence/BlackFlowSpireEmployedCards.cs" />
+    <Compile Include="../BlackFlowSpireCode/Combat/BlackFlowSpireCommandProgress.cs" Link="Combat/BlackFlowSpireCommandProgress.cs" />
+    <Compile Include="../BlackFlowSpireCode/Persistence/BlackFlowSpireRunData.Hope.cs" Link="Persistence/BlackFlowSpireRunData.Hope.cs" />
+    <Compile Include="../BlackFlowSpireCode/Persistence/BlackFlowSpireRunData.Recruitment.cs" Link="Persistence/BlackFlowSpireRunData.Recruitment.cs" />
+    <Compile Include="../BlackFlowSpireCode/Recruitment/RecruitDecision.cs" Link="Recruitment/RecruitDecision.cs" />
+    <Compile Include="../BlackFlowSpireCode/Recruitment/RecruitRules.cs" Link="Recruitment/RecruitRules.cs" />
     <Compile Include="../BlackFlowSpireCode/Squads/**/*.cs" Exclude="../BlackFlowSpireCode/Squads/Runtime/**/*.cs" Link="Squads/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/RecruitSets/**/*.cs" Exclude="../BlackFlowSpireCode/RecruitSets/Runtime/**/*.cs" Link="RecruitSets/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../BlackFlowSpireCode/Stages/**/*.cs" Exclude="../BlackFlowSpireCode/Stages/Runtime/**/*.cs" Link="Stages/%(RecursiveDir)%(Filename)%(Extension)" />

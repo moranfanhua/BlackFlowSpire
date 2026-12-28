@@ -111,6 +111,7 @@ internal partial class BlackFlowSpirePartsBar(NGlobalUi globalUi, RunState state
         var modal = NModalContainer.Instance?.OpenModal;
         var inspectingCollectible = modal is BlackFlowSpireCollectibleScreen { IsOwnedDetail: true };
         Visible = ReferenceEquals(BlackFlowSpireRuntime.State, state) && BlackFlowSpireRuntime.CanContinueRun
+            && !Rewards.BlackFlowSpireRecruitScreen.IsOpen(GetTree())
             && !BlackFlowSpireRuntime.IsTraveling && !CombatManager.Instance.IsInProgress
             && (modal is null or BlackFlowSpireMovementModeScreen || inspectingCollectible)
             && !globalUi.SubmenuStack.Stack.SubmenusOpen

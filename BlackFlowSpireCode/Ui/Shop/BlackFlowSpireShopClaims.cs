@@ -1,3 +1,5 @@
+using BlackFlowSpire.Recruitment;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts;
@@ -25,6 +27,7 @@ namespace BlackFlowSpire.Ui.Shop;
 internal partial class BlackFlowSpireShopClaims(RunState state) : Node
 {
     private bool _choosing;
+    private long? _paused;
     private double _delay;
     public override void _Process(double delta)
     {
@@ -32,12 +35,19 @@ internal partial class BlackFlowSpireShopClaims(RunState state) : Node
         if (_choosing || _delay > 0) return;
         _delay = 0.25;
         if (!BlackFlowSpireRuntime.CanContinueRun || !ReferenceEquals(BlackFlowSpireRuntime.State, state)
-            || BlackFlowSpireRuntime.IsTraveling || !TeamSync.Idle(state) || RunManager.Instance.IsChangingRooms
+            || BlackFlowSpireRuntime.IsTraveling || TeamSync.IsOnline && !TeamSync.Idle(state) || RunManager.Instance.IsChangingRooms
             || CombatManager.Instance.IsInProgress || NMapScreen.Instance?.IsOpen == true
             || NOverlayStack.Instance is not { ScreenCount: 0 } || NModalContainer.Instance?.OpenModal != null
             || LocalContext.GetMe(state) is not { } player) return;
         if (BlackFlowSpireGenerationService.TeamData(state).ShopTickets.FirstOrDefault(t => t.Player == player.NetId) is { } ticket)
+        {
+            if (_paused == ticket.Purchase && NMerchantRoom.Instance is { } room && ShopUi.Find(room) is { } shop)
+            {
+                shop.SetResume(() => _paused = null);
+                return;
+            }
             TaskHelper.RunSafely(Choose(player, ticket));
+        }
     }
 
     private async Task Choose(Player player, BlackFlowSpireShopTicket ticket)
@@ -84,23 +94,33 @@ internal partial class BlackFlowSpireShopClaims(RunState state) : Node
             }
             else
             {
-                var cards = ticket.Cards.Select(saved =>
+                var recruit = BlackFlowSpireGenerationService.TeamData(state)
+                    .FindRecruitTicket(player.NetId, RecruitSource.Shop, TeamSync.ShopId(ticket.Purchase));
+                if (recruit == null) return;
+                var choice = await BlackFlowSpireRecruitScreen.Choose(player, recruit);
+                if (choice == null)
                 {
-                    var card = CardModel.FromSerializable(TeamSync.ReadShopCard(saved));
-                    card.Owner = player;
-                    return card;
-                }).ToList();
-                index = await CardPackSelection.ChooseLocal(cards) ?? -1;
+                    _paused = ticket.Purchase;
+                    return;
+                }
+                index = choice.Stash ? RecruitSelection.StashIndex : choice.Decision == null ? RecruitSelection.SkipIndex : 0;
+                await Submit(ticket, index, null, choice.Decision);
+                return;
             }
             await Submit(ticket, index, key);
         }
         finally { _choosing = false; }
     }
 
-    private async Task<bool> Submit(BlackFlowSpireShopTicket ticket, int index, string? key)
+    private async Task<bool> Submit(BlackFlowSpireShopTicket ticket, int index, string? key, RecruitDecision? decision = null)
     {
         if (!GodotObject.IsInstanceValid(this) || !IsInsideTree() || !BlackFlowSpireRuntime.CanContinueRun
-            || !ReferenceEquals(state, BlackFlowSpireRuntime.State) || !RunManager.Instance.NetService.IsConnected) return false;
-        return await TeamSync.Operate(state, TeamAction.ClaimOffer, index, ticket: ticket.Purchase, key: key);
+            || !ReferenceEquals(state, BlackFlowSpireRuntime.State) || TeamSync.IsOnline && !RunManager.Instance.NetService.IsConnected) return false;
+        if (TeamSync.IsOnline)
+            return await TeamSync.Operate(state, TeamAction.ClaimOffer, index, ticket: ticket.Purchase, key: key, recruit: decision);
+        if (!await TeamSync.ClaimTicket(state, ticket.Player, ticket.Purchase, index, key, decision)) return false;
+        await SaveManager.Instance.SaveRun(null);
+        if (NMerchantRoom.Instance is { } room) ShopUi.Find(room)?.RefreshSharedStock();
+        return true;
     }
 }

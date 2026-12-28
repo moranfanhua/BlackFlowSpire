@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/sprite_background.png" id="sprite_background"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/left_back.png" id="left_back"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/img_btn_back.png" id="img_btn_back"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/btn_select_prof.png" id="btn_select_prof"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/unselected_icon.png" id="unselected_icon"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/bar_bg.png" id="bar_bg"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/select_prof_bg.png" id="select_prof_bg"]
+
+[node name="Recruit" type="Control"]
+offset_left = 0
+offset_top = 0
+offset_right = 1280
+offset_bottom = 720
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 1280
+offset_bottom = 720
+mouse_filter = 2
+texture = ExtResource("sprite_background")
+expand_mode = 1
+
+[node name="LeftBack" type="TextureRect" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 560.4
+offset_bottom = 720
+mouse_filter = 2
+texture = ExtResource("left_back")
+expand_mode = 1
+
+[node name="Rule" type="ColorRect" parent="."]
+offset_left = 446
+offset_top = 62
+offset_right = 746
+offset_bottom = 63
+mouse_filter = 2
+color = Color(0.2,0.2,0.2,0.4)
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+offset_left = 347
+offset_top = 74
+offset_right = 1280
+offset_bottom = 622
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+follow_focus = true
+
+[node name="Cards" type="HBoxContainer" parent="Scroll"]
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Preview" type="Control" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 354
+offset_bottom = 720
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="."]
+offset_left = 10
+offset_top = 9
+offset_right = 167
+offset_bottom = 78
+
+[node name="Image" type="TextureRect" parent="Back"]
+offset_left = 0
+offset_top = 0
+offset_right = 157
+offset_bottom = 69
+mouse_filter = 2
+texture = ExtResource("img_btn_back")
+expand_mode = 1
+
+[node name="Actions" type="Control" parent="."]
+offset_left = 852
+offset_top = 647
+offset_right = 1277
+offset_bottom = 722
+mouse_filter = 2
+
+[node name="Filter" type="Button" parent="."]
+offset_left = 1197
+offset_top = 0
+offset_right = 1280
+offset_bottom = 60
+
+[node name="Image" type="TextureRect" parent="Filter"]
+offset_left = -13
+offset_top = 0
+offset_right = 94
+offset_bottom = 75
+mouse_filter = 2
+texture = ExtResource("btn_select_prof")
+expand_mode = 1
+
+[node name="Arrow" type="TextureRect" parent="Filter"]
+offset_left = 35
+offset_top = 40
+offset_right = 48
+offset_bottom = 50
+mouse_filter = 2
+texture = ExtResource("unselected_icon")
+expand_mode = 1
+
+[node name="Menu" type="Control" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 1280
+offset_bottom = 720
+mouse_filter = 2
+visible = false
+z_index = 3
+
+[node name="Dismiss" type="Button" parent="Menu"]
+offset_left = 0
+offset_top = 0
+offset_right = 1280
+offset_bottom = 720
+focus_mode = 0
+
+[node name="List" type="Control" parent="Menu"]
+offset_left = 1197
+offset_top = 0
+offset_right = 1280
+offset_bottom = 720
+mouse_filter = 2
+
+[node name="Backdrop" type="TextureRect" parent="Menu/List"]
+offset_left = -39
+offset_top = -75
+offset_right = 91
+offset_bottom = 775
+mouse_filter = 2
+texture = ExtResource("bar_bg")
+expand_mode = 1
+
+[node name="Cursor" type="TextureRect" parent="Menu/List"]
+offset_left = 0
+offset_top = 60
+offset_right = 83
+offset_bottom = 120
+mouse_filter = 2
+texture = ExtResource("select_prof_bg")
+expand_mode = 1

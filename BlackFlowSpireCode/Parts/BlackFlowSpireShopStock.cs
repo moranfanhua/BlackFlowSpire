@@ -6,7 +6,7 @@ namespace BlackFlowSpire.Parts;
 public enum BlackFlowSpireShopOfferKind { ColorlessPack, AttackPack, SkillPack, PowerPack, RemoveCard, UpgradeCard, PotionPack }
 
 public sealed record BlackFlowSpireShopTicket(long Purchase, ulong Player, BlackFlowSpireShopOfferKind Kind,
-    string[] Options, System.Text.Json.JsonElement[] Cards);
+    string[] Options);
 
 public sealed class BlackFlowSpireShopOfferStock
 {

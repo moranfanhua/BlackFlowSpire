@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/upgrade_shadow.png" id="upgrade_shadow"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/char_back.png" id="char_back"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/select_back.png" id="select_back"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/char_mask.png" id="char_mask"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/rarity_bg.png" id="rarity_bg"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/cost_back.png" id="cost_back"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/name_const.png" id="name_const"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/random_upgrade.png" id="random_upgrade"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/temp_recruit.png" id="temp_recruit"]
+
+[node name="Slot" type="Button"]
+offset_left = 0
+offset_top = 0
+offset_right = 390
+offset_bottom = 137
+custom_minimum_size = Vector2(390, 137)
+
+[node name="Shadow" type="TextureRect" parent="."]
+offset_left = 1
+offset_top = 17
+offset_right = 357
+offset_bottom = 139
+mouse_filter = 2
+texture = ExtResource("upgrade_shadow")
+expand_mode = 1
+
+[node name="Back" type="TextureRect" parent="."]
+offset_left = 9
+offset_top = 17
+offset_right = 350
+offset_bottom = 125
+mouse_filter = 2
+texture = ExtResource("char_back")
+expand_mode = 1
+
+[node name="Selection" type="TextureRect" parent="."]
+offset_left = 4
+offset_top = 8
+offset_right = 356
+offset_bottom = 137
+mouse_filter = 2
+texture = ExtResource("select_back")
+expand_mode = 1
+
+[node name="Portrait" type="TextureRect" parent="."]
+offset_left = 83
+offset_top = 17
+offset_right = 191
+offset_bottom = 125
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="LeftMask" type="TextureRect" parent="."]
+offset_left = 58
+offset_top = 17
+offset_right = 109
+offset_bottom = 125
+mouse_filter = 2
+texture = ExtResource("char_mask")
+expand_mode = 1
+
+[node name="RightMask" type="TextureRect" parent="."]
+offset_left = 166
+offset_top = 17
+offset_right = 220
+offset_bottom = 125
+mouse_filter = 2
+texture = ExtResource("char_mask")
+expand_mode = 1
+
+[node name="RarityBack" type="TextureRect" parent="."]
+offset_left = 155
+offset_top = 17
+offset_right = 330
+offset_bottom = 51
+mouse_filter = 2
+texture = ExtResource("rarity_bg")
+expand_mode = 1
+
+[node name="Rarity" type="TextureRect" parent="."]
+offset_left = 168
+offset_top = 17
+offset_right = 337
+offset_bottom = 75
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Mask" type="TextureRect" parent="."]
+offset_left = 9
+offset_top = 17
+offset_right = 350
+offset_bottom = 125
+mouse_filter = 2
+texture = ExtResource("char_back")
+expand_mode = 1
+self_modulate = Color(0,0,0,0.50)
+
+[node name="Cost" type="TextureRect" parent="."]
+offset_left = 148
+offset_top = 38
+offset_right = 355
+offset_bottom = 109
+mouse_filter = 2
+texture = ExtResource("cost_back")
+expand_mode = 1
+
+[node name="NameMark" type="TextureRect" parent="."]
+offset_left = 189
+offset_top = 109
+offset_right = 208
+offset_bottom = 118
+mouse_filter = 2
+texture = ExtResource("name_const")
+expand_mode = 1
+
+[node name="Direct" type="TextureRect" parent="."]
+offset_left = 105
+offset_top = -4
+offset_right = 221
+offset_bottom = 25
+mouse_filter = 2
+texture = ExtResource("random_upgrade")
+expand_mode = 1
+
+[node name="Temporary" type="TextureRect" parent="."]
+offset_left = 105
+offset_top = -4
+offset_right = 221
+offset_bottom = 25
+mouse_filter = 2
+texture = ExtResource("temp_recruit")
+expand_mode = 1

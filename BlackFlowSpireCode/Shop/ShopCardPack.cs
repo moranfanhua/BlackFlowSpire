@@ -1,7 +1,9 @@
 using BlackFlowSpire.Parts;
+using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Recruitment;
+using System.Text.Json;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
@@ -13,7 +15,6 @@ namespace BlackFlowSpire.Shop;
 
 internal static class ShopCardPack
 {
-    private const int CardCount = 4;
 
     public static string TextKey(BlackFlowSpireShopOfferKind kind) => "UI.SHOP.OFFER." + (kind switch
     {
@@ -23,9 +24,6 @@ internal static class ShopCardPack
         BlackFlowSpireShopOfferKind.PowerPack => "POWER_PACK",
         _ => throw new ArgumentOutOfRangeException(nameof(kind))
     });
-
-    public static List<CardCreationResult> Draw(Player player, BlackFlowSpireShopOfferKind kind, Rng rng) =>
-        Draw(player, CreateOptions(player, kind, rng, RoomType.Shop));
 
     public static CardCreationOptions CreateBattleOptions(Player player, BlackFlowSpireShopOfferKind kind, RoomType roomType) =>
         CreateOptions(player, kind, player.PlayerRng.Rewards, roomType);
@@ -59,25 +57,35 @@ internal static class ShopCardPack
     public static IEnumerable<CardModel> GetPossibleCards(Player player, CardCreationOptions options) =>
         options.GetPossibleCards(player).Where(card => card.IsAllowedInRun(player.RunState)).DistinctBy(card => card.Id);
 
-    public static List<CardCreationResult> Draw(Player player, CardCreationOptions options, CardRarity? rarity = null)
+    internal static JsonElement[] DrawRecruitPool(Player player, BlackFlowSpireShopOfferKind kind, RoomType room)
     {
-        if (rarity is { } fixedRarity)
+        var rng = room == RoomType.Shop ? player.PlayerRng.Shops : player.PlayerRng.Rewards;
+        var options = CreateOptions(player, kind, rng, room);
+        var pool = GetPossibleCards(player, options).Where(c => RecruitOffer.Matches(kind, c)).ToLookup(c => c.Rarity);
+        var run = (RunState)player.RunState;
+        List<CardCreationResult> results = [];
+        List<CardModel> originals = [];
+        try
         {
-            // Uniform within a fixed tier leaves the native encounter rarity counter untouched.
-            var packFilter = options.CardPoolFilter;
-            options = new CardCreationOptions(options.CardPools, options.Source, CardRarityOddsType.Uniform,
-                    card => card.Rarity == fixedRarity && (packFilter?.Invoke(card) ?? true))
-                .WithFlags(options.Flags).WithRngOverride(options.RngOverride!);
+            // Sample with replacement. The native batch factory blacklists previous draws
+            // and a rarity roll would advance encounter odds.
+            foreach (var tier in new[] { CardRarity.Common, CardRarity.Uncommon, CardRarity.Rare })
+            {
+                foreach (var model in RecruitRules.DrawTier(pool[tier].ToArray(), n => (options.RngOverride ?? rng).NextInt(n)))
+                {
+                    var card = run.CreateCard(model, player);
+                    originals.Add(card);
+                    results.Add(new(card));
+                }
+            }
+            if (results.Count > 0) Hook.ModifyMerchantCardCreationResults(run, player, results);
+            return results.Select(r => BlackFlowSpireGenerationService.CaptureCard(r.Card)).ToArray();
         }
-        var possibleCount = GetPossibleCards(player, options).Count();
-        if (possibleCount == 0) return [];
-
-        // Native generation excludes duplicates within a batch. Tiny modded pools
-        // may need a second batch to provide the requested four choices.
-        List<CardCreationResult> cards = [];
-        while (cards.Count < CardCount)
-            cards.AddRange(CardFactory.CreateForReward(player, Math.Min(CardCount - cards.Count, possibleCount), options));
-        Hook.ModifyMerchantCardCreationResults(player.RunState, player, cards);
-        return cards;
+        finally
+        {
+            foreach (var card in originals.Concat(results.Select(r => r.Card)).Distinct())
+                if (run.ContainsCard(card) && card.Pile == null) run.RemoveCard(card);
+        }
     }
+
 }

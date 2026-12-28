@@ -69,7 +69,7 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
     {
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         MouseFilter = MouseFilterEnum.Ignore;
-        if (TeamSync.IsOnline) AddChild(new BlackFlowSpireShopClaims(_state));
+        AddChild(new BlackFlowSpireShopClaims(_state));
         _items = [globalUi.TopBar, globalUi.RelicInventory];
         foreach (var item in _items) item.VisibilityChanged += Refresh;
         _view = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Ui/BlackFlowSpireTopBar.tscn").Instantiate<Control>();
@@ -126,7 +126,8 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
             else Restore();
 
             var mapOpen = globalUi.MapScreen.IsOpen;
-            if (_suppressed && mapOpen)
+            var recruiting = Rewards.BlackFlowSpireRecruitScreen.IsOpen(GetTree());
+            if (_suppressed && (mapOpen || recruiting))
             {
                 _originalDebugVisibility ??= globalUi.DebugInfo.Visible;
                 globalUi.DebugInfo.Hide();
@@ -134,6 +135,7 @@ internal partial class BlackFlowSpireNativeHud(NGlobalUi globalUi, RunState stat
             else RestoreDebugInfo();
 
             _view.Visible = _suppressed && BlackFlowSpireRuntime.CanContinueRun
+                && !recruiting
                 && !SquadService.Opening(_state)
                 && !CombatManager.Instance.IsInProgress && !globalUi.SubmenuStack.Stack.SubmenusOpen
                 && NModalContainer.Instance?.OpenModal is null or BlackFlowSpireMovementModeScreen

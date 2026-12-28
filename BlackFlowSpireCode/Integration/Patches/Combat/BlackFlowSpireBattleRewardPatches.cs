@@ -61,6 +61,29 @@ internal static class BlackFlowSpirePractopiaVictoryPartPatch
     }
 }
 
+// CombatManager saves the pre-finished room before it constructs RewardsSet.
+[HarmonyPatch(typeof(CombatRoom), nameof(CombatRoom.MarkPreFinished))]
+internal static class BlackFlowSpirePrepareBattleTicketPatch
+{
+    private static void Postfix(CombatRoom __instance)
+    {
+        var combat = __instance.CombatState;
+        if (combat.RunState is not RunState run || !ReferenceEquals(run.CurrentRoom, __instance)
+            || !BlackFlowSpireGenerationService.IsEnabled(run) || !__instance.Encounter.ShouldGiveRewards
+            || CombatHealthRuntime.Rescued(combat)) return;
+        var room = __instance.RoomType;
+        if (EncounterFactory.TryGetFixedSetup(__instance.Encounter, out var setup))
+        {
+            var loot = BattleLoot.For(BlackFlowSpireGenerationService.GetOrGenerate(run), setup,
+                run.CurrentActIndex == run.Acts.Count - 1);
+            if (!loot.CardPack) return;
+            if (setup.Special == BlackFlowSpireSpecialEncounter.Hunt && loot.Experience > 0) room = RoomType.Boss;
+        }
+        foreach (var player in run.Players)
+            BlackFlowSpireBattleCardPackReward.Draw(player, room, __instance.Encounter.Id.Entry);
+    }
+}
+
 [HarmonyPatch(typeof(RewardsSet), nameof(RewardsSet.WithRewardsFromRoom))]
 internal static class BlackFlowSpireBattleRewardsPatch
 {
@@ -93,7 +116,7 @@ internal static class BlackFlowSpireBattleRewardsPatch
             keepPotions: loot.CardPack);
         var added = new List<Reward>();
         AddGold(added, combat, player, setup.Special, loot.Originium);
-        if (pack != null) added.Add(pack);
+        if (pack is { Consumed: false }) added.Add(pack);
         if (!TeamSync.IsOnline || player == TeamSync.Owner(run))
             AddSharedLoot(added, rewards, run, player, map, setup.Special, loot);
         rewards.InsertRange(rewards.Count - extraCount, added);
@@ -106,10 +129,11 @@ internal static class BlackFlowSpireBattleRewardsPatch
         {
             if (rewards[index] is not CardReward cards) continue;
             if (!cards.IsPopulated) cards.OnSkipped();
-            rewards[index] = pack;
+            if (pack.Consumed) rewards.RemoveAt(index);
+            else rewards[index] = pack;
             return;
         }
-        rewards.Insert(end, pack);
+        if (!pack.Consumed) rewards.Insert(end, pack);
     }
 
     private static void RemoveNativeLoot(List<Reward> rewards, int start, int end, bool keepCards, bool keepPotions)

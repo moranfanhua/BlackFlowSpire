@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/glow_ver.png" id="glow_ver"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/icon_fill.png" id="icon_fill"]
+
+[node name="UpgradeFx" type="Control"]
+offset_left = 0
+offset_top = 0
+offset_right = 80
+offset_bottom = 137
+mouse_filter = 2
+
+[node name="Glow" type="TextureRect" parent="."]
+offset_left = 21
+offset_top = 25
+offset_right = 47
+offset_bottom = 117
+mouse_filter = 2
+texture = ExtResource("glow_ver")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="."]
+offset_left = 18
+offset_top = 55
+offset_right = 50
+offset_bottom = 87
+mouse_filter = 2
+texture = ExtResource("icon_fill")
+expand_mode = 1

@@ -1,4 +1,3 @@
-using BlackFlowSpire.Combat;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
@@ -9,17 +8,9 @@ using BlackFlowSpire.Ui.Map;
 using Godot;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.ControllerInput;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.Localization;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Nodes.Cards;
-using MegaCrit.Sts2.Core.Nodes.Cards.Holders;
-using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Runs;
-using MegaCrit.Sts2.Core.Saves;
-using static BlackFlowSpire.Ui.Battle.BattleSettlementArt;
 
 namespace BlackFlowSpire.Ui.Rewards;
 
@@ -33,7 +24,7 @@ internal static class StashedTicketUi
     internal static string Text(string key, params (string Name, object Value)[] values) =>
         BlackFlowSpireText.Get("UI.STASHED_TICKET." + key, values);
 
-    internal static string Count(int count) => $"{count}/{BlackFlowSpireStashedTickets.Capacity}";
+    internal static string Count(int count) => $"{count}/{RecruitTicket.StashCapacity}";
 
     internal static void Fit(Control canvas, Vector2 size)
     {
@@ -52,56 +43,11 @@ internal static class StashedTicketUi
         return view;
     }
 
-    internal static void BindTicket(Control item, BlackFlowSpireStashedTicket ticket)
+    internal static void BindTicket(Control item, RecruitTicket ticket)
     {
         var key = ShopCardPack.TextKey(ticket.Kind);
         item.GetNode<Label>("Title").Text = BlackFlowSpireText.Get(key + ".title");
-        var description = ticket.OpenedOption is { } option
-            ? Text("opened", ("Rarity", BlackFlowSpireBattleCardPackReward.Choices[option].Rarity?.ToLocString().GetFormattedText()
-                ?? BlackFlowSpireText.Get("UI.CARD_PACK_RARITY.random")))
-            : BlackFlowSpireText.Get(key + ".description");
-        item.GetNode<Label>("Description").Text = description;
-    }
-
-    internal static Control PopulatePicker(Control layer, RunState state, Player player,
-        BlackFlowSpireStashedTicket ticket, Func<long, int, Task> redeem, Action close)
-    {
-        Rect(layer, new Color("141b1cee"), 0, 0, 1280, 720);
-        Label(layer, new LocString("gameplay_ui", "CHOOSE_CARD_HEADER").GetFormattedText(), 0, 80, 1280, 60, 28,
-            alignment: HorizontalAlignment.Center);
-        var holders = new List<NGridCardHolder>();
-        for (var index = 0; index < ticket.Cards.Length; index++)
-        {
-            var cardIndex = index;
-            var card = CardModel.FromSerializable(StashedTicketService.ReadCard(ticket.Cards[index]));
-            card.Owner = player;
-            if (ticket.OpenedOption is int option)
-                card = BlackFlowSpireBattleCardPackReward.Preview(state, player, ticket.Kind, option, card);
-            SaveManager.Instance.MarkCardAsSeen(card);
-            var cardNode = NCard.Create(card)!;
-            var holder = NGridCardHolder.Create(cardNode)!;
-            layer.AddChild(holder);
-            holder.Position = new(640 + (index - (ticket.Cards.Length - 1) / 2f) * 287, 343);
-            holder.Scale = Vector2.One * 0.82f;
-            holder.Connect(NCardHolder.SignalName.Pressed, Callable.From<NCardHolder>(_ =>
-                TaskHelper.RunSafely(redeem(ticket.Id, cardIndex))));
-            cardNode.UpdateVisuals(PileType.None, CardPreviewMode.Normal);
-            holders.Add(holder);
-        }
-        var back = new Button { Text = StashedTicketUi.Text("back"), Position = new(525, 601), Size = new(230, 52) };
-        layer.AddChild(back);
-        back.Pressed += close;
-        for (var index = 0; index < holders.Count; index++)
-        {
-            var holder = holders[index];
-            holder.FocusNeighborLeft = holders[(index + holders.Count - 1) % holders.Count].GetPath();
-            holder.FocusNeighborRight = holders[(index + 1) % holders.Count].GetPath();
-            holder.FocusNeighborBottom = back.GetPath();
-        }
-        var initial = holders[holders.Count / 2];
-        back.FocusNeighborTop = initial.GetPath();
-        initial.GrabFocus();
-        return initial;
+        item.GetNode<Label>("Description").Text = BlackFlowSpireText.Get(key + ".description");
     }
 
     internal static void Configure(Button button, string title)
@@ -118,10 +64,8 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
     private Control _tickets = null!;
     private Button _confirm = null!;
     private Button _leave = null!;
-    private readonly List<(BlackFlowSpireStashedTicket Ticket, Button Item)> _items = [];
-    private BlackFlowSpireStashedTicket? _selected;
-    private Control? _cardPicker;
-    private Control? _cardFocus;
+    private readonly List<(RecruitTicket Ticket, Button Item)> _items = [];
+    private RecruitTicket? _selected;
     private bool _confirmLeave;
     private bool _shownLeaveCheck;
     private Tween? _leavePlayback;
@@ -129,8 +73,8 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
     private float _leaveWidth;
     private bool _busy;
 
-    internal Control? DefaultFocus => GetNodeOrNull<BlackFlowSpireCardPackRarityScreen>("BlackFlowSpireCardPackRarity")
-        is { Visible: true } rarity ? rarity.DefaultFocusedControl : _cardFocus ?? (Control?)_items.FirstOrDefault().Item ?? _leave;
+    internal Control? DefaultFocus => GetNodeOrNull<BlackFlowSpireRecruitScreen>("BlackFlowSpireRecruitScreen")
+        ?.DefaultFocusedControl ?? (Control?)_items.FirstOrDefault().Item ?? _leave;
 
     public override void _Ready()
     {
@@ -194,7 +138,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
             item.Pressed += () =>
             {
                 if (_busy) return;
-                _selected = _selected?.Id == ticket.Id ? null : ticket;
+                _selected = _selected?.SourceId == ticket.SourceId ? null : ticket;
                 _confirmLeave = false;
                 RefreshState();
             };
@@ -236,7 +180,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         foreach (var (ticket, item) in _items)
         {
             item.Disabled = _busy || _confirmLeave;
-            item.GetNode<Control>("Outline").Visible = ticket.Id == _selected?.Id;
+            item.GetNode<Control>("Outline").Visible = ticket.SourceId == _selected?.SourceId;
         }
     }
 
@@ -277,7 +221,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
     private async Task Confirm()
     {
         if (_busy || _selected is not { } selection || !TeamSync.CanTravel(state)) return;
-        var ticket = StashedTicketService.For(state, player.NetId).FirstOrDefault(item => item.Id == selection.Id);
+        var ticket = StashedTicketService.For(state, player.NetId).FirstOrDefault(item => item.SourceId == selection.SourceId);
         if (ticket == null)
         {
             _selected = null;
@@ -289,86 +233,27 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         RefreshState();
         try
         {
-            if (ticket.OpenedOption == null)
-            {
-                var options = ShopCardPack.CreateBattleOptions(player, ticket.Kind, ticket.RoomType);
-                var pool = ShopCardPack.GetPossibleCards(player, options).ToArray();
-                if (pool.Length == 0) return;
-                var option = await BlackFlowSpireCardPackRarityScreen.Choose(player, ShopCardPack.TextKey(ticket.Kind),
-                    BlackFlowSpireBattleCardPackReward.Quote(state, ticket.Kind), pool.Select(card => card.Rarity).ToHashSet(), null, pool[0], embeddedIn: this);
-                if (!IsInsideTree() || option == null
-                    || !await StashedTicketService.OpenForPlayer(state, player, ticket.Id, option.Value)) return;
-                if (await WaitForOpenedTicket(ticket.Id) is not { } opened) return;
-                ticket = _selected = opened;
-            }
-            if (!IsInsideTree()) return;
-            BuildCardPicker(ticket);
-        }
-        finally
-        {
-            _busy = false;
-            if (IsInsideTree() && _cardPicker == null)
-            {
-                RefreshState();
-                (_selected != null && !_confirm.Disabled ? _confirm : DefaultFocus)?.GrabFocus();
-            }
-        }
-    }
-
-    private async Task<BlackFlowSpireStashedTicket?> WaitForOpenedTicket(long id)
-    {
-        // The operator reply can arrive before the guest processes the command's final snapshot.
-        var until = Time.GetTicksMsec() + 5000;
-        while (IsInsideTree() && BlackFlowSpireRuntime.CanContinueRun && Time.GetTicksMsec() < until)
-        {
-            var ticket = StashedTicketService.For(state, player.NetId).FirstOrDefault(item => item.Id == id);
-            if (ticket is { OpenedOption: not null, Cards.Length: > 0 }) return ticket;
-            if (!TeamSync.IsGuest || !RunManager.Instance.NetService.IsConnected) break;
-            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-        }
-        return null;
-    }
-
-    private void BuildCardPicker(BlackFlowSpireStashedTicket ticket)
-    {
-        var layer = new Control { Size = StashedTicketUi.CanvasSize, MouseFilter = MouseFilterEnum.Stop };
-        _canvas.AddChild(layer);
-        _cardPicker = layer;
-        _tickets.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Disabled;
-        _confirm.FocusMode = _leave.FocusMode = FocusModeEnum.None;
-        _cardFocus = StashedTicketUi.PopulatePicker(layer, state, player, ticket, Redeem, CloseCardPicker);
-    }
-
-    private async Task Redeem(long id, int index)
-    {
-        if (_busy || _cardPicker == null) return;
-        _busy = true;
-        try
-        {
-            if (await StashedTicketService.RedeemForPlayer(state, player, id, index) && IsInsideTree())
+            var result = await BlackFlowSpireRecruitScreen.Choose(player, ticket, embeddedIn: this);
+            if (result?.Decision is { } decision && GodotObject.IsInstanceValid(this) && IsInsideTree()
+                && await StashedTicketService.RedeemForPlayer(state, player, decision) && IsInsideTree())
             {
                 var until = Time.GetTicksMsec() + 5000;
                 while (TeamSync.IsGuest && RunManager.Instance.NetService.IsConnected && IsInsideTree()
-                    && StashedTicketService.For(state, player.NetId).Any(ticket => ticket.Id == id)
+                    && StashedTicketService.For(state, player.NetId).Any(t => t.SourceId == ticket.SourceId)
                     && Time.GetTicksMsec() < until)
                     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                 if (IsInsideTree()) close();
             }
         }
-        finally { _busy = false; }
-    }
-
-    private void CloseCardPicker()
-    {
-        if (_busy || _cardPicker == null) return;
-        _cardPicker.Hide();
-        _cardPicker.QueueFree();
-        _cardPicker = null;
-        _cardFocus = null;
-        _tickets.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Inherited;
-        _confirm.FocusMode = _leave.FocusMode = FocusModeEnum.All;
-        RefreshItems();
-        (_confirm.Disabled ? DefaultFocus : _confirm)?.GrabFocus();
+        finally
+        {
+            _busy = false;
+            if (GodotObject.IsInstanceValid(this) && IsInsideTree() && !IsQueuedForDeletion())
+            {
+                RefreshState();
+                (_confirm.Disabled ? DefaultFocus : _confirm)?.GrabFocus();
+            }
+        }
     }
 
     public override void _UnhandledInput(InputEvent input)
@@ -376,8 +261,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
         if (_busy || !IsVisibleInTree()) return;
         if (input.IsActionPressed(MegaInput.cancel) || input.IsActionPressed(MegaInput.back))
         {
-            if (_cardPicker != null) CloseCardPicker();
-            else if (_confirmLeave)
+            if (_confirmLeave)
             {
                 _confirmLeave = false;
                 RefreshState();

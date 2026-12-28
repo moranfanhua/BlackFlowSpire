@@ -1,3 +1,4 @@
+using BlackFlowSpire.Recruitment;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.RecruitSets;
@@ -18,9 +19,9 @@ internal static class InitialRecruitService
             || RunManager.Instance.RunLobby?.PlayerIds.Contains(p.Key) != false));
 
     internal static bool IsAction(TeamAction action) => action is TeamAction.SelectRecruitSet
-        or TeamAction.OpenInitial or TeamAction.RedeemInitial or TeamAction.SkipInitial;
+        or TeamAction.RedeemInitial or TeamAction.SkipInitial;
 
-    internal static async Task<bool> Apply(RunState state, ulong actor, TeamAction action, int value, long id)
+    internal static async Task<bool> Apply(RunState state, ulong actor, TeamAction action, int value, long id, RecruitDecision? decision = null)
     {
         if (state.CurrentRoom is not MapRoom || !Pending(state)
             || state.Players.FirstOrDefault(p => p.NetId == actor) is not { } player
@@ -30,22 +31,28 @@ internal static class InitialRecruitService
         {
             if (action != TeamAction.SelectRecruitSet || !Select(player, entry, value)) return false;
         }
-        else if (action == TeamAction.SkipInitial) entry.Tickets.Clear();
+        else if (action == TeamAction.SkipInitial)
+        {
+            foreach (var remaining in entry.Tickets)
+                Ticket(state, actor, remaining)?.Consume();
+            entry.Tickets.Clear();
+        }
         else
         {
-            var slot = entry.Tickets.FindIndex(t => t.Id == id);
-            if (slot < 0) return false;
-            if (action == TeamAction.OpenInitial)
-                return StashedTicketService.OpenTicket(state, player, entry.Tickets, slot, value, id == entry.TemporaryId);
-            var ticket = entry.Tickets[slot];
-            if (action != TeamAction.RedeemInitial || await StashedTicketService.AddChoice(state, player, ticket, value) is not { } recruited)
-                return false;
-            entry.Recruited[id] = recruited;
-            entry.Tickets.RemoveAt(slot);
+            if (action != TeamAction.RedeemInitial || decision == null || !entry.Tickets.Contains(id)
+                || Ticket(state, actor, id) is not { } ticket) return false;
+            var result = await RecruitService.Submit(player, ticket, decision);
+            if (result.Outcome == RecruitOutcome.Rejected) return false;
+            if (result.Card != null) entry.Recruited[id] = BlackFlowSpireGenerationService.CaptureCard(result.Card);
+            entry.Tickets.Remove(id);
         }
         BlackFlowSpireGenerationService.SaveTeamChange(state);
         return true;
     }
+
+    internal static RecruitTicket? Ticket(RunState state, ulong player, long id) =>
+        BlackFlowSpireGenerationService.TeamData(state).FindRecruitTicket(player, RecruitSource.Initial,
+            id.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
     private static bool Select(Player player, InitialRecruitment entry, int id)
     {
@@ -65,7 +72,12 @@ internal static class InitialRecruitService
         }
         entry.SetId = id;
         for (var i = 0; i < tickets.Length; i++)
-            entry.Tickets.Add(new(i + 1, tickets[i], RoomType.Monster, null, []));
+        {
+            long slot = i + 1;
+            RecruitService.Issue(player, RecruitSource.Initial, slot.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                tickets[i], RoomType.Monster, slot == entry.TemporaryId);
+            entry.Tickets.Add(slot);
+        }
         return true;
     }
 }
