@@ -1,3 +1,4 @@
+using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Audio;
 using MegaCrit.Sts2.Core.Runs;
 using BlackFlowSpire.Collectibles;
@@ -70,8 +71,8 @@ internal sealed class CollectibleBar
     }
 
     private int _pioneerStacks;
-    private string DisplayTitle(BlackFlowSpireCollectible item) =>
-        item.Number == 142 ? $"{item.Title} ×{_pioneerStacks}" : item.Title;
+    private bool _reminiscenceUsed;
+    private bool _endOfTimeUsed;
 
     public void Refresh(RunState run, BlackFlowSpireCollectibleInventory inventory)
     {
@@ -79,7 +80,10 @@ internal sealed class CollectibleBar
         var ownedIds = inventory.OwnedIds;
         var initial = !_inventoryInitialized;
         _inventoryInitialized = true;
-        if (_ownedIds.SetEquals(ownedIds) && _pioneerStacks == inventory.PioneerStacks) return;
+        if (_ownedIds.SetEquals(ownedIds) && _pioneerStacks == inventory.PioneerStacks
+            && _reminiscenceUsed == inventory.ReminiscenceUsed && _endOfTimeUsed == inventory.EndOfTimeUsed) return;
+        _reminiscenceUsed = inventory.ReminiscenceUsed;
+        _endOfTimeUsed = inventory.EndOfTimeUsed;
         _pioneerStacks = inventory.PioneerStacks;
         var opening = _ownedIds.Count == 0;
         var newItems = ownedIds.Except(_ownedIds).ToHashSet();
@@ -96,12 +100,23 @@ internal sealed class CollectibleBar
         var size = new Vector2(54, 54);
         var spacing = _icons.GetThemeConstant("separation");
         var capacity = (int)((_previews.Size.X - _icons.Position.X + spacing) / (size.X + spacing));
-        foreach (var item in _items.Take(capacity))
+        var overflow = _items.Length > capacity;
+        _previews.GetNode<Control>("Fade").Visible = overflow;
+        foreach (var item in _items.Take(overflow ? capacity - 1 : capacity))
         {
             var icon = MapAssets.Image(slot, size);
             icon.CustomMinimumSize = size;
             _icons.AddChild(icon);
-            icon.AddChild(MapAssets.Image(MapAssets.Texture(item.IconPath), size));
+            var art = MapAssets.Image(MapAssets.Texture(item.IconPath), new(63, 63));
+            art.Position = new(-4.5f, -4.5f);
+            icon.AddChild(art);
+        }
+        if (overflow)
+        {
+            var half = MapAssets.Image(slot, size);
+            half.CustomMinimumSize = size;
+            half.Modulate = new(1, 1, 1, 0.2f);
+            _icons.AddChild(half);
         }
         _entry.Visible = hasItems;
         _previews.Visible = hasItems;
@@ -205,7 +220,13 @@ internal sealed class CollectibleBar
         {
             var card = (Button)_cardTemplate.Duplicate(0);
             card.GetNode<TextureRect>("Icon").Texture = MapAssets.Texture(item.IconPath);
-            card.GetNode<Label>("Title").Text = DisplayTitle(item);
+            var used = item.Number == 224 && _reminiscenceUsed || item.Number == 245 && _endOfTimeUsed;
+            var title = card.GetNode<Label>("Title");
+            title.Text = item.Title;
+            if (used) title.Size = new(162, title.Size.Y);
+            card.GetNode<Label>("Used").Text = used ? BlackFlowSpireText.Get("UI.COLLECTIBLES.used") : "";
+            card.GetNode<Label>("Layer").Text = item.Number == 142 && _pioneerStacks > 0 ? $"×{_pioneerStacks}" : "";
+            card.TooltipText = item.Description;
             card.GetNode<Label>("Effect").Text = item.Description;
             card.Pressed += () => { if (IsOpen) _inspect(item); };
             _grid.AddChild(card);
