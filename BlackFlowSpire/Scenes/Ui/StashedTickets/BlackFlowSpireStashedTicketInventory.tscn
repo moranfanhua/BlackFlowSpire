@@ -1,5 +1,6 @@
 [gd_scene load_steps=5 format=3]
 
+[ext_resource type="FontFile" path="res://BlackFlowSpire/Fonts/AEwide.otf" id="wide"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/inventory-bkg_window_rl05.png" id="res_1"]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/inventory_title-icon_kit.png" id="res_2"]
@@ -48,19 +49,27 @@ texture = ExtResource("res_3")
 expand_mode = 1
 stretch_mode = 0
 
-[node name="Count" type="Label" parent="."]
-layout_mode = 0
-offset_left = 81.000
-offset_top = 8.000
-offset_right = 181.000
-offset_bottom = 53.000
+[node name="Counts" type="HBoxContainer" parent="."]
+offset_left = 80
+offset_top = -8
+offset_right = 181
+offset_bottom = 58
+alignment = 1
 mouse_filter = 2
-theme_override_fonts/font = ExtResource("res_4")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 32
-horizontal_alignment = 1
-vertical_alignment = 1
-text_overrun_behavior = 3
+theme_override_constants/separation = 1
+
+[node name="Count" type="Label" parent="Counts"]
+theme_override_fonts/font = ExtResource("wide")
+theme_override_font_sizes/font_size = 52
+mouse_filter = 2
+size_flags_vertical = 8
+
+[node name="Maximum" type="Label" parent="Counts"]
+theme_override_fonts/font = ExtResource("wide")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.498,0.498,0.498,1)
+mouse_filter = 2
+size_flags_vertical = 8
 
 [node name="Title" type="Label" parent="."]
 layout_mode = 0
@@ -70,8 +79,8 @@ offset_right = 181.000
 offset_bottom = 80.000
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("res_4")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 1, 1, 0.698)
+theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 3
@@ -84,8 +93,8 @@ offset_right = 557.000
 offset_bottom = 74.000
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("res_4")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 0.298)
+theme_override_font_sizes/font_size = 18
 horizontal_alignment = 0
 vertical_alignment = 0
 autowrap_mode = 3

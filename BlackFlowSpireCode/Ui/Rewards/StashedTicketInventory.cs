@@ -71,7 +71,8 @@ internal sealed class StashedTicketInventory
         _button.TooltipText = title;
         _button.GetNode<Label>("Count").Text = _shown.Length.ToString();
         _panel.GetNode<Label>("Title").Text = title;
-        _panel.GetNode<Label>("Count").Text = StashedTicketUi.Count(_shown.Length);
+        _panel.GetNode<Label>("Counts/Count").Text = _shown.Length.ToString();
+        _panel.GetNode<Label>("Counts/Maximum").Text = $"/{RecruitTicket.StashCapacity}";
         _panel.GetNode<Label>("Description").Text = StashedTicketUi.Text("inventory_hint");
         var height = 100 + _shown.Length * 94;
         _panel.Position = new(_panel.Position.X, -height);
