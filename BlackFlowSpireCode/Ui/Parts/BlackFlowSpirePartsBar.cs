@@ -98,7 +98,7 @@ internal partial class BlackFlowSpirePartsBar(NGlobalUi globalUi, RunState state
         if (_collectibles.IsOpen) _collectibles.Close();
         else
         {
-            _collectibles.Refresh(BlackFlowSpireCollectibleService.GetInventory(state));
+            _collectibles.Refresh(state, BlackFlowSpireCollectibleService.GetInventory(state));
             _collectibles.Open();
         }
     }
@@ -128,7 +128,7 @@ internal partial class BlackFlowSpirePartsBar(NGlobalUi globalUi, RunState state
     {
         if (!BlackFlowSpireGenerationService.IsEnabled(state)) return;
         var inventory = BlackFlowSpireGenerationService.GetEngine(state);
-        _collectibles.Refresh(inventory.Collectibles);
+        _collectibles.Refresh(state, inventory.Collectibles);
         _stashedTickets.Refresh();
         _employCards.Refresh();
         var data = (BlackFlowSpirePartService.TotalAppraisal(inventory), inventory.TotalPartCount, inventory.Capacity);

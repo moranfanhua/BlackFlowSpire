@@ -172,7 +172,15 @@ offset_left = 9.5
 offset_right = 82.5
 offset_bottom = 50.0
 mouse_filter = 2
-modulate = Color(1, 1, 1, 0.5)
+self_modulate = Color(1, 1, 1, 0.5)
+texture = ExtResource("collectibles_title")
+expand_mode = 1
+
+[node name="YellowShadow" type="TextureRect" parent="Canvas/Collectibles/Toggle/CountDisplay/Art"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+modulate = Color(1, 0.85, 0.27, 0)
 texture = ExtResource("collectibles_title")
 expand_mode = 1
 
