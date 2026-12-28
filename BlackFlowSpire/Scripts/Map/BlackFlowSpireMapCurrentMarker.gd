@@ -3,7 +3,7 @@ extends Control
 const Curves = preload("res://BlackFlowSpire/Scripts/Map/BlackFlowSpireMarkerAnimation.gd")
 const HIGHLIGHT_DURATION := 1.0
 
-@export var marker_scale := 0.8
+@export var marker_scale := 1.0
 var _show: Dictionary
 var _loop: Dictionary
 var _highlight: Dictionary
@@ -70,7 +70,7 @@ func seek_marker(at: float) -> void:
 	# The source has a separate 2.5s yoyo tween from Unity Y=-4 to Y=4.
 	var phase := fmod(at, 5.0) / 2.5
 	var ratio := phase if phase <= 1.0 else 2.0 - phase
-	var offset := lerpf(-4.0, 4.0, sin(ratio * PI / 2.0))
+	var offset := lerpf(-4.0, 4.0, (1.0 - cos(ratio * PI)) * 0.5)
 	$Artwork/panel_cursor/tip_ctrl/you_are_here.position = _tip_center + Vector2(0.0, -offset)
 
 func freeze_preview(at: float, highlight_at: float = -1.0) -> void:

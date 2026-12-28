@@ -1,7 +1,7 @@
 extends Control
 
 const Curves = preload("res://BlackFlowSpire/Scripts/Map/BlackFlowSpireMarkerAnimation.gd")
-@export var marker_scale := 0.65
+@export var marker_scale := 1.0
 var _show: Dictionary
 var _hide: Dictionary
 var _time := 0.0
