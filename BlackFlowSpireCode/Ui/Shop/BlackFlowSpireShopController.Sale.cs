@@ -24,42 +24,33 @@ internal partial class BlackFlowSpireShopController
     {
         if (_busy || _disposed || _switchPlayback != null || !TeamSync.CanOperate || _selling == selling) return;
         var viewport = _view.GetNode<ScrollContainer>("Canvas/GoodsViewport");
-        var outgoing = (Control)viewport.Duplicate(0);
-        viewport.GetParent().AddChild(outgoing);
-        viewport.GetParent().MoveChild(outgoing, viewport.GetIndex());
-        outgoing.MouseBehaviorRecursive = MouseBehaviorRecursiveEnum.Disabled;
-        outgoing.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Disabled;
-        var origin = viewport.Position;
         _selling = selling;
         _confirmLeave = false;
         Speak(selling ? ShopDialogueGroup.SaleMode : ShopDialogueGroup.Browse);
         BindCurrentGoods();
         viewport.ScrollVertical = 0;
-        Refresh();
         var clip = PresentationClip.Load("shop", "shop_switch");
-        var buyX = clip.Sample("part_slide", "m_AnchoredPosition.x", clip.Length);
-        var sellX = clip.Sample("part_slide", "m_AnchoredPosition.x", 0);
-        viewport.MouseBehaviorRecursive = MouseBehaviorRecursiveEnum.Disabled;
-        viewport.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Disabled;
-        _switchPlayback = clip.Play(this, time =>
-        {
-            var slide = clip.Sample("part_slide", "m_AnchoredPosition.x", time);
-            viewport.Position = origin + new Vector2(slide - (selling ? sellX : buyX), 0);
-            outgoing.Position = origin + new Vector2(slide - (selling ? buyX : sellX), 0);
-            viewport.Modulate = new(1, 1, 1, clip.Sample(selling ? "part_slide/group_recycle" : "part_slide/group_buy", "m_Alpha", time));
-            outgoing.Modulate = new(1, 1, 1, 1 - viewport.Modulate.A);
-        }, reverse: selling);
-        _switchPlayback.Finished += () =>
-        {
-            outgoing.QueueFree();
-            viewport.Position = origin;
-            viewport.Modulate = Colors.White;
-            viewport.MouseBehaviorRecursive = MouseBehaviorRecursiveEnum.Inherited;
-            viewport.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Inherited;
-            _switchPlayback = null;
-            ActiveScreenContext.Instance.Update();
-        };
+        _switchPlayback = clip.Play(this, time => RenderSwitch(clip, time), reverse: selling);
+        _switchPlayback.Finished += () => _switchPlayback = null;
+        Refresh();
         ActiveScreenContext.Instance.Update();
+    }
+
+    private void RenderSwitch(PresentationClip clip, double time)
+    {
+        var control = _view.GetNode<Control>("Canvas/BuySell");
+        var slide = control.GetNode<Control>("Slide");
+        slide.Position = new((control.Size.X - slide.Size.X) / 2 + clip.Sample("part_slide", "m_AnchoredPosition.x", time),
+            slide.Position.Y);
+        slide.GetNode<Control>("BuyHighlight").Modulate = new(1, 1, 1, clip.Sample("part_slide/group_buy", "m_Alpha", time));
+        slide.GetNode<Control>("SellHighlight").Modulate = new(1, 1, 1, clip.Sample("part_slide/group_recycle", "m_Alpha", time));
+
+        Color Tint(string path) => new(clip.Sample(path, "m_Color.r", time), clip.Sample(path, "m_Color.g", time),
+            clip.Sample(path, "m_Color.b", time), clip.Sample(path, "m_Color.a", time));
+        control.GetNode<Control>("SellIcon").Modulate = Tint("icon_recycle");
+        control.GetNode<Control>("SellText").Modulate = Tint("label_recycle");
+        control.GetNode<Control>("BuyIcon").Modulate = Tint("icon_buy");
+        control.GetNode<Control>("BuyText").Modulate = Tint("label_buy");
     }
 
     private void BindCurrentGoods()
@@ -72,12 +63,11 @@ internal partial class BlackFlowSpireShopController
     {
         if (_view.GetNodeOrNull<Control>("Canvas/GoodsViewport/Padding/Grid/Investment") is { } investment)
             investment.Visible = !_selling;
-        _view.GetNode<Control>("Canvas/BuySell/BuyHighlight").Visible = !_selling;
-        _view.GetNode<Control>("Canvas/BuySell/SellHighlight").Visible = _selling;
-        _view.GetNode<CanvasItem>("Canvas/BuySell/SellIcon").Modulate = _selling ? Colors.White : new Color(0.3f, 0.3f, 0.3f);
-        _view.GetNode<Label>("Canvas/BuySell/SellText").AddThemeColorOverride("font_color", _selling ? Colors.White : new Color(0.25f, 0.25f, 0.25f));
-        _view.GetNode<CanvasItem>("Canvas/BuySell/BuyIcon").Modulate = _selling ? new Color(0.3f, 0.3f, 0.3f) : Colors.White;
-        _view.GetNode<Label>("Canvas/BuySell/BuyText").AddThemeColorOverride("font_color", _selling ? new Color(0.25f, 0.25f, 0.25f) : Colors.White);
+        if (_switchPlayback == null)
+        {
+            var clip = PresentationClip.Load("shop", "shop_switch");
+            RenderSwitch(clip, _selling ? 0 : clip.Length);
+        }
         _view.GetNode<Button>("Canvas/BuySell/SellButton").Disabled = _busy || !TeamSync.CanOperate;
         _view.GetNode<Button>("Canvas/BuySell/BuyButton").Disabled = _busy || !TeamSync.CanOperate;
         _view.GetNode<Control>("Canvas/BatchSell").Visible = _selling;

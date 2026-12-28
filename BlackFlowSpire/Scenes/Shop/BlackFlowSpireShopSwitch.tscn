@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/buy-sell-switch.png" id="r5"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/buy-switch-highlight.png" id="r6"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/sell-switch-highlight.png" id="sell_highlight"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/sell-icon.png" id="r7"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/buy-icon.png" id="r8"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/switch-shadow.png" id="shadow"]
+
+[node name="BuySell" type="Control"]
+layout_mode = 0
+offset_left = 1044.333
+offset_top = 116
+offset_right = 1309.333
+offset_bottom = 156
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 265
+offset_bottom = 40
+texture = ExtResource("r5")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Slide" type="Control" parent="."]
+offset_left = 111.7
+offset_top = -14
+offset_right = 278.7
+offset_bottom = 54
+mouse_filter = 2
+
+[node name="Shadow" type="TextureRect" parent="Slide"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("shadow")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="SellHighlight" type="TextureRect" parent="Slide"]
+modulate = Color(1, 1, 1, 0)
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("sell_highlight")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="BuyHighlight" type="TextureRect" parent="Slide"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("r6")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="SellIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 28
+offset_top = 4
+offset_right = 61
+offset_bottom = 33
+texture = ExtResource("r7")
+expand_mode = 1
+modulate = Color(0.3,0.3,0.3,1)
+mouse_filter = 2
+
+[node name="SellText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 65
+offset_top = 1
+offset_right = 120
+offset_bottom = 39
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+modulate = Color(0.227451,0.227451,0.227451,1)
+metadata/loc_key = "UI.SHOP.sell"
+mouse_filter = 2
+
+[node name="BuyIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 149
+offset_top = 5
+offset_right = 182
+offset_bottom = 33
+texture = ExtResource("r8")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="BuyText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 189
+offset_top = 1
+offset_right = 249
+offset_bottom = 39
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+metadata/loc_key = "UI.SHOP.buy"
+mouse_filter = 2
+
+[node name="SellButton" type="Button" parent="."]
+offset_right = 132
+offset_bottom = 40
+mouse_default_cursor_shape = 2
+
+[node name="BuyButton" type="Button" parent="."]
+offset_left = 132
+offset_right = 265
+offset_bottom = 40
+mouse_default_cursor_shape = 2
