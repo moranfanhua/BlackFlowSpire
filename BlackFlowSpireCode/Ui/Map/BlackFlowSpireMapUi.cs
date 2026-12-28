@@ -143,7 +143,7 @@ public static class BlackFlowSpireMapUi
         var worldSize = nodeSize + new Vector2(map.Options.Width - 1, map.Options.Height - 1) * spacing;
         var world = field.GetNode<Control>("RoadsAndRooms");
         world.Size = worldSize;
-        TopiaUi.RenderAreaLayer(world, map, spacing, origin);
+        TopiaUi.RenderAreaLayer(world, map, spacing, origin, fadeIn: !inspection && !sameRegion);
 
         Vector2 Position(BlackFlowSpireNode node) => new(origin.X + node.X * spacing.X,
             origin.Y + (map.Options.Height - 1 - node.Y) * spacing.Y);

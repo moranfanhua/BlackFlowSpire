@@ -21,9 +21,6 @@ internal static class TopiaUi
     private const string NodeOverlayScenePath = "res://BlackFlowSpire/Scenes/Map/BlackFlowSpireNodeTopiaOverlay.tscn";
     private const string TransitionScenePath = "res://BlackFlowSpire/Scenes/Map/BlackFlowSpireTopiaTransition.tscn";
 
-    private static readonly Color GoodAreaTint = new(0.45f, 0.88f, 0.78f, 0.46f);
-    private static readonly Color BadAreaTint = new(0.52f, 0.09f, 0.13f, 0.56f);
-
     public static Texture2D? LoadIcon(string? iconId)
     {
         if (string.IsNullOrWhiteSpace(iconId)) return null;
@@ -31,11 +28,11 @@ internal static class TopiaUi
         return ResourceLoader.Exists(path) ? ResourceLoader.Load<Texture2D>(path) : null;
     }
 
-    public static void RenderAreaLayer(Control world, BlackFlowSpireMap map, Vector2 spacing, Vector2 origin)
+    public static void RenderAreaLayer(Control world, BlackFlowSpireMap map, Vector2 spacing, Vector2 origin, bool fadeIn)
     {
         var tiles = BlackFlowSpireTopiaRules.ComputeAreaTiles(map);
         if (tiles.Count == 0 || map.Topia is not { Cleared: false } topia
-            || BlackFlowSpireTopiaCatalog.FindPractopia(topia.PractopiaId) is not { } main)
+            || BlackFlowSpireTopiaCatalog.FindPractopia(topia.PractopiaId) is null)
             return;
 
         var layer = new Control
@@ -45,7 +42,13 @@ internal static class TopiaUi
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
         world.AddChild(layer);
-        var tint = main.IsPositive ? GoodAreaTint : BadAreaTint;
+        if (fadeIn)
+        {
+            layer.Modulate = new Color(1, 1, 1, 0);
+            layer.CreateTween().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In)
+                .TweenProperty(layer, "modulate:a", 1f, 1.5);
+        }
+        var material = ResourceLoader.Load<ShaderMaterial>("res://BlackFlowSpire/Materials/Map/WeatherArea.tres");
         foreach (var tile in tiles)
         {
             var path = $"{AreaTileDirectory}area_tile_{tile.Mask}.png";
@@ -60,7 +63,8 @@ internal static class TopiaUi
                 Size = spacing,
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.Scale,
-                Modulate = tint,
+                Material = material,
+                Modulate = new Color(1, 1, 1, 76f / 255f),
                 MouseFilter = Control.MouseFilterEnum.Ignore
             };
             layer.AddChild(rect);
