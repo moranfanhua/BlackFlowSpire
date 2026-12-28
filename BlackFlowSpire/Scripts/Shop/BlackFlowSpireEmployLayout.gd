@@ -5,7 +5,7 @@ signal leave_transition_finished(show_confirm: bool)
 
 const DESIGN_SIZE := Vector2(1280, 720)
 const BACKGROUND_SIZE := Vector2(1560, 960)
-const LEAVE_SLIDE := 96.0
+const LEAVE_SLIDE := 111.0
 const LEAVE_DURATION := 0.20
 
 @onready var background: TextureRect = $Background
