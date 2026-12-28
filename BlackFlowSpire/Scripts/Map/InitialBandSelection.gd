@@ -44,7 +44,7 @@ func setup(choices: Array, title: String, confirm: String, recruit_sets := false
 		_build_card(row, load(IMAGES + pattern % int(row.icon)), confirm)
 	resized.connect(_layout)
 	_layout()
-	born = _play("card_born", 0.5, _born)
+	born = _play("card_born", 0.5 + maxf(0, cards.size() - 1) * 0.05, _born)
 
 # Unity stores the atlas rectangles from the bottom left, with opacity in a separate page.
 func _read_atlas() -> void:
@@ -139,7 +139,8 @@ func _layout() -> void:
 
 func _scroll_to(value: float) -> void:
 	scroll = clampf(value, 0, limit)
-	content.position.x = -page.position.x / page.scale.x + 40 - scroll
+	var total := cards.size() * PITCH - 20.0
+	content.position.x = -total / 2 if limit <= 0 else -page.position.x / page.scale.x + 40 - scroll
 	hint.visible = limit - scroll > 140
 
 # Sample the unpacked Unity float keys as cubic Hermite segments (tangents are per second).
@@ -166,11 +167,11 @@ func _play(clip: String, duration: float, update: Callable) -> Tween:
 	anim.tween_method(apply, 0.0, duration, duration)
 	return anim
 
-func _born(clip: String, t: float, fraction: float) -> void:
-	content.modulate.a = _sample(clip, "m_Alpha", t, fraction)
-	var offset := _sample(clip, "m_AnchoredPosition.x", t, 100 * (fraction - 1))
+func _born(clip: String, t: float, _fraction: float) -> void:
 	for i in cards.size():
-		cards[i].position.x = i * PITCH + offset
+		var local := clampf(t - i * 0.05, 0, 0.5)
+		cards[i].modulate.a = _sample(clip, "m_Alpha", local, local * 2)
+		cards[i].position.x = i * PITCH + _sample(clip, "m_AnchoredPosition.x", local, 100 * (local * 2 - 1))
 
 func _animate_card(clip: String, t: float, fraction: float, card: Control) -> void:
 	var active := clip == "option_active"
@@ -208,7 +209,7 @@ func _confirm() -> void:
 	submitting = true
 	if born != null and born.is_running():
 		born.kill()
-		_born("card_born", 0.5, 1.0)
+		_born("card_born", 0.5 + cards.size() * 0.05, 1.0)
 	velocity = 0
 	var burst := CPUParticles2D.new()
 	burst.position = cards[selected].position + cards[selected].size / 2
@@ -255,7 +256,7 @@ func _click(point: Vector2) -> void:
 	_select(-1)
 
 func _gui_input(event: InputEvent) -> void:
-	if submitting or cards.is_empty(): return
+	if submitting or cards.is_empty() or (born and born.is_running()): return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			var was_pressed := pressed
@@ -296,16 +297,22 @@ func _process(delta: float) -> void:
 	_scroll_to(scroll + velocity * delta)
 	velocity *= pow(0.135, delta)
 
-func _step(index: int) -> void:
+func _step(index: int, animate := true) -> void:
 	var bar := $InitialBandSelection/StepProgress
-	bar.get_node("Current").position.x = 122 * index
-	bar.get_node("Completed").size.x = 122 * index
-	bar.get_node("Middle").color = Color.WHITE if index >= 1 else bar.color
+	var update := func(value: float):
+		bar.get_node("Current").position.x = value
+		bar.get_node("Completed").size.x = value
+		bar.get_node("Middle").color = Color.WHITE if value >= 122 else bar.color
+	if not animate:
+		update.call(122.0 * index)
+		return
+	update.call(122.0 * (index - 1))
+	create_tween().tween_method(update, 122.0 * (index - 1), 122.0 * index, 0.3)
 
 func setup_tickets(items: Array, title: String, skip: String, confirm: String, wait: String, animate: bool) -> Control:
 	$Background.texture = load(IMAGES + "init_bg_rl06.png")
 	$InitialBandSelection/StepHint.text = title
-	_step(2)
+	_step(2, animate)
 	hint.hide()
 	_read_atlas()
 	resized.connect(_ticket_layout)
