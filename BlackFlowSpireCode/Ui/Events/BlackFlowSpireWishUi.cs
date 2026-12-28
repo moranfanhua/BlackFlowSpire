@@ -109,7 +109,7 @@ internal sealed partial class BlackFlowSpireWishScreen(RunState state, NMapScree
 
         _view.SetStory(background, Text("title"), Text(_shown?.Refreshed == true ? "refreshed" : "intro"));
         var options = offers.Select((item, index) => new EventOption(Text($"barrel.{index}"),
-            $"{item.Title}\n{item.Description}", ResourceLoader.Load<Texture2D>(item.IconPath))).ToList();
+            item.Description, ResourceLoader.Load<Texture2D>(item.IconPath), ItemName: item.Title)).ToList();
         var actions = offers.Select(item => item.Number).ToList();
         if (_shown == null)
         {

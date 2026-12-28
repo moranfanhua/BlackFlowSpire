@@ -147,12 +147,19 @@ func follow_choice(index: int, revealed: bool) -> void:
 		else:
 			_complete_text = true
 
-func bind_choice(index: int, title: String, description: String, icon: Texture2D, enabled: bool = true) -> void:
+func bind_choice(index: int, title: String, description: String, icon: Texture2D, enabled: bool = true, hint := "", item_name := "", item_hint := "") -> void:
 	var option := get_choice(index)
 	option.set_meta("available", enabled)
 	option.get_node("Title").text = title
 	option.get_node("Description").text = description
+	var item := icon != null and not icon.resource_path.contains("/Events/Exit/")
+	option.get_node("Function").visible = not item
 	option.get_node("Function").texture = icon
+	option.get_node("ItemMask").visible = item
+	option.get_node("ItemMask/ItemIcon").texture = icon
+	option.get_node("ItemName").text = item_name
+	option.get_node("ItemHint").text = item_hint
+	option.get_node("Confirm/Hint").text = hint
 	option.get_node("Title").modulate.a = 1.0 if enabled else 0.35
 	option.get_node("Description").modulate.a = 1.0 if enabled else 0.35
 	option.get_node("Function").modulate.a = 0.30 if enabled else 0.12
@@ -208,7 +215,7 @@ func _select_choice(index: int) -> void:
 		option.get_node("Confirm").visible = i == index
 		if _choice_tweens[i]: _choice_tweens[i].kill()
 		var target := 1.0 if i == index else 0.0
-		_choice_tweens[i] = create_tween()
+		_choice_tweens[i] = create_tween().set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 		_choice_tweens[i].tween_method(_set_expansion.bind(i), _expansion[i], target, 0.25 * absf(target - _expansion[i]))
 
 func _set_expansion(value: float, index: int) -> void:
@@ -255,13 +262,17 @@ func _layout_choices() -> void:
 		option.size = dimensions
 		option.position = Vector2(_choices.size.x - dimensions.x, top)
 		top += dimensions.y + CHOICE_SPACING
-		for item in [["Background", "fold"], ["ExpandedBackground", "expand"], ["Header", "header"], ["Title", "title"], ["Confirm", "confirm"]]:
+		for item in [["Background", "fold"], ["ExpandedBackground", "expand"], ["Header", "header"], ["Title", "title"]]:
 			_set_rect(option.get_node(item[0]), _choice_rect(item[1], amount))
 		option.get_node("Background").modulate.a = 1.0 - _curve_progress("group_bg/bg_fold:m_Color.a", amount)
 		option.get_node("ExpandedBackground").modulate.a = _curve_progress("group_bg/bg_dec_expand:m_Color.a", amount)
 		option.get_node("Confirm").modulate.a = _curve_progress("select_panel:m_Alpha", amount)
+		var check := _choice_rect("confirm", amount)
+		var hit := Rect2(check.get_center() - Vector2(108.5,87.5), Vector2(217,175))
+		_set_rect(option.get_node("Confirm"), hit)
+		_set_rect(option.get_node("Confirm/Check"), Rect2(check.position - hit.position, check.size))
 		var glow := _choice_rect("glow", amount)
-		glow.position -= _choice_rect("confirm", amount).position
+		glow.position -= hit.position
 		_set_rect(option.get_node("Confirm/Glow"), glow)
 		# Preserve the function glyph's aspect and its reference-screen visual
 		# size inside the native 120-pixel holder, instead of filling the holder.
@@ -269,12 +280,19 @@ func _layout_choices() -> void:
 		_set_rect(option.get_node("Function"), Rect2(function_rect.get_center() - Vector2(36,36), Vector2(72,72)))
 		var description := option.get_node("Description") as RichTextLabel
 		var content := _choice_rect("content", amount)
-		description.size.x = content.size.x
+		var item := option.get_node("ItemMask") as Control
+		var item_name := option.get_node("ItemName") as Label
+		var item_hint := option.get_node("ItemHint") as Label
+		_set_rect(item, Rect2(Vector2(content.end.x - 154.5, dimensions.y / 2 - 52), Vector2(140,140)))
+		description.size.x = content.size.x - (150.0 if item.visible else 0.0)
 		var text_height := maxf(1.0, description.get_content_height())
 		# Native content has ten pixels of top padding and middle-left child
 		# alignment, not a fixed text position at the top of the black plate.
 		description.position = content.position + Vector2(0, 10.0 + maxf(0.0, (content.size.y - 10.0 - text_height) / 2.0))
 		description.size.y = text_height
+		if not item_name.text.is_empty(): description.position.y += 10
+		item_name.position = description.position - Vector2(0, 24)
+		item_hint.position = description.position + Vector2(0, text_height)
 
 func set_busy(busy: bool) -> void:
 	_busy = busy
