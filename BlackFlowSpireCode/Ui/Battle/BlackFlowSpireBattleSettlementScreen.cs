@@ -44,6 +44,8 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
     private Button _continue = null!;
     private Button _leave = null!;
     private Label _leaveLabel = null!;
+    private Control _completed = null!;
+    private Button _proceed = null!;
     private Control _confirm = null!;
     private Control _divider = null!;
     private Control? _choice;
@@ -71,7 +73,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
     internal static bool LootIsOpen => NOverlayStack.Instance?.Peek() is NRewardsScreen rewards && Find(rewards) is { } view
         && view._loot.Visible && view.Visible;
 
-    internal Control DefaultFocus => !_loot.Visible ? _continue : _confirmOpen ? _keepLoot
+    internal Control DefaultFocus => !_loot.Visible ? _continue : _completed.Visible ? _proceed : _confirmOpen ? _keepLoot
         : _choice is not null ? _choiceButtons.FirstOrDefault(button => !button.Disabled) ?? _choice
         : _cards.FirstOrDefault(card => !card.Claim.Disabled)?.Claim ?? _leave;
 
@@ -187,6 +189,21 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         _row = new Control { MouseFilter = MouseFilterEnum.Pass };
         _scroll.AddChild(_row);
         BuildLeaveCard();
+
+        _completed = new Control { Size = DesignSize, Visible = false, MouseFilter = MouseFilterEnum.Stop };
+        _loot.AddChild(_completed);
+        Rect(_completed, new(0, 0, 0, 0.42f), 0, 0, DesignSize.X, DesignSize.Y);
+        _proceed = ActionButton(_completed, "", (DesignSize.X - 300) / 2, (DesignSize.Y - 470) / 2,
+            300, 470, RequestProceed);
+        AddImage(_proceed, "leave", 33.2f, 111.4f, 261, 192, true);
+        var caption = Label(_proceed, Text("complete"), 40, 283.9f, 220, 30, 24, alignment: HorizontalAlignment.Center);
+        AddImage(_proceed, "leave-confirm", 90.5f, 345.4f, 112, 99, true);
+        ModLocalization.RefreshWithLocale(_completed, () =>
+        {
+            caption.Text = Text("complete");
+            _proceed.AccessibilityName = Text("proceed");
+        });
+        _proceed.AccessibilityName = Text("proceed");
     }
 
     private static void AddBlurredBackdrop(Control parent, float brightness)
@@ -625,6 +642,20 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
             foreach (var candidate in _choiceButtons) candidate.Disabled = takingReward;
         }
         _takingReward = takingReward;
+        // STS2 marks terminal rewards complete only after pending rewards have resolved.
+        var completed = screen.IsComplete && _choice == null && !takingReward;
+        _proceed.Disabled = !completed || !_nativeProceed.IsEnabled;
+        if (_completed.Visible != completed)
+        {
+            SetConfirmation(false, animate: false);
+            _scroll.Visible = !completed;
+            _completed.Visible = completed;
+            if (completed)
+            {
+                _completed.CreateTween().TweenProperty(_completed, "modulate:a", 1f, 0.25).From(0f);
+                if (_loot.IsVisibleInTree() && !_proceed.Disabled) _proceed.GrabFocus();
+            }
+        }
         _leave.Disabled = takingReward || !_nativeProceed.IsEnabled;
         _leaveLabel.Modulate = _leave.Disabled ? new Color(1, 1, 1, 0.55f) : Colors.White;
         var label = Text(screen.IsComplete ? "proceed" : "leave");

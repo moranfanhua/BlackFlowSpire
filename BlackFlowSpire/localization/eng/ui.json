@@ -44,6 +44,7 @@
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.hope": "Current Hope / Capacity",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.hope_bonus": "Hope Capacity +{Amount}",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.leave": "Leave",
+  "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.complete": "Operation complete",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.proceed": "Continue",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.confirm_leave": "Leave rewards?",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.keep_rewards": "Back to Rewards",
