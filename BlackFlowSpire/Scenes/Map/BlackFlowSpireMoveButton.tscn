@@ -13,6 +13,10 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_wolf01.png" id="7_wolf1"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_wolf02.png" id="8_wolf2"]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/main_invalid.png" id="10_invalid"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/text_walk_invalid.png" id="walk_invalid"]
+[ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Map/BlackFlowSpireMoveButton.gd" id="binding"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_Button"]
 
 [sub_resource type="Theme" id="Theme_Move"]
@@ -28,6 +32,7 @@ offset_right = 312.0
 offset_bottom = 210.0
 mouse_default_cursor_shape = 2
 theme = SubResource("Theme_Move")
+script = ExtResource("binding")
 
 [node name="Effects" parent="." instance=ExtResource("1_fx")]
 position = Vector2(212, 99)
@@ -48,50 +53,69 @@ position = Vector2(4, 88)
 scale = Vector2(0.95, 0.95)
 texture = ExtResource("8_wolf2")
 
+[node name="InvalidRing" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(212, 99)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_invalid")
+
 [node name="WalkText" type="TextureRect" parent="."]
+visible = true
 layout_mode = 0
-offset_left = 190.0
-offset_top = 72.0
-offset_right = 345.2
-offset_bottom = 189.6
+offset_left = 216.8
+offset_top = 107.0
+offset_right = 319.2
+offset_bottom = 203.0
 mouse_filter = 2
 texture = ExtResource("2_walk")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="UnreachableText" type="TextureRect" parent="."]
+[node name="WalkInvalidText" type="TextureRect" parent="."]
 visible = false
 layout_mode = 0
-offset_left = 182.0
-offset_top = 69.0
-offset_right = 349.2
-offset_bottom = 196.6
+offset_left = 216.8
+offset_top = 107.0
+offset_right = 319.2
+offset_bottom = 203.0
 mouse_filter = 2
-texture = ExtResource("3_invalid")
+texture = ExtResource("walk_invalid")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="DriveText" type="TextureRect" parent="."]
 visible = false
 layout_mode = 0
-offset_left = 190.0
-offset_top = 72.0
-offset_right = 344.1
-offset_bottom = 189.6
+offset_left = 216.8
+offset_top = 107.0
+offset_right = 338.4
+offset_bottom = 203.0
 mouse_filter = 2
 texture = ExtResource("2_drive")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="DriveUnreachableText" type="TextureRect" parent="."]
+[node name="DriveInvalidText" type="TextureRect" parent="."]
 visible = false
 layout_mode = 0
-offset_left = 190.0
-offset_top = 72.0
-offset_right = 344.1
-offset_bottom = 189.6
+offset_left = 216.8
+offset_top = 107.0
+offset_right = 338.4
+offset_bottom = 203.0
 mouse_filter = 2
 texture = ExtResource("2_drive_invalid")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UnreachableText" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 216.8
+offset_top = 107.0
+offset_right = 319.2
+offset_bottom = 203.0
+mouse_filter = 2
+texture = ExtResource("3_invalid")
 expand_mode = 1
 stretch_mode = 5
 

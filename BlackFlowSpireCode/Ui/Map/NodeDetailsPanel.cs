@@ -19,12 +19,6 @@ internal sealed class NodeDetailsPanel
     private readonly Label _description;
     private readonly Label _rules;
     private readonly Label _actionPoints;
-    private readonly Label _cost;
-    private readonly Control _moveCostGroup;
-    private readonly TextureRect _walkText;
-    private readonly TextureRect _unreachableText;
-    private readonly TextureRect _driveText;
-    private readonly TextureRect _driveUnreachableText;
     private readonly Node2D _moveEffects;
     private readonly Sprite2D _moveCore;
     private readonly Node2D _huntEffects;
@@ -57,12 +51,6 @@ internal sealed class NodeDetailsPanel
         _rules = Root.GetNode<Label>("%NodeRules");
         _actionPoints = Root.GetNode<Control>("%ActionPointsWidget").GetNode<Label>("%ActionPointsValue");
         MoveButton = Root.GetNode<Button>("%MoveToSelectedNode");
-        _cost = MoveButton.GetNode<Label>("Cost/MoveCost");
-        _moveCostGroup = MoveButton.GetNode<Control>("Cost");
-        _walkText = MoveButton.GetNode<TextureRect>("WalkText");
-        _unreachableText = MoveButton.GetNode<TextureRect>("UnreachableText");
-        _driveText = MoveButton.GetNode<TextureRect>("DriveText");
-        _driveUnreachableText = MoveButton.GetNode<TextureRect>("DriveUnreachableText");
         Root.GetNode<Control>("%ActionPointsWidget").Hide();
         _moveEffects = MoveButton.GetNode<Node2D>("Effects");
         _moveCore = _moveEffects.GetNode<Sprite2D>("Core");
@@ -74,7 +62,7 @@ internal sealed class NodeDetailsPanel
         EnemyIntelButton.Pressed += enemyIntel;
         MoveButton.Pressed += move;
         MoveButton.MouseEntered += () => { if (!MoveButton.Disabled) SetEffectTint(new Color(1.15f, 1.15f, 1.15f)); };
-        MoveButton.MouseExited += () => SetEffectTint(MoveButton.Disabled ? new Color(0.45f, 0.45f, 0.45f, 0.65f) : Colors.White);
+        MoveButton.MouseExited += () => SetEffectTint(Colors.White);
     }
 
     private void SetEffectTint(Color color) => _moveEffects.Modulate = _huntEffects.Modulate = color;
@@ -114,17 +102,12 @@ internal sealed class NodeDetailsPanel
         EnemyIntelButton.Disabled = !info.CanViewEnemyIntel;
         _enemyImage.Modulate = info.CanViewEnemyIntel ? Colors.White : new Color(0.6f, 0.6f, 0.6f);
         MoveButton.Visible = !info.IsCurrent;
-        MoveButton.Disabled = !info.CanMove;
-        _walkText.Visible = info.CanMove && !usingPart;
-        _unreachableText.Visible = !info.CanMove && !usingPart;
-        _driveText.Visible = info.CanMove && usingPart;
-        _driveUnreachableText.Visible = !info.CanMove && usingPart;
-        _moveCostGroup.Visible = info.CanMove;
-        _moveEffects.Visible = !info.WarnsOfHunt;
-        _huntEffects.Visible = info.WarnsOfHunt;
-        SetEffectTint(info.CanMove ? Colors.White : new Color(0.45f, 0.45f, 0.45f, 0.65f));
+        var cost = info.Route?.ActionPointCost ?? 0;
+        var amount = info.CanMove || info.InsufficientActionPoints
+            ? BlackFlowSpireText.Get("UI.COST.amount", ("Amount", cost)) : "";
+        MoveButton.Call("bind_move", info.CanMove, info.InsufficientActionPoints, usingPart, info.WarnsOfHunt, cost, amount);
+        SetEffectTint(Colors.White);
         foreach (var material in _effectMaterials) material.SetShaderParameter("animate", info.CanMove);
-        _cost.Text = info.CanMove ? BlackFlowSpireText.Get("UI.COST.amount", ("Amount", info.Route!.ActionPointCost)) : "";
         if (map != null && nodeId.HasValue) TopiaUi.BindNodeDetailsOverlay(_topiaOverlay, map, nodeId.Value);
         else _topiaOverlay.Call("hide_weather");
         var playEntry = !Root.Visible || nodeId != _displayedNode;

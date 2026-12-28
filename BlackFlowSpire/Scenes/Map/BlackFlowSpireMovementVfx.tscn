@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="ArrayMesh" path="res://BlackFlowSpire/Materials/Map/Movement/portal_ring.tres" id="1_ring"]
 [ext_resource type="ArrayMesh" path="res://BlackFlowSpire/Materials/Map/Movement/portal_wave.tres" id="2_wave"]
@@ -9,7 +9,6 @@
 [ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/Movement/m_drive_glow01.tres" id="7_grad1"]
 [ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/Movement/m_drive_glow03.tres" id="8_grad2"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/grey.png" id="9_core"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/main_invalid.png" id="10_invalid"]
 
 [node name="BlackFlowSpireMovementVfx" type="Node2D"]
 
@@ -55,8 +54,3 @@ material = ExtResource("8_grad2")
 [node name="Core" type="Sprite2D" parent="."]
 texture = ExtResource("9_core")
 scale = Vector2(0.9, 0.9)
-
-[node name="InvalidRing" type="Sprite2D" parent="."]
-visible = false
-texture = ExtResource("10_invalid")
-scale = Vector2(0.5, 0.5)

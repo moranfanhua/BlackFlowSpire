@@ -8,6 +8,7 @@ public sealed record BlackFlowSpireNodeInfo(BlackFlowSpireNodeView View, string 
     string MovementText, bool CanMove, BlackFlowSpireTravelRoute? Route)
 {
     public int RemainingActionPoints { get; init; }
+    public bool InsufficientActionPoints { get; init; }
     public bool IsCurrent { get; init; }
     public bool WarnsOfHunt { get; init; }
     public string? MovementName { get; init; }
@@ -63,12 +64,14 @@ public static class BlackFlowSpireNodeInfoPresentation
             : BlackFlowSpireText.Get("UI.MOVE.remaining", ("Amount", progress.ActionPointsRemaining - route.ActionPointCost
                 + route.ArrivalActionPointGain
                 + BlackFlowSpireVantageRules.ArrivalActionPointGain(map, nodeId)));
-        var canMove = !inspection && !isTraveling && !progress.PendingNodeId.HasValue && !isCurrent && canEnter
+        var canAttempt = !inspection && !isTraveling && !progress.PendingNodeId.HasValue && !isCurrent && canEnter
             && inventory?.IsOverloaded != true
             && progress.HuntPhase == BlackFlowSpireHuntPhase.None && !progress.PortalStepZeroPending
-            && route != null && progress.ActionPointsRemaining >= route.ActionPointCost;
+            && route != null;
+        var canMove = canAttempt && progress.ActionPointsRemaining >= route!.ActionPointCost;
         return new(view, status, description, routeText, movementText, canMove, route)
         {
+            InsufficientActionPoints = canAttempt && !canMove,
             RemainingActionPoints = progress.ActionPointsRemaining, IsCurrent = isCurrent,
             MovementName = inventory?.LoadedPart is { } part
                 ? BlackFlowSpireText.Get(BlackFlowSpireText.PartKey(BlackFlowSpireShopParts.IconId(part.Kind)) + ".name") : null,
