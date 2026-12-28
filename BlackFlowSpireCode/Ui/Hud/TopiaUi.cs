@@ -167,8 +167,8 @@ internal static class TopiaUi
         var tip = ResourceLoader.Load<PackedScene>(ClearTipScenePath).Instantiate<Control>();
         root.AddChild(tip);
         const string clearSound = "g_ui_stagetarget_rl6";
-        UiSound.Play(root, ResourceLoader.Exists($"res://BlackFlowSpire/Audio/{clearSound}.wav")
-            ? clearSound : "g_ui_weather_rl6");
+        if (ResourceLoader.Exists($"res://BlackFlowSpire/Audio/{clearSound}.wav"))
+            UiSound.Play(root, clearSound);
         tip.Call("play_notice", LoadIcon(main?.IconId) ?? (Variant)default, LoadIcon(sub?.IconId) ?? (Variant)default,
             BlackFlowSpireText.Get("TOPIA.UI.clear_banner"));
     }
