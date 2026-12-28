@@ -52,3 +52,17 @@ static func apply(root: Node2D, clip: Dictionary, at: float) -> void:
 			else: node.size.y=maxf(0.0,float(value))
 			node.position=center-node.size/2.0
 			node.pivot_offset=node.size/2.0
+
+# Unity animates the vertex color as shader inputs on dissolve materials.
+static func apply_rgb(node: CanvasItem, attribute: String, value: float) -> void:
+	var channel := "rgb".find(attribute.right(1))
+	if channel < 0: return
+	var material := node.material as ShaderMaterial
+	if material and material.get_shader_parameter("controls_as_parameters") == true:
+		var controls: Vector4 = material.get_shader_parameter("control_color")
+		controls[channel] = value
+		material.set_shader_parameter("control_color", controls)
+	else:
+		var tint := node.modulate
+		tint[channel] = value
+		node.modulate = tint

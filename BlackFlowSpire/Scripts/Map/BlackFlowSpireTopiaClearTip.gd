@@ -46,6 +46,7 @@ func play_notice(main_texture: Texture2D, sub_texture: Texture2D, message: Strin
 			var amount := float(Curves.sample(track, time))
 			match track.attribute:
 				"m_Alpha", "m_Color.a": target.modulate.a = clampf(amount, 0.0, 1.0)
+				"m_Color.r", "m_Color.g", "m_Color.b": Curves.apply_rgb(target, track.attribute, amount)
 				"m_AnchoredPosition.x":
 					var reference := float(track.keys[0].value) if track.path.is_empty() else float(track.keys[-1].value)
 					target.position.x = binding[2].x + amount - reference

@@ -54,7 +54,7 @@ func _play(group: Control, name: String, paths: Dictionary) -> Tween:
 		# The port combines the separate weather-level label into TextDesc.
 		if not paths.has(track.path): continue
 		var node := group.get_node(paths[track.path]) as Control
-		bindings.append([node, track, node.position.y, node.modulate])
+		bindings.append([node, track, node.position.y])
 	var length := float(clip.last_key_time)
 	if not is_inside_tree():
 		_sample(length, bindings)
@@ -75,10 +75,4 @@ func _sample(at: float, bindings: Array) -> void:
 			"m_IsActive": node.visible = at >= float(track.keys[0].time) and float(value) > 0.5
 			"m_AnchoredPosition.y":
 				node.position.y = float(binding[2]) - float(value) + float(track.keys[-1].value)
-			_:
-				var color := node.modulate
-				var base: Color = binding[3]
-				var channel := "rgb".find(track.attribute.right(1))
-				if channel < 0: continue
-				color[channel] = clampf(base[channel] * float(value) / maxf(float(track.keys[0].value), 0.01), 0.0, 1.0)
-				node.modulate = color
+			"m_Color.r", "m_Color.g", "m_Color.b": Curves.apply_rgb(node, track.attribute, float(value))
