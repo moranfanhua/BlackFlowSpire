@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Ui/Collectibles/BlackFlowSpireDeerBackdrop.tscn" id="deer_scene"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="font"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Expedition/return_back.png" id="back"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Expedition/return_chain.png" id="chain"]
@@ -330,6 +331,8 @@ offset_bottom = 464.500
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("red")
+
+[node name="DeerBackdrop" parent="Canvas" instance=ExtResource("deer_scene")]
 
 [node name="Main" type="Control" parent="Canvas"]
 offset_left = 649.000

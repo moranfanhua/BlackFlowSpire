@@ -136,14 +136,7 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
         certain.Visible = !more.Visible;
         var scrim = _view.GetNode<Control>("Scrim");
         var deco = _view.GetNode<Control>("Deco");
-        var grain = _view.GetNode<Control>("Grain");
-        var figures = Enumerable.Range(1, 8).Select(i =>
-        {
-            var body = _view.GetNode<Control>($"Body{i}");
-            var group = i <= 3 ? "front" : "behind";
-            return (Body: body, Origin: body.Position, Heart: body.GetNode<Control>("Heart"),
-                Back: _view.GetNode<Control>($"Back{i}"), Path: $"panel_bg/group_deer_{group}/root_deer_{i}");
-        }).ToArray();
+        var sampleDeer = DeerBackdrop.Bind(_view.GetNode<Control>("DeerBackdrop"), clip);
         const string panel = "panel_content/group_content";
         _entry = clip.Play(_view, time =>
         {
@@ -154,19 +147,10 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
             _readyToClose = Sample("panel_content/group_tip/tip_continue/hotspot", "m_RaycastTarget") >= 1;
             scrim.Modulate = new(Colors.White, Sample("panel_bg/black_matte", "m_Alpha"));
             deco.Modulate = new(Colors.White, Sample("panel_bg/root_back_deco", "m_Alpha"));
-            grain.Modulate = new(Colors.White, Sample("panel_bg/group_back/ui_mesh_bg", "m_Color.a"));
+            sampleDeer(time);
             certain.Scale = Vector2.One * Sample("panel_content/group_tip/tip_certain", "m_ScaleCurves");
             certain.Modulate = new(Colors.White, Sample("panel_content/group_tip/tip_certain", "m_Color.a"));
             more.Modulate = new(Colors.White, Sample("panel_content/group_tip/tip_continue", "m_Color.a"));
-            foreach (var f in figures)
-            {
-                var body = f.Path + "/body";
-                var heart = body + "/heart";
-                f.Back.Modulate = new(Colors.White, Sample(f.Path + "/back", "m_Color.a"));
-                f.Body.Position = f.Origin + new Vector2(Sample(body, "m_AnchoredPosition.x"), -Sample(body, "m_AnchoredPosition.y"));
-                f.Body.SelfModulate = new(Sample(body, "m_Color.r"), Sample(body, "m_Color.g"), 0);
-                f.Heart.SelfModulate = new(Sample(heart, "m_Color.r"), Sample(heart, "m_Color.g"), 0);
-            }
         }, ignoreTimeScale: true);
         _entry.Finished += () => _readyToClose = true;
     }
