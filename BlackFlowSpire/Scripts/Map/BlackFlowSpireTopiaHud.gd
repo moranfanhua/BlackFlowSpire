@@ -68,7 +68,7 @@ func bind_state(data: Dictionary) -> void:
 
 	# Mirrors RL06MenuWeatherWindow.Render: show WeatherView for Practopia or VariationView for Utopia.
 	$Canvas/PanelWeatherWindow/WeatherView.visible = _has_practopia
-	$Canvas/PanelWeatherWindow/VariationView.visible = not _has_practopia and _has_utopia
+	$Canvas/PanelWeatherWindow/VariationView.visible = _has_utopia
 	for view in $Canvas/PanelWeatherWindow.get_children():
 		var scroll: ScrollContainer = view.get_node("Layout/DescMargin/Scroll")
 		scroll.scroll_vertical = 0

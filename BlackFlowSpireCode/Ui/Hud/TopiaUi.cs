@@ -110,20 +110,21 @@ internal static class TopiaUi
         var main = map?.Topia is { Cleared: false } w ? BlackFlowSpireTopiaCatalog.FindPractopia(w.PractopiaId) : null;
         var sub = main != null ? BlackFlowSpireTopiaCatalog.FindSubPractopia(map!.Topia?.SubPractopiaId) : null;
         var utopia = map != null && map.Utopias.Count > 0 ? BlackFlowSpireTopiaCatalog.FindUtopia(map.Utopias[0]) : null;
-        var active = main != null || utopia != null;
+        var inPortal = map?.IsPortal == true;
+        var active = inPortal ? utopia != null : main != null;
         topiaIconSlot.Visible = active;
         topiaHotspot.Visible = active;
 
         var data = new Godot.Collections.Dictionary
         {
-            ["has_practopia"] = main != null,
-            ["has_utopia"] = utopia != null,
+            ["has_practopia"] = !inPortal && main != null,
+            ["has_utopia"] = inPortal && utopia != null,
             ["tab_practopia"] = BlackFlowSpireText.Get("TOPIA.UI.tab_practopia"),
             ["tab_utopia"] = BlackFlowSpireText.Get("TOPIA.UI.tab_utopia"),
         };
 
         var topIcon = topiaIconSlot.GetNode<Control>("WeatherIconItem");
-        if (main != null)
+        if (!inPortal && main != null)
         {
             var title = FormatPractopiaTitle(main, sub);
             var effect = FormatPractopiaEffect(main, sub, map!.Topia!.TopiaStep);
@@ -142,17 +143,17 @@ internal static class TopiaUi
             data["hud_title"] = title;
         }
 
-        if (utopia != null)
+        if (inPortal && utopia != null)
         {
             var utopiaTitle = BlackFlowSpireText.Get(utopia.InnerNameKey);
             var utopiaIcon = LoadIcon(utopia.IconId) ?? (Variant)default;
-            if (main == null) topIcon.Call("bind_variation", utopiaIcon);
+            topIcon.Call("bind_variation", utopiaIcon);
             data["variation_icon"] = utopiaIcon;
             data["variation_title"] = utopiaTitle;
             data["variation_const"] = BlackFlowSpireText.Get("TOPIA.UI.menu_const_desc_portal");
             data["variation_effect"] = BlackFlowSpireText.Get(utopia.FunctionDescKey);
             data["variation_desc"] = BlackFlowSpireText.Get(utopia.DescKey);
-            if (main == null) data["hud_title"] = utopiaTitle;
+            data["hud_title"] = utopiaTitle;
         }
 
         hudWindow.Call("bind_state", data);
