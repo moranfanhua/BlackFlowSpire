@@ -160,7 +160,7 @@ public static class BlackFlowSpireMapUi
         var buttons = new Dictionary<int, Button>();
         const string effects = "res://BlackFlowSpire/Scenes/Map/NodeEffects/";
         static Node2D Effect(string name) => ResourceLoader.Load<PackedScene>(effects + name + ".tscn").Instantiate<Node2D>();
-        var reachability = new Dictionary<int, (Node2D Backlight, Control? Caption)>();
+        var reachability = new Dictionary<int, (Node2D Backlight, Control? Caption, Control Icon)>();
         var captionScene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapNodeCaption.tscn");
         var selectionMarker = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapSelection.tscn").Instantiate<Control>();
         world.AddChild(selectionMarker);
@@ -217,13 +217,18 @@ public static class BlackFlowSpireMapUi
             && availableRoutes.TryGetValue(node.Id, out var route)
             && progress.ActionPointsRemaining >= route.ActionPointCost && BlackFlowSpireResidentRules.CanEnter(map, node);
 
+        // GetNodeDecorationModel dims only NotReach. A route over budget is still CanReach.
+        Color IconColor(int id, IReadOnlyDictionary<int, BlackFlowSpireTravelRoute> availableRoutes) =>
+            id == map.PositionNodeId || availableRoutes.ContainsKey(id) ? Colors.White : new Color(0.532f, 0.532f, 0.532f);
+
         void PreviewMovement(BlackFlowSpireProcessedPart? part)
         {
             var previewRoutes = BlackFlowSpireTravelRules.FindRoutes(map, part, engine.IsOverloaded,
                 BlackFlowSpireCollectibleRules.MakesLastPartUseFree(engine.Collectibles));
-            foreach (var (id, (backlight, caption)) in reachability)
+            foreach (var (id, (backlight, caption, icon)) in reachability)
             {
                 backlight.Visible = id != map.PositionNodeId && IsReachable(map.GetNode(id), previewRoutes);
+                icon.Modulate = IconColor(id, previewRoutes);
                 caption?.Call("set_reachable", backlight.Visible || id == map.PositionNodeId);
             }
             foreach (var (visual, from, to) in roads)
@@ -269,6 +274,8 @@ public static class BlackFlowSpireMapUi
             visual.AddChild(backlight);
             var glyph = Glyph(view.IconKey, 80, screen, state);
             visual.AddChild(glyph);
+            var icon = glyph.GetChild<Control>(0);
+            icon.Modulate = IconColor(node.Id, routes);
             glyph.AddChild(Effect(BlackFlowSpireNodeVisuals.Get(view.IconKey).MapEffect));
             if (!inspection)
             {
@@ -289,7 +296,7 @@ public static class BlackFlowSpireMapUi
                 caption.GetNode<Label>("Row/Name").AddThemeFontOverride("font", MapAssets.Font);
                 caption.Call("bind_caption", captionText, node.Completed && !occupied, enabled || isCurrent);
             }
-            reachability.Add(node.Id, (backlight, caption));
+            reachability.Add(node.Id, (backlight, caption, icon));
             void Focus(bool focused)
             {
                 visual.Scale = Vector2.One * (focused ? 1.05f : 1);
