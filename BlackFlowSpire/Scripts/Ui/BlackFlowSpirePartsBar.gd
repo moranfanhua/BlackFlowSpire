@@ -3,13 +3,14 @@ extends Control
 
 const DESIGN_SIZE := Vector2(1422.222222, 800.0)
 const BAR_HEIGHT := 84.0
-var _phase := 0.0
 var _expanded := false
 
 static func bar_height(viewport_size: Vector2) -> float:
 	return BAR_HEIGHT * minf(viewport_size.x / DESIGN_SIZE.x, viewport_size.y / DESIGN_SIZE.y)
 
 func _ready() -> void:
+	$Canvas/PartsBox/Overloaded/Text.minimum_size_changed.connect(_fit_overload)
+	_fit_overload()
 	resized.connect(_layout)
 	_layout()
 
@@ -40,9 +41,7 @@ func set_expanded(expanded: bool) -> void:
 	for path in ["Value", "ValueTitle", "BoxTitle", "Count", "Eye", "Full", "Overloaded"]:
 		get_node("Canvas/PartsBox/" + path).modulate.a = 0.35 if expanded else 1.0
 
-func _process(delta: float) -> void:
-	if Engine.is_editor_hint() or not is_visible_in_tree(): return
-	_phase = fmod(_phase + delta, TAU)
-	var strength := 0.35 if _expanded else 1.0
-	$Canvas/PartsBox/Connection.modulate.a = (0.88 + 0.12 * sin(_phase * 1.5)) * strength
-	$Canvas/PartsBox/OverloadGlow.modulate.a = (0.82 + 0.18 * sin(_phase * 2.0)) * strength
+func _fit_overload() -> void:
+	var badge := $Canvas/PartsBox/Overloaded as NinePatchRect
+	badge.size.x = badge.get_node("Text").get_minimum_size().x + 32
+	badge.position.x = 172.5 - badge.size.x / 2
