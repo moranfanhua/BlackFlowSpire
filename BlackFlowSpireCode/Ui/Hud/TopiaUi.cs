@@ -87,7 +87,7 @@ internal static class TopiaUi
                 child.Material = mat;
         }
 
-        if (!BlackFlowSpireTopiaRules.IsTopiaEye(map, nodeId)) return;
+        if (kind != BlackFlowSpireTopiaPositiveKind.Bad || !BlackFlowSpireTopiaRules.IsTopiaEye(map, nodeId)) return;
         var eye = ResourceLoader.Load<PackedScene>(EyeScenePath).Instantiate<Control>();
         eye.Position = visual.Size / 2f - eye.Size / 2f;
         visual.AddChild(eye);
