@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopCostPanel.tscn" id="cost_panel"]
 [ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopSwitch.tscn" id="shop_switch"]
 
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="bf_font_Body"]
@@ -355,6 +356,13 @@ theme_override_colors/font_color = Color(0.68,0.68,0.68,1)
 metadata/loc_key = "UI.SHOP.touch_goods"
 mouse_filter = 2
 
+[node name="LeaveBlock" type="Button" parent="Canvas"]
+visible = false
+flat = true
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
 [node name="Leave" type="Button" parent="Canvas"]
 layout_mode = 0
 offset_left = 1212.222
@@ -384,3 +392,5 @@ expand_mode = 1
 visible = false
 mouse_filter = 2
 
+
+[node name="RefreshLayer" parent="Canvas" instance=ExtResource("cost_panel")]

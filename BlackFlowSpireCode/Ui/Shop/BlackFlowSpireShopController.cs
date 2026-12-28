@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.ControllerInput;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts.Runtime;
@@ -43,6 +44,8 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         Refresh();
         _leave.GrabFocus();
     }
+    private Control RefreshLayer => _view.GetNode<Control>("Canvas/RefreshLayer");
+    private int? _refreshQuote;
     private bool _confirmLeave;
     private bool _shownLeaveConfirmation;
     private Tween? _leavePlayback;
@@ -57,7 +60,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
 
     internal bool IsSecret => _stock.IsSecret;
 
-    public Control DefaultFocus => _selling ? _saleGoods.FirstOrDefault().Button ?? _leave
+    public Control DefaultFocus => _refreshQuote.HasValue ? RefreshLayer.GetNode<Button>("Cancel") : _confirmLeave ? _leave : _selling ? _saleGoods.FirstOrDefault().Button ?? _leave
         : _stock.IsSecret ? _view.GetNode<Button>("Canvas/GoodsViewport/Padding/Grid/Garden")
         : _goods.FirstOrDefault(goods => !goods.Button.Disabled)?.Button ?? _leave;
 
@@ -74,7 +77,16 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         _leave = _view.GetNode<Button>("Canvas/Leave");
         _leave.Pressed += RequestLeave;
         _refresh = _view.GetNode<Button>("Canvas/Refresh");
-        _refresh.Pressed += () => TaskHelper.RunSafely(RefreshGoods(true));
+        _refresh.Pressed += RequestRefresh;
+        RefreshLayer.GetNode<Button>("Cancel").Pressed += CloseRefresh;
+        RefreshLayer.GetNode<Button>("Confirm").Pressed += () =>
+        {
+            var quote = _refreshQuote;
+            CloseRefresh();
+            if (quote == _stock.RefreshGold && TeamSync.CanOperate && _inventory.Player.Gold >= quote)
+                TaskHelper.RunSafely(RefreshGoods(true));
+        };
+        _view.GetNode<Button>("Canvas/LeaveBlock").Pressed += CancelLeave;
         _view.GetNode<Button>("Canvas/BuySell/SellButton").Pressed += () => SetSelling(true);
         _view.GetNode<Button>("Canvas/BuySell/BuyButton").Pressed += () => SetSelling(false);
         _view.GetNode<Button>("Canvas/BatchSell").Pressed += OpenBatchSale;
@@ -159,9 +171,11 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         _leave.TooltipText = waiting && _resume == null ? BlackFlowSpireText.Get("UI.TEAM.shop_claims") : "";
         _refresh.TooltipText = TeamSync.CanOperate ? "" : BlackFlowSpireText.Get("UI.TEAM.shop");
         _view.GetNode<Button>("Canvas/BuySell/SellButton").TooltipText = _refresh.TooltipText;
-        _refresh.Disabled = _busy || !TeamSync.CanOperate || !_stock.CanRefresh || _inventory.Player.Gold < _stock.RefreshGold;
+        _refresh.Disabled = _busy || !TeamSync.CanOperate || !_stock.CanRefresh;
+        if (_refreshQuote.HasValue && (_refresh.Disabled || _stock.RefreshGold != _refreshQuote || _inventory.Player.Gold < _refreshQuote))
+            CloseRefresh();
         _refresh.GetNode<Label>("Price/Content/Cost").Text = BlackFlowSpireText.Get("UI.COST.amount", ("Amount", _stock.RefreshGold));
-        _view.Call("bind_refresh", !_refresh.Disabled, _stock.RefreshGold > 0);
+        _view.Call("bind_refresh", !_refresh.Disabled && _inventory.Player.Gold >= _stock.RefreshGold, _stock.RefreshGold > 0);
         RefreshSellingControls();
         if (_stock.IsSecret && _inventory.Player.RunState is RunState state)
         {
@@ -373,17 +387,64 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         }
     }
 
+    private void RequestRefresh()
+    {
+        if (_busy || _confirmLeave || _refreshQuote.HasValue || !TeamSync.CanOperate || !_stock.CanRefresh) return;
+        if (_inventory.Player.Gold < _stock.RefreshGold)
+        {
+            STS2RitsuLib.Ui.Toast.RitsuToastService.Show(new(BlackFlowSpireText.Get("UI.SHOP.dialogue.no_gold")));
+            return;
+        }
+        _refreshQuote = _stock.RefreshGold;
+        RefreshLayer.GetNode<Label>("Title").Text = BlackFlowSpireText.Get("UI.SHOP.confirm_refresh");
+        RefreshLayer.GetNode<Label>("Price").Text = BlackFlowSpireText.Get("UI.SHOP.gold", ("Amount", _stock.RefreshGold));
+        RefreshLayer.GetNode<Label>("Confirm/Caption").Text = BlackFlowSpireText.Get("UI.SHOP.refresh");
+        RefreshLayer.GetNode<Button>("Cancel").Text = BlackFlowSpireText.Get("UI.EMPLOY.cancel");
+        RefreshLayer.Show();
+        RefreshLayer.GetNode<Button>("Cancel").GrabFocus();
+    }
+
+    private void CloseRefresh()
+    {
+        _refreshQuote = null;
+        RefreshLayer.Hide();
+        if (!_refresh.Disabled) _refresh.GrabFocus();
+    }
+
+    private void CancelLeave()
+    {
+        _confirmLeave = false;
+        RefreshLeaveConfirmation();
+        _leave.GrabFocus();
+    }
+
+    public override void _UnhandledInput(InputEvent input)
+    {
+        if (!IsVisibleInTree() || (!input.IsActionPressed(MegaInput.cancel) && !input.IsActionPressed(MegaInput.back))) return;
+        if (_refreshQuote.HasValue) CloseRefresh();
+        else if (_confirmLeave) CancelLeave();
+        else return;
+        GetViewport().SetInputAsHandled();
+    }
+
     private void RefreshLeaveConfirmation()
     {
         if (_shownLeaveConfirmation == _confirmLeave) return;
         _shownLeaveConfirmation = _confirmLeave;
+        _view.GetNode<Control>("Canvas/LeaveBlock").Visible = _confirmLeave;
+        if (_confirmLeave) _leave.GrabFocus();
         _leavePlayback?.Kill();
         var normal = _leave.GetNode<Control>("Image");
         var confirm = _leave.GetNode<Control>("Confirm");
-        if (!confirm.Visible) confirm.Modulate = new(1, 1, 1, 0);
+        if (!confirm.Visible)
+        {
+            confirm.Position = new(1, confirm.Position.Y);
+            confirm.Modulate = new(1, 1, 1, 0);
+        }
         normal.Show();
         confirm.Show();
         _leavePlayback = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+        _leavePlayback.TweenProperty(confirm, "position:x", _confirmLeave ? -70f : 1f, 0.2);
         _leavePlayback.TweenProperty(normal, "modulate:a", _confirmLeave ? 0f : 1f, 0.2);
         _leavePlayback.TweenProperty(confirm, "modulate:a", _confirmLeave ? 1f : 0f, 0.2);
         _leavePlayback.Finished += () =>
@@ -396,7 +457,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
 
     private void RequestLeave()
     {
-        if (_busy || _leavePlayback != null) return;
+        if (_busy || _refreshQuote.HasValue || _leavePlayback != null) return;
         if (_resume != null)
         {
             _resume();
