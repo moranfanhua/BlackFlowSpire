@@ -62,10 +62,10 @@ offset_bottom = 800
 mouse_filter = 2
 
 [node name="Entry" type="Control" parent="Canvas"]
-offset_left = 524.611
-offset_top = 165.525
-offset_right = 1246.611
-offset_bottom = 585.495
+offset_left = 515.111
+offset_top = 160.015
+offset_right = 1237.111
+offset_bottom = 579.985
 
 [node name="Background" type="ColorRect" parent="Canvas/Entry"]
 anchors_preset = 15
@@ -428,6 +428,12 @@ grow_horizontal = 2
 grow_vertical = 2
 visible = false
 mouse_filter = 2
+
+[node name="Backdrop" type="Button" parent="Canvas/Playback/Results"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+flat = true
+focus_mode = 0
 
 [node name="Tree" type="TextureRect" parent="Canvas/Playback/Results"]
 offset_left = 545.111

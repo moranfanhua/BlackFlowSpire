@@ -54,9 +54,19 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action<bo
         _view.GetNode<Button>("Canvas/Entry/Confirm").Pressed += () => TaskHelper.RunSafely(Confirm());
         _view.GetNode<Button>("Canvas/Playback/Skip").Pressed += ShowHarvest;
         _view.GetNode<Button>("Canvas/Playback/Results/Confirm").Pressed += () => TaskHelper.RunSafely(Acknowledge());
+        _view.GetNode<Button>("Canvas/Playback/Results/Backdrop").Pressed += () => TaskHelper.RunSafely(Acknowledge());
         ModLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
         if (SecretShop.GetStock(state).PendingHarvest.Count > 0) ShowHarvest();
+        else
+        {
+            var panel = _view.GetNode<Control>("Canvas/Entry");
+            panel.Position += new Vector2(0, 60);
+            panel.Modulate = new(1, 1, 1, 0);
+            var tween = CreateTween().SetParallel().SetIgnoreTimeScale().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+            tween.TweenProperty(panel, "position:y", panel.Position.Y - 60, 0.2);
+            tween.TweenProperty(panel, "modulate:a", 1f, 0.2);
+        }
     }
 
     private void Refresh()
@@ -69,8 +79,10 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action<bo
             SeedCount == 0 ? new Color(1, 0.25f, 0.25f) : new Color(0.6f, 0.6f, 0.6f));
         foreach (var child in _view.GetNode<Control>("Canvas/Entry/Counter").GetChildren().OfType<Button>())
             child.Disabled = _busy || SeedCount == 0 || (child.Name.ToString() is "Minimum" or "Minus" ? _quantity <= 1 : _quantity >= SeedCount);
-        _view.GetNode<Button>("Canvas/Entry/Confirm").Disabled = _busy || SeedCount == 0;
-        _view.GetNode<Button>("Canvas/Entry/Confirm").Modulate = SeedCount == 0 ? new Color(0.4f, 0.4f, 0.4f) : Colors.White;
+        _view.GetNode<Button>("Canvas/Entry/Confirm").Disabled = _busy;
+        var alpha = SeedCount == 0 ? 0.4f : 1f;
+        _view.GetNode<Control>("Canvas/Entry/Confirm").Modulate = new(1, 1, 1, alpha);
+        _view.GetNode<Control>("Canvas/Entry/Top").Modulate = new(1, 1, 1, alpha);
         _view.GetNode<Button>("Canvas/Entry/Cancel").Disabled = _busy;
         _view.GetNode<Button>("Canvas/Playback/Results/Confirm").Disabled = _busy;
         if (_stage == 2) BindHarvest();
@@ -78,7 +90,12 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action<bo
 
     private async Task Confirm()
     {
-        if (_busy || _stage != 0 || SeedCount < _quantity) return;
+        if (_busy || _stage != 0) return;
+        if (SeedCount < _quantity)
+        {
+            STS2RitsuLib.Ui.Toast.RitsuToastService.Show(new(BlackFlowSpireText.Get("UI.SECRET_SHOP.no_seed")));
+            return;
+        }
         _busy = true;
         Refresh();
         try
