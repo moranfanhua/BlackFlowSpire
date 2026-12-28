@@ -43,7 +43,21 @@ public static class BlackFlowSpireMapUi
 
     public static Control? DefaultFocus { get; private set; }
 
-    private static void PlayNodeEntry(Control parent, Control glyph)
+    // RL06 uses road distance, independent of movement cost and uncleared encounters.
+    private static Dictionary<int, int> EntryDistances(BlackFlowSpireMap map)
+    {
+        var nodes = map.Nodes.ToDictionary(node => node.Id);
+        var distances = new Dictionary<int, int> { [map.PositionNodeId] = 0 };
+        var pending = new Queue<int>();
+        pending.Enqueue(map.PositionNodeId);
+        while (pending.TryDequeue(out var id))
+            foreach (var neighbor in nodes[id].Neighbors)
+                if (distances.TryAdd(neighbor, distances[id] + 1))
+                    pending.Enqueue(neighbor);
+        return distances;
+    }
+
+    private static void PlayNodeEntry(Control parent, Control glyph, int distance)
     {
         var clip = PresentationClip.Load("map", "grid_zone_node_container_enter_anim");
         glyph.PivotOffset = glyph.Size / 2;
@@ -51,7 +65,7 @@ public static class BlackFlowSpireMapUi
         {
             glyph.Scale = Vector2.One * clip.Sample("", "m_ScaleCurves", time);
             glyph.Modulate = new(1, 1, 1, clip.Sample("", "m_Alpha", time));
-        });
+        }, delay: distance * 0.12);
     }
 
     private static void PlayNodeChange(Control parent, Control glyph)
@@ -134,6 +148,7 @@ public static class BlackFlowSpireMapUi
         Vector2 Position(BlackFlowSpireNode node) => new(origin.X + node.X * spacing.X,
             origin.Y + (map.Options.Height - 1 - node.Y) * spacing.Y);
         var routes = BlackFlowSpireTravelRules.FindRoutes(map, engine);
+        var entryDistances = !inspection && !sameRegion ? EntryDistances(map) : null;
         var roadScene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapRoad.tscn");
         var paths = new Control { Name = "Paths", Size = worldSize, MouseFilter = Control.MouseFilterEnum.Ignore };
         world.AddChild(paths);
@@ -279,7 +294,7 @@ public static class BlackFlowSpireMapUi
             glyph.AddChild(Effect(BlackFlowSpireNodeVisuals.Get(view.IconKey).MapEffect));
             if (!inspection)
             {
-                if (!sameRegion) PlayNodeEntry(visual, glyph);
+                if (entryDistances != null) PlayNodeEntry(visual, glyph, entryDistances[node.Id]);
                 else if (prior.Icons.TryGetValue(node.Id, out var previousIcon) && previousIcon != view.IconKey)
                     PlayNodeChange(visual, glyph);
                 prior.Icons[node.Id] = view.IconKey;
