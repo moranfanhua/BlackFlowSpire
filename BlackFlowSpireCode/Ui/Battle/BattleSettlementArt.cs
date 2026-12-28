@@ -107,8 +107,9 @@ internal static class BattleSettlementArt
         AddImage(copy, "stage", 17, 488, 259, 91);
         Label(copy, kind, 83, 489, 491, 47, 25);
         Label(copy, title, 83, 530, 493, 35, 27);
-        Control victory = chinese ? AddImage(canvas, "victory", 28, 595, 288, 72)
-            : Label(canvas, Text("victory"), 28, 586, 517, 90, 68, font: UiFonts.Title);
+        var rescued = result is { Rescued: true };
+        Control outcome = chinese && !rescued ? AddImage(canvas, "victory", 28, 595, 288, 72)
+            : Label(canvas, Text(rescued ? "rescued" : "victory"), 28, 586, 517, 90, 68, font: UiFonts.Title);
 
         var numbers = ResourceLoader.Load<Font>("res://BlackFlowSpire/Fonts/Numbers.tres");
         var (lifeWindow, stats) = CreateReveal(canvas, 738);
@@ -130,12 +131,12 @@ internal static class BattleSettlementArt
             Label(stats, Text("this_battle"), 1014, 174, 150, 30, 18, Muted);
             Label(stats, change.Damage == 0 ? "0" : $"−{change.Damage}", 1004, 204, 102, 63, 40, Muted,
                 HorizontalAlignment.Center, numbers);
-            if (change.Damage == 0)
+            if (change.PerfectChain > 0 && !change.Rescued)
             {
                 perfect = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
                 stats.AddChild(perfect);
                 AddImage(perfect, "perfect", 1132, 142, 181, 158, true);
-                Label(perfect, "1", 1202, 239, 42, 29, 21, alignment: HorizontalAlignment.Center, font: numbers);
+                Label(perfect, change.PerfectChain.ToString(), 1202, 239, 42, 29, 21, alignment: HorizontalAlignment.Center, font: numbers);
             }
         }
 
@@ -192,7 +193,7 @@ internal static class BattleSettlementArt
         var afterHealth = healthDeltaAt + (damage.Damage > 0 ? deltaDuration : 0);
         var hopeAt = afterHealth + (damage.Experience > 0 ? deltaDuration : 0);
         var finish = Math.Max(entryDelay + entry.Length, Math.Max(afterHealth + healthEnd.Length, hopeAt + hopeClip.Length));
-        var victoryX = victory.Position.X;
+        var outcomeX = outcome.Position.X;
         burst?.Hide();
         var timeline = canvas.CreateTween().SetParallel();
         timeline.TweenCallback(Callable.From(() => { UiSound.Play(canvas, "b_ui_rewardappear"); })).SetDelay(healthAt);
@@ -208,8 +209,8 @@ internal static class BattleSettlementArt
             portrait.Position = new(entry.Sample("portrait_container", "m_AnchoredPosition.x", intro) - 285f, 0);
             copy.Position = new(entry.Sample("const_img", "m_AnchoredPosition.x", intro) - 146.7f, 0);
             copy.Modulate = new(1, 1, 1, entry.Sample("const_img", "m_Alpha", intro));
-            victory.Position = new(victoryX + entry.Sample("panel_const_success", "m_AnchoredPosition.x", intro), victory.Position.Y);
-            victory.Modulate = new(1, 1, 1, entry.Sample("panel_const_success", "m_Alpha", intro));
+            outcome.Position = new(outcomeX + entry.Sample("panel_const_success", "m_AnchoredPosition.x", intro), outcome.Position.Y);
+            outcome.Modulate = new(1, 1, 1, entry.Sample("panel_const_success", "m_Alpha", intro));
 
             var lifeProgress = Mathf.Clamp((time - healthDeltaAt) / deltaDuration, 0, 1);
             lifeValue.Text = Mathf.RoundToInt(life.Current + (damage.Damage - damage.ShieldUsed) * (1 - lifeProgress)).ToString();

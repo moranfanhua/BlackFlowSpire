@@ -32,7 +32,7 @@ namespace BlackFlowSpire.Integration.Patches.Combat;
 
 internal static class CombatHealthRuntime
 {
-    internal readonly record struct Settlement(int Damage, int Experience, int Hope, int ShieldUsed = 0, bool Rescued = false);
+    internal readonly record struct Settlement(int Damage, int Experience, int Hope, int ShieldUsed = 0, bool Rescued = false, int PerfectChain = 0);
 
     private sealed class Battle(decimal playerAttack, decimal allyLife, BlackFlowSpireCollectibleInventory collectibles)
     {
@@ -310,6 +310,8 @@ internal static class CombatHealthRuntime
             if (restored != lifeRemaining || newShield != remainingShield)
                 RunStore.Modify(run, data => (data.TargetLife, data.TargetShield) = (restored, newShield));
         }
+        RunStore.Modify(run, data => data.PerfectChain = CombatHealth.NextPerfectChain(
+            data.PerfectChain, won && !battle.TargetDefeat, battle.Rescued, battle.Damage));
         return battle.TargetDefeat;
     }
 
@@ -330,7 +332,8 @@ internal static class CombatHealthRuntime
                 _ => BlackFlowSpireBattleVariant.Normal
             });
         var reward = BlackFlowSpireGenerationService.GrantCommandExperience(run, experience);
-        battle.Result = new(battle.Damage, reward.Experience, reward.Hope, battle.ShieldUsed);
+        battle.Result = new(battle.Damage, reward.Experience, reward.Hope, battle.ShieldUsed,
+            PerfectChain: RunStore.Get(run).PerfectChain);
     }
 
     internal static Settlement? GetSettlement(CombatRoom room) => Battles.TryGetValue(room.CombatState, out var battle)

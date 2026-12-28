@@ -24,6 +24,7 @@ public sealed partial class BlackFlowSpireRunData
     public int TargetLife { get; set; } = CombatHealth.InitialTargetLife;
     public int MaxTargetLife { get; set; } = CombatHealth.InitialTargetLife;
     public int TargetShield { get; set; }
+    public int PerfectChain { get; set; }
     public int CommandExperience { get; set; }
     public int RestHandSizeBonus { get; set; }
     public BlackFlowSpireDamageMultipliers DamageMultipliers { get; set; } = new();

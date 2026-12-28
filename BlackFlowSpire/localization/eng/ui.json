@@ -28,6 +28,7 @@
   "BLACK_FLOW_SPIRE.UI.TEAM.wait": "Waiting for teammates to finish this node",
   "BLACK_FLOW_SPIRE.UI.TEAM.shop": "The current operator shops for the team",
   "BLACK_FLOW_SPIRE.UI.TEAM.shop_claims": "Waiting for teammates to claim or skip their purchases",
+  "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.rescued": "Rescued",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.victory": "Victory",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.normal": "Combat",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.emergency": "Emergency Combat",

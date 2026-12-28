@@ -35,7 +35,6 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
     private static readonly Vector2 ConfirmPosition = new(40.4f, 387.6f);
     private static readonly Color Green = new("32ff84");
     private static readonly Color Teal = new("26f4c6");
-    private static readonly Color PartTint = new("98d9b8");
     private static readonly Color CollectibleTint = new("ffc879");
     private readonly List<RewardCard> _cards = [];
     private Control _canvas = null!;
@@ -247,11 +246,11 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         if (button?.Reward is not { } reward) return;
         var frame = new Control { Position = new(15 + CardStride * _cards.Count, 121), Size = new(CardStride, 579), MouseFilter = MouseFilterEnum.Pass };
         _row.AddChild(frame);
-        if (group != null)
+        if (group != null || reward is BlackFlowSpirePartReward)
         {
             var entry = BuildChoiceCard(frame, new(10, 17), button, group);
             entry.Disabled = _takingReward;
-            _cards.Add(new(group, frame, entry));
+            _cards.Add(new(native, frame, entry));
             return;
         }
         var (underlay, tint) = reward switch
@@ -259,7 +258,6 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
             GoldReward => ("gold-underlay", Green),
             CardReward or BlackFlowSpireBattleCardPackReward => ("draft-underlay", Teal),
             RelicReward or BlackFlowSpireCollectibleReward => ("relic-underlay", CollectibleTint),
-            BlackFlowSpirePartReward => ("draft-underlay", PartTint),
             PotionReward => ("potion-underlay", new Color("8adfed")),
             _ => ("draft-underlay", Teal)
         };

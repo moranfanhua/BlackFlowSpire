@@ -7,6 +7,9 @@ internal sealed class CombatHealth
     private int _escapedCivilians;
     private int _breaches;
 
+    public static int NextPerfectChain(int previous, bool won, bool rescued, int damage) =>
+        won && !rescued && damage == 0 ? previous + 1 : 0;
+
     public void RecordBreach() => _breaches++;
 
     public void RecordCivilianEscape() => _escapedCivilians++;
