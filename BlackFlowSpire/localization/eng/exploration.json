@@ -41,6 +41,7 @@
   "BLACK_FLOW_SPIRE.UI.NODE_TRAIT.repeatable": "Repeatable",
   "BLACK_FLOW_SPIRE.UI.NODE_TRAIT.always_visible": "Immediately Revealed",
   "BLACK_FLOW_SPIRE.UI.PASSAGE.message": "Take the passage to its paired Bosky Passage?\nTeleporting costs no additional action points. You may also stay here and continue on foot.",
+  "BLACK_FLOW_SPIRE.UI.PASSAGE.transition": "— Traveling through the Bosky Passage —",
   "BLACK_FLOW_SPIRE.UI.PASSAGE.travel": "Take the Passage",
   "BLACK_FLOW_SPIRE.UI.PASSAGE.stay": "Stay Here",
   "BLACK_FLOW_SPIRE.UI.SPECIAL_COMBAT.unavailable": "The dedicated battle is not implemented yet. Entry is unavailable.",

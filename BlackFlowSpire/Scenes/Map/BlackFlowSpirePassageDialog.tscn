@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Map/BlackFlowSpirePassage.gd" id="script"]
+[ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Map/BlackFlowSpirePassage.tscn" id="art"]
+
+[node name="PassageDialog" type="CanvasLayer"]
+layer = 50
+process_mode = 3
+script = ExtResource("script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Passage" parent="." instance=ExtResource("art")]

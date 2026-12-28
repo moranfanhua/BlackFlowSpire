@@ -41,6 +41,7 @@
   "BLACK_FLOW_SPIRE.UI.NODE_TRAIT.repeatable": "可重复",
   "BLACK_FLOW_SPIRE.UI.NODE_TRAIT.always_visible": "立即揭示",
   "BLACK_FLOW_SPIRE.UI.PASSAGE.message": "进入密道，前往另一处曲折密道？\n传送不会额外消耗行动力，也可以选择留在此处继续步行。",
+  "BLACK_FLOW_SPIRE.UI.PASSAGE.transition": "— 正在前往曲折密道的彼端 —",
   "BLACK_FLOW_SPIRE.UI.PASSAGE.travel": "穿越密道",
   "BLACK_FLOW_SPIRE.UI.PASSAGE.stay": "留在此处",
   "BLACK_FLOW_SPIRE.UI.SPECIAL_COMBAT.unavailable": "专用战斗尚未接入，暂不可前往。",

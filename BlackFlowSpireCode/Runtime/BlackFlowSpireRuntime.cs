@@ -409,8 +409,8 @@ public static partial class BlackFlowSpireRuntime
         {
             IsTraveling = true;
             LastError = null;
-            if (usePassage) await manager.FadeOut();
             var result = BlackFlowSpirePassageRules.Resolve(map, progress, usePassage, BlackFlowSpireGenerationService.GetEngine(state));
+            var transition = Task.CompletedTask;
             if (usePassage)
             {
                 EncounterService.PopulateRefreshed(state, map, progress);
@@ -420,6 +420,7 @@ public static partial class BlackFlowSpireRuntime
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
             if (usePassage)
             {
+                transition = PassageUi.PlayTransition();
                 var node = map.GetNode(result.NodeId);
                 TeamSync.Emit(state, ForestBoundary.EnterNode);
                 Visited(state).Add(new MapCoord(node.X, node.Y));
@@ -432,6 +433,7 @@ public static partial class BlackFlowSpireRuntime
             }
             await BlackFlowSpirePartService.SettleMovementRewards(state, map, progress);
             await SaveManager.Instance.SaveRun(null);
+            await transition;
             Entry.Logger.Info($"[BlackFlowSpire] Passage resolved: teleport={usePassage}, position={result.NodeId}, AP={result.ActionPointsRemaining}");
         }
         catch (Exception error)
@@ -444,7 +446,6 @@ public static partial class BlackFlowSpireRuntime
         {
             IsTraveling = false;
             await RefreshMapAfterTravel(state, map, progress, screen, focusCurrent: usePassage);
-            if (usePassage && CanContinueRun && ReferenceEquals(State, state)) await manager.FadeIn();
         }
     }
 
