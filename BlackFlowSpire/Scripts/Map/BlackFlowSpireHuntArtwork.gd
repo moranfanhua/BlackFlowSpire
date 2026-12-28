@@ -63,6 +63,7 @@ func seek_entry(at: float) -> void:
 		elif attribute == "m_SizeDelta.x":
 			node.size.x = maxf(0, binding["size"][0] + float(value) - binding.size_delta[0])
 			node.pivot_offset.x = node.size.x * binding.pivot[0]
+			node.position.x = binding.position[0] + (binding["size"][0] - node.size.x) * binding.pivot[0]
 		elif attribute.begins_with("m_Color."):
 			var graphic := node.get_node_or_null("Image") as CanvasItem
 			if graphic == null: graphic = node.get_node_or_null("Caption") as CanvasItem
