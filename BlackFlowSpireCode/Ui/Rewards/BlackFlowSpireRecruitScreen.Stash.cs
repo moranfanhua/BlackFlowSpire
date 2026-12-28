@@ -107,6 +107,8 @@ internal sealed partial class BlackFlowSpireRecruitScreen
             Path: $"panel_bg/group_man_front/root ({i})/body")).ToArray();
         var birds = Enumerable.Range(1, 4).Select(i => (Node: dialog.GetNode<Control>($"Bird{i}"),
             Path: $"panel_content/group_deco/root_bird/bird ({i})")).ToArray();
+        var grain = dialog.GetNode<Control>("CenterGrain");
+        var strip = dialog.GetNode<Control>("Strip");
         var tree = dialog.GetNode<Control>("Tree");
         var glow = dialog.GetNode<Control>("TreeGlow");
         var cancel = dialog.GetNode<Button>("Cancel");
@@ -129,6 +131,8 @@ internal sealed partial class BlackFlowSpireRecruitScreen
                 node.SelfModulate = new(Sample(path, "m_Color.r"), Sample(path, "m_Color.g"), 0, 1);
             foreach (var (node, path) in birds)
                 node.SelfModulate = new(Sample(path, "m_Color.r"), 0, 0, Sample(path, "m_Color.a"));
+            grain.Scale = Vector2.One * Sample("panel_bg/group_back/bg_tex", "m_ScaleCurves");
+            strip.SelfModulate = new(1, Sample("panel_content/group_deco/root_deco/deco", "m_Color.g"), 0, 1);
             tree.SelfModulate = new(1, Sample("panel_content/group_deco/tree", "m_Color.g"), 0, 1);
             glow.SelfModulate = new(1, Sample("panel_content/group_deco/tree_glow", "m_Color.g"),
                 Sample("panel_content/group_deco/tree_glow", "m_Color.b"), 1);

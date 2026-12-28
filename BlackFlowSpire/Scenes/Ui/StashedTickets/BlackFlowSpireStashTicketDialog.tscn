@@ -165,6 +165,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="CenterGrain" type="TextureRect" parent="."]
+pivot_offset = Vector2(150,150)
 layout_mode = 0
 offset_left = 490.000
 offset_top = 210.000
@@ -175,6 +176,19 @@ texture = ExtResource("res_4")
 expand_mode = 1
 stretch_mode = 0
 self_modulate = Color(1, 1, 1, 0.46)
+
+[node name="Sparks" type="CPUParticles2D" parent="CenterGrain"]
+position = Vector2(150,150)
+amount = 48
+lifetime = 1.5
+preprocess = 1.0
+spread = 180.0
+gravity = Vector2(0,0)
+initial_velocity_min = 70
+initial_velocity_max = 180
+scale_amount_min = 1
+scale_amount_max = 3
+color = Color(0.72,0.92,1,0.5)
 
 [node name="FigureBackdrop1" type="TextureRect" parent="."]
 layout_mode = 0
@@ -328,6 +342,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Strip" type="TextureRect" parent="."]
+material = SubResource("Tree")
 layout_mode = 0
 offset_left = 534.700
 offset_top = 124.400
