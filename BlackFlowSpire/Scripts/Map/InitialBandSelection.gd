@@ -282,10 +282,9 @@ func _process(delta: float) -> void:
 
 func _step(index: int) -> void:
 	var bar := $InitialBandSelection/StepProgress
-	bar.get_node("Current").position.x = 244 - 122 * index
-	var done := ColorRect.new()
-	done.color = Color.WHITE
-	_place(bar, done, "Completed", Rect2(248 - 122 * index, 0, 122 * index, 3))
+	bar.get_node("Current").position.x = 122 * index
+	bar.get_node("Completed").size.x = 122 * index
+	bar.get_node("Middle").color = Color.WHITE if index >= 1 else bar.color
 
 func setup_tickets(items: Array, title: String, skip: String, confirm: String, wait: String, animate: bool) -> Control:
 	$Background.texture = load(IMAGES + "init_bg_rl06.png")

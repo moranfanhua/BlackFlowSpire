@@ -292,8 +292,7 @@ texture = ExtResource("res_11")
 expand_mode = 1
 stretch_mode = 0
 
-[node name="TreeGlow" type="TextureRect" parent="."]
-material = SubResource("Tree")
+[node name="TreeBackground" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = 541.500
 offset_top = 61.700
@@ -305,6 +304,18 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Tree" type="TextureRect" parent="."]
+material = SubResource("Tree")
+layout_mode = 0
+offset_left = 557.260
+offset_top = 42.920
+offset_right = 707.260
+offset_bottom = 171.920
+mouse_filter = 2
+texture = ExtResource("res_13")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TreeGlow" type="TextureRect" parent="."]
 material = SubResource("Tree")
 layout_mode = 0
 offset_left = 557.260

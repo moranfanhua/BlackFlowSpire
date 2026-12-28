@@ -97,6 +97,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen
         BindAlpha("panel_content/group_tip", "m_Alpha", "Tip");
         BindAlpha("panel_content/group_button", "m_Alpha", "Cancel", "Confirm", "Count");
         BindAlpha("panel_content/bg_matte", "m_Color.a", "TicketBackdrop");
+        BindAlpha("panel_content/group_deco/tree_bg", "m_Color.a", "TreeBackground");
         BindAlpha("panel_content/gold_deco", "m_Color.a", "GoldDecoration");
         BindAlpha("panel_bg/group_back/bg_tex", "m_Color.a", "CenterGrain");
         foreach (int i in new[] { 1, 2, 3, 6 })
@@ -129,8 +130,8 @@ internal sealed partial class BlackFlowSpireRecruitScreen
             foreach (var (node, path) in birds)
                 node.SelfModulate = new(Sample(path, "m_Color.r"), 0, 0, Sample(path, "m_Color.a"));
             tree.SelfModulate = new(1, Sample("panel_content/group_deco/tree", "m_Color.g"), 0, 1);
-            glow.SelfModulate = new(1, Sample("panel_content/group_deco/tree_glow", "m_Color.g"), 0,
-                1 - Sample("panel_content/group_deco/tree_glow", "m_Color.b"));
+            glow.SelfModulate = new(1, Sample("panel_content/group_deco/tree_glow", "m_Color.g"),
+                Sample("panel_content/group_deco/tree_glow", "m_Color.b"), 1);
         });
     }
 
