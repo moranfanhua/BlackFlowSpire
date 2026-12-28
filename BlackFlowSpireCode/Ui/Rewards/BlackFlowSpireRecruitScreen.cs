@@ -94,7 +94,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
         _confirm = buttons.GetNode<Button>("Confirm");
         _compare = _preview.GetNode<Button>("Compare");
         foreach (var button in new[] { _back, _skip, _confirm, _compare }) Style(button);
-        _skipText = Label(_skip, "", 55, 0, 113, 50, 18, alignment: HorizontalAlignment.Center);
+        _skipText = Label(_skip, "", 34.8f, -2, 160, 54, 22, alignment: HorizontalAlignment.Center);
         _confirmText = Label(_confirm, "", 52, 0, 160, 52, 22, alignment: HorizontalAlignment.Center);
         var ink = new Color("303030");
         _backText = Label(_back, "", 59, 0, 82, 52, 18);
