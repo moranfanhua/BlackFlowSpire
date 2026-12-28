@@ -1,6 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/image_empty_v2.png" id="image_empty_v2"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/img_title_bar.png" id="img_title_bar"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/TopBar/hope-icon.png" id="hope-icon"]
 
@@ -18,15 +17,6 @@ offset_right = 332
 offset_bottom = 125
 mouse_filter = 2
 color = Color(0.18,0.18,0.18,0.6)
-
-[node name="Empty" type="TextureRect" parent="."]
-offset_left = 0
-offset_top = 145
-offset_right = 354
-offset_bottom = 315
-mouse_filter = 2
-texture = ExtResource("image_empty_v2")
-expand_mode = 1
 
 [node name="Card" type="Control" parent="."]
 offset_left = 176

@@ -1,6 +1,7 @@
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
+using BlackFlowSpire.Parts;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Shop;
 using BlackFlowSpire.Ui.Common;
@@ -43,8 +44,20 @@ internal static class StashedTicketUi
         return view;
     }
 
+    internal static string IconName(BlackFlowSpireShopOfferKind kind) => kind switch
+    {
+        BlackFlowSpireShopOfferKind.AttackPack => "warrior",
+        BlackFlowSpireShopOfferKind.SkillPack => "tank",
+        BlackFlowSpireShopOfferKind.PowerPack => "support",
+        _ => "all"
+    };
+
+    internal static Texture2D TicketIcon(RecruitTicket ticket) =>
+        ResourceLoader.Load<Texture2D>($"res://BlackFlowSpire/Images/InitialBand/rogue_6_recruit_ticket_{IconName(ticket.Kind)}.png");
+
     internal static void BindTicket(Control item, RecruitTicket ticket)
     {
+        item.GetNode<TextureRect>("Icon").Texture = TicketIcon(ticket);
         var key = ShopCardPack.TextKey(ticket.Kind);
         item.GetNode<Label>("Title").Text = BlackFlowSpireText.Get(key + ".title");
         item.GetNode<Label>("Description").Text = BlackFlowSpireText.Get(key + ".description");

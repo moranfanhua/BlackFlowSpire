@@ -1,8 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/inventory_item-bkg_kit_icon.png" id="res_1"]
 
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/BattleSettlement/draft.png" id="res_2"]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/inventory_item-bkg_kit_title.png" id="res_3"]
 
@@ -31,7 +30,6 @@ offset_top = 2.000
 offset_right = 92.000
 offset_bottom = 92.000
 mouse_filter = 2
-texture = ExtResource("res_2")
 expand_mode = 1
 stretch_mode = 5
 

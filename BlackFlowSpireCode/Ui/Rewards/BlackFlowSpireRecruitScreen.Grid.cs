@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Cards;
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.HoverTips;
 using static BlackFlowSpire.Ui.Battle.BattleSettlementArt;
 
@@ -36,15 +37,6 @@ internal sealed partial class BlackFlowSpireRecruitScreen
         node.UpdateVisuals(PileType.None, CardPreviewMode.Normal);
     }
 
-    private bool MatchesFilter(RecruitEntry entry) => _filter switch
-    {
-        0 => true,
-        1 => entry.DeckIndex != null,
-        2 => entry.DeckIndex == null && entry.Rarity == CardRarity.Common,
-        3 => entry.DeckIndex == null && entry.Rarity == CardRarity.Uncommon,
-        _ => entry.DeckIndex == null && entry.Rarity == CardRarity.Rare
-    };
-
     private void BuildGrid()
     {
         var scroll = _canvas.GetNode<ScrollContainer>("Scroll");
@@ -56,7 +48,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen
         Clear(grid);
         scroll.ScrollHorizontal = 0;
         VBoxContainer column = null!;
-        foreach (var entry in offer.Entries.Where(MatchesFilter))
+        foreach (var entry in offer.Entries)
         {
             if (_slots.Count % Rows == 0)
             {
@@ -75,17 +67,16 @@ internal sealed partial class BlackFlowSpireRecruitScreen
             var button = _slots[i].Button;
             button.FocusNeighborLeft = i >= Rows ? _slots[i - Rows].Button.GetPath() : _back.GetPath();
             button.FocusNeighborRight = i + Rows < _slots.Count ? _slots[i + Rows].Button.GetPath() : button.GetPath();
-            button.FocusNeighborTop = (i % Rows != 0 ? _slots[i - 1].Button : _filterButton).GetPath();
+            button.FocusNeighborTop = (i % Rows != 0 ? _slots[i - 1].Button : _stash ?? _back).GetPath();
             button.FocusNeighborBottom = (i % Rows < Rows - 1 && i + 1 < _slots.Count ? _slots[i + 1].Button : _confirm).GetPath();
         }
         if (_slots.FirstOrDefault(s => s.Entry == (previous ?? _selected)).Button is { } selected)
             Callable.From(() =>
             {
-                if (!IsInstanceValid(selected) || !selected.IsInsideTree() || _menu.Visible || _stashDialog != null) return;
+                if (!IsInstanceValid(selected) || !selected.IsInsideTree() || _stashDialog != null) return;
                 if (previous != null) selected.GrabFocus();
                 scroll.EnsureControlVisible(selected);
             }).CallDeferred();
-        _filterButton.FocusNeighborBottom = (_slots.FirstOrDefault().Button ?? _back).GetPath();
     }
 
     private void ScrollWheel(InputEvent input)
@@ -100,14 +91,17 @@ internal sealed partial class BlackFlowSpireRecruitScreen
     {
         Style(button);
         button.AddThemeStyleboxOverride("hover", new StyleBoxEmpty());
-        button.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
-        var back = button.GetNode<Control>("Back");
-        void Highlight() => back.SelfModulate = button.IsHovered() || button.HasFocus()
-            ? new Color(1.45f, 1.45f, 1.45f) : Colors.White;
-        button.FocusEntered += Highlight;
-        button.FocusExited += Highlight;
-        button.MouseEntered += Highlight;
-        button.MouseExited += Highlight;
+        // Directional focus stays behind the card. Only a committed selection covers it.
+        var outline = button.GetNode<TextureRect>("Selection");
+        var focus = new StyleBoxTexture { Texture = outline.Texture };
+        focus.SetExpandMargin(Side.Left, -outline.Position.X);
+        focus.SetExpandMargin(Side.Top, -outline.Position.Y);
+        focus.SetExpandMargin(Side.Right, outline.Position.X + outline.Size.X - button.Size.X);
+        focus.SetExpandMargin(Side.Bottom, outline.Position.Y + outline.Size.Y - button.Size.Y);
+        var empty = new StyleBoxEmpty();
+        button.AddThemeStyleboxOverride("focus", empty);
+        button.FocusEntered += () => button.AddThemeStyleboxOverride("focus",
+            NControllerManager.Instance?.IsUsingDirectionalNavigation == true ? focus : empty);
         // common_char_obj/rarity_img uses zero-based indices from rglk_rarity_hub.
         int rarity = entry.Rarity switch
         {
@@ -118,7 +112,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen
         };
         button.GetNode<TextureRect>("Rarity").Texture = ResourceLoader.Load<Texture2D>(
             $"res://BlackFlowSpire/Images/Ui/Recruit/rarity_{rarity}.png");
-        button.GetNode<Control>("Selection").Visible = _selected == entry;
+        outline.Visible = _selected == entry;
         button.GetNode<Control>("Direct").Visible = entry.IsDirectUpgrade;
         button.GetNode<Control>("Temporary").Visible = entry.Price.IsTemporaryFree && !entry.IsDirectUpgrade;
         var model = entry.DeckIndex != null ? entry.Card : entry.Preview;
@@ -137,13 +131,11 @@ internal sealed partial class BlackFlowSpireRecruitScreen
         Label(button, model.Title, 220, 99, 127, 26, model.Title.Length > 10 ? 14 : 17,
             Colors.White);
         if (entry.IsDirectUpgrade || entry.DeckIndex != null) AddEffect(button, entry.IsDirectUpgrade);
+        outline.MoveToFront();
         button.AccessibilityName = $"{model.Title} · {entry.Rarity.ToLocString().GetFormattedText()} · {status} · {T("hope")} {entry.Price.HopeCost}";
         button.Pressed += () =>
         {
             _canvas.GetNode<ScrollContainer>("Scroll").EnsureControlVisible(button);
-            var selection = button.GetNode<Control>("Selection");
-            selection.Modulate = new Color(1, 1, 1, 0.4f);
-            selection.CreateTween().TweenProperty(selection, "modulate:a", 1f, 0.14);
             _selected = _selected == entry ? null : entry;
             _before = false;
             _skipping = false;
@@ -171,36 +163,51 @@ internal sealed partial class BlackFlowSpireRecruitScreen
     {
         var fx = Scene<Control>("UpgradeFx");
         button.AddChild(fx);
-        var icon = fx.GetNode<TextureRect>("Icon");
-        var glow = fx.GetNode<TextureRect>("Glow");
-        var additive = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
-        glow.Material = additive;
-        icon.Modulate = Hope;
-        var clip = PresentationClip.Load("recruit", direct ? "loop_ascend_finish" : "loop_ascend_ready");
-        string[] paths = ["root_point/1", "root_point/4", "root_point/5", "root_point/6",
-            "root_point2/1", "root_point2/2", "root_point2/3", "root_point2/6"];
-        var particles = direct ? paths.Select(path =>
+        // char_common_upgrade_view chooses exactly one of the two animation groups.
+        var group = fx.GetNode<Control>(direct ? "group_finish" : "group_ready");
+        group.Show();
+        if (direct) PlayFinishedUpgrade(group);
+        else PlayReadyUpgrade(group);
+    }
+
+    private static void PlayReadyUpgrade(Control group)
+    {
+        var clip = PresentationClip.Load("recruit", "loop_ascend_ready");
+        var global = group.GetNode<TextureRect>("glow_global");
+        var vertical = group.GetNode<TextureRect>("glow_1");
+        var halo = group.GetNode<TextureRect>("glow_2");
+        var icon = group.GetNode<TextureRect>("icon");
+        var iconGlow = group.GetNode<TextureRect>("icon_glow");
+        clip.Play(group, time =>
         {
-            var dot = new TextureRect
-            {
-                Material = additive,
-                Texture = ResourceLoader.Load<Texture2D>("res://BlackFlowSpire/Images/Ui/Recruit/img_uifx_basicmask_07.png"),
-                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, Size = new(8, 8), MouseFilter = MouseFilterEnum.Ignore
-            };
-            fx.AddChild(dot);
-            return (path, dot);
-        }).ToArray() : [];
-        clip.Play(fx, time =>
+            float Sample(string path, string key) => clip.Sample(path, key, time);
+            Vector2 ScaleAt(string path) => new(Sample(path, "m_LocalScale.x"), Sample(path, "m_LocalScale.y"));
+            global.Scale = ScaleAt("glow_global");
+            vertical.Scale = ScaleAt("glow_1");
+            global.SelfModulate = new Color(global.SelfModulate, Sample("glow_global", "m_Color.a"));
+            vertical.SelfModulate = new Color(vertical.SelfModulate, Sample("glow_1", "m_Color.a"));
+            halo.Modulate = new Color(Colors.White, Sample("glow_2", "m_Alpha"));
+            icon.SelfModulate = new Color(Colors.White, Sample("icon", "m_Color.a"));
+            iconGlow.SelfModulate = new Color(Sample("icon_glow", "m_Color.r"), Sample("icon_glow", "m_Color.g"),
+                Sample("icon_glow", "m_Color.b"), Sample("icon_glow", "m_Color.a"));
+        }).SetLoops();
+    }
+
+    private static void PlayFinishedUpgrade(Control group)
+    {
+        var clip = PresentationClip.Load("recruit", "loop_ascend_finish");
+        var particles = new[] { "root_point", "root_point2" }
+            .SelectMany(root => group.GetNode<Control>(root).GetChildren().OfType<TextureRect>()
+                .Select(dot => (Path: $"{root}/{dot.Name}", Dot: dot, Origin: (dot.GetParent<Control>().Size - dot.Size) / 2)))
+            .ToArray();
+        clip.Play(group, time =>
         {
-            foreach (var (path, dot) in particles)
+            foreach (var (path, dot, origin) in particles)
             {
-                dot.Position = new(29 + clip.Sample(path, "m_AnchoredPosition.x", time),
-                    66 - clip.Sample(path, "m_AnchoredPosition.y", time));
-                dot.Modulate = new Color(Hope, clip.Sample(path, "m_Alpha", time));
+                dot.Position = origin + new Vector2(clip.Sample(path, "m_AnchoredPosition.x", time),
+                    -clip.Sample(path, "m_AnchoredPosition.y", time));
+                dot.Modulate = new Color(Colors.White, clip.Sample(path, "m_Alpha", time));
             }
-            var alpha = direct ? clip.Sample("root_point2/1", "m_Alpha", time) : clip.Sample("glow_1", "m_Color.a", time);
-            glow.Modulate = new Color("ff9b32", alpha * 0.65f);
-            if (!direct) icon.Modulate = new Color(Hope, clip.Sample("icon", "m_Color.a", time));
         }).SetLoops();
     }
 }

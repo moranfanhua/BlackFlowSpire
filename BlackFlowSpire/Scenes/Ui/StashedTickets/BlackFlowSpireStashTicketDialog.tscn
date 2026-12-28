@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-bg_back_matte.png" id="res_1"]
 
@@ -42,7 +42,6 @@
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-bird_4.png" id="res_21"]
 
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/BattleSettlement/draft.png" id="res_22"]
 
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="res_23"]
 
@@ -50,12 +49,47 @@
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-btn_certain.png" id="res_25"]
 
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Ui/BlackFlowSpire_settlement_blur.gdshader" id="blur"]
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Ui/BlackFlowSpire_stash_figure.gdshader" id="figure"]
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Ui/BlackFlowSpire_stash_tree.gdshader" id="tree"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-wipe_tree.png" id="wipe"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-uifx_dissolve_2.png" id="dissolve"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/fx_img_uifx_disturb_01__6175310872434934060.png" id="noise"]
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Bender.tres" id="numbers"]
+
+[sub_resource type="ShaderMaterial" id="Blur"]
+shader = ExtResource("blur")
+
+[sub_resource type="ShaderMaterial" id="Tree"]
+shader = ExtResource("tree")
+shader_parameter/wipe = ExtResource("wipe")
+
+[sub_resource type="ShaderMaterial" id="Figure"]
+shader = ExtResource("figure")
+shader_parameter/noise_map = ExtResource("noise")
+shader_parameter/dissolve = ExtResource("dissolve")
+
+[sub_resource type="ShaderMaterial" id="Figure1"]
+shader = ExtResource("figure")
+shader_parameter/noise_map = ExtResource("noise")
+shader_parameter/dissolve = ExtResource("dissolve")
+shader_parameter/softness = 0.863
+
+[sub_resource type="ShaderMaterial" id="Bird"]
+shader = ExtResource("figure")
+shader_parameter/noise_map = ExtResource("noise")
+shader_parameter/dissolve = ExtResource("dissolve")
+shader_parameter/bird = true
+shader_parameter/drift = Vector2(-0.17, 0.19)
+shader_parameter/strength = Vector2(0.1, -0.05)
+
 [node name="BlackFlowSpireStashTicketDialog" type="Control"]
 offset_right = 1280
 offset_bottom = 720
 mouse_filter = 2
 
 [node name="Scrim" type="ColorRect" parent="."]
+material = SubResource("Blur")
 layout_mode = 0
 offset_left = 0.000
 offset_top = 0.000
@@ -143,6 +177,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Figure1" type="TextureRect" parent="."]
+material = SubResource("Figure1")
 layout_mode = 0
 offset_left = 825.300
 offset_top = 328.900
@@ -165,6 +200,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Figure2" type="TextureRect" parent="."]
+material = SubResource("Figure")
 layout_mode = 0
 offset_left = 240.500
 offset_top = 327.500
@@ -187,6 +223,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Figure3" type="TextureRect" parent="."]
+material = SubResource("Figure")
 layout_mode = 0
 offset_left = 192.600
 offset_top = 162.800
@@ -198,6 +235,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Figure4" type="TextureRect" parent="."]
+material = SubResource("Figure")
 layout_mode = 0
 offset_left = 328.500
 offset_top = 71.900
@@ -209,6 +247,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Figure5" type="TextureRect" parent="."]
+material = SubResource("Figure")
 layout_mode = 0
 offset_left = 755.700
 offset_top = 70.800
@@ -231,6 +270,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Figure6" type="TextureRect" parent="."]
+material = SubResource("Figure")
 layout_mode = 0
 offset_left = 912.400
 offset_top = 161.300
@@ -242,6 +282,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="TreeGlow" type="TextureRect" parent="."]
+material = SubResource("Tree")
 layout_mode = 0
 offset_left = 541.500
 offset_top = 61.700
@@ -253,6 +294,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Tree" type="TextureRect" parent="."]
+material = SubResource("Tree")
 layout_mode = 0
 offset_left = 557.260
 offset_top = 42.920
@@ -320,6 +362,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Bird1" type="TextureRect" parent="."]
+material = SubResource("Bird")
 layout_mode = 0
 offset_left = 487.400
 offset_top = 54.300
@@ -331,6 +374,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Bird2" type="TextureRect" parent="."]
+material = SubResource("Bird")
 layout_mode = 0
 offset_left = 549.470
 offset_top = 64.500
@@ -342,6 +386,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Bird3" type="TextureRect" parent="."]
+material = SubResource("Bird")
 layout_mode = 0
 offset_left = 633.170
 offset_top = 45.760
@@ -353,6 +398,7 @@ expand_mode = 1
 stretch_mode = 0
 
 [node name="Bird4" type="TextureRect" parent="."]
+material = SubResource("Bird")
 layout_mode = 0
 offset_left = 694.270
 offset_top = 71.020
@@ -370,7 +416,6 @@ offset_top = 258.000
 offset_right = 587.000
 offset_bottom = 438.000
 mouse_filter = 2
-texture = ExtResource("res_22")
 expand_mode = 1
 stretch_mode = 5
 
@@ -439,19 +484,47 @@ horizontal_alignment = 0
 vertical_alignment = 0
 autowrap_mode = 3
 
-[node name="Count" type="Label" parent="."]
-layout_mode = 0
-offset_left = 650.000
-offset_top = 455.000
-offset_right = 880.000
-offset_bottom = 489.000
+[node name="Count" type="HBoxContainer" parent="."]
+offset_left = 651
+offset_top = 440
+offset_right = 885
+offset_bottom = 508
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 5
+
+[node name="Title" type="Label" parent="Count"]
+layout_mode = 2
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("res_23")
 theme_override_colors/font_color = Color(0.847, 0.847, 0.847, 1)
 theme_override_font_sizes/font_size = 22
-horizontal_alignment = 1
 vertical_alignment = 1
-text_overrun_behavior = 3
+
+[node name="Current" type="Label" parent="Count"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("numbers")
+theme_override_colors/font_color = Color(0.404, 0.788, 0.949, 1)
+theme_override_font_sizes/font_size = 40
+vertical_alignment = 1
+
+[node name="Slash" type="Label" parent="Count"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("numbers")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+vertical_alignment = 1
+text = "/"
+
+[node name="Maximum" type="Label" parent="Count"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("numbers")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+vertical_alignment = 1
 
 [node name="Cancel" type="Button" parent="."]
 layout_mode = 0

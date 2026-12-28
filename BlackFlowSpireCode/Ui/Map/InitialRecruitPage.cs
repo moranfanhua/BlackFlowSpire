@@ -1,7 +1,6 @@
 using BlackFlowSpire.Recruitment;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
-using BlackFlowSpire.Parts;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.RecruitSets;
 using BlackFlowSpire.Runtime;
@@ -103,13 +102,7 @@ internal sealed class InitialRecruitPage(NMapScreen screen, RunState state, Play
             }
             var ticket = InitialRecruitService.Ticket(state, player.NetId, id)!;
             var temporary = id == entry.TemporaryId;
-            var icon = ticket.Kind switch
-            {
-                BlackFlowSpireShopOfferKind.AttackPack => "warrior",
-                BlackFlowSpireShopOfferKind.SkillPack => "tank",
-                BlackFlowSpireShopOfferKind.PowerPack => "support",
-                _ => "all"
-            };
+            var icon = StashedTicketUi.IconName(ticket.Kind);
             rows.Add(new Row
             {
                 ["icon"] = icon, ["name"] = Text(ticket.Kind.ToString()), ["temporary"] = temporary,

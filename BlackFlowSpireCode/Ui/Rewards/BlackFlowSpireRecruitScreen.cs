@@ -7,7 +7,6 @@ using BlackFlowSpire.Ui.Common;
 using BlackFlowSpire.Ui.Map;
 using Godot;
 using MegaCrit.Sts2.Core.ControllerInput;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
@@ -23,7 +22,6 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
     : Control, IOverlayScreen
 {
     private readonly TaskCompletionSource<RecruitSelection?> _result = new(TaskCreationOptions.RunContinuationsAsynchronously);
-    private readonly List<Button> _filters = [];
     private readonly List<(Button Button, RecruitEntry Entry)> _slots = [];
     private Control _canvas = null!, _preview = null!, _hopeBar = null!;
     private Button _back = null!, _skip = null!, _confirm = null!, _compare = null!;
@@ -37,10 +35,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
     internal static bool IsOpen(SceneTree tree) =>
         tree.GetFirstNodeInGroup(ScreenGroup) is Control screen && screen.IsVisibleInTree();
 
-    private Button _filterButton = null!;
-    private Control _menu = null!;
-    private Label _filterText = null!, _name = null!, _backText = null!;
-    private int _filter;
+    private Label _name = null!, _backText = null!;
     private bool _before, _skipping;
     private string PackKey => ShopCardPack.TextKey(ticket.Kind);
     private bool External => ticket.Source is RecruitSource.Battle or RecruitSource.Shop;
@@ -52,7 +47,6 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
     public NetScreenType ScreenType => NetScreenType.CardSelection;
     public bool UseSharedBackstop => true;
     public Control? DefaultFocusedControl => _stashDialog?.GetNode<Button>("Cancel")
-        ?? (_menu is { Visible: true } ? _filters[_filter] : null)
         ?? _slots.FirstOrDefault(s => s.Entry == _selected).Button ?? _slots.FirstOrDefault().Button ?? _back;
 
     internal static async Task<RecruitSelection?> Choose(Player player, RecruitTicket ticket,
@@ -127,7 +121,6 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
                 Finish(new(choice.Decision));
         };
         _compare.Pressed += () => { _before = !_before; UpdatePreview(); };
-        CreateFilter();
         foreach (var entry in offer.Entries.Where(e => e.DeckIndex == null))
             SaveManager.Instance.MarkCardAsSeen(entry.Card);
         _canvas.GetNode<ScrollContainer>("Scroll").GuiInput += ScrollWheel;
@@ -135,66 +128,6 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
         Layout();
         Rebuild();
         ModLocalization.RefreshWithLocale(this, Rebuild);
-    }
-
-    // profession_filter: collapsed selector with a right-edge flyout.
-    private void CreateFilter()
-    {
-        _filterButton = _canvas.GetNode<Button>("Filter");
-        _menu = _canvas.GetNode<Control>("Menu");
-        _menu.MoveToFront();
-        var list = _menu.GetNode<Control>("List");
-        var dismiss = _menu.GetNode<Button>("Dismiss");
-        MapAssets.ClearButtonStyle(dismiss);
-        dismiss.Pressed += () => CloseFilter(false);
-        Style(_filterButton);
-        _filterText = Label(_filterButton, "", 0, 2, 83, 37, 16, alignment: HorizontalAlignment.Center);
-        _filterButton.Pressed += () =>
-        {
-            _menu.Show();
-            _canvas.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Disabled;
-            _menu.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Enabled;
-            list.Position = new(1280, 0);
-            list.CreateTween().SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out)
-                .TweenProperty(list, "position:x", 1197f, 0.16);
-            _filters[_filter].GrabFocus();
-        };
-        for (int i = 0; i < 5; i++)
-        {
-            int index = i;
-            var item = new Button { Position = new(0, 60 + i * 60), Size = new(83, 60) };
-            list.AddChild(item);
-            Style(item);
-            item.AddThemeFontSizeOverride("font_size", 15);
-            item.Pressed += () =>
-            {
-                bool changed = _filter != index;
-                _filter = index;
-                CloseFilter(changed);
-            };
-            _filters.Add(item);
-        }
-        for (int i = 0; i < _filters.Count; i++)
-        {
-            var item = _filters[i];
-            item.FocusNeighborLeft = item.FocusNeighborRight = item.GetPath();
-            item.FocusNeighborTop = _filters[Math.Max(0, i - 1)].GetPath();
-            item.FocusNeighborBottom = _filters[Math.Min(i + 1, _filters.Count - 1)].GetPath();
-        }
-    }
-
-    private void CloseFilter(bool changed)
-    {
-        _menu.Hide();
-        _canvas.FocusBehaviorRecursive = FocusBehaviorRecursiveEnum.Inherited;
-        if (changed)
-        {
-            _selected = null;
-            _before = false;
-            Rebuild();
-        }
-        if (changed && _slots.Count > 0) _slots[0].Button.GrabFocus();
-        else _filterButton.GrabFocus();
     }
 
     private static void Style(Button button)
@@ -220,11 +153,6 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
         _cost.Text = T("cost");
         RefreshStash();
         BindStashDialog();
-        string[] titles = [T("all"), T("upgrade"), CardRarity.Common.ToLocString().GetFormattedText(),
-            CardRarity.Uncommon.ToLocString().GetFormattedText(), CardRarity.Rare.ToLocString().GetFormattedText()];
-        for (int i = 0; i < _filters.Count; i++) _filters[i].Text = titles[i];
-        _filterText.Text = _filterButton.AccessibilityName = _filter == 0 ? T("filter") : titles[_filter];
-        _menu.GetNode<Control>("List/Cursor").Position = new(0, 60 + 60 * _filter);
         BuildGrid();
         UpdatePreview();
     }
@@ -276,14 +204,13 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
         var holder = _preview.GetNode<Control>("Card");
         Clear(holder);
         _compare.Visible = _selected?.DeckIndex != null;
-        _amount.Visible = _cost.Visible = _preview.GetNode<Control>("Hope").Visible = _selected != null;
-        _preview.GetNode<Control>("Empty").Visible = _selected == null;
-        _name.Text = (_before ? _selected?.Card : _selected?.Preview)?.Title ?? T("pick");
-        _hint.Text = _selected == null ? T("hint") : Status(_selected);
-        _hint.AddThemeFontSizeOverride("font_size", _hint.Text.Length > 32 ? 13 : 17);
-        _hint.Size = new(_compare.Visible ? 158 : 312, 40);
+        _preview.Visible = _selected != null;
+        _canvas.GetNode<Control>("Preview/Empty").Visible = _selected == null;
         if (_selected != null)
         {
+            _name.Text = (_before ? _selected.Card : _selected.Preview).Title;
+            _hint.Text = Status(_selected);
+            _hint.Size = new(_compare.Visible ? 158 : 312, 40);
             _compare.Text = T(_before ? "after" : "before");
             AddCard(holder, _before ? _selected.Card : _selected.Preview, 0.91f);
             _amount.Text = _selected.Price.HopeCost.ToString();
@@ -299,14 +226,13 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
         for (var i = 0; i < _slots.Count; i++)
             if (i % Rows == Rows - 1 || i == _slots.Count - 1)
                 _slots[i].Button.FocusNeighborBottom = (!_confirm.Disabled ? _confirm : External ? _skip : _back).GetPath();
-        var current = (_slots.FirstOrDefault(s => s.Entry == _selected).Button ?? _slots.FirstOrDefault().Button ?? _filterButton).GetPath();
+        var current = (_slots.FirstOrDefault(s => s.Entry == _selected).Button ?? _slots.FirstOrDefault().Button ?? _back).GetPath();
         _skip.FocusNeighborTop = _confirm.FocusNeighborTop = current;
         _compare.FocusNeighborTop = _back.GetPath();
         _compare.FocusNeighborRight = current;
         _back.FocusNeighborBottom = _compare.Visible ? _compare.GetPath() : current;
-        var topRight = (_stash is { Disabled: false } ? _stash : _filterButton).GetPath();
-        _back.FocusNeighborRight = topRight;
-        _filterButton.FocusNeighborLeft = _stash is { Disabled: false } ? topRight : _back.GetPath();
+        _back.FocusNeighborRight = _stash?.GetPath() ?? current;
+        if (_stash != null) _stash.FocusNeighborBottom = current;
         _confirm.Modulate = _confirm.Disabled ? new Color("929292") : Colors.White;
         _amount.AddThemeColorOverride("font_color", shortfall ? UnaffordableCost : new Color("303030"));
         _confirmText.Text = T(_selected?.DeckIndex != null ? "confirmUpgrade" : "confirmRecruit");
@@ -326,7 +252,6 @@ internal sealed partial class BlackFlowSpireRecruitScreen(Player player, Recruit
         if (input.IsActionPressed(MegaInput.cancel) || input.IsActionPressed(MegaInput.back))
         {
             if (_stashDialog != null) CloseStashDialog();
-            else if (_menu.Visible) CloseFilter(false);
             else Finish(null);
         }
         else if (input.IsActionPressed(MegaInput.select) && GetViewport().GuiGetFocusOwner() is Button button
