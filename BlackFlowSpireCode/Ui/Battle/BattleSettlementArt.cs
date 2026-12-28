@@ -100,7 +100,9 @@ internal static class BattleSettlementArt
         Shade(canvas, new(0, 344), new(DesignSize.X, 456), Vector2.Zero, Vector2.Down,
             [0, 0.46f, 1], [new(0, 0, 0, 0), new(0, 0, 0, 0.54f), Colors.Black]);
 
-        var burst = result is { Hope: > 0 } ? AddLevelBurst(canvas) : null;
+        var previous = CommandLevel.FromExperience(experience - (result?.Experience ?? 0));
+        var leveledUp = command.Level > previous.Level;
+        var burst = leveledUp && animate ? AddLevelBurst(canvas) : null;
 
         var copy = new Control { Position = Vector2.Zero, MouseFilter = Control.MouseFilterEnum.Ignore };
         canvas.AddChild(copy);
@@ -158,6 +160,9 @@ internal static class BattleSettlementArt
             AddImage(stats, "experience", 873, 299, 242, 97).Modulate = new(1, 1, 1, 0.65f);
             Label(stats, Text("this_battle"), 896, 299, 154, 30, 18, Muted);
             Label(stats, $"+{earned.Experience}", 886, 327, 117, 68, 39, Muted, HorizontalAlignment.Center, numbers);
+            var handBonus = command.HandSizeBonus - previous.HandSizeBonus;
+            if (handBonus > 0)
+                Label(stats, BlackFlowSpireText.Get("UI.STATUS.hand_bonus", ("Count", handBonus)), 1094, 365, 220, 26, 17, Hope, HorizontalAlignment.Center);
             if (earned.Hope > 0)
             {
                 var pill = new Panel
@@ -209,10 +214,14 @@ internal static class BattleSettlementArt
         var hopeEnd = Math.Max(hopeClip.Length, damage.Hope > 0 ? hopeDuration : 0);
         var finish = Math.Max(entryDelay + entry.Length, Math.Max(afterHealth + healthEnd.Length, hopeAt + hopeEnd));
         var outcomeX = outcome.Position.X;
+        var lifeOrigin = lifeWindow.Position;
+        var lifeContent = lifeWindow.GetChild<Control>(0);
+        var lifeContentOrigin = lifeContent.Position;
+        var hopeOrigin = hopeWindow.Position;
         burst?.Hide();
         var timeline = canvas.CreateTween().SetParallel();
         timeline.TweenCallback(Callable.From(() => { UiSound.Play(canvas, "b_ui_rewardappear"); })).SetDelay(healthAt);
-        if (damage.Hope > 0)
+        if (leveledUp)
             timeline.TweenCallback(Callable.From(() =>
             {
                 UiSound.Play(canvas, "g_ui_rewardrecieve_each");
@@ -248,6 +257,10 @@ internal static class BattleSettlementArt
             lifeValue.Text = Mathf.RoundToInt(life.Current + (damage.Damage - damage.ShieldUsed) * (1 - lifeProgress)).ToString();
             FitNumber(lifeValue, 50, 73);
             shieldValue.Text = Mathf.RoundToInt(life.Shield + damage.ShieldUsed * (1 - lifeProgress)).ToString();
+            lifeWindow.Position = lifeOrigin + Vector2.Right * (health.Sample("", "m_AnchoredPosition.x", time - healthAt)
+                - health.Sample("", "m_AnchoredPosition.x", health.Length));
+            hopeWindow.Position = hopeOrigin + Vector2.Right * (hopeClip.Sample("", "m_AnchoredPosition.x", time - hopeAt)
+                - hopeClip.Sample("", "m_AnchoredPosition.x", hopeClip.Length));
             var width = time < afterHealth
                 ? health.Sample("", "m_SizeDelta.x", time - healthAt)
                 : healthEnd.Sample("", "m_SizeDelta.x", time - afterHealth);
@@ -255,6 +268,9 @@ internal static class BattleSettlementArt
             if (perfect != null)
             {
                 var at = time - afterHealth;
+                var x = at < 0 ? health.Sample("container", "m_AnchoredPosition.x", time - healthAt)
+                    : healthEnd.Sample("container", "m_AnchoredPosition.x", at);
+                lifeContent.Position = lifeContentOrigin + Vector2.Right * (x - healthEnd.Sample("container", "m_AnchoredPosition.x", healthEnd.Length));
                 const string holder = "layout/back_image_perfect/perfect_item_holder";
                 perfect.Position = new(healthEnd.Sample(holder, "m_AnchoredPosition.x", at) - 187, 0);
                 perfect.Modulate = new(1, 1, 1, healthEnd.Sample(holder, "m_Alpha", at));
