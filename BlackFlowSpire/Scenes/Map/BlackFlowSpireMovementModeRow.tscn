@@ -11,49 +11,50 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/move_mode_icon_times.png" id="star"]
 
 [node name="BlackFlowSpireMovementModeRow" type="Button"]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 446.0
-offset_bottom = 151.0
+offset_left = 0
+offset_top = 0
+offset_right = 379
+offset_bottom = 132
 mouse_default_cursor_shape = 2
 flat = true
-custom_minimum_size = Vector2(446, 151)
+custom_minimum_size = Vector2(379, 132)
+size_flags_horizontal = 4
 script = ExtResource("script")
 
 [node name="Background" type="TextureRect" parent="."]
-offset_left = 0.0
-offset_top = -7.0
-offset_right = 446.0
-offset_bottom = 172.0
+offset_left = -14.1
+offset_top = -19.3
+offset_right = 393.8
+offset_bottom = 152.1
 mouse_filter = 2
 texture = ExtResource("back")
 expand_mode = 1
 
 [node name="Walk" type="TextureRect" parent="."]
-offset_left = 292.0
-offset_top = -3.0
-offset_right = 448.0
-offset_bottom = 140.0
+offset_left = 248.7
+offset_top = -8.7
+offset_right = 400.7
+offset_bottom = 135.3
 mouse_filter = 2
 texture = ExtResource("walk")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="PartRing" type="TextureRect" parent="."]
-offset_left = 295.0
-offset_top = -5.0
-offset_right = 445.0
-offset_bottom = 138.0
+offset_left = 244.7
+offset_top = -15.7
+offset_right = 404.7
+offset_bottom = 144.3
 mouse_filter = 2
 texture = ExtResource("ring")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="PartArt" type="TextureRect" parent="."]
-offset_left = 319.0
-offset_top = 18.0
-offset_right = 423.0
-offset_bottom = 117.0
+offset_left = 276.7
+offset_top = 16.3
+offset_right = 372.7
+offset_bottom = 112.3
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
@@ -62,92 +63,92 @@ stretch_mode = 5
 mouse_filter = 2
 
 [node name="Name" type="Label" parent="."]
-offset_left = 294.0
-offset_top = 118.0
-offset_right = 444.0
-offset_bottom = 150.0
+offset_left = 259.4
+offset_top = 97.8
+offset_right = 376.9
+offset_bottom = 127.8
 mouse_filter = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 vertical_alignment = 1
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
 [node name="Description" type="RichTextLabel" parent="."]
-offset_left = 58.0
-offset_top = 13.0
-offset_right = 298.0
-offset_bottom = 152.0
+offset_left = 30.5
+offset_top = 9
+offset_right = 263.6
+offset_bottom = 127.7
 mouse_filter = 2
 bbcode_enabled = true
 scroll_active = false
 vertical_alignment = 1
-theme_override_colors/default_color = Color(0.85, 0.86, 0.85, 1)
+theme_override_colors/default_color = Color(1, 1, 1, 0.78)
 theme_override_font_sizes/normal_font_size = 17
 
 [node name="Remaining" type="Control" parent="."]
-offset_left = 42.0
-offset_top = 10.0
-offset_right = 184.0
-offset_bottom = 63.0
+offset_left = 15.1
+offset_top = -0.8
+offset_right = 157.1
+offset_bottom = 49.2
 mouse_filter = 2
 
 [node name="Pill" type="NinePatchRect" parent="Remaining"]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 124.0
-offset_bottom = 53.0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
 mouse_filter = 2
 texture = ExtResource("badge")
 patch_margin_left = 42
 patch_margin_right = 45
 
 [node name="Star" type="TextureRect" parent="Remaining"]
-offset_left = 14.0
-offset_top = 16.0
-offset_right = 34.0
-offset_bottom = 38.0
+offset_left = 13.3
+offset_top = 14
+offset_right = 33.3
+offset_bottom = 36
 mouse_filter = 2
 texture = ExtResource("star")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Count" type="Label" parent="Remaining"]
-offset_left = 42.0
-offset_top = 5.0
-offset_right = 142.0
-offset_bottom = 48.0
+offset_left = 39.4
+offset_top = 6
+offset_right = 141.4
+offset_bottom = 44
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.992, 0.976, 0.973, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 vertical_alignment = 1
 
 [node name="Selected" type="TextureRect" parent="."]
-offset_left = -9.0
-offset_top = -9.0
-offset_right = 470.0
-offset_bottom = 172.0
+offset_left = -32.6
+offset_top = -18
+offset_right = 413.4
+offset_bottom = 150.7
 mouse_filter = 2
 material = ExtResource("flow")
 texture = ExtResource("selected")
 expand_mode = 1
 
 [node name="Badge" type="TextureRect" parent="."]
-offset_left = 299.0
-offset_top = 66.0
-offset_right = 443.0
-offset_bottom = 142.0
+offset_left = 251.7
+offset_top = 50.4
+offset_right = 395.7
+offset_bottom = 126.4
 mouse_filter = 2
 texture = ExtResource("equipped")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Text" type="Label" parent="Badge"]
-offset_left = -3.0
-offset_top = 26.0
-offset_right = 141.0
-offset_bottom = 56.0
+offset_left = 24.9
+offset_top = 31.9
+offset_right = 113.7
+offset_bottom = 49.9
 mouse_filter = 2
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 vertical_alignment = 1
 horizontal_alignment = 1
 theme_override_colors/font_color = Color(0.196, 0.196, 0.196, 1)

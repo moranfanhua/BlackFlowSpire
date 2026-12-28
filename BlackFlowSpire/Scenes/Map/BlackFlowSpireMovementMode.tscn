@@ -46,90 +46,94 @@ focus_mode = 0
 mouse_default_cursor_shape = 0
 
 [node name="Panel" type="Control" parent="."]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 512.0
-offset_bottom = 864.0
+offset_left = 0
+offset_top = 0
+offset_right = 533
+offset_bottom = 864
 mouse_filter = 0
 
 [node name="Backdrop" type="TextureRect" parent="Panel"]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 512.0
-offset_bottom = 864.0
+offset_left = 17.1
+offset_top = 0
+offset_right = 533.5
+offset_bottom = 864
 mouse_filter = 2
 texture = ExtResource("back")
 expand_mode = 1
 
 [node name="Title" type="Label" parent="Panel"]
-offset_left = 97.0
-offset_top = 33.0
-offset_right = 357.0
-offset_bottom = 93.0
+offset_left = 137.3
+offset_top = 35.1
+offset_right = 348.5
+offset_bottom = 82.8
 mouse_filter = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.996, 0.996, 0.996, 1)
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("title")
 text_overrun_behavior = 3
 
 [node name="PointBackground" type="TextureRect" parent="Panel"]
-offset_left = 374.0
-offset_top = 9.0
-offset_right = 504.0
-offset_bottom = 122.0
+offset_left = 408.2
+offset_top = 10.9
+offset_right = 526.2
+offset_bottom = 112.9
 mouse_filter = 2
 texture = ExtResource("ap")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="PointFeet" type="TextureRect" parent="Panel"]
-offset_left = 329.0
-offset_top = 9.0
-offset_right = 431.0
-offset_bottom = 124.0
+offset_left = 364.4
+offset_top = 8.9
+offset_right = 456.4
+offset_bottom = 112.9
 mouse_filter = 2
 texture = ExtResource("foot")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="PointCaption" type="Label" parent="Panel"]
-offset_left = 387.0
-offset_top = 20.0
-offset_right = 486.0
-offset_bottom = 52.0
+offset_left = 422.5
+offset_top = 17.4
+offset_right = 503.6
+offset_bottom = 47.4
 mouse_filter = 2
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 16
 vertical_alignment = 1
 horizontal_alignment = 1
 
 [node name="Points" type="Label" parent="Panel"]
-offset_left = 405.0
-offset_top = 40.0
-offset_right = 474.0
-offset_bottom = 110.0
+offset_left = 312
+offset_top = 2.1
+offset_right = 619.6
+offset_bottom = 135.1
 mouse_filter = 2
-theme_override_font_sizes/font_size = 42
+theme_override_font_sizes/font_size = 60
+pivot_offset = Vector2(153.8, 66.5)
+scale = Vector2(0.5, 0.5)
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("numbers")
 horizontal_alignment = 1
 
 [node name="Warning" type="RichTextLabel" parent="Panel"]
-offset_left = 96.0
-offset_top = 113.0
-offset_right = 335.0
-offset_bottom = 184.0
+offset_left = 148.2
+offset_top = 100
+offset_right = 380.7
+offset_bottom = 177.5
 mouse_filter = 2
 bbcode_enabled = true
 scroll_active = false
 vertical_alignment = 1
-theme_override_colors/default_color = Color(0.85, 0.86, 0.85, 1)
+theme_override_colors/default_color = Color(0.475, 0.475, 0.475, 1)
 theme_override_font_sizes/normal_font_size = 18
 
 [node name="Finish" type="Button" parent="Panel"]
-offset_left = 334.0
-offset_top = 120.0
-offset_right = 514.0
-offset_bottom = 206.0
+offset_left = 368.9
+offset_top = 110.2
+offset_right = 535.9
+offset_bottom = 189.2
 mouse_default_cursor_shape = 2
 flat = true
 
@@ -142,31 +146,36 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Text" type="Label" parent="Panel/Finish"]
-anchor_right = 1.0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = 50.0
+offset_left = 26.1
+offset_top = 11.4
+offset_right = 139.7
+offset_bottom = 41.7
 mouse_filter = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 vertical_alignment = 1
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
 [node name="Rows" type="ScrollContainer" parent="Panel"]
-offset_left = 48.0
-offset_top = 205.0
-offset_right = 500.0
-offset_bottom = 864.0
+offset_left = 77
+offset_top = 174.3
+offset_right = 533
+offset_bottom = 858.0
 horizontal_scroll_mode = 0
-vertical_scroll_mode = 3
+vertical_scroll_mode = 1
 follow_focus = true
 
-[node name="List" type="VBoxContainer" parent="Panel/Rows"]
+[node name="Padding" type="MarginContainer" parent="Panel/Rows"]
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_bottom = 35
+theme_override_constants/margin_left = 21
+
+[node name="List" type="VBoxContainer" parent="Panel/Rows/Padding"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 8
 
 [node name="Confirm" type="ColorRect" parent="."]
 anchor_right = 1.0

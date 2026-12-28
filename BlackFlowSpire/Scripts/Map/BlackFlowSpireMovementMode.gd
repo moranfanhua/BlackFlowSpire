@@ -2,7 +2,7 @@ extends Control
 
 const ROW := preload("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMovementModeRow.tscn")
 const DESIGN_SIZE := Vector2(1536, 864)
-const SIDE_WIDTH := 512.0
+const SIDE_WIDTH := 533.0
 const DURATION := 0.16
 
 var _slide := 20.0
@@ -19,7 +19,7 @@ func _layout() -> void:
 	$Panel.position.x = size.x - (SIDE_WIDTH - _slide) * factor
 	$Panel.size.y = height
 	$Panel/Backdrop.size.y = height
-	$Panel/Rows.size.y = height - $Panel/Rows.position.y
+	$Panel/Rows.size.y = height - $Panel/Rows.position.y - 6.0
 	$Confirm/Card.scale = Vector2.ONE * factor
 	$Confirm/Card.position = (size - $Confirm/Card.size * factor) / 2.0
 
@@ -35,6 +35,9 @@ func animate(opening: bool) -> Tween:
 
 func bind_header(title: String, caption: String, points: int, warning: String, finish: String, message: String, cancel: String) -> void:
 	$Panel/Title.text = title
+	var font: Font = $Panel/Title.get_theme_font("font")
+	var width := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
+	$Panel/Title.add_theme_font_size_override("font_size", mini(30, floori(30.0 * 211.2 / maxf(width, 1.0))))
 	$Panel/PointCaption.text = caption
 	$Panel/Points.text = str(points)
 	$Panel/Warning.text = warning
@@ -46,6 +49,6 @@ func bind_header(title: String, caption: String, points: int, warning: String, f
 
 func add_mode(title: String, description: String, icon: String, uses: int, maximum: int, remaining: String, equipped: String) -> Button:
 	var row := ROW.instantiate() as Button
-	$Panel/Rows/List.add_child(row)
+	$Panel/Rows/Padding/List.add_child(row)
 	row.bind_mode(title, description, icon, uses, maximum, remaining, equipped)
 	return row
