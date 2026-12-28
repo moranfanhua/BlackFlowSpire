@@ -35,7 +35,6 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
     private static readonly Vector2 ConfirmPosition = new(40.4f, 387.6f);
     private static readonly Color Green = new("32ff84");
     private static readonly Color Teal = new("26f4c6");
-    private static readonly Color CollectibleTint = new("ffc879");
     private readonly List<RewardCard> _cards = [];
     private Control _canvas = null!;
     private Control _result = null!;
@@ -257,7 +256,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         {
             GoldReward => ("gold-underlay", Green),
             CardReward or BlackFlowSpireBattleCardPackReward => ("draft-underlay", Teal),
-            RelicReward or BlackFlowSpireCollectibleReward => ("relic-underlay", CollectibleTint),
+            RelicReward or BlackFlowSpireCollectibleReward => ("relic-underlay", Teal),
             PotionReward => ("potion-underlay", new Color("8adfed")),
             _ => ("draft-underlay", Teal)
         };
