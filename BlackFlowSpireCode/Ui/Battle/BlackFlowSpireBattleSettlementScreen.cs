@@ -32,7 +32,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
 {
     private const string ViewName = "BlackFlowSpireBattleSettlement";
     private const float CardStride = 265;
-    private static readonly Vector2 ConfirmPosition = new(40.4f, 387.6f);
+    private static readonly Vector2 ConfirmPosition = new(40.4f, 362.2f);
     private static readonly Color Green = new("32ff84");
     private static readonly Color Teal = new("26f4c6");
     private readonly List<RewardCard> _cards = [];

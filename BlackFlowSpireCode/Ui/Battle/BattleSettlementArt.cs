@@ -115,6 +115,9 @@ internal static class BattleSettlementArt
         var (lifeWindow, stats) = CreateReveal(canvas, 738);
         AddImage(stats, "life", 648, 174, 217, 97);
         Label(stats, Text("life"), 696, 174, 164, 30, 18, alignment: HorizontalAlignment.Center);
+        var lossTexture = MapAssets.Texture("res://BlackFlowSpire/Images/Shop/Secret/particle_glow_still.png");
+        var lifeLoss = AddImage(stats, lossTexture, 686, 166, 197, 137);
+        lifeLoss.Modulate = Colors.Transparent;
         var lifeValue = Label(stats, life.Current.ToString(), 704, 207, 73, 63, 50, new("53b9e4"), HorizontalAlignment.Right, numbers);
         Label(stats, $"/{life.Maximum}", 784, 218, 74, 53, 30, font: numbers);
         FitNumber(lifeValue, 50, 73);
@@ -122,6 +125,8 @@ internal static class BattleSettlementArt
         AddImage(stats, "shield", 873, 174, 113, 97);
         AddImage(stats, "shield-icon", 885, 181, 14, 17, true);
         Label(stats, Text("shield"), 909, 174, 74, 30, 18);
+        var shieldLoss = AddImage(stats, lossTexture, 865.5f, 197, 128, 89);
+        shieldLoss.Modulate = Colors.Transparent;
         var shieldValue = Label(stats, life.Shield.ToString(), 885, 204, 90, 63, 48, Muted, HorizontalAlignment.Center, numbers);
 
         Control? perfect = null;
@@ -176,10 +181,18 @@ internal static class BattleSettlementArt
         var capacity = Rect(stats, new(0.19f, 0.11f, 0, 0.83f), barLeft, 475, barWidth, 68);
         var hopeFill = Rect(stats, new("f0cb01"), barLeft, 475, fill, 68);
         Label(stats, Text("hope"), 727, 443, 340, 32, 18, Hope);
-        var balance = Label(stats, $"◂{hope.Balance}", Math.Min(barLeft + fill + 8, 1100), 480, 91, 58, 34,
+        var balance = Label(stats, $"{hope.Balance}", Math.Min(barLeft + fill + 8, 1100), 480, 91, 58, 34,
             fill > barWidth - 85 ? new Color("2b2000") : Hope, font: numbers);
         FitNumber(balance, 34, 82);
-        var maximum = Label(stats, $"◂{hope.Maximum}", 1190, 480, 111, 58, 34, Muted, font: numbers);
+        var maximum = Label(stats, $"{hope.Maximum}", 1190, 480, 111, 58, 34, Muted, font: numbers);
+
+        var marker = MapAssets.Texture("res://BlackFlowSpire/Images/Ui/TopBar/hope-marker.png");
+        foreach (var value in new[] { balance, maximum })
+        {
+            var triangle = AddImage(value, marker, -10, 25, 7.2f, 8.4f);
+            triangle.FlipH = triangle.FlipV = true;
+            triangle.Modulate = value == maximum ? Muted : Hope;
+        }
 
         if (!animate) return null;
 
@@ -205,7 +218,19 @@ internal static class BattleSettlementArt
                 UiSound.Play(canvas, "g_ui_rewardrecieve_each");
                 if (ResourceLoader.Exists("res://BlackFlowSpire/Audio/g_ui_tick.wav"))
                     UiSound.Play(canvas, "g_ui_tick");
-                burst?.Show();
+                if (burst != null)
+                {
+                    burst.Show();
+                    var flare = burst.CreateTween().SetParallel().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
+                    foreach (var image in burst.GetChildren().OfType<TextureRect>())
+                    {
+                        image.PivotOffset = image.Size / 2;
+                        var offset = image.Position + image.PivotOffset - new Vector2(654, 346);
+                        flare.TweenProperty(image, "scale", Vector2.One, 0.55).From(Vector2.One * 0.24f);
+                        flare.TweenProperty(image, "position", image.Position, 0.55).From(image.Position - offset * 0.66f);
+                        flare.TweenProperty(image, "modulate:a", 0f, 0.45).SetDelay(0.3);
+                    }
+                }
             })).SetDelay(hopeAt);
         void Sample(float time)
         {
@@ -217,6 +242,9 @@ internal static class BattleSettlementArt
             outcome.Modulate = new(1, 1, 1, entry.Sample("panel_const_success", "m_Alpha", intro));
 
             var lifeProgress = Mathf.Clamp((time - healthDeltaAt) / deltaDuration, 0, 1);
+            var lossAlpha = Mathf.Sin(lifeProgress * Mathf.Pi) * 0.85f;
+            if (damage.Damage > damage.ShieldUsed) lifeLoss.Modulate = new(1, 0.12f, 0.06f, lossAlpha);
+            if (damage.ShieldUsed > 0) shieldLoss.Modulate = new(1, 0.12f, 0.06f, lossAlpha);
             lifeValue.Text = Mathf.RoundToInt(life.Current + (damage.Damage - damage.ShieldUsed) * (1 - lifeProgress)).ToString();
             FitNumber(lifeValue, 50, 73);
             shieldValue.Text = Mathf.RoundToInt(life.Shield + damage.ShieldUsed * (1 - lifeProgress)).ToString();
@@ -248,9 +276,9 @@ internal static class BattleSettlementArt
             var units = hope.Maximum > 0 ? barWidth / hope.Maximum : 0f;
             capacity.Size = new(units * shownMax, capacity.Size.Y);
             hopeFill.Size = new(units * shownHope, hopeFill.Size.Y);
-            maximum.Text = $"◂{Mathf.RoundToInt(shownMax)}";
+            maximum.Text = $"{Mathf.RoundToInt(shownMax)}";
             balance.Position = new(Math.Min(barLeft + hopeFill.Size.X + 8, 1100), balance.Position.Y);
-            balance.Text = $"◂{Mathf.RoundToInt(shownHope)}";
+            balance.Text = $"{Mathf.RoundToInt(shownHope)}";
             FitNumber(balance, 34, 82);
         }
         timeline.TweenMethod(Callable.From<float>(Sample), 0f, (float)finish, finish);
