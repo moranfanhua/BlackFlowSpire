@@ -163,18 +163,21 @@ public static class BlackFlowSpireMapUi
 
         void PreviewRoute(BlackFlowSpireTravelRoute? route)
         {
-            var edges = new Dictionary<(int, int), int>();
+            // Use the grid layout's entryAnimStepDelay for successive segments.
+            const float stepDelay = 0.12f;
+            var edges = new Dictionary<(int, int), (int Kind, bool Forward, float Delay)>();
             if (route != null)
                 for (var index = 1; index < route.NodeIds.Count; index++)
                 {
                     var from = route.NodeIds[index - 1];
                     var to = route.NodeIds[index];
-                    edges[(Math.Min(from, to), Math.Max(from, to))] = (int)BlackFlowSpireTopiaRules.GetNodeTopiaKind(map, to);
+                    edges[(Math.Min(from, to), Math.Max(from, to))] =
+                        ((int)BlackFlowSpireTopiaRules.GetNodeTopiaKind(map, to), from < to, (index - 1) * stepDelay);
                 }
             foreach (var road in roads)
             {
-                var selected = edges.TryGetValue((road.From, road.To), out var topiaKind);
-                road.Visual.Call("set_selected", selected, selected ? topiaKind : 0);
+                var selected = edges.TryGetValue((road.From, road.To), out var edge);
+                road.Visual.Call("set_selected", selected, edge.Kind, edge.Forward, edge.Delay);
             }
         }
 

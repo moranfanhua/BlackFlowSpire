@@ -6,6 +6,8 @@ var _grow_tween: Tween
 var _route_tween: Tween
 var _selected := false
 var _weather_kind := 0
+var _forward := true
+var _delay := 0.0
 var _active_branch: Node = null
 var _route_bottoms: Dictionary
 
@@ -60,11 +62,13 @@ func _reset_branch(branch: Control) -> void:
 			child.material.set_shader_parameter("opacity", 0.0)
 			child.material.set_shader_parameter("threshold_one", 1.0)
 
-func set_selected(selected: bool, weather_kind: int = 0) -> void:
-	if selected == _selected and weather_kind == _weather_kind:
+func set_selected(selected: bool, weather_kind: int = 0, forward: bool = true, delay: float = 0.0) -> void:
+	if selected == _selected and (not selected or (weather_kind == _weather_kind and forward == _forward and is_equal_approx(delay, _delay))):
 		return
 	_selected = selected
 	_weather_kind = weather_kind
+	_forward = forward
+	_delay = delay
 	if _route_tween:
 		_route_tween.kill()
 
@@ -77,7 +81,10 @@ func set_selected(selected: bool, weather_kind: int = 0) -> void:
 			if other != target:
 				_reset_branch(other)
 		_active_branch = target
-		target.visible = true
+		# Use the full road height even while the normal strip is growing.
+		target.pivot_offset = size / 2.0
+		target.scale.y = 1.0 if forward else -1.0
+		target.visible = delay <= 0.0
 		_play_route_entry(target)
 		return
 
@@ -129,6 +136,9 @@ func _play_route_entry(target: Control) -> void:
 				"m_SizeDelta.y":
 					layer.offset_bottom = float(_route_bottoms[layer]) + value - float(track.keys[-1].value)
 	_route_tween = create_tween()
+	if _delay > 0.0:
+		_route_tween.tween_interval(_delay)
+		_route_tween.tween_callback(target.show)
 	_route_tween.tween_method(sample, 0.0, _route_clip.last_key_time, _route_clip.last_key_time)
 	sample.call(0.0)
 
