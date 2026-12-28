@@ -1,3 +1,4 @@
+using BlackFlowSpire.Audio;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
@@ -162,6 +163,8 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
     {
         _canvas.GetNode<Label>("Title").Text = StashedTicketUi.Text("use_title");
         _canvas.GetNode<Label>("Description").Text = StashedTicketUi.Text("use_description");
+        _canvas.GetNode<Label>("Limit").Text = StashedTicketUi.Text("remaining",
+            ("Count", StashedTicketService.RemainingUses(state, player.NetId)));
         _canvas.GetNode<Label>("EmptyText").Text = StashedTicketUi.Text("empty");
         var confirm = StashedTicketUi.Text("use");
         _confirm.GetNode<Label>("Text").Text = confirm;
@@ -231,6 +234,7 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
     private void Leave()
     {
         if (_busy || _leavePlayback != null) return;
+        UiSound.Play(GetParent(), "g_ui_btn_n");
         if (_confirmLeave)
         {
             close();
@@ -264,7 +268,15 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
                     && StashedTicketService.For(state, player.NetId).Any(t => t.SourceId == ticket.SourceId)
                     && Time.GetTicksMsec() < until)
                     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                if (IsInsideTree()) close();
+                if (!IsInsideTree()) return;
+                var remaining = StashedTicketService.For(state, player.NetId);
+                if (remaining.Any(item => item.SourceId == ticket.SourceId)
+                    || StashedTicketService.RemainingUses(state, player.NetId) == 0) close();
+                else
+                {
+                    _selected = null;
+                    RefreshItems();
+                }
             }
         }
         finally

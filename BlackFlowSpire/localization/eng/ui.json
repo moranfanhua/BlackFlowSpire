@@ -71,6 +71,7 @@
   "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.use_title": "Use Stashed Tickets",
   "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.use_description": "Use a stashed ticket to recruit or upgrade a card.",
   "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.empty": "No stashed tickets",
+  "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.remaining": "Uses remaining: {Count}",
   "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.use": "Use Ticket",
   "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.leave": "Leave",
   "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.leave_confirm": "Confirm Leave",

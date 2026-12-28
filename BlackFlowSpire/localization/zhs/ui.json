@@ -71,6 +71,7 @@
   "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.use_title": "使用留存招募券",
   "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.use_description": "选择一张暂存券，招募新牌或进阶已有卡牌。",
   "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.empty": "没有留存的招募券",
+  "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.remaining": "剩余可用次数：{Count}",
   "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.use": "使用招募券",
   "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.leave": "离开",
   "BLACK_FLOW_SPIRE.UI.STASHED_TICKET.leave_confirm": "确认离开",

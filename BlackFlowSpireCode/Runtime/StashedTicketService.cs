@@ -25,6 +25,13 @@ internal static class StashedTicketService
     internal static ulong? EventPlayer(RunState state) => TeamSync.IsOnline
         ? BlackFlowSpireGenerationService.TeamData(state).Turn.PlayerId : LocalContext.GetMe(state)?.NetId;
 
+    internal static int RemainingUses(RunState state, ulong player)
+    {
+        if (!TryGetEvent(state, player, out var rest)) return 0;
+        var count = For(state, player).Count;
+        return rest ? Math.Min(1, count) : count;
+    }
+
     internal static bool HasEventTickets(RunState state) => EventPlayer(state) is { } id && For(state, id).Count > 0;
 
     // A remote player may stash or recruit after the host's map checkpoint.
