@@ -67,6 +67,13 @@ func _layout() -> void:
 
 func bind_story(background: Texture2D, title: String, description: String) -> void:
 	$Canvas/Artwork.bind_background(background)
+	if not _first_story or title != $Canvas/Story/Title.text or description != _description.text:
+		_elapsed = 0.0
+		_result_elapsed = 0.0
+		_complete_text = false
+		_intro_ready_at = -1.0
+		_intro_slide_at = -1.0
+		_description.visible_characters = 0
 	$Canvas/Story/Title.text = title
 	_description.text = description
 	_first_story = true
@@ -150,6 +157,8 @@ func follow_choice(index: int, revealed: bool) -> void:
 func bind_choice(index: int, title: String, description: String, icon: Texture2D, enabled: bool = true, hint := "", item_name := "", item_hint := "") -> void:
 	var option := get_choice(index)
 	option.set_meta("available", enabled)
+	for layer in ["Background", "ExpandedBackground", "Header"]:
+		option.get_node(layer).self_modulate = Color.WHITE if enabled else Color(0.6,0.6,0.6)
 	option.get_node("Title").text = title
 	option.get_node("Description").text = description
 	var item := icon != null and not icon.resource_path.contains("/Events/Exit/")
@@ -317,7 +326,7 @@ func _update_intro() -> void:
 	var option_panel: Control = _choice_scroll if _choice_scroll.visible else _choices
 	if not _result:
 		option_panel.position.x = DESIGN.x - _choice_area_size.x * _choice_area_scale.x + 650.0 * (1.0 - intro)
-	$Canvas/Story.position.x = -168.0 * intro
+	$Canvas/Story.position.x = 0.0 if _result else -168.0 * intro
 	if _result:
 		_description.visible_characters = floori(_result_elapsed / TEXT_INTERVAL)
 	else:
