@@ -30,7 +30,7 @@ internal sealed class ExpeditionPicker
         _canvas = _view.GetNode<Control>("Canvas");
         _back = Node<Button>("Back");
         _confirm = Node<Button>("Confirm");
-        var grid = Node<GridContainer>("Scroll/Cards");
+        var grid = Node<GridContainer>("Scroll/Padding/Cards");
         var itemScene = ResourceLoader.Load<PackedScene>(SceneFolder + "BlackFlowSpireExpeditionCard.tscn");
         foreach (var card in owner.Deck.Cards.Where(BlackFlowSpireGenerationService.CanDispatchCard))
         {

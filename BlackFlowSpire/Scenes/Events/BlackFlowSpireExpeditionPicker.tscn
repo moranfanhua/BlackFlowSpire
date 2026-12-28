@@ -249,6 +249,21 @@ theme_override_colors/font_color = Color(0.88, 0.96, 0.93, 1)
 theme_override_colors/font_outline_color = Color(0.025, 0.09, 0.11, 1)
 theme_override_constants/outline_size = 4
 
+[node name="Dust" type="CPUParticles2D" parent="Canvas"]
+position = Vector2(300,421)
+amount = 30
+lifetime = 5.0
+preprocess = 5.0
+emission_shape = 3
+emission_rect_extents = Vector2(260,200)
+direction = Vector2(0,-1)
+gravity = Vector2(0,0)
+initial_velocity_min = 8.0
+initial_velocity_max = 24.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(1,0.83,0.56,0.4)
+
 [node name="Scroll" type="ScrollContainer" parent="Canvas"]
 offset_left = 671.000
 offset_top = 164.000
@@ -257,7 +272,12 @@ offset_bottom = 549.000
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="Cards" type="GridContainer" parent="Canvas/Scroll"]
+[node name="Padding" type="MarginContainer" parent="Canvas/Scroll"]
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 30
+
+[node name="Cards" type="GridContainer" parent="Canvas/Scroll/Padding"]
 columns = 5
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8

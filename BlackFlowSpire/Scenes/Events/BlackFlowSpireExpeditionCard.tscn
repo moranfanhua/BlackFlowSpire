@@ -53,9 +53,9 @@ theme_override_constants/outline_size = 4
 
 [node name="Selected" type="TextureRect" parent="."]
 offset_left = -22.500
-offset_top = -16.500
+offset_top = -22.500
 offset_right = 127.500
-offset_bottom = 121.500
+offset_bottom = 127.500
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("selected")
