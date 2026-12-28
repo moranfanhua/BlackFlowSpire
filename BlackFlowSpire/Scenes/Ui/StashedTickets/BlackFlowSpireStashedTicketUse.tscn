@@ -46,6 +46,13 @@
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/use-icon_leave_btn.png" id="res_23"]
 
+[sub_resource type="Gradient" id="fade"]
+colors = PackedColorArray(0,0,0,0.55,0,0,0,0)
+
+[sub_resource type="GradientTexture2D" id="shade"]
+gradient = SubResource("fade")
+fill_to = Vector2(0,1)
+
 [node name="BlackFlowSpireStashedTicketUse" type="Control"]
 offset_right = 1280
 offset_bottom = 720
@@ -216,6 +223,84 @@ texture = ExtResource("res_15")
 expand_mode = 1
 stretch_mode = 0
 
+[node name="Shade0" type="TextureRect" parent="."]
+offset_top = 0
+offset_right = 1280
+offset_bottom = 145
+texture = SubResource("shade")
+expand_mode = 1
+flip_v = false
+mouse_filter = 2
+
+[node name="Shade1" type="TextureRect" parent="."]
+offset_top = 575
+offset_right = 1280
+offset_bottom = 720
+texture = SubResource("shade")
+expand_mode = 1
+flip_v = true
+mouse_filter = 2
+
+[node name="Dust0" type="CPUParticles2D" parent="."]
+position = Vector2(105,240)
+amount = 12
+lifetime = 4
+preprocess = 4
+emission_shape = 3
+emission_rect_extents = Vector2(100,95)
+gravity = Vector2(0,-1)
+direction = Vector2(0,-1)
+initial_velocity_min = 6
+initial_velocity_max = 17
+scale_amount_min = 1
+scale_amount_max = 2
+color = Color(0.7,1,0.9,0.5)
+
+[node name="Dust1" type="CPUParticles2D" parent="."]
+position = Vector2(304,360)
+amount = 12
+lifetime = 4
+preprocess = 4
+emission_shape = 3
+emission_rect_extents = Vector2(100,95)
+gravity = Vector2(0,-1)
+direction = Vector2(0,-1)
+initial_velocity_min = 6
+initial_velocity_max = 17
+scale_amount_min = 1
+scale_amount_max = 2
+color = Color(0.7,1,0.9,0.5)
+
+[node name="Dust2" type="CPUParticles2D" parent="."]
+position = Vector2(123,510)
+amount = 12
+lifetime = 4
+preprocess = 4
+emission_shape = 3
+emission_rect_extents = Vector2(100,95)
+gravity = Vector2(0,-1)
+direction = Vector2(0,-1)
+initial_velocity_min = 6
+initial_velocity_max = 17
+scale_amount_min = 1
+scale_amount_max = 2
+color = Color(0.7,1,0.9,0.5)
+
+[node name="Dust3" type="CPUParticles2D" parent="."]
+position = Vector2(286,596)
+amount = 12
+lifetime = 4
+preprocess = 4
+emission_shape = 3
+emission_rect_extents = Vector2(100,95)
+gravity = Vector2(0,-1)
+direction = Vector2(0,-1)
+initial_velocity_min = 6
+initial_velocity_max = 17
+scale_amount_min = 1
+scale_amount_max = 2
+color = Color(0.7,1,0.9,0.5)
+
 [node name="Title" type="Label" parent="."]
 layout_mode = 0
 offset_left = 52.000
@@ -283,7 +368,7 @@ offset_bottom = 419.000
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("res_16")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 3
@@ -396,7 +481,8 @@ offset_top = 27.5
 offset_bottom = 57.5
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("res_16")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.55,0.55,0.55,1)
 horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 3
@@ -410,7 +496,8 @@ offset_top = 27.5
 offset_bottom = 57.5
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("res_16")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.75,0.75,0.75,1)
 horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 3
