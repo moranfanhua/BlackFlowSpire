@@ -361,7 +361,7 @@ public static class BlackFlowSpireMapUi
             }
         }
 
-        details = new NodeDetailsPanel(root, (key, size) => Glyph(key, size, screen, state, details: true), MoveToSelection, () =>
+        details = new NodeDetailsPanel(root, progress, engine, (key, size) => Glyph(key, size, screen, state, details: true), MoveToSelection, () =>
         {
             if (!selectedNodeId.HasValue) return;
             var node = map.GetNode(selectedNodeId.Value);

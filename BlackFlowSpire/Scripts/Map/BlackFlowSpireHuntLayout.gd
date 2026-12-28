@@ -2,11 +2,8 @@ extends Control
 @export var details_entry := false
 @export var side_panel_start: float = -1.0
 var _side_title: Label
-var _side_description: Label
-var _side_rules: Label
 var _side_band: Control
 var _side_info: Control
-var _side_intel: Control
 var _side_base: Dictionary
 var _text_layout_queued := false
 var _details_playback: Tween
@@ -23,22 +20,14 @@ func _ready() -> void:
 	resized.connect(_layout)
 	if side_panel_start >= 0.0:
 		_side_title = get_node("%NodeTitle") as Label
-		_side_description = get_node("%NodeDescription") as Label
-		_side_rules = get_node("%NodeRules") as Label
 		_side_band = get_node("Canvas/TitleBand") as Control
 		_side_info = get_node("Canvas/InfoBand") as Control
-		_side_intel = get_node("%EnemyIntelligence") as Control
 		_side_base = {
 			"title_height": _side_title.size.y,
 			"band_height": _side_band.size.y,
 			"info_y": _side_info.position.y,
-			"description_y": _side_description.position.y,
-			"description_height": _side_description.size.y,
-			"intel_y": _side_intel.position.y
 		}
 		_side_title.minimum_size_changed.connect(_queue_text_layout)
-		_side_description.minimum_size_changed.connect(_queue_text_layout)
-		_side_rules.minimum_size_changed.connect(_queue_text_layout)
 	_layout()
 	if details_entry:
 		var canvas := get_node("Canvas") as Control
@@ -101,6 +90,7 @@ func _layout() -> void:
 		var left := canvas.position.x + side_panel_start * factor
 		background.position = Vector2(left, 0.0)
 		background.size = Vector2(maxf(0.0, size.x-left), size.y)
+		$Background/Paper.offset_left = -473.0 * factor
 		_queue_text_layout()
 
 # Shared by runtime C# binding and the scene preview. No translated text lives here.
@@ -128,12 +118,5 @@ func _layout_side_content() -> void:
 	var extra := maxf(0.0, title_bottom+10.0-band_bottom)
 	_side_band.size.y = float(_side_base.band_height)+extra
 	_side_info.position.y = float(_side_base.info_y)+extra
-	_side_description.position.y = float(_side_base.description_y)+extra
-	var description_minimum := 0.0 if _side_rules.visible else float(_side_base.description_height)
-	_side_description.size.y = maxf(description_minimum, _side_description.get_combined_minimum_size().y)
-	var content_bottom := _side_description.position.y + _side_description.size.y
-	_side_rules.position.y = content_bottom + 12.0
-	_side_rules.size.y = _side_rules.get_combined_minimum_size().y
-	if _side_rules.visible:
-		content_bottom = _side_rules.position.y + _side_rules.size.y
-	_side_intel.position.y = maxf(float(_side_base.intel_y)+extra, content_bottom+15.0)
+	$Canvas/DetailsScroll.position.y = 201.0 + extra
+	$Canvas/DetailsScroll.size.y = maxf(1.0, 263.0 - extra)
