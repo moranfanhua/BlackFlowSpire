@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Material" path="res://BlackFlowSpire/Materials/BlackFlowSpireDialogRing.tres" id="ring"]
 [ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Ui/BlackFlowSpire_stash_figure.gdshader" id="figure"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/fx_img_uifx_disturb_01__6175310872434934060.png" id="noise"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-uifx_dissolve_2.png" id="dissolve"]
@@ -186,6 +187,27 @@ mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("grain")
 self_modulate = Color(1,1,1,0.46)
+
+[node name="Ring" type="TextureRect" parent="Grain"]
+material = ExtResource("ring")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("grain")
+
+[node name="Dust" type="CPUParticles2D" parent="Grain"]
+position = Vector2(150,150)
+amount = 64
+lifetime = 2.0
+preprocess = 1.0
+spread = 180
+gravity = Vector2(0,0)
+initial_velocity_min = 60
+initial_velocity_max = 200
+scale_amount_min = 1
+scale_amount_max = 3
+color = Color(1,0.86,0.6,0.5)
 
 [node name="Back1" type="TextureRect" parent="."]
 offset_left = 702.500

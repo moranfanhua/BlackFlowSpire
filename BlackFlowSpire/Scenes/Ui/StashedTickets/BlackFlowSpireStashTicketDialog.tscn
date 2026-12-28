@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Material" path="res://BlackFlowSpire/Materials/BlackFlowSpireDialogRing.tres" id="ring"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-bg_back_matte.png" id="res_1"]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-bg_back_left.png" id="res_2"]
@@ -176,6 +177,14 @@ texture = ExtResource("res_4")
 expand_mode = 1
 stretch_mode = 0
 self_modulate = Color(1, 1, 1, 0.46)
+
+[node name="Ring" type="TextureRect" parent="CenterGrain"]
+material = ExtResource("ring")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("res_4")
 
 [node name="Sparks" type="CPUParticles2D" parent="CenterGrain"]
 position = Vector2(150,150)

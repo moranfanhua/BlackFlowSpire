@@ -8,6 +8,7 @@ internal static class DeerBackdrop
     public static Action<float> Bind(Control root, PresentationClip clip)
     {
         var grain = root.GetNode<Control>("Grain");
+        var ring = grain.GetNode<Control>("Ring");
         var figures = Enumerable.Range(1, 8).Select(i =>
         {
             var body = root.GetNode<Control>($"Body{i}");
@@ -18,6 +19,8 @@ internal static class DeerBackdrop
         return time =>
         {
             float Sample(string path, string channel) => clip.Sample(path, channel, time);
+            const string mesh = "panel_bg/group_back/ui_mesh_bg";
+            ring.SelfModulate = new(1, Sample(mesh, "m_Color.g"), Sample(mesh, "m_Color.r"), 1);
             grain.Modulate = new(Colors.White, Sample("panel_bg/group_back/ui_mesh_bg", "m_Color.a"));
             foreach (var f in figures)
             {
