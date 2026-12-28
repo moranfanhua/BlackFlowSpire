@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/NodeEffects/effect_polar_light.tres" id="effect_polar_light"]
+[ext_resource type="ArrayMesh" path="res://BlackFlowSpire/Materials/Map/Movement/portal_wave.tres" id="mesh"]
+
+[node name="purple" type="Node2D"]
+position = Vector2(40, 40)
+
+[node name="polar_mesh" type="MeshInstance2D" parent="."]
+mesh = ExtResource("mesh")
+position = Vector2(0, 3.01)
+scale = Vector2(62.35, 62.35)
+material = ExtResource("effect_polar_light")
+modulate = Color(0.801458, 0.117925, 1, 1)

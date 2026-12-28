@@ -6,6 +6,17 @@ public sealed record BlackFlowSpireNodeVisual(string Id, string? Icon, string Th
     bool HasEnemyIntel = false, bool UsesStageTitle = false, bool AlwaysVisible = false,
     string? FocusIcon = null, string? HintImage = null)
 {
+    // RL06GridNodeViewData maps the two hide records to theme 0, regardless
+    // of the concealed node's type. Exit effects differ from walking cores.
+    public string MapEffect => Id switch
+    {
+        BlackFlowSpireNodeVisuals.EMPTY or BlackFlowSpireNodeVisuals.HIDE_BATTLE
+            or BlackFlowSpireNodeVisuals.HIDE_INVISIBLE => "empty",
+        BlackFlowSpireNodeVisuals.FINAL => "portal_green",
+        BlackFlowSpireNodeVisuals.EVACUATE => "portal_yellow",
+        _ => Theme
+    };
+
     // Native walking cores use the visible node decoration. The two hidden
     // decorations explicitly fall back to grey, despite their colored icons.
     public string WalkCoreTexture => Id is BlackFlowSpireNodeVisuals.HIDE_BATTLE or BlackFlowSpireNodeVisuals.HIDE_INVISIBLE ? "grey" : Theme switch

@@ -158,7 +158,9 @@ public static class BlackFlowSpireMapUi
         }
 
         var buttons = new Dictionary<int, Button>();
-        var reachability = new Dictionary<int, (Control Ring, Control? Caption)>();
+        const string effects = "res://BlackFlowSpire/Scenes/Map/NodeEffects/";
+        static Node2D Effect(string name) => ResourceLoader.Load<PackedScene>(effects + name + ".tscn").Instantiate<Node2D>();
+        var reachability = new Dictionary<int, (Node2D Backlight, Control? Caption)>();
         var captionScene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapNodeCaption.tscn");
         var selectionMarker = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapSelection.tscn").Instantiate<Control>();
         world.AddChild(selectionMarker);
@@ -219,10 +221,10 @@ public static class BlackFlowSpireMapUi
         {
             var previewRoutes = BlackFlowSpireTravelRules.FindRoutes(map, part, engine.IsOverloaded,
                 BlackFlowSpireCollectibleRules.MakesLastPartUseFree(engine.Collectibles));
-            foreach (var (id, (ring, caption)) in reachability)
+            foreach (var (id, (backlight, caption)) in reachability)
             {
-                ring.Visible = IsReachable(map.GetNode(id), previewRoutes);
-                caption?.Call("set_reachable", ring.Visible || id == map.PositionNodeId);
+                backlight.Visible = id != map.PositionNodeId && IsReachable(map.GetNode(id), previewRoutes);
+                caption?.Call("set_reachable", backlight.Visible || id == map.PositionNodeId);
             }
             foreach (var (visual, from, to) in roads)
                 visual.Call("set_passable", part == null && !engine.IsOverloaded && BlackFlowSpireRoadPresentation.IsPassable(
@@ -262,12 +264,12 @@ public static class BlackFlowSpireMapUi
                 MouseFilter = Control.MouseFilterEnum.Ignore
             };
             button.AddChild(visual);
-            var ring = MapAssets.Focus(view.IconKey == BlackFlowSpireNodeVisuals.EMPTY ? 58 : 104,
-                new Color(0.83f, 0.92f, 0.9f, 0.26f));
-            ring.Visible = enabled && !isCurrent;
-            visual.AddChild(ring);
+            var backlight = Effect(view.IconKey == BlackFlowSpireNodeVisuals.EMPTY ? "reach_empty" : "reach_normal");
+            backlight.Visible = enabled && !isCurrent;
+            visual.AddChild(backlight);
             var glyph = Glyph(view.IconKey, 80, screen, state);
             visual.AddChild(glyph);
+            glyph.AddChild(Effect(BlackFlowSpireNodeVisuals.Get(view.IconKey).MapEffect));
             if (!inspection)
             {
                 if (!sameRegion) PlayNodeEntry(visual, glyph);
@@ -291,7 +293,7 @@ public static class BlackFlowSpireMapUi
                 caption.GetNode<Label>("Row/Name").AddThemeFontOverride("font", MapAssets.Font);
                 caption.Call("bind_caption", captionText, node.Completed && !occupied, enabled || isCurrent);
             }
-            reachability.Add(node.Id, (ring, caption));
+            reachability.Add(node.Id, (backlight, caption));
             void Focus(bool focused)
             {
                 visual.Scale = Vector2.One * (focused ? 1.05f : 1);

@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_sprite_add.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/ZoneEntry/img_uifx_basicglow_01__-2789949594614985929.png" id="base"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_common_flow_02__-6975987085250794212.png" id="dissolve_one"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_common_flow_02__-6975987085250794212.png" id="distortion"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/base_texture = ExtResource("base")
+shader_parameter/has_base = true
+shader_parameter/base_st = Vector4(1, 1, 0, 0)
+shader_parameter/dissolve_one_texture = ExtResource("dissolve_one")
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_st = Vector4(0.3, 0.3, 0, 0)
+shader_parameter/distortion_texture = ExtResource("distortion")
+shader_parameter/has_distortion = true
+shader_parameter/distortion_st = Vector4(0.2, 0.2, 0, 0)
+shader_parameter/distortion_speed = Vector2(0.3, 0.15)
+shader_parameter/distortion_strength = Vector2(0.05, 0.09)
+shader_parameter/distortion_signed = true
+shader_parameter/dissolve_threshold = Vector2(0.19, 0)
+shader_parameter/dissolve_smoothness = Vector2(0.799, 0.3)
+shader_parameter/intensity = 1.0
