@@ -108,6 +108,14 @@
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/tip_bg.png" id="r52"]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/particle_bubble_sheet.png" id="bubble_sheet"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/particle_glow_still.png" id="glow_still"]
+
+[sub_resource type="CanvasItemMaterial" id="bubble_frames"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
 [sub_resource type="Theme" id="theme"]
@@ -433,22 +441,25 @@ visible = false
 modulate = Color(1,1,1,1.0)
 
 [node name="Particles" type="CPUParticles2D" parent="panel_content/particle_burst_bubble"]
+material = SubResource("bubble_frames")
+anim_offset_max = 0.9999
 emitting = false
-amount = 18
+amount = 30
 lifetime = 1.5
 local_coords = true
 one_shot = true
-texture = ExtResource("r14")
+texture = ExtResource("bubble_sheet")
 direction = Vector2(0,-1)
 spread = 40
 gravity = Vector2(0,0)
 initial_velocity_min = 100.0
 initial_velocity_max = 300.0
-scale_amount_min = 0.009404388504529074
-scale_amount_max = 0.0376175540181163
+scale_amount_min = 0.15000000
+scale_amount_max = 0.60000000
 color = Color(1,1,1,0.5)
-emission_shape = 1
-emission_sphere_radius = 30
+emission_shape = 3
+emission_rect_extents = Vector2(3, 0)
+explosiveness = 0.333333
 
 [node name="particle_loop" type="Control" parent="panel_content"]
 anchor_left = 0.5
@@ -465,24 +476,6 @@ metadata/unity_pivot = Vector2(0.5,0.5)
 scale = Vector2(100.0,100.0)
 visible = true
 modulate = Color(1,1,1,1.0)
-
-[node name="Particles" type="CPUParticles2D" parent="panel_content/particle_loop"]
-emitting = false
-amount = 18
-lifetime = 5.0
-local_coords = true
-one_shot = false
-texture = ExtResource("r14")
-direction = Vector2(0,-1)
-spread = 40
-gravity = Vector2(0,0)
-initial_velocity_min = 500.0
-initial_velocity_max = 500.0
-scale_amount_min = 0.31347962382445144
-scale_amount_max = 0.31347962382445144
-color = Color(1,1,1,0.5)
-emission_shape = 1
-emission_sphere_radius = 30
 
 [node name="bubble" type="Control" parent="panel_content/particle_loop"]
 anchor_left = 0.5
@@ -501,22 +494,24 @@ visible = true
 modulate = Color(1,1,1,1.0)
 
 [node name="Particles" type="CPUParticles2D" parent="panel_content/particle_loop/bubble"]
+material = SubResource("bubble_frames")
+anim_offset_max = 0.9999
 emitting = false
-amount = 18
+amount = 8
 lifetime = 2.0
 local_coords = true
 one_shot = false
-texture = ExtResource("r14")
+texture = ExtResource("bubble_sheet")
 direction = Vector2(0,-1)
 spread = 40
 gravity = Vector2(0,0)
 initial_velocity_min = 10.000000149011612
 initial_velocity_max = 40.00000059604645
-scale_amount_min = 0.01567398142478309
-scale_amount_max = 0.04702194544215187
+scale_amount_min = 0.25000000
+scale_amount_max = 0.75000000
 color = Color(1,1,1,0.5)
-emission_shape = 1
-emission_sphere_radius = 30
+emission_shape = 3
+emission_rect_extents = Vector2(2, 0)
 
 [node name="glow1" type="Control" parent="panel_content/particle_loop"]
 anchor_left = 0.5
@@ -536,21 +531,19 @@ modulate = Color(1,1,1,1.0)
 
 [node name="Particles" type="CPUParticles2D" parent="panel_content/particle_loop/glow1"]
 emitting = false
-amount = 18
+amount = 6
 lifetime = 2.0
 local_coords = true
 one_shot = false
-texture = ExtResource("r14")
+texture = ExtResource("glow_still")
 direction = Vector2(0,-1)
 spread = 40
 gravity = Vector2(0,0)
-initial_velocity_min = 500.0
-initial_velocity_max = 0.0
-scale_amount_min = 0.04702194544215187
-scale_amount_max = 0.12539185139826473
+scale_amount_min = 0.28846154
+scale_amount_max = 0.76923077
 color = Color(1,1,1,0.5)
-emission_shape = 1
-emission_sphere_radius = 30
+emission_shape = 3
+emission_rect_extents = Vector2(140, 132)
 
 [node name="glow2" type="Control" parent="panel_content/particle_loop"]
 anchor_left = 0.5
@@ -570,21 +563,19 @@ modulate = Color(1,1,1,1.0)
 
 [node name="Particles" type="CPUParticles2D" parent="panel_content/particle_loop/glow2"]
 emitting = false
-amount = 18
+amount = 8
 lifetime = 2.0
 local_coords = true
 one_shot = false
-texture = ExtResource("r14")
+texture = ExtResource("glow_still")
 direction = Vector2(0,-1)
 spread = 40
 gravity = Vector2(0,0)
-initial_velocity_min = 500.0
-initial_velocity_max = 0.0
-scale_amount_min = 0.03134796284956618
-scale_amount_max = 0.07836990595611286
+scale_amount_min = 0.19230769
+scale_amount_max = 0.48076923
 color = Color(1,1,1,0.5)
-emission_shape = 1
-emission_sphere_radius = 30
+emission_shape = 3
+emission_rect_extents = Vector2(100.5, 58)
 
 [node name="glow3" type="Control" parent="panel_content/particle_loop"]
 anchor_left = 0.5
@@ -604,21 +595,19 @@ modulate = Color(1,1,1,1.0)
 
 [node name="Particles" type="CPUParticles2D" parent="panel_content/particle_loop/glow3"]
 emitting = false
-amount = 18
+amount = 6
 lifetime = 2.0
 local_coords = true
 one_shot = false
-texture = ExtResource("r14")
+texture = ExtResource("r51")
 direction = Vector2(0,-1)
 spread = 40
 gravity = Vector2(0,0)
-initial_velocity_min = 500.0
-initial_velocity_max = 0.0
-scale_amount_min = 0.03134796284956618
-scale_amount_max = 0.01567398142478309
+scale_amount_min = 0.01953125
+scale_amount_max = 0.03906250
 color = Color(1,1,1,0.5)
-emission_shape = 1
-emission_sphere_radius = 30
+emission_shape = 3
+emission_rect_extents = Vector2(140, 132)
 
 [node name="group_bubble_down" type="Control" parent="panel_content"]
 anchor_left = 0.5
