@@ -2,6 +2,7 @@
 
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="bf_font_Body"]
 
+[ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Map/BlackFlowSpireWalkVfx.tscn" id="walk"]
 [ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMovementVfx.tscn" id="1_fx"]
 [ext_resource type="Texture2D" uid="uid://5ps7ptf6bvsc" path="res://BlackFlowSpire/Images/Map/Movement/text_walk_valid.png" id="2_walk"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/text_drive_valid.png" id="2_drive"]
@@ -10,8 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://b72dxagiiu5xe" path="res://BlackFlowSpire/Images/Map/Movement/action_point_reachable.png" id="4_cost"]
 [ext_resource type="Texture2D" uid="uid://bhmfhf55r5rld" path="res://BlackFlowSpire/Images/Map/Movement/action_point_icon.png" id="5_icon"]
 [ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Map/Hunt/BlackFlowSpireHuntVfx.tscn" id="6_hunt"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_wolf01.png" id="7_wolf1"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_wolf02.png" id="8_wolf2"]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/main_invalid.png" id="10_invalid"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/text_walk_invalid.png" id="walk_invalid"]
@@ -34,7 +33,12 @@ mouse_default_cursor_shape = 2
 theme = SubResource("Theme_Move")
 script = ExtResource("binding")
 
+[node name="WalkEffects" parent="." instance=ExtResource("walk")]
+position = Vector2(212, 99.8)
+scale = Vector2(0.8, 0.8)
+
 [node name="Effects" parent="." instance=ExtResource("1_fx")]
+visible = false
 position = Vector2(212, 99)
 scale = Vector2(0.8, 0.8)
 
@@ -42,16 +46,6 @@ scale = Vector2(0.8, 0.8)
 visible = false
 position = Vector2(212, 99)
 scale = Vector2(0.8, 0.8)
-
-[node name="WarningWolf1" type="Sprite2D" parent="HuntEffects"]
-position = Vector2(-42, 65)
-scale = Vector2(0.85, 0.85)
-texture = ExtResource("7_wolf1")
-
-[node name="WarningWolf2" type="Sprite2D" parent="HuntEffects"]
-position = Vector2(4, 88)
-scale = Vector2(0.95, 0.95)
-texture = ExtResource("8_wolf2")
 
 [node name="InvalidRing" type="Sprite2D" parent="."]
 visible = false

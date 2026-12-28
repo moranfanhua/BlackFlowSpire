@@ -9,8 +9,6 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/icon_step_empty_focus_view_node.png" id="icon"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_btn_enemy.png" id="enemy"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/text_pending_battle.png" id="travel"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_wolf01.png" id="wolf1"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_wolf02.png" id="wolf2"]
 [ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_dust.gdshader" id="dust_shader"]
 
 [sub_resource type="StyleBoxEmpty" id="empty"]
@@ -178,28 +176,6 @@ disabled = true
 [node name="Effects" parent="Canvas/StartHuntBattle" instance=ExtResource("vfx")]
 position = Vector2(151,100)
 scale = Vector2(0.75,0.75)
-
-[node name="Wolf1" type="TextureRect" parent="Canvas/StartHuntBattle"]
-offset_left = 24.0
-offset_top = 44.0
-offset_right = 123.0
-offset_bottom = 112.0
-texture = ExtResource("wolf1")
-expand_mode = 1
-stretch_mode = 5
-mouse_filter = 2
-modulate = Color(1,0.95,0.9,0.45)
-
-[node name="Wolf2" type="TextureRect" parent="Canvas/StartHuntBattle"]
-offset_left = 118.0
-offset_top = 100.0
-offset_right = 204.0
-offset_bottom = 161.0
-texture = ExtResource("wolf2")
-expand_mode = 1
-stretch_mode = 5
-mouse_filter = 2
-modulate = Color(1,0.95,0.9,0.45)
 
 [node name="CaptionImage" type="TextureRect" parent="Canvas/StartHuntBattle"]
 offset_left = 102.0

@@ -25,6 +25,7 @@ internal sealed class NodeDetailsPanel
     private readonly Label _rules;
     private readonly BlackFlowSpireExplorationProgress _progress;
     private readonly BlackFlowSpireEngineInventory _engine;
+    private readonly Node2D _walkEffects;
     private readonly Node2D _moveEffects;
     private readonly Sprite2D _moveCore;
     private readonly Node2D _huntEffects;
@@ -60,9 +61,10 @@ internal sealed class NodeDetailsPanel
         _rules = Root.GetNode<Label>("%NodeRules");
         MoveButton = Root.GetNode<Button>("%MoveToSelectedNode");
         _moveEffects = MoveButton.GetNode<Node2D>("Effects");
-        _moveCore = _moveEffects.GetNode<Sprite2D>("Core");
+        _walkEffects = MoveButton.GetNode<Node2D>("WalkEffects");
+        _moveCore = _walkEffects.GetNode<Sprite2D>("Core");
         _huntEffects = MoveButton.GetNode<Node2D>("HuntEffects");
-        _effectMaterials = _moveEffects.GetChildren().Concat(_huntEffects.GetChildren()).OfType<CanvasItem>()
+        _effectMaterials = _walkEffects.GetChildren().Concat(_moveEffects.GetChildren()).Concat(_huntEffects.GetChildren()).OfType<CanvasItem>()
             .Select(item => item.Material).OfType<ShaderMaterial>().ToArray();
         EnemyIntelButton = Root.GetNode<Button>("%EnemyIntelligence");
         _enemyImage = EnemyIntelButton.GetNode<TextureRect>("Image");
@@ -72,7 +74,7 @@ internal sealed class NodeDetailsPanel
         MoveButton.MouseExited += () => SetEffectTint(Colors.White);
     }
 
-    private void SetEffectTint(Color color) => _moveEffects.Modulate = _huntEffects.Modulate = color;
+    private void SetEffectTint(Color color) => _walkEffects.Modulate = _moveEffects.Modulate = _huntEffects.Modulate = color;
 
     public void Show(BlackFlowSpireNodeInfo info, BlackFlowSpireMap? map = null, int? nodeId = null)
     {
@@ -103,7 +105,7 @@ internal sealed class NodeDetailsPanel
         // Drive and hunted variants keep their own native core. Only walking
         // changes with the target's visible theme; never inspect hidden content.
         var usingPart = info.MovementName != null;
-        var core = usingPart ? "purple" : info.View.IsMasked ? "grey" : visual.WalkCoreTexture;
+        var core = info.View.IsMasked ? "grey" : visual.WalkCoreTexture;
         _moveCore.Texture = ResourceLoader.Load<Texture2D>($"res://BlackFlowSpire/Images/Map/Movement/{core}.png");
         EnemyIntelButton.Visible = info.HasEnemyIntel;
         EnemyIntelButton.Disabled = !info.CanViewEnemyIntel;

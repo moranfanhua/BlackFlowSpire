@@ -8,7 +8,7 @@
 [ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/Movement/rl06_node_effect_polar_portal_wave.tres" id="6_wave"]
 [ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/Movement/m_drive_glow01.tres" id="7_grad1"]
 [ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/Movement/m_drive_glow03.tres" id="8_grad2"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/grey.png" id="9_core"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/purple.png" id="9_core"]
 
 [node name="BlackFlowSpireMovementVfx" type="Node2D"]
 

@@ -1,10 +1,56 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3]
 [ext_resource type="ArrayMesh" path="res://BlackFlowSpire/Materials/Map/Movement/portal_ring.tres" id="ring"]
 [ext_resource type="ArrayMesh" path="res://BlackFlowSpire/Materials/Map/Movement/portal_wave.tres" id="wave"]
 [ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/Hunt/btn_bg_disturb_red.tres" id="base"]
 [ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/Hunt/m_drive_glow02_hunted.tres" id="glow"]
 [ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/Hunt/rl06_node_effect_polar_portal_wave_hunted.tres" id="wind"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/red__2232062323848490366.png" id="core"]
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_wolf.gdshader" id="wolf"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_wolf01.png" id="wolf1"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_wolf02.png" id="wolf2"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/img_fx_flow_02.png" id="disturb"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/ZoneEntry/img_uifx_basicmask_02__-5178302784734787770.png" id="disturb_mask"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/img_uifx_basicmask_06.png" id="dissolve_mask"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/uifx_dissolve_2__-262578944274321553.png" id="dissolve"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/paeri_dust.png" id="dust"]
+
+[sub_resource type="ShaderMaterial" id="wolf1"]
+resource_local_to_scene = true
+shader = ExtResource("wolf")
+shader_parameter/disturb = ExtResource("disturb")
+shader_parameter/disturb_mask = ExtResource("disturb_mask")
+shader_parameter/dissolve = ExtResource("dissolve")
+shader_parameter/dissolve_mask = ExtResource("dissolve_mask")
+shader_parameter/disturb_scale = 1.5
+shader_parameter/disturb_speed = 0.8
+shader_parameter/disturb_strength = 0.4
+shader_parameter/dissolve_speed = 1
+shader_parameter/threshold = 0.217
+shader_parameter/softness = 0.231
+
+[sub_resource type="ShaderMaterial" id="wolf2"]
+resource_local_to_scene = true
+shader = ExtResource("wolf")
+shader_parameter/disturb = ExtResource("disturb")
+shader_parameter/disturb_mask = ExtResource("disturb_mask")
+shader_parameter/dissolve = ExtResource("dissolve")
+shader_parameter/dissolve_mask = ExtResource("dissolve_mask")
+shader_parameter/disturb_scale = 1.2
+shader_parameter/disturb_speed = 1
+shader_parameter/disturb_strength = 0.5
+shader_parameter/dissolve_speed = 1.5
+shader_parameter/threshold = 0.246
+shader_parameter/softness = 0.092
+
+[sub_resource type="CanvasItemMaterial" id="sheet"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+
+[sub_resource type="Gradient" id="dust_alpha"]
+offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
+colors = PackedColorArray(1,1,1,0, 1,1,1,1, 1,1,1,0.8, 1,1,1,0)
+
 [node name="BlackFlowSpireHuntVfx" type="Node2D"]
 [node name="DisturbedRing" type="MeshInstance2D" parent="."]
 position = Vector2(-2.6,-0.1)
@@ -14,15 +60,49 @@ material = ExtResource("base")
 [node name="LowerGlow" type="MeshInstance2D" parent="."]
 position = Vector2(-5.2,91.8)
 scale = Vector2(112.5,112.5)
-modulate = Color(0.32,0.30,0.29,0.6)
+modulate = Color(0.879,0.078,0.173,0.808)
 mesh = ExtResource("ring")
 material = ExtResource("glow")
 [node name="PolarWave" type="MeshInstance2D" parent="."]
 scale = Vector2(68.295,68.295)
-modulate = Color(0.5,0.48,0.46,0.8)
+modulate = Color(0.547,0.077,0.077,1)
 mesh = ExtResource("wave")
 material = ExtResource("wind")
 [node name="Core" type="Sprite2D" parent="."]
 texture = ExtResource("core")
 scale = Vector2(0.95,0.95)
-modulate = Color(0.6,0.45,0.45,1)
+modulate = Color(0.223,0.169,0.169,1)
+
+[node name="WarningWolf1" type="Sprite2D" parent="."]
+position = Vector2(-37.2, 41.2)
+scale = Vector2(1, 1.471264)
+texture = ExtResource("wolf1")
+material = SubResource("wolf1")
+
+[node name="WarningWolf2" type="Sprite2D" parent="."]
+position = Vector2(-8.3, 50.1)
+scale = Vector2(1, 1.438202)
+texture = ExtResource("wolf2")
+material = SubResource("wolf2")
+
+[node name="parti_wolf" type="CPUParticles2D" parent="."]
+position = Vector2(-17.7, 37.9)
+texture = ExtResource("dust")
+material = SubResource("sheet")
+amount = 8
+lifetime = 0.8
+lifetime_randomness = 0.375
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(9, 10.5)
+gravity = Vector2(0, 0)
+direction = Vector2(-1, -0.075)
+spread = 3.0
+initial_velocity_min = 150.0
+initial_velocity_max = 300.0
+scale_amount_min = 0.140625
+scale_amount_max = 0.28125
+color = Color(0.1396, 0.0735, 0.0735, 1)
+color_ramp = SubResource("dust_alpha")
+anim_speed_min = 1.0
+anim_speed_max = 1.0

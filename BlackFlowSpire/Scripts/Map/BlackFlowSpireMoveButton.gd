@@ -7,7 +7,8 @@ const INSUFFICIENT = preload("res://BlackFlowSpire/Images/Map/Movement/action_po
 # A route over budget still has a price. Other disabled states have no offer.
 func bind_move(can_move: bool, insufficient: bool, drive: bool, hunt: bool, cost: int, amount: String) -> void:
 	disabled = not can_move
-	$Effects.visible = can_move and not hunt
+	$WalkEffects.visible = can_move and not hunt and not drive
+	$Effects.visible = can_move and not hunt and drive
 	$HuntEffects.visible = can_move and hunt
 	$InvalidRing.visible = not can_move
 	$WalkText.visible = can_move and not drive
