@@ -9,7 +9,7 @@ var _weather_kind := 0
 var _forward := true
 var _delay := 0.0
 var _active_branch: Node = null
-var _route_bottoms: Dictionary
+var _layers: Dictionary
 
 @onready var _route: Control = $Route
 @onready var _bad: Control = $BadWeather
@@ -18,11 +18,28 @@ var _route_bottoms: Dictionary
 
 func _ready() -> void:
 	material = material.duplicate()
-	_route.material = _route.material.duplicate()
-	for branch in _weather_branches():
-		for child in branch.get_children():
-			if child is CanvasItem and child.material != null:
-				child.material = child.material.duplicate()
+	# Mirror the prefab hierarchy so child strips inherit the parent length.
+	_layers = {
+		_route: {"normal": _route},
+		_bad: {
+			"bad_weather": $BadWeather/Bg,
+			"bad_weather/add": $BadWeather/Bg/Add,
+			"bad_weather/arrow": $BadWeather/Bg/Arrow,
+			"bad_weather/arrow/add": $BadWeather/Bg/Arrow/ArrowAdd,
+		},
+		_vertical: {
+			"good_weather_vertical": $GoodWeatherVertical/Bg,
+			"good_weather_vertical/add": $GoodWeatherVertical/Bg/Add,
+		},
+		_horizontal: {
+			"good_weather_horizon": $GoodWeatherHorizon/Main,
+			"good_weather_horizon/bg": $GoodWeatherHorizon/Main/Bg,
+			"good_weather_horizon/add": $GoodWeatherHorizon/Main/Add,
+		},
+	}
+	for branch in _layers.values():
+		for child: TextureRect in branch.values():
+			child.material = child.material.duplicate()
 	material.set_shader_parameter("grow_b", 1.0)
 	_grow_tween = create_tween()
 	_grow_tween.tween_method(_grow, 0.0, 0.5, 0.5)
@@ -39,9 +56,6 @@ func attach_path(layer: Control) -> void:
 	overlay.rotation = rotation
 	for branch in [_route, _bad, _vertical, _horizontal]:
 		branch.reparent(overlay, false)
-
-func _weather_branches() -> Array[Control]:
-	return [_bad, _vertical, _horizontal]
 
 func _branch_for(weather_kind: int) -> Control:
 	if weather_kind == 2:
@@ -75,7 +89,7 @@ func _reset_branch(branch: Control) -> void:
 		branch.material.set_shader_parameter("threshold", 1.0)
 		return
 	branch.visible = false
-	for child in branch.get_children():
+	for child: TextureRect in _layers[branch].values():
 		if child is CanvasItem and child.material is ShaderMaterial:
 			child.material.set_shader_parameter("opacity", 0.0)
 			child.material.set_shader_parameter("threshold_one", 1.0)
@@ -112,7 +126,7 @@ func set_selected(selected: bool, weather_kind: int = 0, forward: bool = true, d
 		_route_tween.tween_property(_route.material, "shader_parameter/opacity", 0.0, 0.2)
 		_route_tween.tween_property(_route.material, "shader_parameter/threshold", 1.0, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	else:
-		for child in target.get_children():
+		for child: TextureRect in _layers[target].values():
 			if not (child is CanvasItem and child.material is ShaderMaterial):
 				continue
 			var mat := child.material as ShaderMaterial
@@ -124,23 +138,14 @@ func set_selected(selected: bool, weather_kind: int = 0, forward: bool = true, d
 				_active_branch = null
 		)
 
-func _play_route_entry(target: Control) -> void:
+func _play_route_entry(target: Control, freeze := false) -> void:
 	if _route_clip.is_empty():
 		var clips: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://BlackFlowSpire/Data/Presentation/map.json"))
 		_route_clip = clips.grid_zone_path_finding_grow_anim
-	var paths: Dictionary
-	match target.name:
-		&"BadWeather": paths = {"bad_weather": target.get_node("Bg"), "bad_weather/add": target.get_node("Add"),
-			"bad_weather/arrow": target.get_node("Arrow"), "bad_weather/arrow/add": target.get_node("ArrowAdd")}
-		&"GoodWeatherVertical": paths = {"good_weather_vertical": target.get_node("Bg"),
-			"good_weather_vertical/add": target.get_node("Add")}
-		&"GoodWeatherHorizon": paths = {"good_weather_horizon": target.get_node("Main"),
-			"good_weather_horizon/bg": target.get_node("Bg"), "good_weather_horizon/add": target.get_node("Add")}
-		_: paths = {"normal": target}
+	var paths: Dictionary = _layers[target]
 	for layer: Control in paths.values():
 		layer.material.set_shader_parameter("opacity", 1.0)
 		if layer != _route: layer.material.set_shader_parameter("threshold_one", 0.348)
-		if not _route_bottoms.has(layer): _route_bottoms[layer] = layer.offset_bottom
 	var sample := func(time: float) -> void:
 		for track: Dictionary in _route_clip.tracks:
 			if not paths.has(track.path): continue
@@ -152,7 +157,12 @@ func _play_route_entry(target: Control) -> void:
 					layer.material.set_shader_parameter("threshold" if layer == _route else "threshold_one", value)
 				"m_Color.b": layer.material.set_shader_parameter("threshold_two", value)
 				"m_SizeDelta.y":
-					layer.offset_bottom = float(_route_bottoms[layer]) + value - float(track.keys[-1].value)
+					# Local +Y follows the path from its start. Unity's bottom
+					# pivot fixes this edge and animates the opposite end.
+					layer.offset_bottom = layer.offset_top + value
+	if freeze:
+		sample.call(_route_clip.last_key_time)
+		return
 	_route_tween = create_tween()
 	if _delay > 0.0:
 		_route_tween.tween_interval(_delay)
@@ -169,13 +179,14 @@ func freeze_preview(time: float, selected: bool, weather_kind: int = 0) -> void:
 	for other in [_route, _bad, _vertical, _horizontal]:
 		_reset_branch(other)
 	var target := _branch_for(weather_kind)
+	if selected: _play_route_entry(target, true)
 	if target == _route:
 		_route.visible = true
 		_route.material.set_shader_parameter("opacity", 1.0 if selected else 0.0)
 		_route.material.set_shader_parameter("threshold", 0.348 if selected else 1.0)
 	else:
 		target.visible = selected
-		for child in target.get_children():
+		for child: TextureRect in _layers[target].values():
 			if child is CanvasItem and child.material is ShaderMaterial:
 				var mat := child.material as ShaderMaterial
 				mat.set_shader_parameter("animate", false)
