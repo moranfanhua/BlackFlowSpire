@@ -3,7 +3,6 @@ extends Control
 
 const DESIGN_SIZE := Vector2(1422.222222, 800.0)
 const BAR_HEIGHT := 84.0
-var _expanded := false
 
 static func bar_height(viewport_size: Vector2) -> float:
 	return BAR_HEIGHT * minf(viewport_size.x / DESIGN_SIZE.x, viewport_size.y / DESIGN_SIZE.y)
@@ -36,10 +35,7 @@ func bind_box(value: int, count: int, capacity: int) -> void:
 	$Canvas/PartsBox/Count/Current.modulate = Color(1.0, 0.57, 0.57) if overloaded else Color.WHITE
 
 func set_expanded(expanded: bool) -> void:
-	_expanded = expanded
 	$Canvas/PartsBox/Collapse.visible = expanded
-	for path in ["Value", "ValueTitle", "BoxTitle", "Count", "Eye", "Full", "Overloaded"]:
-		get_node("Canvas/PartsBox/" + path).modulate.a = 0.35 if expanded else 1.0
 
 func _fit_overload() -> void:
 	var badge := $Canvas/PartsBox/Overloaded as NinePatchRect
