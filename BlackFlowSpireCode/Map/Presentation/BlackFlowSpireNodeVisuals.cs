@@ -45,8 +45,8 @@ public static class BlackFlowSpireNodeVisuals
     public static IReadOnlyList<BlackFlowSpireNodeVisual> All { get; } = Array.AsReadOnly<BlackFlowSpireNodeVisual>(
     [
         new(EMPTY, "icon_empty", "grey", AlwaysVisible: true, FocusIcon: "icon_empty_node_focus_view"),
-        new(HIDE_BATTLE, "icon_hide_battle", "purple", HasEnemyIntel: true),
-        new(HIDE_INVISIBLE, "icon_hide_invisible", "cyan"),
+        new(HIDE_BATTLE, "icon_hide_battle", "grey", HasEnemyIntel: true),
+        new(HIDE_INVISIBLE, "icon_hide_invisible", "grey"),
         new(BATTLE_NORMAL, "icon_battle_normal", "purple", HasEnemyIntel: true, UsesStageTitle: true),
         new(BATTLE_ELITE, "icon_battle_elite", "red", HasEnemyIntel: true, UsesStageTitle: true),
         // Boss icons continue to use the native Slay the Spire renderer.

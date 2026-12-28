@@ -12,6 +12,7 @@ var _text_layout_queued := false
 var _details_playback: Tween
 var _clips: Dictionary
 const Curves = preload("res://BlackFlowSpire/Scripts/Map/BlackFlowSpireMarkerAnimation.gd")
+const THEME_ART := {1: "ThemeSpots", 2: "ThemeVine", 3: "ThemeBloom"}
 const INFO_COLORS := {
 	"grey": Color("444444"), "cyan": Color("7ecacc"),
 	"green": Color("005c32"), "final_green": Color("698e00"),
@@ -51,6 +52,13 @@ func _ready() -> void:
 		transition.tween_property(art,"scale",target_scale,0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		play_node_details()
 
+static func _detail_track(clip: Dictionary, path: String, attribute: String) -> Dictionary:
+	for track: Dictionary in clip.tracks:
+		if track.path == path and track.attribute == attribute:
+			return track
+	push_error("Missing node detail track %s/%s" % [path, attribute])
+	return {}
+
 func play_node_details() -> void:
 	if _details_playback: _details_playback.kill()
 	if _clips.is_empty():
@@ -61,17 +69,24 @@ func play_node_details() -> void:
 	var button := get_node_or_null("%MoveToSelectedNode") as CanvasItem
 	if not button: button = get_node_or_null("%StartHuntBattle") as CanvasItem
 	var bg := get_node_or_null("Background") as CanvasItem
-	var accents: Array[CanvasItem] = []
-	for path in ["Canvas/ThemeBloom", "Canvas/ThemeVine", "Canvas/ThemeSpots", "Canvas/Dust"]:
-		var item := get_node_or_null(path) as CanvasItem
-		if item: accents.append(item)
+	var button_alpha := _detail_track(content, "button_confirm", "m_Alpha")
+	var bg_alpha := _detail_track(background, "group_bg/bg_right2", "m_Color.a")
+	var accents := {}
+	for number in THEME_ART:
+		var item := get_node_or_null("Canvas/" + THEME_ART[number]) as CanvasItem
+		if item:
+			accents[item] = _detail_track(palette, "group_color_front/deco_color_%d" % number, "m_Color.a")
+	var dust := get_node_or_null("Canvas/Dust") as CanvasItem
+	if dust:
+		accents[dust] = _detail_track(background, "particle_front_ctrl", "m_Alpha")
 	var sample := func(time: float) -> void:
 		if button:
-			button.modulate.a = float(Curves.sample(content.tracks[1], time))
+			button.modulate.a = float(Curves.sample(button_alpha, time))
 		if bg:
-			bg.modulate.a = clampf(float(Curves.sample(background.tracks[5], time)), 0.0, 1.0)
-		for index in accents.size():
-			accents[index].modulate.a = clampf(float(Curves.sample(palette.tracks[5 + index], time)), 0.0, 1.0)
+			bg.modulate.a = clampf(float(Curves.sample(bg_alpha, time)), 0.0, 1.0)
+		# Keep the authored opacity in modulate, including on repeated entries.
+		for item: CanvasItem in accents:
+			item.self_modulate.a = clampf(float(Curves.sample(accents[item], time)), 0.0, 1.0)
 	_details_playback = create_tween()
 	_details_playback.tween_method(sample, 0.0, palette.last_key_time, palette.last_key_time)
 	sample.call(0.0)
@@ -94,9 +109,9 @@ func set_visual_theme(theme_name: String, has_description: bool) -> void:
 	_side_info.modulate = INFO_COLORS[theme_name]
 	_side_info.visible = has_description
 	var artwork_theme := "green" if theme_name == "final_green" else theme_name
-	for pair in [["ThemeBloom",3], ["ThemeVine",2], ["ThemeSpots",1]]:
-		var image := get_node("Canvas/"+str(pair[0])) as TextureRect
-		image.texture = load("res://BlackFlowSpire/Images/Map/Details/Themes/deco_color%d_%s.png" % [pair[1],artwork_theme])
+	for number in THEME_ART:
+		var image := get_node("Canvas/" + THEME_ART[number]) as TextureRect
+		image.texture = load("res://BlackFlowSpire/Images/Map/Details/Themes/deco_color%d_%s.png" % [number, artwork_theme])
 	_queue_text_layout()
 
 func _queue_text_layout() -> void:
