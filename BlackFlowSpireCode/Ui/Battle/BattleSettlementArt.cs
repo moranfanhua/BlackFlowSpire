@@ -173,13 +173,13 @@ internal static class BattleSettlementArt
         const float barLeft = 704, barWidth = 477;
         var fill = hope.Maximum == 0 ? 0 : barWidth * hope.Balance / hope.Maximum;
         AddImage(stats, "hope", 648, 445, 480, 98);
-        Rect(stats, new(0.19f, 0.11f, 0, 0.83f), barLeft, 475, barWidth, 68);
+        var capacity = Rect(stats, new(0.19f, 0.11f, 0, 0.83f), barLeft, 475, barWidth, 68);
         var hopeFill = Rect(stats, new("f0cb01"), barLeft, 475, fill, 68);
         Label(stats, Text("hope"), 727, 443, 340, 32, 18, Hope);
         var balance = Label(stats, $"◂{hope.Balance}", Math.Min(barLeft + fill + 8, 1100), 480, 91, 58, 34,
             fill > barWidth - 85 ? new Color("2b2000") : Hope, font: numbers);
         FitNumber(balance, 34, 82);
-        Label(stats, $"◂{hope.Maximum}", 1190, 480, 111, 58, 34, Muted, font: numbers);
+        var maximum = Label(stats, $"◂{hope.Maximum}", 1190, 480, 111, 58, 34, Muted, font: numbers);
 
         if (!animate) return null;
 
@@ -192,7 +192,9 @@ internal static class BattleSettlementArt
         var damage = result.GetValueOrDefault();
         var afterHealth = healthDeltaAt + (damage.Damage > 0 ? deltaDuration : 0);
         var hopeAt = afterHealth + (damage.Experience > 0 ? deltaDuration : 0);
-        var finish = Math.Max(entryDelay + entry.Length, Math.Max(afterHealth + healthEnd.Length, hopeAt + hopeClip.Length));
+        const float hopeDuration = 1f;
+        var hopeEnd = Math.Max(hopeClip.Length, damage.Hope > 0 ? hopeDuration : 0);
+        var finish = Math.Max(entryDelay + entry.Length, Math.Max(afterHealth + healthEnd.Length, hopeAt + hopeEnd));
         var outcomeX = outcome.Position.X;
         burst?.Hide();
         var timeline = canvas.CreateTween().SetParallel();
@@ -201,6 +203,8 @@ internal static class BattleSettlementArt
             timeline.TweenCallback(Callable.From(() =>
             {
                 UiSound.Play(canvas, "g_ui_rewardrecieve_each");
+                if (ResourceLoader.Exists("res://BlackFlowSpire/Audio/g_ui_tick.wav"))
+                    UiSound.Play(canvas, "g_ui_tick");
                 burst?.Show();
             })).SetDelay(hopeAt);
         void Sample(float time)
@@ -236,11 +240,17 @@ internal static class BattleSettlementArt
             experienceValue.Text = shownCommand.ExperienceToNext > 0
                 ? $"{shownCommand.Experience}/{shownCommand.ExperienceToNext}" : Text("level_max");
             hopeWindow.Size = new(738 * hopeClip.Sample("", "m_SizeDelta.x", time - hopeAt) / 744.69f, DesignSize.Y);
-            var hopeProgress = Mathf.Clamp((time - hopeAt) / deltaDuration, 0, 1);
-            var shownHope = Math.Max(0, hope.Balance - Mathf.RoundToInt(damage.Hope * (1 - hopeProgress)));
-            hopeFill.Size = new(hope.Maximum == 0 ? 0 : barWidth * shownHope / hope.Maximum, hopeFill.Size.Y);
+            // RenderTween grows the maximum at a constant cost, using the final units per hope.
+            var remaining = 1f - Mathf.Clamp((time - hopeAt) / hopeDuration, 0f, 1f);
+            var pending = damage.Hope * remaining * remaining;
+            var shownMax = Math.Max(0, hope.Maximum - pending);
+            var shownHope = Math.Max(0, hope.Balance - pending);
+            var units = hope.Maximum > 0 ? barWidth / hope.Maximum : 0f;
+            capacity.Size = new(units * shownMax, capacity.Size.Y);
+            hopeFill.Size = new(units * shownHope, hopeFill.Size.Y);
+            maximum.Text = $"◂{Mathf.RoundToInt(shownMax)}";
             balance.Position = new(Math.Min(barLeft + hopeFill.Size.X + 8, 1100), balance.Position.Y);
-            balance.Text = $"◂{shownHope}";
+            balance.Text = $"◂{Mathf.RoundToInt(shownHope)}";
             FitNumber(balance, 34, 82);
         }
         timeline.TweenMethod(Callable.From<float>(Sample), 0f, (float)finish, finish);
