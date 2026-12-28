@@ -28,13 +28,15 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
     private int? _selected;
     private bool _sortValue;
     private bool _descending;
+    private Control? _judge;
     private bool _busy;
     private bool _closed;
     private Viewport? _layoutViewport;
     private Control? _layoutParent;
 
     public NetScreenType ScreenType => NetScreenType.CardSelection;
-    public Control? DefaultFocusedControl => _view == null ? null : Detail.Visible
+    public Control? DefaultFocusedControl => _judge != null ? _judge.GetNode<Button>("Back")
+        : _view == null ? null : Detail.Visible
         ? Detail.GetNode<Button>("Panel/Back") : _cards.Values.FirstOrDefault() ?? Collapse;
     private Control Detail => _view.GetNode<Control>("Detail");
     private Button Collapse => _view.GetNode<Button>("Footer/Canvas/PartsBox");
@@ -70,13 +72,9 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
         };
         Detail.GetNode<Button>("Panel/Actions/Discard").Pressed += () =>
         {
-            if (Selected is not { } part) return;
-            TaskHelper.RunSafely(Apply(() => TeamSync.IsOnline ? TeamSync.Operate(state, TeamAction.Discard, part.Id) : part.Category switch
-            {
-                "natural" => BlackFlowSpireNaturalService.Discard(part.Id),
-                "concept" => BlackFlowSpireConceptService.Discard(part.Id),
-                _ => BlackFlowSpirePartService.Discard(part.Id)
-            }));
+            if (Selected is not { } part || _busy || _judge != null) return;
+            if (part.Loaded) ConfirmDiscard(part);
+            else Discard(part);
         };
         Detail.GetNode<Button>("Panel/Actions/Sell").Pressed += () =>
         {
@@ -88,6 +86,44 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
         Refresh();
     }
 
+    private void ConfirmDiscard(ShopSaleItem part)
+    {
+        _judge = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Events/BlackFlowSpireSacrificeJudge.tscn").Instantiate<Control>();
+        AddChild(_judge);
+        FitViewport();
+        _view.ProcessMode = ProcessModeEnum.Disabled;
+        _judge.GetNode<Label>("Prompt").Text = BlackFlowSpireText.Get("UI.PARTS.discard_loaded", ("Item", part.Title));
+        _judge.GetNode<Label>("Back/Caption").Text = BlackFlowSpireText.Get("UI.SACRIFICE.picker.cancel");
+        _judge.GetNode<Label>("Confirm/Caption").Text = BlackFlowSpireText.Get("UI.PARTS.discard");
+        _judge.GetNode<Button>("Back").Pressed += CancelDiscard;
+        _judge.GetNode<Button>("Confirm").Pressed += () =>
+        {
+            CancelDiscard();
+            if (Selected is { Loaded: true } current && current.Id == part.Id) Discard(current);
+        };
+        _judge.GetNode<Button>("Back").GrabFocus();
+    }
+
+    private void CancelDiscard()
+    {
+        if (_judge == null) return;
+        _judge.Hide();
+        _judge.QueueFree();
+        _judge = null;
+        _view.ProcessMode = ProcessModeEnum.Inherit;
+        if (Detail.Visible) Detail.GetNode<Button>("Panel/Actions/Discard").GrabFocus();
+    }
+
+    private void Discard(ShopSaleItem part)
+    {
+        TaskHelper.RunSafely(Apply(() => TeamSync.IsOnline ? TeamSync.Operate(state, TeamAction.Discard, part.Id) : part.Category switch
+        {
+            "natural" => BlackFlowSpireNaturalService.Discard(part.Id),
+            "concept" => BlackFlowSpireConceptService.Discard(part.Id),
+            _ => BlackFlowSpirePartService.Discard(part.Id)
+        }));
+    }
+
     private void FitViewport()
     {
         if (!IsInsideTree()) return;
@@ -96,6 +132,16 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
         var start = inverse * area.Position;
         Position = start;
         Size = inverse * area.End - start;
+        if (_judge == null) return;
+        var factor = Mathf.Min(Size.X / 1422.2222f, Size.Y / 800f);
+        if (factor <= 0) return;
+        _judge.Scale = Vector2.One * factor;
+        _judge.Size = new Vector2(1422.2222f, 800);
+        _judge.Position = (Size - _judge.Size * factor) / 2;
+        var scrim = _judge.GetNode<Control>("Scrim");
+        scrim.MouseFilter = MouseFilterEnum.Stop;
+        scrim.Position = -_judge.Position / factor;
+        scrim.Size = Size / factor;
     }
 
     private void Sort(bool value)
@@ -109,6 +155,7 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
     private void Refresh()
     {
         if (_closed || !IsInsideTree()) return;
+        CancelDiscard();
         ModLocalization.BindStaticText(_view);
         var inventory = BlackFlowSpireGenerationService.GetEngine(state);
         var items = ShopSaleItem.Get(state);
@@ -267,7 +314,8 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
     public override void _UnhandledInput(InputEvent input)
     {
         if (!input.IsActionPressed(MegaInput.cancel) && !input.IsActionPressed(MegaInput.back)) return;
-        if (Detail.Visible) CloseDetail(); else Close();
+        if (_judge != null) CancelDiscard();
+        else if (Detail.Visible) CloseDetail(); else Close();
         GetViewport().SetInputAsHandled();
     }
 

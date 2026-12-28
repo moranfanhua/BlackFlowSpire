@@ -138,6 +138,7 @@
   "BLACK_FLOW_SPIRE.UI.PARTS.uses": "{Count} uses remaining",
   "BLACK_FLOW_SPIRE.UI.PARTS.loaded": "Loaded",
   "BLACK_FLOW_SPIRE.UI.PARTS.capacity": "Parts {Count}/{Capacity}",
+  "BLACK_FLOW_SPIRE.UI.PARTS.discard_loaded": "{Item} is loaded. Unload and discard it?",
   "BLACK_FLOW_SPIRE.UI.PARTS.discard": "Discard",
   "BLACK_FLOW_SPIRE.UI.PARTS.use": "Use",
   "BLACK_FLOW_SPIRE.UI.PARTS.overloaded": "Parts inventory overloaded",

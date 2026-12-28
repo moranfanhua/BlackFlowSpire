@@ -235,10 +235,10 @@ visible = false
 
 [node name="Item" type="TextureRect" parent="."]
 offset_left = 128.5
-offset_top = 178.1
+offset_top = 136.1
 offset_right = 248.5
-offset_bottom = 298.1
-pivot_offset = Vector2(60, 60)
+offset_bottom = 256.1
+pivot_offset = Vector2(60, 102)
 visible = false
 expand_mode = 1
 stretch_mode = 5
