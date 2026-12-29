@@ -125,7 +125,7 @@ internal static class EncounterFactory
     internal static void ApplyFixedFormation(EncounterModel encounter)
     {
         if (encounter.HaveMonstersBeenGenerated && TryGetFixedSetup(encounter, out var setup)
-            && (setup.Stage?.UsesCustomFormation == true || setup.Special == BlackFlowSpireSpecialEncounter.Hunt))
+            && setup.Stage?.UsesCustomFormation == true)
             ReplaceFormation(encounter, setup.Enemies);
     }
 

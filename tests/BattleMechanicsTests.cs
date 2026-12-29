@@ -1,5 +1,4 @@
 using BlackFlowSpire.Combat;
-using BlackFlowSpire.Map.Generation;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Map.Serialization;
 using BlackFlowSpire.Stages;
@@ -34,19 +33,19 @@ public sealed class BattleMechanicsTests
     public void WaveSnapshotPreservesTriggerAndSpawnOrderAcrossPeers()
     {
         var map = MapFixture.Create();
-        var stage = BlackFlowSpireStageAssignments.Build(map, "OVERGROWTH", "ENCOUNTER.VANTOM_BOSS")[2].Stage;
-        var sourceEnemies = new BlackFlowSpireEnemySlot[] { new("MONSTER.NIBBIT", null), new("MONSTER.VANTOM", "rear") };
+        var stage = BlackFlowSpireStageCatalog.Get("NO_PEACE").CreateSnapshot(BlackFlowSpireBattleVariant.Boss);
+        var sourceEnemies = new BlackFlowSpireEnemySlot[] { new("MONSTER.BLACK_FLOW_SPIRE_MONSTER_HOUND_PROTO", null), new("MONSTER.BLACK_FLOW_SPIRE_MONSTER_CADEJO", "rear") };
         stage.Waves.Add(new(sourceEnemies, EarliestRound: 2, WaitForClear: false, Signal: "phase_two"));
         var copy = stage.Copy();
-        sourceEnemies[0] = new("MONSTER.INKLET", null);
+        sourceEnemies[0] = new("MONSTER.BLACK_FLOW_SPIRE_MONSTER_RABID_HOUND_PRO", null);
         map.GetNode(2).CombatSetup = new()
         {
-            EncounterId = copy.SourceEncounterId, Seed = 7, Stage = copy, Enemies = [new("MONSTER.VANTOM", null)]
+            EncounterId = copy.SourceEncounterId, Seed = 7, Stage = copy, Enemies = [new("MONSTER.BLACK_FLOW_SPIRE_MONSTER_CADEJO", null)]
         };
 
         var replayed = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map));
         var wave = Assert.Single(replayed.GetNode(2).CombatSetup!.Stage!.Waves);
-        Assert.Equal(new[] { "MONSTER.NIBBIT", "MONSTER.VANTOM" }, wave.Enemies.Select(enemy => enemy.MonsterId));
+        Assert.Equal(new[] { "MONSTER.BLACK_FLOW_SPIRE_MONSTER_HOUND_PROTO", "MONSTER.BLACK_FLOW_SPIRE_MONSTER_CADEJO" }, wave.Enemies.Select(enemy => enemy.MonsterId));
         Assert.Equal("rear", wave.Enemies[1].Slot);
         var signals = new HashSet<string>(StringComparer.Ordinal);
         Assert.False(wave.IsReady(2, false, signals));
@@ -58,7 +57,7 @@ public sealed class BattleMechanicsTests
     [Fact]
     public void ClearWaveUsesAuthoredOrderAndReservesNamedSlotsBeforeAutoPlacement()
     {
-        var wave = new BlackFlowSpireBattleWave([new("MONSTER.NIBBIT", null), new("MONSTER.VANTOM", "front")]);
+        var wave = new BlackFlowSpireBattleWave([new("MONSTER.BLACK_FLOW_SPIRE_MONSTER_HOUND_PROTO", null), new("MONSTER.BLACK_FLOW_SPIRE_MONSTER_CADEJO", "front")]);
         var signals = new HashSet<string>();
         Assert.False(wave.IsReady(4, false, signals));
         Assert.True(wave.IsReady(0, true, signals));
@@ -77,7 +76,7 @@ public sealed class BattleMechanicsTests
     public void DisguisesStayWithIndividualEnemiesAcrossSnapshotAndWavePlacement()
     {
         var map = MapFixture.Create();
-        var stage = BlackFlowSpireStageAssignments.Build(map, "OVERGROWTH", "ENCOUNTER.VANTOM_BOSS")[2].Stage;
+        var stage = BlackFlowSpireStageCatalog.Get("NO_PEACE").CreateSnapshot(BlackFlowSpireBattleVariant.Boss);
         var armor = new BlackFlowSpireEnemySlot("MONSTER.HOLLOW_PLANT", null, "MONSTER.R11_ASSAULT_ARMOR");
         var hound = new BlackFlowSpireEnemySlot("MONSTER.HOLLOW_PLANT", null, "MONSTER.MILITARY_HOUND");
         stage.Waves.Add(new([hound, armor]));

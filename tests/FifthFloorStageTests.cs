@@ -190,7 +190,7 @@ public sealed class FifthFloorStageTests
     {
         var map = MapFixture.Create();
         map.ActIndex = 4;
-        var entry = BlackFlowSpireStageAssignments.Build(map, "GLORY", null)[map.BossNodeId];
+        var entry = BlackFlowSpireStageAssignments.Build(map)[map.BossNodeId];
         Assert.Equal("NO_PEACE", entry.Stage.StageId);
         Assert.Equal(BlackFlowSpireBattleVariant.Boss, entry.Stage.Variant);
         var boss = BlackFlowSpireStageCatalog.Get(entry.Stage.StageId).GetVersion(entry.Stage.Variant);
@@ -216,8 +216,7 @@ public sealed class FifthFloorStageTests
         foreach (var wave in waves.Skip(1)) CheckWave(wave, 0, "PAIN_INCARNATION");
 
         map.IsPortal = true;
-        var portal = BlackFlowSpireStageAssignments.Build(map, "GLORY", "ENCOUNTER.QUEEN_BOSS");
-        Assert.Equal("QUEEN", portal[map.BossNodeId].Stage.StageId);
+        Assert.Throws<InvalidDataException>(() => BlackFlowSpireStageAssignments.Build(map));
     }
 
     [Fact]
@@ -231,7 +230,7 @@ public sealed class FifthFloorStageTests
     public void NoPeacePairsWithPainSubsidesOutsideTheRegularPool()
     {
         var map = BlackFlowSpireMapGenerator.Generate("fifth-hunt", 4);
-        var boss = BlackFlowSpireStageAssignments.Build(map, "GLORY", null)[map.BossNodeId];
+        var boss = BlackFlowSpireStageAssignments.Build(map)[map.BossNodeId];
         var definition = Assert.IsAssignableFrom<Abstract.Stages.BlackFlowSpireBossStageDefinition>(
             BlackFlowSpireStageCatalog.Get(boss.Stage.StageId));
         Assert.Equal("PAIN_SUBSIDES", definition.HuntStageId);

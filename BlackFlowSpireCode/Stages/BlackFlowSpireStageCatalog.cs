@@ -16,25 +16,11 @@ public static class BlackFlowSpireStageCatalog
         _ => [BlackFlowSpireBattleVariant.Normal, BlackFlowSpireBattleVariant.Emergency]
     };
 
-    public static BlackFlowSpireStageDefinition? FindBossByEncounter(string encounterId)
-    {
-        var matches = Stages.Value.Values.Where(stage =>
-            stage.IsBoss && stage.GetVersion(BlackFlowSpireBattleVariant.Boss).SourceEncounterId == encounterId).Take(2).ToArray();
-        return matches.Length == 1 ? matches[0] : null;
-    }
-
-    public static IReadOnlyList<BlackFlowSpireStageDefinition> ForRegion(string region)
-    {
-        // Both native opening acts use the same Black Forest stages. Keep the native
-        // definitions addressable by ID for explicit encounters and debug tools.
-        if (string.Equals(region, "OVERGROWTH", StringComparison.OrdinalIgnoreCase)
-            || string.Equals(region, "UNDERDOCKS", StringComparison.OrdinalIgnoreCase))
-            region = "RO6_1";
-        return Stages.Value.Values
+    public static IReadOnlyList<BlackFlowSpireStageDefinition> ForRegion(string region) =>
+        Stages.Value.Values
             .Where(stage => !stage.IsBoss && stage is not (BlackFlowSpireHuntStageDefinition or SpecialStageDefinition)
                 && string.Equals(stage.Region, region, StringComparison.OrdinalIgnoreCase))
             .OrderBy(stage => stage.Id, StringComparer.Ordinal).ToArray();
-    }
 
     // Register during initialization. Source IDs may repeat; family/version IDs may not.
     public static void Register(BlackFlowSpireStageDefinition definition)

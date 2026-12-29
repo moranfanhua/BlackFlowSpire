@@ -8,40 +8,61 @@ namespace BlackFlowSpire.Tests;
 
 public sealed class StageAssignmentTests
 {
-    private const string Region = "OVERGROWTH";
-    private const string BossEncounter = "ENCOUNTER.VANTOM_BOSS";
+    [Fact]
+    public void ForestCatalogExcludesNativeRegionsAndProvidesHuntsOnEveryFloor()
+    {
+        Assert.All(BlackFlowSpireStageCatalog.Definitions, stage => Assert.StartsWith("RO6_", stage.Region));
+        foreach (var region in new[] { "OVERGROWTH", "UNDERDOCKS", "HIVE", "GLORY" })
+            Assert.Empty(BlackFlowSpireStageCatalog.ForRegion(region));
+
+        for (var act = 0; act < 5; act++)
+        {
+            var map = BlackFlowSpireMapGenerator.Generate("forest-hunt", act);
+            var assignments = BlackFlowSpireStageAssignments.Build(map);
+            if (assignments.TryGetValue(map.BossNodeId, out var boss))
+                map.GetNode(map.BossNodeId).CombatSetup = new()
+                {
+                    Stage = boss.Stage, Seed = boss.Seed, EncounterId = boss.EncounterId
+                };
+            var hunt = Assert.IsType<BlackFlowSpireStageAssignment>(BlackFlowSpireStageAssignments.BuildHunt(map));
+            Assert.Equal($"RO6_{act + 1}", BlackFlowSpireStageCatalog.Get(hunt.Stage.StageId).Region);
+        }
+    }
 
     [Fact]
     public void CombatNodesUseTheirMatchingStageVariantsAndSaveBossAssignment()
     {
         var map = MapFixture.Create();
+        map.ActIndex = 4;
         var elite = map.GetNode(8);
         elite.Kind = BlackFlowSpireNodeKind.Combat;
         elite.Content = BlackFlowSpireNodeContent.EliteCombat;
 
-        var assignments = BlackFlowSpireStageAssignments.Build(map, Region, BossEncounter);
+        var assignments = BlackFlowSpireStageAssignments.Build(map);
 
         Assert.Equal(new[] { 2, 7, 8 }, assignments.Keys.Order());
         Assert.Equal(BlackFlowSpireBattleVariant.Normal, assignments[7].Stage.Variant);
         Assert.Equal(BlackFlowSpireBattleVariant.Emergency, assignments[8].Stage.Variant);
         var boss = assignments[map.BossNodeId];
-        Assert.Equal(BossEncounter, boss.EncounterId);
-        Assert.Equal("VANTOM.BOSS", boss.Stage.VersionId);
+        Assert.Equal(boss.Stage.SourceEncounterId, boss.EncounterId);
+        Assert.Equal("NO_PEACE.BOSS", boss.Stage.VersionId);
         Assert.Equal(BlackFlowSpireBattleVariant.Boss, boss.Stage.Variant);
+        var enemies = BlackFlowSpireStageCatalog.Get(boss.Stage.StageId).GetVersion(boss.Stage.Variant)
+            .BuildFormation([], boss.Seed);
         map.GetNode(map.BossNodeId).CombatSetup = new()
         {
             EncounterId = boss.EncounterId,
             Seed = boss.Seed,
             Stage = boss.Stage,
-            Enemies = [new("MONSTER.VANTOM", null)]
+            Enemies = [.. enemies]
         };
 
         var loaded = BlackFlowSpireMapJson.Deserialize(BlackFlowSpireMapJson.Serialize(map));
         var saved = Assert.IsType<BlackFlowSpireCombatSetup>(loaded.GetNode(loaded.BossNodeId).CombatSetup);
         Assert.Equal(boss.Seed, saved.Seed);
-        Assert.Equal(BossEncounter, saved.EncounterId);
+        Assert.Equal(boss.Stage.SourceEncounterId, saved.EncounterId);
         Assert.Equal(boss.Stage.VersionId, saved.Stage?.VersionId);
-        Assert.Equal(new BlackFlowSpireEnemySlot("MONSTER.VANTOM", null), Assert.Single(saved.Enemies));
+        Assert.Equal(enemies, saved.Enemies);
     }
 
     [Fact]
@@ -52,7 +73,7 @@ public sealed class StageAssignmentTests
         var expectedCombat = map.Nodes.Where(node => node.Kind == BlackFlowSpireNodeKind.Combat)
             .Select(node => node.Id).Order().ToArray();
 
-        var assignments = BlackFlowSpireStageAssignments.Build(map, Region, BossEncounter);
+        var assignments = BlackFlowSpireStageAssignments.Build(map);
 
         Assert.True(expectedCombat.Length > 1);
         Assert.Equal(expectedCombat, assignments.Keys.Order());

@@ -9,12 +9,10 @@ public sealed class FirstFloorStageTests
 {
     private static readonly HashSet<string> NoSignals = [];
 
-    [Theory]
-    [InlineData("OVERGROWTH")]
-    [InlineData("UNDERDOCKS")]
-    public void BothOpeningActsDrawOnlyForestStages(string region)
+    [Fact]
+    public void OpeningPoolContainsOnlyForestStages()
     {
-        var pool = BlackFlowSpireStageCatalog.ForRegion(region);
+        var pool = BlackFlowSpireStageCatalog.ForRegion("RO6_1");
         Assert.Equal(["FORGOTTEN_TIME", "HOUND_PATHOGEN", "IMPATIENT", "WATER_SAGES"], pool.Select(s => s.Id));
         foreach (var stage in pool)
         foreach (var variant in new[] { Normal, Emergency })

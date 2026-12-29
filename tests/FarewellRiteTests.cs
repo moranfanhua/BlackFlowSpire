@@ -58,11 +58,11 @@ public sealed class FarewellRiteTests
         for (int i = 0; i < 100; i++)
         {
             map.Seed = $"farewell-{i}";
-            var assignments = BlackFlowSpireStageAssignments.Build(map, "GLORY", "ENCOUNTER.QUEEN_BOSS");
+            var assignments = BlackFlowSpireStageAssignments.Build(map);
             Assert.Equal("NO_PEACE", assignments[map.BossNodeId].Stage.StageId);
             foreach (var entry in assignments.Values.Where(a => a.Stage.StageId == Id))
                 variants.Add(entry.Stage.Variant);
-            foreach (var entry in BlackFlowSpireStageAssignments.BuildRefreshed(map, "GLORY",
+            foreach (var entry in BlackFlowSpireStageAssignments.BuildRefreshed(map,
                          new StableRandom(map.Seed, 4, "refresh")).Values)
                 refreshed.Add(entry.Stage.StageId);
         }

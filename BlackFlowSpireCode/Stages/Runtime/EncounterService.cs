@@ -11,9 +11,7 @@ internal static class EncounterService
 {
     public static void Populate(RunState state, BlackFlowSpireMap map)
     {
-        var bossId = map.GetNode(map.BossNodeId).Content == BlackFlowSpireNodeContent.Boss
-            ? state.Act.BossEncounter.Id.ToString() : null;
-        var assignments = BlackFlowSpireStageAssignments.Build(map, state.Act.Id.Entry, bossId);
+        var assignments = BlackFlowSpireStageAssignments.Build(map);
         ApplyAssignments(state, map, assignments);
         if (map.HuntSetup == null && BlackFlowSpireStageAssignments.BuildHunt(map) is { } hunt)
         {
@@ -28,7 +26,7 @@ internal static class EncounterService
     internal static void PopulateRefreshed(RunState state, BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress)
     {
         if (!BlackFlowSpireTopiaRules.RefreshesUnvisitedNodesOnMove(map)) return;
-        var assignments = BlackFlowSpireStageAssignments.BuildRefreshed(map, state.Act.Id.Entry,
+        var assignments = BlackFlowSpireStageAssignments.BuildRefreshed(map,
             BlackFlowSpireTopiaRules.NodeRefreshRandom(map, progress));
         ApplyAssignments(state, map, assignments);
     }

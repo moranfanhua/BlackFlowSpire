@@ -1,4 +1,3 @@
-using System.Reflection;
 using System.Text.Json;
 using BlackFlowSpire.Abstract.Stages;
 using BlackFlowSpire.Map.Models;
@@ -11,27 +10,17 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Monsters;
+using MegaCrit.Sts2.Core.Models.Encounters;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
-using STS2RitsuLib.Utils.HarmonyIl;
 
 namespace BlackFlowSpire.Integration.Patches.Combat;
 
-[HarmonyPatch]
+[HarmonyPatch(typeof(InkletsNormal), nameof(InkletsNormal.RoomType), MethodType.Getter)]
 internal static class BlackFlowSpireStageRoomTypePatch
 {
-    // Native encounters override RoomType, so patch the concrete getters rather
-    // than only the abstract base. Untagged instances, including canonical ones,
-    // retain their normal behavior in every other mode.
-    private static IEnumerable<MethodBase> TargetMethods() => new[] { typeof(EncounterModel).Assembly, typeof(Entry).Assembly }
-        .Distinct().SelectMany(assembly => assembly.GetTypes())
-        .Where(type => typeof(EncounterModel).IsAssignableFrom(type))
-        .Select(type => type.GetMethod("get_RoomType", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
-        .OfType<MethodInfo>().Where(method => !method.IsAbstract);
-
     internal static void EnsurePatched(Type encounterType)
     {
         var getter = encounterType.GetProperty(nameof(EncounterModel.RoomType))?.GetMethod
@@ -57,11 +46,6 @@ internal static class BlackFlowSpireStageRoomTypePatch
 [HarmonyPatch(typeof(CombatState), nameof(CombatState.CreateCreature))]
 internal static class BlackFlowSpireStageEnemyHealthPatch
 {
-    private static void Prefix(CombatState __instance, MonsterModel monster, CombatSide side)
-    {
-        if (side == CombatSide.Enemy) MonsterRules.Bind(__instance.Encounter, monster);
-    }
-
     private static void Postfix(Creature __result) => EncounterFactory.ScaleCreatedEnemy(__result);
 }
 
@@ -71,15 +55,9 @@ internal static class BlackFlowSpireStageFixedFormationPatch
     private static void Postfix(EncounterModel __instance) => EncounterFactory.ApplyFixedFormation(__instance);
 }
 
-[HarmonyPatch]
+[HarmonyPatch(typeof(InkletsNormal), nameof(InkletsNormal.AllPossibleMonsters), MethodType.Getter)]
 internal static class BlackFlowSpireStageMonsterAssetsPatch
 {
-    private static IEnumerable<MethodBase> TargetMethods() => new[] { typeof(EncounterModel).Assembly, typeof(Entry).Assembly }
-        .Distinct().SelectMany(assembly => assembly.GetTypes())
-        .Where(type => typeof(EncounterModel).IsAssignableFrom(type))
-        .Select(type => type.GetMethod("get_AllPossibleMonsters", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
-        .OfType<MethodInfo>().Where(method => !method.IsAbstract);
-
     internal static void EnsurePatched(Type encounterType)
     {
         var getter = encounterType.GetProperty(nameof(EncounterModel.AllPossibleMonsters))?.GetMethod
@@ -111,14 +89,6 @@ internal static class BlackFlowSpireStageAttackDamagePatch
     }
 }
 
-[HarmonyPatch(typeof(ToughEgg), "Hatch")]
-internal static class BlackFlowSpireStageHatchHealthPatch
-{
-    // Hatch explicitly rolls and replaces HP, after the egg was created.
-    private static void Postfix(ToughEgg __instance, ref Task __result) =>
-        __result = HarmonyAsyncTaskBridge.After(__result, () => EncounterFactory.ScaleCreatedEnemy(__instance.Creature));
-}
-
 [HarmonyPatch(typeof(CombatRoom), nameof(CombatRoom.ToSerializable))]
 internal static class BlackFlowSpireStageSavePatch
 {
@@ -148,9 +118,9 @@ internal static class BlackFlowSpireStageRestorePatch
             throw new InvalidDataException("Saved stage and room identity differ.");
         if (__state.Special is BlackFlowSpireSpecialEncounter.Hunt or BlackFlowSpireSpecialEncounter.Resident)
         {
-            if (__state.Special == BlackFlowSpireSpecialEncounter.Resident && __state.Stage != null)
+            if (__state.Special == BlackFlowSpireSpecialEncounter.Resident)
                 SpecialStageDefinition.ValidateResident(__state);
-            else if (__state.Stage != null) BlackFlowSpireHuntStageDefinition.ValidateSetup(__state);
+            else BlackFlowSpireHuntStageDefinition.ValidateSetup(__state);
             if (serializableRoom.RoomType != RoomType.Monster)
                 throw new InvalidDataException("Saved special encounter and room type differ.");
             return;
@@ -167,7 +137,7 @@ internal static class BlackFlowSpireStageRestorePatch
     private static void Postfix(CombatRoom __result, SerializableRoom serializableRoom, IRunState? runState, BlackFlowSpireCombatSetup? __state)
     {
         if (__state != null)
-            EncounterFactory.Prepare(__result.Encounter, __state.Stage != null ? runState : null, __state);
+            EncounterFactory.Prepare(__result.Encounter, runState, __state);
         if (__result.IsPreFinished && serializableRoom.EncounterState.TryGetValue(BlackFlowSpireStageSavePatch.SettlementKey, out var json))
             CombatHealthRuntime.RestoreSettlement(__result, JsonSerializer.Deserialize<CombatHealthRuntime.Settlement>(json));
     }

@@ -9,15 +9,14 @@ public sealed record BlackFlowSpireStageAssignment(string EncounterId, ulong See
 
 public static class BlackFlowSpireStageAssignments
 {
-    public static IReadOnlyDictionary<int, BlackFlowSpireStageAssignment> Build(BlackFlowSpireMap map, string region, string? bossEncounterId)
+    public static IReadOnlyDictionary<int, BlackFlowSpireStageAssignment> Build(BlackFlowSpireMap map)
     {
-        var pool = CombatPool(map, region);
-        if (pool.Count == 0) throw new ArgumentException("No stages are configured for this region.", nameof(region));
+        var pool = CombatPool(map);
         var boss = map.ActIndex switch
         {
             2 when !map.IsPortal => ThirdFloorBoss(map),
             4 when !map.IsPortal => BlackFlowSpireStageCatalog.Get("NO_PEACE"),
-            _ => bossEncounterId == null ? null : BlackFlowSpireStageCatalog.FindBossByEncounter(bossEncounterId)
+            _ => null
         };
         var random = new StableRandom(map.Seed, map.ActIndex, "stage-assignments/v1");
         return Build(map.Nodes, pool, boss, random, uniformStage: BlackFlowSpirePortalRules.UsesUniformCombatStage(map));
@@ -31,11 +30,11 @@ public static class BlackFlowSpireStageAssignments
         return pool[random.Next(pool.Length)];
     }
 
-    // Multiple forest floors share a native act. Prefer the pool of the actual forest floor.
-    private static IReadOnlyList<BlackFlowSpireStageDefinition> CombatPool(BlackFlowSpireMap map, string region)
+    private static IReadOnlyList<BlackFlowSpireStageDefinition> CombatPool(BlackFlowSpireMap map)
     {
-        var pool = BlackFlowSpireStageCatalog.ForRegion($"RO6_{map.ActIndex + 1}");
-        return pool.Count > 0 ? pool : BlackFlowSpireStageCatalog.ForRegion(region);
+        var region = $"RO6_{map.ActIndex + 1}";
+        var pool = BlackFlowSpireStageCatalog.ForRegion(region);
+        return pool.Count > 0 ? pool : throw new InvalidDataException($"No stages configured for {region}.");
     }
 
     internal static BlackFlowSpireStageAssignment? BuildHunt(BlackFlowSpireMap map)
@@ -45,25 +44,22 @@ public static class BlackFlowSpireStageAssignments
         var boss = map.GetNode(map.BossNodeId).CombatSetup?.Stage;
         var pairedHunt = boss == null ? null :
             (BlackFlowSpireStageCatalog.Get(boss.StageId) as BlackFlowSpireBossStageDefinition)?.HuntStageId;
-        // An unpaired forest boss uses the fallback hunt, never another boss's paired encounter.
-        if (map.ActIndex == 2 && boss != null && pairedHunt == null) return null;
         var pool = BlackFlowSpireStageCatalog.Definitions.OfType<BlackFlowSpireHuntStageDefinition>()
             .Where(stage => stage.Region == region && (pairedHunt == null || stage.Id == pairedHunt))
             .OrderBy(stage => stage.Id, StringComparer.Ordinal).ToArray();
-        if (pool.Length == 0 && pairedHunt != null)
-            throw new InvalidDataException($"Missing paired hunt {pairedHunt} in {region}.");
-        if (pool.Length == 0) return null;
+        if (pool.Length == 0)
+            throw new InvalidDataException($"Missing hunt stage in {region} for boss {boss?.StageId}.");
         var random = new StableRandom(map.Seed, map.ActIndex, "hunt-stage/v1");
         var snapshot = pool[random.Next(pool.Length)].CreateSnapshot(BlackFlowSpireBattleVariant.Normal);
         var seed = ((ulong)(uint)random.Next(int.MaxValue) << 32) | (uint)random.Next(int.MaxValue);
         return new(snapshot.SourceEncounterId, seed, snapshot);
     }
 
-    internal static IReadOnlyDictionary<int, BlackFlowSpireStageAssignment> BuildRefreshed(BlackFlowSpireMap map, string region,
+    internal static IReadOnlyDictionary<int, BlackFlowSpireStageAssignment> BuildRefreshed(BlackFlowSpireMap map,
         StableRandom random) =>
         Build(map.Nodes.Where(node => node.Content is BlackFlowSpireNodeContent.NormalCombat or BlackFlowSpireNodeContent.EliteCombat
                 && node.CombatSetup == null),
-            CombatPool(map, region), boss: null, random, uniformStage: false);
+            CombatPool(map), boss: null, random, uniformStage: false);
 
     private static IReadOnlyDictionary<int, BlackFlowSpireStageAssignment> Build(IEnumerable<BlackFlowSpireNode> nodes,
         IReadOnlyList<BlackFlowSpireStageDefinition> pool, BlackFlowSpireStageDefinition? boss, StableRandom random,

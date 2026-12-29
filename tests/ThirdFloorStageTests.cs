@@ -229,15 +229,15 @@ public sealed class ThirdFloorStageTests
     public void ThirdFloorExitUsesSeededBossAndRefreshLeavesItAlone(string seed, string expected)
     {
         var map = BlackFlowSpireMapGenerator.Generate(seed, 2);
-        var initial = BlackFlowSpireStageAssignments.Build(map, "HIVE", "ENCOUNTER.VANTOM_BOSS");
+        var initial = BlackFlowSpireStageAssignments.Build(map);
         var boss = initial[map.BossNodeId];
         Assert.Equal(expected, boss.Stage.StageId);
-        var repeated = BlackFlowSpireStageAssignments.Build(map, "HIVE", null)[map.BossNodeId];
+        var repeated = BlackFlowSpireStageAssignments.Build(map)[map.BossNodeId];
         Assert.Equal(expected, repeated.Stage.StageId);
         Assert.Equal(boss.Seed, repeated.Seed);
         Assert.Equal(BlackFlowSpireBattleVariant.Boss, boss.Stage.Variant);
         Assert.DoesNotContain(BlackFlowSpireStageCatalog.ForRegion("RO6_3"), stage => stage.IsBoss);
-        var refreshed = BlackFlowSpireStageAssignments.BuildRefreshed(map, "HIVE", new StableRandom(map.Seed, 2, "refresh"));
+        var refreshed = BlackFlowSpireStageAssignments.BuildRefreshed(map, new StableRandom(map.Seed, 2, "refresh"));
         Assert.DoesNotContain(map.BossNodeId, refreshed.Keys);
         Assert.NotEmpty(refreshed);
         foreach (int id in refreshed.Keys)
@@ -286,7 +286,7 @@ public sealed class ThirdFloorStageTests
     public void MourningIronFistPairsWithHankoAndFreezesBothChoices(int seed, string escort, bool realArmor)
     {
         var map = BlackFlowSpireMapGenerator.Generate("BFS-DEMO", 2);
-        var boss = BlackFlowSpireStageAssignments.Build(map, "HIVE", null)[map.BossNodeId];
+        var boss = BlackFlowSpireStageAssignments.Build(map)[map.BossNodeId];
         map.GetNode(map.BossNodeId).CombatSetup = new()
         {
             EncounterId = boss.EncounterId, Seed = boss.Seed, Stage = boss.Stage,

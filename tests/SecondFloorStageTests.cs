@@ -25,15 +25,14 @@ public sealed class SecondFloorStageTests
     }
 
     [Theory]
-    [InlineData(0, "OVERGROWTH", "RO6_1")]
-    [InlineData(1, "OVERGROWTH", "RO6_2")]
-    [InlineData(1, "UNDERDOCKS", "RO6_2")]
-    [InlineData(3, "HIVE", "RO6_4")]
-    public void InitialAndRefreshedNodesUseForestFloor(int act, string region, string expected)
+    [InlineData(0, "RO6_1")]
+    [InlineData(1, "RO6_2")]
+    [InlineData(3, "RO6_4")]
+    public void InitialAndRefreshedNodesUseForestFloor(int act, string expected)
     {
         var map = BlackFlowSpireMapGenerator.Generate("forest-exit", act);
-        var initial = BlackFlowSpireStageAssignments.Build(map, region, null);
-        var refreshed = BlackFlowSpireStageAssignments.BuildRefreshed(map, region, new StableRandom(map.Seed, act, "refresh"));
+        var initial = BlackFlowSpireStageAssignments.Build(map);
+        var refreshed = BlackFlowSpireStageAssignments.BuildRefreshed(map, new StableRandom(map.Seed, act, "refresh"));
         Assert.NotEmpty(refreshed);
         var exit = map.GetNode(map.BossNodeId);
         Assert.True(BlackFlowSpireFloorExitRules.IsChoice(map, exit));
