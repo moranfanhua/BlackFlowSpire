@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_smoke_03.png" id="smoke"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/particle_glow1.png" id="point"]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/test_flowline.png" id="test_flowline"]
+
 [sub_resource type="ShaderMaterial" id="flow_right"]
 shader = ExtResource("flow")
 shader_parameter/has_distortion = true
@@ -37,20 +39,27 @@ shader_parameter/distortion_strength = Vector2(0.12, 0.16)
 code = "shader_type canvas_item;
 render_mode unshaded;
 uniform sampler2D noise_tex : repeat_enable;
+uniform sampler2D line_tex : filter_linear;
+float layer(vec2 uv, float wave, float pinch, float offset) {
+	float edge = 1.0 - abs(2.0*uv.x - 1.0);
+	float taper = smoothstep(0.0, 0.844, edge - 0.08);
+	float fade = smoothstep(0.0, 0.264, pow(max(edge, 0.0),pinch) - offset);
+	uv.y += wave*taper;
+	return texture(line_tex, uv).a * fade;
+}
 void fragment() {
 	float x = UV.x;
-	float edge = 1.0 - abs(2.0*x - 1.0);
-	float taper = smoothstep(0.0, 0.844, edge - 0.08);
 	float noise = texture(noise_tex, vec2(2.41*x + TIME*0.2, 0.5)).r;
-	float y = UV.y - 0.5;
 	float a = 0.03*sin(7.91*x + TIME*1.5) - 0.53*(noise-0.5);
 	float b = 0.05*sin(8.45*x + TIME*1.5 + 2.28);
-	float line = exp(-abs(y - a*taper)*220.0) + exp(-abs(y - b*taper)*200.0);
-	COLOR = vec4(COLOR.rgb, COLOR.a * line * smoothstep(0.0, 0.264, edge));
+	float back = layer(UV, a, 0.65, 0.4)*0.706;
+	float front = layer(UV+vec2(4.1,-3.3)/116.736, b, 0.775, 0.52);
+	COLOR.a *= mix(back, 1.0, front);
 }"
 
 [sub_resource type="ShaderMaterial" id="line_mat"]
 shader = SubResource("lines")
+shader_parameter/line_tex = ExtResource("test_flowline")
 shader_parameter/noise_tex = ExtResource("noise")
 
 [sub_resource type="Gradient" id="fade"]
@@ -418,7 +427,6 @@ offset_left = 7.34
 offset_right = 125.1
 offset_top = -12
 offset_bottom = 105.76
-color = Color(1, 1, 1, 0.6)
 mouse_filter = 2
 material = SubResource("line_mat")
 
