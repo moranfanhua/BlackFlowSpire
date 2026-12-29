@@ -1,5 +1,22 @@
 # 黑流尖塔 UI 对齐复核
 
+## 追加核验原版触发点
+
+以下结果更新前两轮记录。核对本机 GameAssembly.dll 与 global-metadata.dat 的 SHA-256，两者均匹配 portal-research/native/source-sha256.json。下列地址为该版本的 RVA。原表取自 roguelike_topic_table.rogue_6.json 的 modules.rogue_6.gridZone。运行时方法按本机二进制复查，未以贴图名称判定触发时机。
+
+| 场景 | 原版调用与条件 | 项目处理 |
+|---|---|---|
+| 派遣卡 expedition_char_card | RoguelikeExpeditionCharCardViewModel.FillViewModel 取角色当前阶段，RenderCard（0x220ABA6 附近）测试 get_upgradePhase 的返回值大于 0，再调用 SetActiveIfNecessary。 | 34d25ecf 修正 cef1afc4。ExpeditionPicker 的标记改看 IsUpgraded。升级预览和回归仍看 IsUpgradable。 |
+| 区域目标 zone_mission_tip | RL06ZoneMissionModule._HandleShowZoneMissionBanner（0x232A470）检查普通模式、难度上限、区域 ID 和 RoguelikeLocalCache，按 zoneMissionBannerData 选择图文。maxBannerDifficulty 为 3。RL06CustomZoneMissionNotify.Render 加载图标并播放 ON_ROGUELIKE_STAGETARGET_RL6。 | 0c8a7f72 在 ZoneEntryUi 退场后复用 TopiaClearTip 动画与音效。映射为 STS2 Standard 进阶 0–3。按实际出口、第三层首领、其他首领、普通奇境选择四张图。NRun 按区域 ID 记录，读档过场跳过。去重记录只在当前 NRun 内保留。 |
+| 战斗偷取提示（4 张，共用背景） | RoguelikeShowToastRL06.Execute（0x11CF750）调用 UIToastController.Show。UIGoldStealBattleToastPanelRL06.OnShow（0x138E850）按类型选择 STEAL_GOLD、STEAL_MODEL、STEAL_STEP。string_map 确认对应源石锭、零件、行动力被盗。 | 未找到三类被盗消息。现有 GoldBarProgressPower 涉及赤金装置与战后奖励，消费和一般资源扣除也无法判定被盗。 |
+| 紧急战斗提示（1 张） | UIEmergencyBattleToastPanelRL6.OnShow（0x138E2B0）设置优先级，OnUpdate 检查控制器状态并隐藏。尚未定位选择该面板的具体战斗指令配置。 | BattleSettlementScreen 的 emergency 是精英战结算样式，未据此触发战中提示。 |
+| 特殊浮标（1 张） | RoguelikeSpecialBuoyAppearTrigger._HandleMessage（0x17454D0）逐条处理专用消息并经 GetItemName、TriggerRl06SpecialBuoyAppearBanner 展示。buoyItemDatas 的 01、07 可见，分别对应流窜居民、藏果地。 | ResidentRules.Populate 和居民每步移动均未产生等价的特殊出现消息。不能从可见状态推断首次出现事件。 |
+| 装置死亡（1 张） | RoguelikeBattleEventSimpleTrigger._HandleMessage（0x173BB80）检查事件和装置。配置中死亡事件为 killed，shadvrTrapIds 为 trap_345_shadvt、trap_349_shadvt2，首次死亡另查 trap_344_shadvr、trap_345_shadvt。 | 未找到对应装置事件。终局藏品说明中的探险者不足以触发。 |
+| 对决开场（5 张） | RoguelikeDuelUIBattlePanel.PlayBattleStartAnimation（0xDC9940）播放专用动画，回调进入对决与选择计时。RoguelikeDuelUIBattleFinishState.OnEnter（0xDC8F70）读取对决胜负平。 | 无对应模式，敌人能力 DuelPower 没有上述流程。 |
+| 结局和报告（4 张） | UIRoguelikeEndingDialog.OnRender（0x21BA320）读取主题结局数据，RoguelikeEndingState.OnEnter（0x22098C0）加载主题页，RoguelikeClassicEndingController._TryToOpenReport（0x21EC5D0）另开 roguelike_report。 | 现有流程走 STS2 结局。缺少原主题结局及报告数据，未覆盖原生 GameOver。 |
+
+四张目标图标已逐文件比对。Godot 无窗口抽查四种图标的 120 × 120 布局、文字高度和 4.45 秒退场。地图生成及第三层关卡 62 个测试通过。这些测试未覆盖实机过场联动。
+
 ## 素材补齐后的复测
 
 下表更新 a10b4211 时的核对结果。原始逐项记录保留在下方，便于追溯当时的判断。
