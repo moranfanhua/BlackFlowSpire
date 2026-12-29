@@ -9,6 +9,10 @@ var _recovery: Tween
 var _old_layers: Array[TextureRect] = []
 @onready var _layers: Array[TextureRect] = [$Background, $Ball, $Iris, $Frame]
 
+func _ready() -> void:
+	$Background.material = $Roots.material.duplicate()
+	$Background.material.set_shader_parameter("background", true)
+
 func bind_box(icon: String, overloaded: bool) -> void:
 	if _overloaded != overloaded:
 		_finish_recovery()
@@ -35,6 +39,8 @@ func _play_recovery() -> void:
 		add_child(previous)
 		move_child(previous, layer.get_index() + 1)
 		_old_layers.append(previous)
+	_old_layers[6].material = $Roots.material.duplicate()
+	_old_layers[6].material.set_shader_parameter("recovery", true)
 	_old_layers[5].texture = load(ART % "bg")
 	$RecoveryFlash.modulate = Color.WHITE
 	$RecoveryFlash.show()

@@ -26,8 +26,20 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Warehouse/detail-dust.png" id="dust_texture"]
 
 [ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_sprite_mix.gdshader" id="mix"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_smoke_03.png" id="smoke"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/uifx_dissolve_2__-262578944274321553.png" id="noise"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/root_dissolve.png" id="root_dissolve"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_disturb_01__6175310872434934060.png" id="disturb"]
+[sub_resource type="Shader" id="root_flow_shader"]
+code = "shader_type canvas_item;\nuniform sampler2D disturb : repeat_enable;\nuniform sampler2D mask;\nuniform bool recovery = false;\nuniform bool background = false;\nvarying vec4 tint;
+void vertex(){ tint = COLOR; }
+void fragment(){\n vec2 speed = background ? vec2(0.09,0.12) : vec2(0.06);\n vec2 uv = UV * (background ? 1.0 : 2.0) + TIME * speed;\n vec2 noise = texture(disturb,uv).rg - 0.5;\n vec4 art = texture(TEXTURE,UV + noise*(background ? 0.12 : 0.1));\n if(recovery){\n  float field = texture(mask, UV).r;\n  float amount = smoothstep(tint.r-0.1,tint.r+0.1,field);\n  art.rgb += vec3(0.04,0.39,0.52) * (1.0-amount);\n  art.a *= amount * (1.0-tint.g);\n }\n COLOR = art * (recovery ? vec4(1.0,1.0,1.0,tint.a) : tint);\n}\n"
+
+[sub_resource type="ShaderMaterial" id="root_flow"]
+resource_local_to_scene = true
+shader = SubResource("root_flow_shader")
+shader_parameter/disturb = ExtResource("disturb")
+shader_parameter/mask = ExtResource("root_dissolve")
 
 [sub_resource type="ShaderMaterial" id="veins"]
 shader = ExtResource("mix")
@@ -68,6 +80,7 @@ mouse_filter = 2
 script = ExtResource("script")
 
 [node name="Roots" type="TextureRect" parent="."]
+material = SubResource("root_flow")
 offset_left = -79.3
 offset_top = 206.3
 offset_right = 400.7
@@ -85,17 +98,6 @@ offset_bottom = 322.4
 texture = ExtResource("eye-bg")
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
-
-[node name="Smoke" type="TextureRect" parent="."]
-offset_left = -34.4
-offset_top = -61.6
-offset_right = 409.6
-offset_bottom = 322.4
-texture = ExtResource("smoke")
-expand_mode = 1
-material = SubResource("veins")
-modulate = Color(1, 1, 1, 0.25)
 mouse_filter = 2
 
 [node name="Specks" type="TextureRect" parent="."]
