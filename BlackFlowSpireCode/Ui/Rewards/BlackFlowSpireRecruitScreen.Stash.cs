@@ -1,6 +1,5 @@
 using BlackFlowSpire.Audio;
 using BlackFlowSpire.Map.Presentation;
-using STS2RitsuLib.Ui.Toast;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Ui.Common;
@@ -49,7 +48,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen
     {
         if (StashedCount < RecruitTicket.StashCapacity) return false;
         RefreshStash();
-        RitsuToastService.Show(new(StashedTicketUi.Text("full")));
+        BlackFlowSpireToast.Show(this, StashedTicketUi.Text("full"));
         return true;
     }
 

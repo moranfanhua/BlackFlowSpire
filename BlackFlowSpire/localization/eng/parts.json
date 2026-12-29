@@ -141,6 +141,7 @@
   "BLACK_FLOW_SPIRE.UI.PARTS.discard_loaded": "{Item} is loaded. Unload and discard it?",
   "BLACK_FLOW_SPIRE.UI.PARTS.discard": "Discard",
   "BLACK_FLOW_SPIRE.UI.PARTS.use": "Use",
+  "BLACK_FLOW_SPIRE.UI.PARTS.broken": "{Item} broke",
   "BLACK_FLOW_SPIRE.UI.PARTS.overloaded": "Parts inventory overloaded",
   "BLACK_FLOW_SPIRE.UI.PARTS.value_help": "Total value adds up the current appraisals of all parts in the box. Part effects can change these values.",
   "BLACK_FLOW_SPIRE.UI.PARTS.read_only": "Parts cannot be changed right now.",

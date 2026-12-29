@@ -141,6 +141,7 @@
   "BLACK_FLOW_SPIRE.UI.PARTS.discard_loaded": "「{Item}」正在使用中。确定卸下并丢弃吗？",
   "BLACK_FLOW_SPIRE.UI.PARTS.discard": "丢弃",
   "BLACK_FLOW_SPIRE.UI.PARTS.use": "使用",
+  "BLACK_FLOW_SPIRE.UI.PARTS.broken": "「{Item}」已损坏",
   "BLACK_FLOW_SPIRE.UI.PARTS.overloaded": "零件箱超载",
   "BLACK_FLOW_SPIRE.UI.PARTS.value_help": "总估价为零件箱内所有零件的当前估价之和。单件估价会随零件效果变化。",
   "BLACK_FLOW_SPIRE.UI.PARTS.read_only": "当前无法操作零件。",

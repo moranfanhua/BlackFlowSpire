@@ -1,3 +1,4 @@
+using BlackFlowSpire.Ui.Common;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
@@ -48,7 +49,7 @@ internal sealed class SacrificePicker
         {
             if (_selected is not { } selected)
             {
-                STS2RitsuLib.Ui.Toast.RitsuToastService.Show(new(Text("picker.prompt")));
+                BlackFlowSpireToast.Show(_view, Text("picker.prompt"));
                 return;
             }
             if (selected.Loaded) OpenJudge(() => confirm(selected.Argument));

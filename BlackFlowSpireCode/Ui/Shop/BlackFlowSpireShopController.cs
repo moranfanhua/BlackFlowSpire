@@ -392,7 +392,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         if (_busy || _confirmLeave || _refreshQuote.HasValue || !TeamSync.CanOperate || !_stock.CanRefresh) return;
         if (_inventory.Player.Gold < _stock.RefreshGold)
         {
-            STS2RitsuLib.Ui.Toast.RitsuToastService.Show(new(BlackFlowSpireText.Get("UI.SHOP.dialogue.no_gold")));
+            BlackFlowSpireToast.Show(this, BlackFlowSpireText.Get("UI.SHOP.dialogue.no_gold"));
             return;
         }
         _refreshQuote = _stock.RefreshGold;

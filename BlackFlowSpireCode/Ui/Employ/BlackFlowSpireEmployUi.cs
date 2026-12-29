@@ -360,7 +360,7 @@ internal sealed partial class BlackFlowSpireEmployUi(RunState state, Player play
         (_leave.Disabled || show ? DefaultFocus : _leave)?.GrabFocus();
     }
 
-    private static void ShowHint(string key) => STS2RitsuLib.Ui.Toast.RitsuToastService.Show(new(Text(key)));
+    private void ShowHint(string key) => BlackFlowSpireToast.Show(this, Text(key));
 
     private async Task Submit(TeamAction action)
     {

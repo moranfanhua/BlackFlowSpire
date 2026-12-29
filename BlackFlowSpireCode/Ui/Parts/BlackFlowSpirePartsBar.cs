@@ -1,3 +1,4 @@
+using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Persistence;
@@ -133,6 +134,8 @@ internal partial class BlackFlowSpirePartsBar(NGlobalUi globalUi, RunState state
         _employCards.Refresh();
         var data = (BlackFlowSpirePartService.TotalAppraisal(inventory), inventory.TotalPartCount, inventory.Capacity);
         if (_shown == data) return;
+        if (_shown is { } previous && previous.Count <= previous.Capacity && inventory.IsOverloaded)
+            BlackFlowSpireToast.Show(this, BlackFlowSpireText.Get("UI.PARTS.overloaded"), overloaded: true);
         _shown = data;
         _view.Call("bind_box", data.Item1, data.TotalPartCount, data.Capacity);
     }

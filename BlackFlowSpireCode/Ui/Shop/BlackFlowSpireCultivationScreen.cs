@@ -93,7 +93,7 @@ internal partial class BlackFlowSpireCultivationScreen(RunState state, Action<bo
         if (_busy || _stage != 0) return;
         if (SeedCount < _quantity)
         {
-            STS2RitsuLib.Ui.Toast.RitsuToastService.Show(new(BlackFlowSpireText.Get("UI.SECRET_SHOP.no_seed")));
+            BlackFlowSpireToast.Show(this, BlackFlowSpireText.Get("UI.SECRET_SHOP.no_seed"));
             return;
         }
         _busy = true;

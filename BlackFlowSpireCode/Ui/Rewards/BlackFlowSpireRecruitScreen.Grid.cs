@@ -138,7 +138,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen
             _canvas.GetNode<ScrollContainer>("Scroll").EnsureControlVisible(button);
             if (_selected != entry && PlayerHope.Balance < entry.Price.HopeCost)
             {
-                STS2RitsuLib.Ui.Toast.RitsuToastService.Show(new(T("insufficientHope")));
+                BlackFlowSpireToast.Show(this, T("insufficientHope"));
                 return;
             }
             _selected = _selected == entry ? null : entry;

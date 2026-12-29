@@ -292,7 +292,7 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
     private bool WarnIfReadOnly()
     {
         if (!ReadOnly) return false;
-        STS2RitsuLib.Ui.Toast.RitsuToastService.Show(new(BlackFlowSpireText.Get("UI.PARTS.read_only")));
+        BlackFlowSpireToast.Show(this, BlackFlowSpireText.Get("UI.PARTS.read_only"));
         return true;
     }
 

@@ -1,3 +1,5 @@
+using BlackFlowSpire.Map.Presentation;
+using BlackFlowSpire.Ui.Common;
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Incidents;
 using BlackFlowSpire.Integration.Adapters;
@@ -241,13 +243,14 @@ public static partial class BlackFlowSpireRuntime
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
         var screen = NMapScreen.Instance!;
         var engine = BlackFlowSpireGenerationService.GetEngine(state);
+        BlackFlowSpireProcessedPartKind? brokenPart = null;
         try
         {
             IsTraveling = true;
             LastError = null;
             var route = BlackFlowSpireTravelRules.PlanMove(map, progress, targetId, engine);
-            var usedXiaoBajie = route.ProcessedPartId.HasValue
-                && engine.LoadedPart?.Kind == BlackFlowSpireProcessedPartKind.XiaoBajie;
+            var usedPart = route.ProcessedPartId.HasValue ? engine.LoadedPart : null;
+            var usedXiaoBajie = usedPart?.Kind == BlackFlowSpireProcessedPartKind.XiaoBajie;
             if (TeamSync.IsHost) BlackFlowSpireGenerationService.TeamData(state).Turn.EnteredNode = true;
             Entry.Logger.Info($"[BlackFlowSpire] Route {string.Join("->", route.NodeIds)}, steps={route.Steps}, cost={route.ActionPointCost}");
             // Keep the map over the outgoing room until native room entry clears it.
@@ -255,6 +258,7 @@ public static partial class BlackFlowSpireRuntime
             foreach (var id in route.NodeIds.Skip(1))
             {
                 var result = BlackFlowSpireTravelRules.Move(map, progress, id, enterDestination: id == targetId, inventory: engine);
+                if (usedPart is { RemainingUses: 0 }) brokenPart = usedPart.Kind;
                 var surpriseTriggered = false;
                 if (id == targetId)
                 {
@@ -304,6 +308,11 @@ public static partial class BlackFlowSpireRuntime
             IsTraveling = false;
             await RefreshMapAfterTravel(state, map, progress, screen);
             if (CanContinueRun && ReferenceEquals(State, state)) await manager.FadeIn();
+        }
+        if (brokenPart is { } kind && CanContinueRun && ReferenceEquals(State, state))
+        {
+            var icon = ResourceLoader.Load<Texture2D>($"res://BlackFlowSpire/Images/Parts/{BlackFlowSpireShopParts.IconId(kind)}.png");
+            BlackFlowSpireToast.Show(screen, BlackFlowSpireText.Get("UI.PARTS.broken", ("Item", PartsUi.Title(kind))), part: icon);
         }
     }
 
