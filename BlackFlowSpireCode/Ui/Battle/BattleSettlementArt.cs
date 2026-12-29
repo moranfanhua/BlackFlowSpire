@@ -225,8 +225,7 @@ internal static class BattleSettlementArt
             timeline.TweenCallback(Callable.From(() =>
             {
                 UiSound.Play(canvas, "g_ui_rewardrecieve_each");
-                if (ResourceLoader.Exists("res://BlackFlowSpire/Audio/g_ui_tick.wav"))
-                    UiSound.Play(canvas, "g_ui_tick");
+                UiSound.Play(canvas, "g_ui_tick");
                 if (burst != null)
                 {
                     burst.Show();
