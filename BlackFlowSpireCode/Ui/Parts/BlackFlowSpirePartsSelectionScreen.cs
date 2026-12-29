@@ -284,6 +284,7 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
         foreach (var button in Detail.GetNode<Control>("Panel/Actions").GetChildren().OfType<Button>())
         {
             button.Modulate = ReadOnly ? new Color(0.6f, 0.6f, 0.6f) : Colors.White;
+            // Read-only actions stay clickable so WarnIfReadOnly can explain why they are blocked.
             if (button != use || ReadOnly) button.Disabled = _busy;
         }
         Detail.GetNode<Button>("Panel/Back").Disabled = _busy;
