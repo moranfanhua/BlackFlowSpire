@@ -102,7 +102,6 @@ internal static class BattleSettlementArt
 
         var previous = CommandLevel.FromExperience(experience - (result?.Experience ?? 0));
         var leveledUp = command.Level > previous.Level;
-        var burst = leveledUp && animate ? AddLevelBurst(canvas) : null;
 
         var copy = new Control { Position = Vector2.Zero, MouseFilter = Control.MouseFilterEnum.Ignore };
         canvas.AddChild(copy);
@@ -117,7 +116,7 @@ internal static class BattleSettlementArt
         var (lifeWindow, stats) = CreateReveal(canvas, 738);
         AddImage(stats, "life", 648, 174, 217, 97);
         Label(stats, Text("life"), 696, 174, 164, 30, 18, alignment: HorizontalAlignment.Center);
-        var lossTexture = MapAssets.Texture("res://BlackFlowSpire/Images/Shop/Secret/particle_glow_still.png");
+        var lossTexture = Texture("lose_hp_light");
         var lifeLoss = AddImage(stats, lossTexture, 686, 166, 197, 137);
         lifeLoss.Modulate = Colors.Transparent;
         var lifeValue = Label(stats, life.Current.ToString(), 704, 207, 73, 63, 50, new("53b9e4"), HorizontalAlignment.Right, numbers);
@@ -218,7 +217,6 @@ internal static class BattleSettlementArt
         var lifeContent = lifeWindow.GetChild<Control>(0);
         var lifeContentOrigin = lifeContent.Position;
         var hopeOrigin = hopeWindow.Position;
-        burst?.Hide();
         var timeline = canvas.CreateTween().SetParallel();
         timeline.TweenCallback(Callable.From(() => { UiSound.Play(canvas, "b_ui_rewardappear"); })).SetDelay(healthAt);
         if (leveledUp)
@@ -226,19 +224,7 @@ internal static class BattleSettlementArt
             {
                 UiSound.Play(canvas, "g_ui_rewardrecieve_each");
                 UiSound.Play(canvas, "g_ui_tick");
-                if (burst != null)
-                {
-                    burst.Show();
-                    var flare = burst.CreateTween().SetParallel().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
-                    foreach (var image in burst.GetChildren().OfType<TextureRect>())
-                    {
-                        image.PivotOffset = image.Size / 2;
-                        var offset = image.Position + image.PivotOffset - new Vector2(654, 346);
-                        flare.TweenProperty(image, "scale", Vector2.One, 0.55).From(Vector2.One * 0.24f);
-                        flare.TweenProperty(image, "position", image.Position, 0.55).From(image.Position - offset * 0.66f);
-                        flare.TweenProperty(image, "modulate:a", 0f, 0.45).SetDelay(0.3);
-                    }
-                }
+                PlayLevelBurst(canvas);
             })).SetDelay(hopeAt);
         void Sample(float time)
         {
@@ -251,8 +237,8 @@ internal static class BattleSettlementArt
 
             var lifeProgress = Mathf.Clamp((time - healthDeltaAt) / deltaDuration, 0, 1);
             var lossAlpha = Mathf.Sin(lifeProgress * Mathf.Pi) * 0.85f;
-            if (damage.Damage > damage.ShieldUsed) lifeLoss.Modulate = new(1, 0.12f, 0.06f, lossAlpha);
-            if (damage.ShieldUsed > 0) shieldLoss.Modulate = new(1, 0.12f, 0.06f, lossAlpha);
+            if (damage.Damage > damage.ShieldUsed) lifeLoss.Modulate = new(Colors.White, lossAlpha);
+            if (damage.ShieldUsed > 0) shieldLoss.Modulate = new(Colors.White, lossAlpha);
             lifeValue.Text = Mathf.RoundToInt(life.Current + (damage.Damage - damage.ShieldUsed) * (1 - lifeProgress)).ToString();
             FitNumber(lifeValue, 50, 73);
             shieldValue.Text = Mathf.RoundToInt(life.Shield + damage.ShieldUsed * (1 - lifeProgress)).ToString();
@@ -332,23 +318,44 @@ internal static class BattleSettlementArt
         AddImage(parent, texture, position.X, position.Y, size.X, size.Y);
     }
 
-    private static Control AddLevelBurst(Control canvas)
+    private static void PlayLevelBurst(Control canvas)
     {
-        var burst = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
+        // UI_level_up is a separate overlay. Start its particles only at the level change.
+        var burst = new Control { MouseFilter = Control.MouseFilterEnum.Ignore, Position = new(654, 346), ZIndex = 10 };
         canvas.AddChild(burst);
         var additive = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
-        var smoke = AddImage(burst, "smoke", 429.5f, 120, 449, 453);
-        smoke.PivotOffset = smoke.Size / 2;
-        smoke.RotationDegrees = 146.5f;
-        smoke.Material = additive;
-        smoke.Modulate = new(1, 1, 1, 0.8f);
-        foreach (var (x, y, size, opacity) in new (float, float, float, float)[]
-                 { (734, 346, 23, 0.9f), (710, 367, 16, 0.72f), (654, 287, 18, 0.48f), (876, 349, 12, 0.6f), (892, 379, 11, 0.55f) })
+        var tween = burst.CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+
+        void Emit(Texture2D texture, float size, float alpha, float duration, Vector2 travel, float delay = 0,
+            float rotation = 0)
         {
-            var star = AddImage(burst, "star", x - size / 2, y - size / 2, size, size);
-            star.Material = additive;
-            star.Modulate = new(1, 1, 1, opacity);
+            var image = AddImage(burst, texture, -size / 2, -size / 2, size, size);
+            image.PivotOffset = image.Size / 2;
+            image.Material = additive;
+            image.RotationDegrees = rotation;
+            image.Modulate = new(Colors.White, 0);
+            tween.TweenProperty(image, "modulate:a", alpha, duration * 0.12).SetDelay(delay);
+            tween.TweenProperty(image, "modulate:a", 0f, duration * 0.88).From(alpha).SetDelay(delay + duration * 0.12);
+            tween.TweenProperty(image, "scale", Vector2.One, duration).From(Vector2.One * 0.18f).SetDelay(delay);
+            tween.TweenProperty(image, "position", image.Position + travel, duration).SetDelay(delay);
         }
-        return burst;
+
+        Emit(Texture("smoke"), 300, 0.6f, 2.5f, Vector2.Zero, rotation: 146.5f);
+        Emit(Texture("ray_15"), 138, 0.63f, 1, Vector2.Zero);
+        const string stars = "res://BlackFlowSpire/Animations/Enemies/HeterogeneousSlug/";
+        Emit(MapAssets.Texture(stars + "star_02.png"), 180, 0.95f, 0.15f, Vector2.Zero);
+        Emit(MapAssets.Texture(stars + "star_06.png"), 240, 0.55f, 0.35f, Vector2.Zero);
+        var star = Texture("star");
+        // xingdian emits ten points at once. xingdian_02 follows at ten per second for half a second.
+        for (var i = 0; i < 15; i++)
+        {
+            var follow = i >= 10;
+            var direction = Vector2.Right.Rotated(i * 2.39996f);
+            var speed = 60 + i * 97 % 241;
+            var duration = (follow ? 1.2f : 0.7f) + (i * 7 % 11) * (follow ? 0.08f : 0.05f);
+            Emit(star, (follow ? 6 : 9) + i * 5 % 13, 0.9f, duration,
+                direction * (speed * duration * 0.5f), follow ? (i - 10) * 0.1f : 0);
+        }
+        tween.Finished += burst.QueueFree;
     }
 }
