@@ -255,6 +255,16 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
     private static IEnumerable<NRewardButton> Candidates(NLinkedRewardSet linked) =>
         linked.GetNode<Control>("%RewardContainer").GetChildren().OfType<NRewardButton>();
 
+    private void AddExtraDropTag(Control frame, Reward reward)
+    {
+        if (!room.ExtraRewards.TryGetValue(reward.Player, out var extras)
+            || !extras.Any(extra => ReferenceEquals(extra, reward))) return;
+
+        AddImage(frame, "card-title", 4, -18, 272, 47);
+        AddImage(frame, "ex_drop_bg", 9, -20, 262, 51);
+        Label(frame, Text("extra_drop"), 102.875f, -8, 83.25f, 25, 18, alignment: HorizontalAlignment.Center);
+    }
+
     private void AddCard(Control native, bool linked)
     {
         var group = native as NLinkedRewardSet;
@@ -266,6 +276,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         {
             var entry = BuildChoiceCard(frame, new(10, 17), button, group);
             entry.Disabled = _takingReward;
+            if (group == null) AddExtraDropTag(frame, reward);
             _cards.Add(new(native, frame, entry));
             return;
         }
@@ -323,6 +334,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         claim.MouseExited += () => NHoverTipSet.Remove(claim);
         claim.FocusEntered += ShowTips;
         claim.FocusExited += () => NHoverTipSet.Remove(claim);
+        AddExtraDropTag(frame, reward);
         _cards.Add(new(native, frame, claim));
     }
 

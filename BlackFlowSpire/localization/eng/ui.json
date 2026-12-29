@@ -31,6 +31,7 @@
   "BLACK_FLOW_SPIRE.UI.TEAM.shop_claims": "Waiting for teammates to claim or skip their purchases",
   "BLACK_FLOW_SPIRE.UI.EMERGENCY.prefix": "Battle type",
   "BLACK_FLOW_SPIRE.UI.EMERGENCY.title": "Emergency",
+  "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.extra_drop": "Bonus",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.rescued": "Rescued",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.victory": "Victory",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.normal": "Combat",
