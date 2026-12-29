@@ -51,8 +51,7 @@ internal sealed partial class BlackFlowSpireCollectibleScreen
             backdrop.Play(_view, BindBackdrop(backdrop), ignoreTimeScale: true);
         }
 
-        if (ResourceLoader.Exists("res://BlackFlowSpire/Audio/g_ui_popup_rl6.wav"))
-            UiSound.Play(_view, "g_ui_popup_rl6");
+        UiSound.Play(_view, "g_ui_popup_rl6");
 
         var content = _view.GetNode<Control>("Content");
         var certain = _close.GetNode<Control>("Certain");
