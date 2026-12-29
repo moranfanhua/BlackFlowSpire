@@ -45,19 +45,19 @@ internal static class BlackFlowSpirePractopiaVictoryPartPatch
                 room.ExtraRewards.GetValueOrDefault(recipient) ?? []);
             if (setup.Incident.EventId == "normal2" && BlackFlowSpireCollectibleCatalog.Find(209) is { } mark
                 && excluded.Add(mark.Id))
-                room.AddExtraReward(recipient, new BlackFlowSpireCollectibleReward(recipient, mark));
+                room.AddExtraReward(recipient, new BlackFlowSpireCollectibleReward(recipient, mark, source: ExtraDropSource.BlackBirth));
             var random = new StableRandom(map.Seed, map.ActIndex, $"incident-prize/{setup.Seed}");
             for (int i = 0; i < count; i++)
             {
                 var item = BlackFlowSpireCollectibleRules.Draw(random, excluded, rare: false, battleReward: true);
                 if (item == null) break;
                 excluded.Add(item.Id);
-                room.AddExtraReward(recipient, new BlackFlowSpireCollectibleReward(recipient, item));
+                room.AddExtraReward(recipient, new BlackFlowSpireCollectibleReward(recipient, item, source: ExtraDropSource.ElusivePrize));
             }
         }
         if (BlackFlowSpireTopiaRules.VictoryPart(map, BlackFlowSpireGenerationService.GetProgress(run).StepsTaken) is { } part
             && TeamSync.Owner(run) is { } owner)
-            room.AddExtraReward(owner, new BlackFlowSpirePartReward(owner, part));
+            room.AddExtraReward(owner, new BlackFlowSpirePartReward(owner, part, ExtraDropSource.FertileGround));
     }
 }
 

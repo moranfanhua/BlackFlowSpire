@@ -1,4 +1,3 @@
-using System.Text.Json;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Parts;
@@ -14,8 +13,10 @@ using STS2RitsuLib.Combat.Rewards;
 
 namespace BlackFlowSpire.Combat;
 
-internal sealed class BlackFlowSpirePartReward(Player player, BlackFlowSpireShopPartDefinition part) : ModCustomReward(player)
+internal sealed class BlackFlowSpirePartReward(Player player, BlackFlowSpireShopPartDefinition part,
+    ExtraDropSource source = ExtraDropSource.None) : ModCustomReward(player)
 {
+    internal ExtraDropSource Source => source;
     private static ModRewardDefinition _definition = null!;
 
     public override RewardType ModRewardType => _definition.RewardType;
@@ -32,11 +33,13 @@ internal sealed class BlackFlowSpirePartReward(Player player, BlackFlowSpireShop
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [new HoverTip(Description, EffectText)];
 
     internal static void Register() => _definition = ModRewardRegistry.Register(Entry.ModId + ":EnginePart",
-        (_, owner, json) => new BlackFlowSpirePartReward(owner,
-            BlackFlowSpireShopParts.Get(JsonSerializer.Deserialize<string>(json ?? "null")
-                ?? throw new InvalidDataException("Missing forest part reward."))));
+        (_, owner, json) =>
+        {
+            var data = BattleRewardData.Read(json);
+            return new BlackFlowSpirePartReward(owner, BlackFlowSpireShopParts.Get(data.Id), data.Source);
+        });
 
-    public override string ToModRewardJson() => JsonSerializer.Serialize(part.Id);
+    public override string ToModRewardJson() => new BattleRewardData(part.Id, Source).Serialize();
     public override void MarkContentAsSeen() { }
 
     protected override Task<bool> OnSelect()

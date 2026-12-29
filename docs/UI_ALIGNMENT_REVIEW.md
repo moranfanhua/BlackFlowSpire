@@ -6,11 +6,11 @@
 
 | 项目 | 原版依据与项目实现 | 提交 |
 | --- | --- | --- |
-| 零件获得弹窗 | RL06ScrapGain._HandleGotScrapPush、RL06ScrapGainDialog._RenderSingle / OnNextClicked 对应 BlackFlowSpirePartGainDialog.tscn 与 BlackFlowSpireCollectibleScreen.Parts.cs。移动探索、事件和换层记录新实例，地图空闲后依次展示。复用藏品弹窗入场动画，未找到独立的零件入场片段和对应音效 ON_ROGUELIKE_POPUP_RL6。 | 1afd0bad |
+| 零件获得弹窗 | RL06ScrapGainDialog._RenderSingle / _GenerateEnterAnim / _GenerateNextAnim 对应 BlackFlowSpireCollectibleScreen.Parts.cs 的 PlayPartDialog。按 entry_gain_item 和 next_gain_item 的 30 fps 时序实现位移、渐显和按钮缩放。popup_common_back 的 73 条背景轨道与已有背景一致，独立播放一次。每次展示时检查并播放 g_ui_popup_rl6.wav。 | 1afd0bad、99574920 |
 | 消耗确认 | panel_cost_item_dialog 与 RoguelikeDungeonCostDefaultPanel.HandleOnOpenCost / GetConsumableItemCount / OnCancel / EventOnConfirm 对应 BlackFlowSpireCostItemDialog.tscn。BlackFlowSpirePartsSelectionScreen.ConfirmDiscard 在丢弃装载零件时再次核实库存和操作权限。 | 9e3933b0 |
 | 获得提示 | TriggerRL06CommonToast 的直接调用只查到损坏和超载。BlackFlowSpireShopController.Buy 在购买成功后用 BlackFlowSpireCommonToast.gd 显示零件图和名称。商店触发属于尖塔适配，探索获得只弹全屏。 | b834a497 |
 | 结算救援 | 01_result 的 panel_const_fail 与 panel_const_success 同位。RoguelikeRewardEntryView._RenderInitPart 互斥切换两个面板。BattleSettlementArt 用 Rescued 选择中文 const_fail 或 victory，英文沿用本地化标题，共用现有入场轨道。 | 7ccc7703 |
-| 结算额外掉落 | RoguelikeRewardItem._TryToRenderExDropTag 与 RoguelikeRewardItemExDropTagView.Render 对应 23_reward_item_ex_drop_tag。尖塔 RewardsSet 直接追加 CombatRoom.ExtraRewards。BattleSettlementScreen.AddExtraDropTag 按所属玩家和奖励实例匹配单件卡，统一标注额外掉落，未映射原版各来源名称。 | 2cb5f7ea |
+| 结算额外掉落 | RoguelikeRewardItem._TryToRenderExDropTag 与 RoguelikeRewardItemExDropTagView.Render 对应 23_reward_item_ex_drop_tag。BlackFlowSpireBattleRewardPatches 按尖塔实际发奖点标记黑诞、特殊敌人、希望的沃土，BattleRewardData 写入奖励存档。AddExtraDropTag 先按玩家和奖励实例核对 ExtraRewards，再显示来源。未知来源保留通用标签。 | 2cb5f7ea 及本次来源细分 |
 | 结算诅咒样式 | RoguelikeRewardRelicView.Render 按展示类型 3 和 5 切换 17_reward_relic_item 的 img_normal_bg 与 img_curse_bg。BlackFlowSpireCollectibleReward 分开注册两种奖励，AddCard 使用 #26f4c6 与 #e22b2b。当前发奖点均为普通类型，未将负面效果自动判为诅咒。 | fca6025b |
 | 理想域过场 | RL06MainTransitionView.TransitionContent._LoadWeatherContent 将乌托邦变体 ID 写入 WeatherContent 的 +0x20，RL06TransitionWeatherView.Render 将此值传给 RL06ResUtil.LoadTransitionWeatherIconSprite，后者直接调用 _LoadSpriteFromMiscHub。仅 GetVariationTransitionIconId 自身引用 {0}_trans，未见此路径调用。variationData 九项的 id 均等于 iconId，TopiaUi.cs 现有加载正确。 | 无需改动 |
 | 培育数量 | rogue_6_scrap_shop_controller/panel_plant_entry/count_part 的图集引用与 RL06ScrapShopSeedEntryView.AddCount / MinusCount / MinCount / MaxCount / _CheckNumAndRender 对应 BlackFlowSpireCultivation.tscn。接入 add_button、minus_button、max_back、img_detail_bg，保留操作热区。 | 8cadfd15 |

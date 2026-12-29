@@ -1,4 +1,3 @@
-using System.Text.Json;
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Map.Generation;
@@ -16,8 +15,10 @@ using STS2RitsuLib.Combat.Rewards;
 
 namespace BlackFlowSpire.Combat;
 
-internal sealed class BlackFlowSpireCollectibleReward(Player player, BlackFlowSpireCollectible item, bool isCursed = false) : ModCustomReward(player)
+internal sealed class BlackFlowSpireCollectibleReward(Player player, BlackFlowSpireCollectible item, bool isCursed = false,
+    ExtraDropSource source = ExtraDropSource.None) : ModCustomReward(player)
 {
+    internal ExtraDropSource Source => source;
     private static ModRewardDefinition _definition = null!;
 
     private static ModRewardDefinition _cursedDefinition = null!;
@@ -39,11 +40,15 @@ internal sealed class BlackFlowSpireCollectibleReward(Player player, BlackFlowSp
 
     private static ModRewardDefinition RegisterStyle(string suffix, bool isCursed) =>
         ModRewardRegistry.Register(Entry.ModId + suffix,
-            (_, owner, json) => new BlackFlowSpireCollectibleReward(owner,
-                BlackFlowSpireCollectibleCatalog.Find(JsonSerializer.Deserialize<string>(json ?? "null") ?? "")
-                ?? throw new InvalidDataException("Missing forest collectible reward."), isCursed));
+            (_, owner, json) =>
+            {
+                var data = BattleRewardData.Read(json);
+                var item = BlackFlowSpireCollectibleCatalog.Find(data.Id)
+                    ?? throw new InvalidDataException("Missing forest collectible reward.");
+                return new BlackFlowSpireCollectibleReward(owner, item, isCursed, data.Source);
+            });
 
-    public override string ToModRewardJson() => JsonSerializer.Serialize(item.Id);
+    public override string ToModRewardJson() => new BattleRewardData(item.Id, Source).Serialize();
     public override void MarkContentAsSeen() { }
 
     protected override async Task<bool> OnSelect()

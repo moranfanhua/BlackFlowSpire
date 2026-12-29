@@ -31,6 +31,8 @@
   "BLACK_FLOW_SPIRE.UI.TEAM.shop_claims": "等待队友领取或跳过已购买的商品",
   "BLACK_FLOW_SPIRE.UI.EMERGENCY.prefix": "本场战斗为",
   "BLACK_FLOW_SPIRE.UI.EMERGENCY.title": "紧急作战",
+  "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.extra_drop_enemy": "特殊敌人",
+  "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.extra_drop_topia": "希望的沃土",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.extra_drop": "额外掉落",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.rescued": "获救",
   "BLACK_FLOW_SPIRE.UI.BATTLE_SETTLEMENT.victory": "成功通过",

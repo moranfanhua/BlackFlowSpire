@@ -262,7 +262,22 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
 
         AddImage(frame, "card-title", 4, -18, 272, 47);
         AddImage(frame, "ex_drop_bg", 9, -20, 262, 51);
-        Label(frame, Text("extra_drop"), 102.875f, -8, 83.25f, 25, 18, alignment: HorizontalAlignment.Center);
+        var source = reward switch
+        {
+            BlackFlowSpireCollectibleReward collectible => collectible.Source,
+            BlackFlowSpirePartReward part => part.Source,
+            _ => ExtraDropSource.None
+        };
+        var title = source switch
+        {
+            ExtraDropSource.BlackBirth => BlackFlowSpireText.Get("UI.INCIDENT.normal2.title"),
+            ExtraDropSource.ElusivePrize => Text("extra_drop_enemy"),
+            ExtraDropSource.FertileGround => Text("extra_drop_topia"),
+            _ => Text("extra_drop")
+        };
+        var size = 18;
+        while (size > 10 && MapAssets.Font.GetStringSize(title, fontSize: size).X > 83.25f) size--;
+        Label(frame, title, 102.875f, -8, 83.25f, 25, size, alignment: HorizontalAlignment.Center);
     }
 
     private void AddCard(Control native, bool linked)
