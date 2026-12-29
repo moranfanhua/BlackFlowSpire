@@ -46,6 +46,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
     }
     private Control RefreshLayer => _view.GetNode<Control>("Canvas/RefreshLayer");
     private int? _refreshQuote;
+    private bool _restoreRefreshFocus;
     private bool _confirmLeave;
     private bool _shownLeaveConfirmation;
     private Tween? _leavePlayback;
@@ -172,8 +173,6 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         _refresh.TooltipText = TeamSync.CanOperate ? "" : BlackFlowSpireText.Get("UI.TEAM.shop");
         _view.GetNode<Button>("Canvas/BuySell/SellButton").TooltipText = _refresh.TooltipText;
         _refresh.Disabled = _busy || !TeamSync.CanOperate || !_stock.CanRefresh;
-        if (_refreshQuote.HasValue && (_refresh.Disabled || _stock.RefreshGold != _refreshQuote || _inventory.Player.Gold < _refreshQuote))
-            CloseRefresh();
         _refresh.GetNode<Label>("Price/Content/Cost").Text = BlackFlowSpireText.Get("UI.COST.amount", ("Amount", _stock.RefreshGold));
         _view.Call("bind_refresh", !_refresh.Disabled && _inventory.Player.Gold >= _stock.RefreshGold, _stock.RefreshGold > 0);
         RefreshSellingControls();
@@ -219,6 +218,10 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
                     partEntry.Part.Processed is { } maximum ? BlackFlowSpireProcessedParts.Get(maximum).Uses : 0, false);
         }
         UpdateNavigation();
+        if (_refreshQuote.HasValue && (_refresh.Disabled || _stock.RefreshGold != _refreshQuote || _inventory.Player.Gold < _refreshQuote))
+            CloseRefresh();
+        else if (_restoreRefreshFocus)
+            RestoreRefreshFocus();
     }
 
     internal void RefreshSharedStock()
@@ -424,7 +427,22 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
     {
         _refreshQuote = null;
         RefreshLayer.Hide();
-        if (!_refresh.Disabled) _refresh.GrabFocus();
+        RestoreRefreshFocus();
+    }
+
+    private void RestoreRefreshFocus()
+    {
+        _restoreRefreshFocus = false;
+        if (!IsVisibleInTree() || GetViewport().GuiGetFocusOwner() != null) return;
+        foreach (var target in new[] { _refresh, DefaultFocus, _leave, _view.GetNode<Button>("Canvas/BuySell/SellButton") })
+        {
+            if (target is BaseButton { Disabled: true } || !target.IsVisibleInTree() || target.FocusMode == FocusModeEnum.None)
+                continue;
+            target.GrabFocus();
+            return;
+        }
+        // During a team handoff all actions can be disabled until the next stock refresh.
+        _restoreRefreshFocus = true;
     }
 
     private void CancelLeave()
