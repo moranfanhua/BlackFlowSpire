@@ -101,18 +101,24 @@ internal partial class BlackFlowSpirePartsSelectionScreen(RunState state, bool i
 
     private void ConfirmDiscard(ShopSaleItem part)
     {
-        _judge = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Events/BlackFlowSpireSacrificeJudge.tscn").Instantiate<Control>();
+        _judge = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Ui/BlackFlowSpireCostItemDialog.tscn").Instantiate<Control>();
         AddChild(_judge);
         FitViewport();
         _view.ProcessMode = ProcessModeEnum.Disabled;
         _judge.GetNode<Label>("Prompt").Text = BlackFlowSpireText.Get("UI.PARTS.discard_loaded", ("Item", part.Title));
+        _judge.GetNode<TextureRect>("ItemIcon").Texture = ResourceLoader.Load<Texture2D>($"res://BlackFlowSpire/Images/Parts/{part.IconId}.png");
+        _judge.GetNode<Label>("Remaining").Text = BlackFlowSpireText.Get("UI.PARTS.owned_count",
+            ("Count", _parts.Count(item => item.IconId == part.IconId)));
+        _judge.GetNode<Label>("Tips").Text = BlackFlowSpireText.Get("UI.PARTS.discard_uses", ("Count", part.Uses));
         _judge.GetNode<Label>("Back/Caption").Text = BlackFlowSpireText.Get("UI.SACRIFICE.picker.cancel");
         _judge.GetNode<Label>("Confirm/Caption").Text = BlackFlowSpireText.Get("UI.PARTS.discard");
         _judge.GetNode<Button>("Back").Pressed += CancelDiscard;
         _judge.GetNode<Button>("Confirm").Pressed += () =>
         {
             CancelDiscard();
-            if (Selected is { Loaded: true } current && current.Id == part.Id) Discard(current);
+            if (!_busy && !ReadOnly && Selected?.Id == part.Id &&
+                ShopSaleItem.Get(state).FirstOrDefault(item => item.Id == part.Id) is { Loaded: true } current)
+                Discard(current);
         };
         _judge.GetNode<Button>("Back").GrabFocus();
     }
