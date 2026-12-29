@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Employ/mask_card.png" id="card_mask"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="body"]
 
 [ext_resource type="FontFile" path="res://BlackFlowSpire/Fonts/SourceHanSansCN-Bold.otf" id="bold"]
@@ -114,12 +115,13 @@ expand_mode = 1
 stretch_mode = 0
 
 
-[node name="Mask" type="ColorRect" parent="CantAfford"]
-offset_left = -142
-offset_top = -45
-offset_right = 218
-offset_bottom = 90
-color = Color(0,0,0,0.32)
+[node name="Mask" type="TextureRect" parent="CantAfford"]
+offset_left = -167
+offset_top = -66.5
+offset_right = 243
+offset_bottom = 119.5
+texture = ExtResource("card_mask")
+expand_mode = 1
 mouse_filter = 2
 
 [node name="Title" type="Label" parent="."]
