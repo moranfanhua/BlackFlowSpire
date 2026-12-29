@@ -155,14 +155,14 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
         var more = _close.GetNode<Control>("Next");
         more.Visible = _pending?.Count > 0 || _moreParts?.Count > 0;
         certain.Visible = !more.Visible;
-        var sampleBackdrop = BindBackdrop(clip);
+        var sampleBackdrop = next ? null : BindBackdrop(clip);
         const string panel = "panel_content/group_content";
         _entry = clip.Play(_view, time =>
         {
             float Sample(string path, string channel) => clip.Sample(path, channel, time);
             content.Position = new(340, 210 - Sample(panel, "m_AnchoredPosition.y"));
             content.Modulate = new(Colors.White, Sample(panel, "m_Alpha"));
-            if (next) return;
+            if (sampleBackdrop == null) return;
             _readyToClose = Sample("panel_content/group_tip/tip_continue/hotspot", "m_RaycastTarget") >= 1;
             sampleBackdrop(time);
             certain.Scale = Vector2.One * Sample("panel_content/group_tip/tip_certain", "m_ScaleCurves");
