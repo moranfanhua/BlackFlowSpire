@@ -124,8 +124,28 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
         Refresh();
     }
 
+    private Action<float> BindBackdrop(PresentationClip clip)
+    {
+        var scrim = _view.GetNode<Control>("Scrim");
+        var deco = _view.GetNode<Control>("Deco");
+        var sampleDeer = DeerBackdrop.Bind(_view.GetNode<Control>("DeerBackdrop"), clip);
+        return time =>
+        {
+            float Sample(string path, string channel) => clip.Sample(path, channel, time);
+            scrim.Modulate = new(Colors.White, Sample("panel_bg/black_matte", "m_Alpha"));
+            deco.Modulate = new(Colors.White, Sample("panel_bg/root_back_deco", "m_Alpha"));
+            sampleDeer(time);
+        };
+    }
+
     private void PlayDialog(bool next)
     {
+        if (_part != null)
+        {
+            PlayPartDialog(next);
+            return;
+        }
+
         // Finish the backdrop before switching to the shorter content-only clip.
         if (_entry?.IsRunning() == true) _entry.CustomStep((float)PresentationClip.Load("relic", "popup_gain_relic").Length);
         _readyToClose = false;
@@ -135,9 +155,7 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
         var more = _close.GetNode<Control>("Next");
         more.Visible = _pending?.Count > 0 || _moreParts?.Count > 0;
         certain.Visible = !more.Visible;
-        var scrim = _view.GetNode<Control>("Scrim");
-        var deco = _view.GetNode<Control>("Deco");
-        var sampleDeer = DeerBackdrop.Bind(_view.GetNode<Control>("DeerBackdrop"), clip);
+        var sampleBackdrop = BindBackdrop(clip);
         const string panel = "panel_content/group_content";
         _entry = clip.Play(_view, time =>
         {
@@ -146,9 +164,7 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
             content.Modulate = new(Colors.White, Sample(panel, "m_Alpha"));
             if (next) return;
             _readyToClose = Sample("panel_content/group_tip/tip_continue/hotspot", "m_RaycastTarget") >= 1;
-            scrim.Modulate = new(Colors.White, Sample("panel_bg/black_matte", "m_Alpha"));
-            deco.Modulate = new(Colors.White, Sample("panel_bg/root_back_deco", "m_Alpha"));
-            sampleDeer(time);
+            sampleBackdrop(time);
             certain.Scale = Vector2.One * Sample("panel_content/group_tip/tip_certain", "m_ScaleCurves");
             certain.Modulate = new(Colors.White, Sample("panel_content/group_tip/tip_certain", "m_Color.a"));
             more.Modulate = new(Colors.White, Sample("panel_content/group_tip/tip_continue", "m_Color.a"));

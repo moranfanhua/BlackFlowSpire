@@ -1,5 +1,7 @@
 using System.Runtime.CompilerServices;
+using BlackFlowSpire.Audio;
 using BlackFlowSpire.Map.Presentation;
+using BlackFlowSpire.Ui.Common;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Ui.Shop;
@@ -38,6 +40,46 @@ internal sealed partial class BlackFlowSpireCollectibleScreen
         {
             Name = "BlackFlowSpireAcquiredParts", _part = first, _moreParts = parts
         }, showBackstop: false);
+    }
+
+    private void PlayPartDialog(bool next)
+    {
+        if (!next)
+        {
+            // popup_common_back shares all 73 background tracks with the relic dialog.
+            var backdrop = PresentationClip.Load("relic", "popup_gain_relic");
+            backdrop.Play(_view, BindBackdrop(backdrop), ignoreTimeScale: true);
+        }
+
+        if (ResourceLoader.Exists("res://BlackFlowSpire/Audio/g_ui_popup_rl6.wav"))
+            UiSound.Play(_view, "g_ui_popup_rl6");
+
+        var content = _view.GetNode<Control>("Content");
+        var certain = _close.GetNode<Control>("Certain");
+        var more = _close.GetNode<Control>("Next");
+        more.Visible = _moreParts?.Count > 0;
+        certain.Visible = !more.Visible;
+        _readyToClose = false;
+
+        // entry_gain_item and next_gain_item share the same 30 fps motion.
+        void Sample(float frame)
+        {
+            var fade = Mathf.SmoothStep(0, 1, (frame - 5) / 20);
+            var rise = frame < 11
+                ? Mathf.BezierInterpolate(-32, -8.2f, 5.024f, 8.513f, Mathf.Clamp((frame - 5) / 6, 0, 1))
+                : Mathf.BezierInterpolate(8.513f, 16.654f, 20, 20, (frame - 11) / 14);
+            var scale = frame < 10
+                ? Mathf.BezierInterpolate(0, 0, 0.73333f, 0.8f, Mathf.Clamp((frame - 5) / 5, 0, 1))
+                : Mathf.BezierInterpolate(0.8f, 1, 1, 1, (frame - 10) / 15);
+            content.Position = new(340, 210 - rise);
+            content.Modulate = certain.Modulate = more.Modulate = new(Colors.White, fade);
+            certain.Scale = Vector2.One * scale;
+        }
+
+        Sample(0);
+        _entry = _view.CreateTween().SetIgnoreTimeScale();
+        _entry.TweenMethod(Callable.From<float>(Sample), 0f, 25f, 25.0 / 30);
+        _entry.Finished += () => _readyToClose = true;
     }
 
     private void BindPart(ShopSaleItem item)
