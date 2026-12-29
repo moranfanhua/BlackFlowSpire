@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/title_bg.png" id="title_bg"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/particle_glow_still.png" id="halo"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/BattleSettlement/scrap-underlay.png" id="scrap_bg"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="bf_font_Body"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Numbers.tres" id="bf_font_Numbers"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Title.tres" id="bf_font_Title"]
@@ -36,14 +36,13 @@ texture = ExtResource("r0")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="Halo" type="TextureRect" parent="."]
-offset_left = 25
-offset_top = 22
-offset_right = 239
-offset_bottom = 236
-texture = ExtResource("halo")
+[node name="ScrapUnderlay" type="TextureRect" parent="."]
+offset_left = -18.5
+offset_top = -35
+offset_right = 290.5
+offset_bottom = 618
+texture = ExtResource("scrap_bg")
 expand_mode = 1
-modulate = Color(0.6,0.95,1,0.4)
 mouse_filter = 2
 
 [node name="Category" type="Label" parent="."]
