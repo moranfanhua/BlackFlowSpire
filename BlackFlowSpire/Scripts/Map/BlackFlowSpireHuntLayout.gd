@@ -59,7 +59,10 @@ func play_node_details() -> void:
 	var dust := get_node_or_null("Canvas/Dust") as CanvasItem
 	if dust:
 		accents[dust] = _detail_track(background, "particle_front_ctrl", "m_Alpha")
+	var red := get_node_or_null("Canvas/RedEffect") as Node2D
 	var sample := func(time: float) -> void:
+		if red:
+			Curves.apply(red, palette, time)
 		if button:
 			button.modulate.a = float(Curves.sample(button_alpha, time))
 		if bg:
