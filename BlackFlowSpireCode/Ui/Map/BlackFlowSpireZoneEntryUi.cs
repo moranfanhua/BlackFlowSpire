@@ -7,6 +7,7 @@ using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Ui.Common;
 using BlackFlowSpire.Ui.Hud;
 using Godot;
+using MegaCrit.Sts2.Core.ControllerInput;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Runs;
 
@@ -154,7 +155,8 @@ internal partial class BlackFlowSpireZoneEntryUi : CanvasLayer
         GetViewport().SetInputAsHandled();
         if (!_waitingForClick) return;
         if (input is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true }
-            or InputEventScreenTouch { Pressed: true } || input.IsActionPressed("ui_accept"))
+            or InputEventScreenTouch { Pressed: true }
+            || input.IsActionPressed("ui_accept") || input.IsActionPressed(MegaInput.select))
         {
             _waitingForClick = false;
             BeginExit();

@@ -17,7 +17,9 @@ func _resize() -> void:
 
 func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept"):
+	if (event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept")
+			or event.is_action_pressed("ui_select")
+			or (InputMap.has_action("mega_back") and event.is_action_pressed("mega_back"))):
 		queue_free()
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if art.get_node("btn_continue/hotspot").get_global_rect().has_point(event.position):
