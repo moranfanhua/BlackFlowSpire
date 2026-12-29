@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/hud/img-gold-back-0756fdb9.png" id="gold_background"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/currency-icon.png" id="gold_icon"]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/TopBar/hope-icon.png" id="level_hope"]
+
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
 [sub_resource type="StyleBoxFlat" id="status_panel"]
@@ -375,3 +377,63 @@ theme_override_fonts/font = ExtResource("body")
 theme_override_font_sizes/font_size = 19
 theme_override_constants/line_spacing = 7
 autowrap_mode = 3
+
+[node name="LevelRows" type="VBoxContainer" parent="Canvas/Status"]
+visible = false
+theme_override_constants/separation = 5
+
+[node name="Heading" type="Label" parent="Canvas/Status/LevelRows"]
+theme_override_fonts/font = ExtResource("body")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.776,0.776,0.776,1)
+autowrap_mode = 3
+
+[node name="Hope" type="ColorRect" parent="Canvas/Status/LevelRows"]
+custom_minimum_size = Vector2(200,30)
+color = Color(1,1,1,0.2)
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Canvas/Status/LevelRows/Hope"]
+offset_left = 13
+offset_top = 5
+offset_right = 33
+offset_bottom = 25
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("level_hope")
+self_modulate = Color(1,0.847,0,1)
+mouse_filter = 2
+
+[node name="Value" type="Label" parent="Canvas/Status/LevelRows/Hope"]
+offset_left = 42
+offset_right = 232
+offset_bottom = 30
+theme_override_fonts/font = ExtResource("body")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1,0.847,0,1)
+vertical_alignment = 1
+
+[node name="Hand" type="ColorRect" parent="Canvas/Status/LevelRows"]
+custom_minimum_size = Vector2(200,30)
+color = Color(1,1,1,0.2)
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Canvas/Status/LevelRows/Hand"]
+offset_left = 13
+offset_top = 5
+offset_right = 33
+offset_bottom = 25
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("level_arrow")
+self_modulate = Color(0.776,0.776,0.776,1)
+mouse_filter = 2
+
+[node name="Value" type="Label" parent="Canvas/Status/LevelRows/Hand"]
+offset_left = 42
+offset_right = 232
+offset_bottom = 30
+theme_override_fonts/font = ExtResource("body")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.776,0.776,0.776,1)
+vertical_alignment = 1

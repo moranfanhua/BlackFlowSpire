@@ -43,7 +43,18 @@ func show_status(level: bool, message: String) -> void:
 	var label := panel.get_node("Text") as Label
 	var width := 295 if level else 350
 	label.size.x = width - 60
-	label.text = message
+	var rows := $Canvas/Status/LevelRows
+	label.visible = not level
+	rows.visible = level
+	if level:
+		var parts := message.split("\n")
+		rows.get_node("Heading").text = parts[0]
+		rows.get_node("Hope").visible = parts.size() > 1
+		rows.get_node("Hope/Value").text = parts[1] if parts.size() > 1 else ""
+		rows.get_node("Hand").visible = parts.size() > 2
+		rows.get_node("Hand/Value").text = parts[2] if parts.size() > 2 else ""
+	else:
+		label.text = message
 	panel.size = Vector2(width, 0)
 	panel.custom_minimum_size.x = width
 	panel.reset_size.call_deferred()
