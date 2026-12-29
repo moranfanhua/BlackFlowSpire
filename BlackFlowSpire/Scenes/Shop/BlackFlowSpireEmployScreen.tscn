@@ -1,5 +1,11 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Employ/img_deco1.png" id="img_deco1"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Employ/img_deco2.png" id="img_deco2"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Employ/img_deco3.png" id="img_deco3"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Employ/img_deco4.png" id="img_deco4"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Employ/img_deco5.png" id="img_deco5"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Employ/img_namedeco.png" id="img_namedeco"]
 [ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopCostPanel.tscn" id="cost_panel"]
 [ext_resource type="FontFile" path="res://BlackFlowSpire/Fonts/NotoSansHans-Medium.otf" id="body"]
 
@@ -189,6 +195,67 @@ texture = ExtResource("img_char_deco2")
 expand_mode = 1
 stretch_mode = 0
 
+[node name="img_deco_1" type="TextureRect" parent="Canvas/Content/Portrait"]
+offset_left = 411.8
+offset_top = 409.2
+offset_right = 462.8
+offset_bottom = 471.2
+pivot_offset = Vector2(25.5, 31.0)
+mouse_filter = 2
+texture = ExtResource("img_deco1")
+expand_mode = 1
+
+[node name="img_deco_2" type="TextureRect" parent="Canvas/Content/Portrait"]
+offset_left = 302.8
+offset_top = 166.0
+offset_right = 364.8
+offset_bottom = 224.0
+pivot_offset = Vector2(31.0, 29.0)
+mouse_filter = 2
+texture = ExtResource("img_deco2")
+expand_mode = 1
+
+[node name="img_deco_2_mirror" type="TextureRect" parent="Canvas/Content/Portrait"]
+offset_left = 112.4
+offset_top = 165.8
+offset_right = 174.4
+offset_bottom = 223.8
+pivot_offset = Vector2(31.0, 29.0)
+flip_h = true
+mouse_filter = 2
+texture = ExtResource("img_deco2")
+expand_mode = 1
+
+[node name="img_deco_3" type="TextureRect" parent="Canvas/Content/Portrait"]
+offset_left = 307.2
+offset_top = 92.9
+offset_right = 346.2
+offset_bottom = 126.9
+pivot_offset = Vector2(19.5, 17.0)
+mouse_filter = 2
+texture = ExtResource("img_deco3")
+expand_mode = 1
+
+[node name="img_deco_4" type="TextureRect" parent="Canvas/Content/Portrait"]
+offset_left = 106.6
+offset_top = 95.1
+offset_right = 208.6
+offset_bottom = 152.1
+pivot_offset = Vector2(51.0, 28.5)
+mouse_filter = 2
+texture = ExtResource("img_deco4")
+expand_mode = 1
+
+[node name="img_deco_5" type="TextureRect" parent="Canvas/Content/Portrait"]
+offset_left = 15.4
+offset_top = 154.3
+offset_right = 98.4
+offset_bottom = 291.3
+pivot_offset = Vector2(41.5, 68.5)
+mouse_filter = 2
+texture = ExtResource("img_deco5")
+expand_mode = 1
+
 [node name="Shadow3" type="TextureRect" parent="Canvas/Content/Portrait"]
 offset_left = 521.355
 offset_top = 182
@@ -274,6 +341,16 @@ mouse_filter = 2
 texture = ExtResource("bkg_name")
 expand_mode = 1
 stretch_mode = 0
+
+[node name="NameOrnament" type="TextureRect" parent="Canvas/Content/Portrait/Dialogue"]
+offset_left = 94.08
+offset_top = 484.3
+offset_right = 135.08
+offset_bottom = 500.3
+pivot_offset = Vector2(20.5, 8.0)
+mouse_filter = 2
+texture = ExtResource("img_namedeco")
+expand_mode = 1
 
 [node name="NpcName" type="Label" parent="Canvas/Content/Portrait/Dialogue"]
 offset_left = 28.0
