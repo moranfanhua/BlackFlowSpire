@@ -9,13 +9,15 @@
 | 派遣卡 expedition_char_card | RoguelikeExpeditionCharCardViewModel.FillViewModel 取角色当前阶段，RenderCard（0x220ABA6 附近）测试 get_upgradePhase 的返回值大于 0，再调用 SetActiveIfNecessary。 | 34d25ecf 修正 cef1afc4。ExpeditionPicker 的标记改看 IsUpgraded。升级预览和回归仍看 IsUpgradable。 |
 | 区域目标 zone_mission_tip | RL06ZoneMissionModule._HandleShowZoneMissionBanner（0x232A470）检查普通模式、难度上限、区域 ID 和 RoguelikeLocalCache，按 zoneMissionBannerData 选择图文。maxBannerDifficulty 为 3。RL06CustomZoneMissionNotify.Render 加载图标并播放 ON_ROGUELIKE_STAGETARGET_RL6。 | 0c8a7f72 在 ZoneEntryUi 退场后复用 TopiaClearTip 动画与音效。映射为 STS2 Standard 进阶 0–3。按实际出口、第三层首领、其他首领、普通奇境选择四张图。NRun 按区域 ID 记录，读档过场跳过。去重记录只在当前 NRun 内保留。 |
 | 战斗偷取提示（4 张，共用背景） | RoguelikeShowToastRL06.Execute（0x11CF750）调用 UIToastController.Show。UIGoldStealBattleToastPanelRL06.OnShow（0x138E850）按类型选择 STEAL_GOLD、STEAL_MODEL、STEAL_STEP。string_map 确认对应源石锭、零件、行动力被盗。 | 未找到三类被盗消息。现有 GoldBarProgressPower 涉及赤金装置与战后奖励，消费和一般资源扣除也无法判定被盗。 |
-| 紧急战斗提示（1 张） | UIEmergencyBattleToastPanelRL6.OnShow（0x138E2B0）设置优先级，OnUpdate 检查控制器状态并隐藏。尚未定位选择该面板的具体战斗指令配置。 | BattleSettlementScreen 的 emergency 是精英战结算样式，未据此触发战中提示。 |
+| 紧急战斗提示（图标及共用背景） | UIRoguelikePluginRL06.OnGameStart（0x1397ED0）要求 foresightType 为 HIDE_BATTLE（2）且 CheckIsRoguelikeEliteStage（0xDC4110）为真。向 UIToastController.Show 传入 ROGUE_EMERGENCY_ALERT（5）、8 秒和优先级 1000。UIEmergencyBattleToastPanelRL6.OnUpdate 在进度满时关闭。 | 已接入。MoveCore 在整条路线开始前记录目标视野，EmergencyBattleToast 在 CombatBegan 核对待结算节点与实际关卡 Emergency 变体。已知精英、追猎、居民占领和普通战不触发。 |
 | 特殊浮标（1 张） | RoguelikeSpecialBuoyAppearTrigger._HandleMessage（0x17454D0）逐条处理专用消息并经 GetItemName、TriggerRl06SpecialBuoyAppearBanner 展示。buoyItemDatas 的 01、07 可见，分别对应流窜居民、藏果地。 | ResidentRules.Populate 和居民每步移动均未产生等价的特殊出现消息。不能从可见状态推断首次出现事件。 |
 | 装置死亡（1 张） | RoguelikeBattleEventSimpleTrigger._HandleMessage（0x173BB80）检查事件和装置。配置中死亡事件为 killed，shadvrTrapIds 为 trap_345_shadvt、trap_349_shadvt2，首次死亡另查 trap_344_shadvr、trap_345_shadvt。 | 未找到对应装置事件。终局藏品说明中的探险者不足以触发。 |
 | 对决开场（5 张） | RoguelikeDuelUIBattlePanel.PlayBattleStartAnimation（0xDC9940）播放专用动画，回调进入对决与选择计时。RoguelikeDuelUIBattleFinishState.OnEnter（0xDC8F70）读取对决胜负平。 | 无对应模式，敌人能力 DuelPower 没有上述流程。 |
 | 结局和报告（4 张） | UIRoguelikeEndingDialog.OnRender（0x21BA320）读取主题结局数据，RoguelikeEndingState.OnEnter（0x22098C0）加载主题页，RoguelikeClassicEndingController._TryToOpenReport（0x21EC5D0）另开 roguelike_report。 | 现有流程走 STS2 结局。缺少原主题结局及报告数据，未覆盖原生 GameOver。 |
 
-四张目标图标已逐文件比对。Godot 无窗口抽查四种图标的 120 × 120 布局、文字高度和 4.45 秒退场。地图生成及第三层关卡 62 个测试通过。这些测试未覆盖实机过场联动。
+紧急提示补查时从 UIToastController.Show 的调用方回溯到原版开战插件。关卡判定排除首领及 NORMAL 难度，主题表 184 条中满足条件的 67 条均为 FOUR_STAR。RoguelikeShowToastRL06.Execute 的枚举仅包含三种偷取提示。battle_toast_emergency 使用 toastbg.png 和 toastbgicon.png，原文案来自 main_text 的两个文本 ID。项目由战斗房间承载提示，位置避开波次横幅，沿用原图尺寸与中文 30 号字，英文按宽度缩放。项目没有原版战斗提示优先级队列，战斗结束时提前清理。
+
+四张目标图标已逐文件比对。Godot 无窗口抽查四种图标的 120 × 120 布局、文字高度和 4.45 秒退场。紧急提示另测双语间距、缩放、鼠标穿透与计时退场。含五项紧急提示判定测试的全套 313 项测试通过。这些测试未覆盖实机过场联动。
 
 ## 素材补齐后的复测
 
@@ -138,7 +140,7 @@
 | panel_relic_confirm_dialog、relic_panel | 已接入，见 92–94。 |
 | door_anim_dialog | 已接入，见 888db1af 的 PassageUi 与跳过处理。 |
 | common_toast | 部分成立。项目使用 RitsuToastService，未统一实现普通、超重、获得零件三分支。 |
-| battle_toast_emergency、gold_steal、model_steal、step_steal | 四个独立战斗提示未接入。未核实与项目战斗事件一一对应的触发点。 |
+| battle_toast_emergency、gold_steal、model_steal、step_steal | 紧急战斗提示已接入，详见开头的开战判定。其余三个偷取提示缺少对应战斗事件。 |
 | special_buoy_appear_tip、zone_mission_tip、shadvr_die_tip | 三个独立横幅未接入。天气消除提示不能证明这三类的触发条件。 |
 | panel_ending_dialog、topic_ending_view、ending_report | 独立结局及统计页未接入。沿用 STS2 终局流程，区别于第 87–91 项单场战利品。 |
 | panel_battle_start、29_duel_result | 对决模式待定。后者位于 battle-victory-ui，现有 TiacauhDuelist 的 DuelPower 属敌人机制，不能作为模式入口。 |

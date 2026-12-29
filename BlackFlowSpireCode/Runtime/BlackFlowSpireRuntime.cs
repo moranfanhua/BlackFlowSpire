@@ -249,6 +249,7 @@ public static partial class BlackFlowSpireRuntime
             IsTraveling = true;
             LastError = null;
             var route = BlackFlowSpireTravelRules.PlanMove(map, progress, targetId, engine);
+            var hiddenBattle = BlackFlowSpireNodePresentation.HiddenBattleAtDeparture(map, targetId);
             var usedPart = route.ProcessedPartId.HasValue ? engine.LoadedPart : null;
             var usedXiaoBajie = usedPart?.Kind == BlackFlowSpireProcessedPartKind.XiaoBajie;
             if (TeamSync.IsHost) BlackFlowSpireGenerationService.TeamData(state).Turn.EnteredNode = true;
@@ -274,6 +275,8 @@ public static partial class BlackFlowSpireRuntime
                         BlackFlowSpireGenerationService.PreparePortal(state, map, progress);
                     }
                     EncounterService.PopulateRefreshed(state, map, progress);
+                    progress.HiddenBattleNodeId = result.RequiresRoom && progress.PendingNodeId == targetId
+                        ? hiddenBattle : null;
                 }
                 BlackFlowSpirePartService.PrepareMovementRewards(state, map, progress, result);
                 ((BlackFlowSpireActMap)state.Map).RefreshPointTypes();
