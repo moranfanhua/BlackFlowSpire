@@ -1,5 +1,6 @@
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Collectibles;
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Incidents;
 using BlackFlowSpire.Integration.Adapters;
@@ -258,7 +259,9 @@ public static partial class BlackFlowSpireRuntime
             await manager.FadeOut();
             foreach (var id in route.NodeIds.Skip(1))
             {
+                var firstPartId = engine.NextId;
                 var result = BlackFlowSpireTravelRules.Move(map, progress, id, enterDestination: id == targetId, inventory: engine);
+                BlackFlowSpireCollectibleScreen.QueueParts(state, firstPartId);
                 if (usedPart is { RemainingUses: 0 }) brokenPart = usedPart.Kind;
                 var surpriseTriggered = false;
                 if (id == targetId)

@@ -130,6 +130,9 @@ internal partial class BlackFlowSpirePartsBar(NGlobalUi globalUi, RunState state
         if (!BlackFlowSpireGenerationService.IsEnabled(state)) return;
         var inventory = BlackFlowSpireGenerationService.GetEngine(state);
         _collectibles.Refresh(state, inventory.Collectibles);
+        if (globalUi.MapScreen.IsOpen && globalUi.Overlays.ScreenCount == 0
+            && MegaCrit.Sts2.Core.Nodes.NRun.Instance?.HasNode("BlackFlowSpireZoneEntry") == false)
+            BlackFlowSpireCollectibleScreen.ShowPendingParts(state);
         _stashedTickets.Refresh();
         _employCards.Refresh();
         var data = (BlackFlowSpirePartService.TotalAppraisal(inventory), inventory.TotalPartCount, inventory.Capacity);

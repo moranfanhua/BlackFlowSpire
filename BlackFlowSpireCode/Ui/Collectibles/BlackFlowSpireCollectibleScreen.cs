@@ -35,7 +35,7 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
     private string? _selected;
     private bool _ownedOnly;
 
-    public bool IsOwnedDetail => detail != null;
+    public bool IsOwnedDetail => detail != null || _part != null;
     public Control? DefaultFocusedControl => IsOwnedDetail ? _close : _search;
 
     internal static void Open(RunState run)
@@ -73,7 +73,8 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
     {
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         var scene = IsOwnedDetail ? "Dialog" : "Catalog";
-        _view = ResourceLoader.Load<PackedScene>(Folder + scene + ".tscn").Instantiate<Control>();
+        var path = _part != null ? "res://BlackFlowSpire/Scenes/Ui/BlackFlowSpirePartGainDialog.tscn" : Folder + scene + ".tscn";
+        _view = ResourceLoader.Load<PackedScene>(path).Instantiate<Control>();
         AddChild(_view);
         var design = _view.Size;
         void Layout()
@@ -132,7 +133,7 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
         var content = _view.GetNode<Control>("Content");
         var certain = _close.GetNode<Control>("Certain");
         var more = _close.GetNode<Control>("Next");
-        more.Visible = _pending?.Count > 0;
+        more.Visible = _pending?.Count > 0 || _moreParts?.Count > 0;
         certain.Visible = !more.Visible;
         var scrim = _view.GetNode<Control>("Scrim");
         var deco = _view.GetNode<Control>("Deco");
@@ -165,6 +166,13 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
     private void Close()
     {
         if (IsOwnedDetail && !_readyToClose) return;
+        if (_moreParts != null && _moreParts.TryDequeue(out var part))
+        {
+            _part = part;
+            Refresh();
+            PlayDialog(true);
+            return;
+        }
         if (_pending != null && _pending.TryDequeue(out var item))
         {
             detail = item;
@@ -178,6 +186,11 @@ internal sealed partial class BlackFlowSpireCollectibleScreen(RunState run, Blac
 
     private void Refresh()
     {
+        if (_part != null)
+        {
+            BindPart(_part);
+            return;
+        }
         var inventory = BlackFlowSpireCollectibleService.GetInventory(run);
         if (detail != null)
         {
