@@ -284,6 +284,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         {
             GoldReward => ("gold-underlay", Green),
             CardReward or BlackFlowSpireBattleCardPackReward => ("draft-underlay", Teal),
+            BlackFlowSpireCollectibleReward { IsCursed: true } => ("relic-underlay", new Color("e22b2b")),
             RelicReward or BlackFlowSpireCollectibleReward => ("relic-underlay", Teal),
             PotionReward => ("potion-underlay", new Color("8adfed")),
             _ => ("draft-underlay", Teal)
@@ -295,7 +296,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         {
             Shader = ResourceLoader.Load<Shader>("res://BlackFlowSpire/Shaders/Ui/BlackFlowSpire_reward_title.gdshader")
         };
-        titleGlow.Modulate = new(tint, 0.33f);
+        titleGlow.Modulate = new(tint, reward is BlackFlowSpireCollectibleReward ? 0.35f : 0.33f);
         Rect(frame, new(1, 1, 1, 0.23f), 37, 300, 210, 2);
         Label(frame, RewardTitle(reward), 23, 248, 238, 48, 23, alignment: HorizontalAlignment.Center);
         if (reward is GoldReward gold)

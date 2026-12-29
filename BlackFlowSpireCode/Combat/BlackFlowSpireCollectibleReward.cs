@@ -16,23 +16,32 @@ using STS2RitsuLib.Combat.Rewards;
 
 namespace BlackFlowSpire.Combat;
 
-internal sealed class BlackFlowSpireCollectibleReward(Player player, BlackFlowSpireCollectible item) : ModCustomReward(player)
+internal sealed class BlackFlowSpireCollectibleReward(Player player, BlackFlowSpireCollectible item, bool isCursed = false) : ModCustomReward(player)
 {
     private static ModRewardDefinition _definition = null!;
 
+    private static ModRewardDefinition _cursedDefinition = null!;
+    internal bool IsCursed => isCursed;
     private string CollectibleId => item.Id;
     internal string EffectText => item.Description;
-    public override RewardType ModRewardType => _definition.RewardType;
+    public override RewardType ModRewardType => (IsCursed ? _cursedDefinition : _definition).RewardType;
     public override int RewardsSetIndex => 3;
     public override LocString Description => ModLocalization.CreateLocString(item.TextKey + ".name");
     protected override string RewardIconPath => item.IconPath;
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [new HoverTip(Description, ModLocalization.CreateLocString(item.TextKey + ".desc"))];
 
-    internal static void Register() => _definition = ModRewardRegistry.Register(Entry.ModId + ":Collectible",
-        (_, owner, json) => new BlackFlowSpireCollectibleReward(owner,
-            BlackFlowSpireCollectibleCatalog.Find(JsonSerializer.Deserialize<string>(json ?? "null") ?? "")
-            ?? throw new InvalidDataException("Missing forest collectible reward.")));
+    internal static void Register()
+    {
+        _definition = RegisterStyle(":Collectible", false);
+        _cursedDefinition = RegisterStyle(":CursedCollectible", true);
+    }
+
+    private static ModRewardDefinition RegisterStyle(string suffix, bool isCursed) =>
+        ModRewardRegistry.Register(Entry.ModId + suffix,
+            (_, owner, json) => new BlackFlowSpireCollectibleReward(owner,
+                BlackFlowSpireCollectibleCatalog.Find(JsonSerializer.Deserialize<string>(json ?? "null") ?? "")
+                ?? throw new InvalidDataException("Missing forest collectible reward."), isCursed));
 
     public override string ToModRewardJson() => JsonSerializer.Serialize(item.Id);
     public override void MarkContentAsSeen() { }
