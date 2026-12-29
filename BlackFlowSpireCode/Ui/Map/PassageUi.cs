@@ -29,9 +29,7 @@ internal static class PassageUi
             dialog.GetNode<Label>("Passage/btn_continue/text_continue/Graphic").Text = "SKIP";
             var closed = dialog.ToSignal(dialog, Node.SignalName.TreeExited);
             run.AddChild(dialog);
-            const string sound = "g_ui_teleportation_rl6";
-            if (ResourceLoader.Exists($"res://BlackFlowSpire/Audio/{sound}.wav"))
-                UiSound.Play(dialog, sound);
+            UiSound.Play(dialog, "g_ui_teleportation_rl6");
             await closed;
         }
         catch (Exception error)
