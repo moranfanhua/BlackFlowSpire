@@ -1,6 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://BlackFlowSpire/Materials/BlackFlowSpireDialogRing.tres" id="ring"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-bg_back_matte.png" id="res_1"]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-bg_back_left.png" id="res_2"]
@@ -57,6 +56,37 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-uifx_dissolve_2.png" id="dissolve"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/fx_img_uifx_disturb_01__6175310872434934060.png" id="noise"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Bender.tres" id="numbers"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/tex_polar_bg.png" id="polar_face"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/tex_polar_glow.png" id="polar_halo"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/ZoneEntry/img_uifx_basicmask_03__6518057020443955414.png" id="polar_mask"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/t_wipe_noise1__-4451000386598405508.png" id="polar_noise"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/t_wipe_noise2.png" id="polar_wipe"]
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_cursor_polar.gdshader" id="polar_shader"]
+
+[sub_resource type="ShaderMaterial" id="polar_face_mat"]
+shader = ExtResource("polar_shader")
+shader_parameter/base_texture = ExtResource("polar_face")
+shader_parameter/distortion_texture = ExtResource("polar_noise")
+shader_parameter/dissolve_one_texture = ExtResource("polar_wipe")
+shader_parameter/dissolve_two_texture = ExtResource("polar_mask")
+shader_parameter/distortion_speed = Vector2(0,-0.4)
+shader_parameter/distortion_strength = Vector2(0,-0.15)
+shader_parameter/dissolve_one_smoothness = 0.5
+shader_parameter/dissolve_two_smoothness = 0.056
+shader_parameter/tint = Color(1,1,1,1)
+
+[sub_resource type="ShaderMaterial" id="polar_halo_mat"]
+shader = ExtResource("polar_shader")
+shader_parameter/base_texture = ExtResource("polar_halo")
+shader_parameter/distortion_texture = ExtResource("polar_noise")
+shader_parameter/dissolve_one_texture = ExtResource("polar_wipe")
+shader_parameter/dissolve_two_texture = ExtResource("polar_mask")
+shader_parameter/distortion_speed = Vector2(0,-0.4)
+shader_parameter/distortion_strength = Vector2(0.1,-0.3)
+shader_parameter/dissolve_one_smoothness = 0.5
+shader_parameter/dissolve_two_smoothness = 0.674
+shader_parameter/tint = Color(1,1,1,1)
 
 [sub_resource type="ShaderMaterial" id="Blur"]
 shader = ExtResource("blur")
@@ -165,6 +195,30 @@ texture = ExtResource("res_3")
 expand_mode = 1
 stretch_mode = 0
 
+[node name="Ring" type="TextureRect" parent="."]
+material = SubResource("polar_face_mat")
+offset_left = 238.5
+offset_top = -49.5
+offset_right = 1068.5
+offset_bottom = 780.5
+pivot_offset = Vector2(415.0,415.0)
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("polar_face")
+self_modulate = Color(1,1,1,0)
+
+[node name="RingBurst" type="TextureRect" parent="."]
+material = SubResource("polar_halo_mat")
+offset_left = 340.0
+offset_top = 60.0
+offset_right = 940.0
+offset_bottom = 660.0
+pivot_offset = Vector2(300.0,300.0)
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("polar_halo")
+self_modulate = Color(1,1,1,0)
+
 [node name="CenterGrain" type="TextureRect" parent="."]
 pivot_offset = Vector2(150,150)
 layout_mode = 0
@@ -177,14 +231,6 @@ texture = ExtResource("res_4")
 expand_mode = 1
 stretch_mode = 0
 self_modulate = Color(1, 1, 1, 0.46)
-
-[node name="Ring" type="TextureRect" parent="CenterGrain"]
-material = ExtResource("ring")
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-expand_mode = 1
-texture = ExtResource("res_4")
 
 [node name="Sparks" type="CPUParticles2D" parent="CenterGrain"]
 position = Vector2(150,150)
