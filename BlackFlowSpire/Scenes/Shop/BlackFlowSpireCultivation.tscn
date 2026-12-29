@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/add_button.png" id="add_button"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/minus_button.png" id="minus_button"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/max_back.png" id="max_back"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/img_detail_bg.png" id="img_detail_bg"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="bf_font_Body"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Numbers.tres" id="bf_font_Numbers"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Title.tres" id="bf_font_Title"]
@@ -174,13 +178,13 @@ offset_right = 80
 offset_bottom = 51
 mouse_default_cursor_shape = 2
 
-[node name="Background" type="ColorRect" parent="Canvas/Entry/Counter/Minimum"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.31,0.31,0.31,1)
+[node name="Background" type="TextureRect" parent="Canvas/Entry/Counter/Minimum"]
+offset_left = -9.0
+offset_top = 0.6
+offset_right = 89.0
+offset_bottom = 70.6
+texture = ExtResource("max_back")
+expand_mode = 1
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="Canvas/Entry/Counter/Minimum"]
@@ -201,25 +205,14 @@ offset_right = 149
 offset_bottom = 51
 mouse_default_cursor_shape = 2
 
-[node name="Background" type="ColorRect" parent="Canvas/Entry/Counter/Minus"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.2,0.2,0.2,1)
+[node name="Background" type="TextureRect" parent="Canvas/Entry/Counter/Minus"]
+offset_left = -8.5
+offset_top = 0.6
+offset_right = 76.5
+offset_bottom = 70.6
+texture = ExtResource("minus_button")
+expand_mode = 1
 mouse_filter = 2
-
-[node name="Text" type="Label" parent="Canvas/Entry/Counter/Minus"]
-offset_left = 0
-offset_top = 0
-offset_right = 68
-offset_bottom = 51
-theme_override_font_sizes/font_size = 25
-mouse_filter = 2
-text = "−"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Plus" type="Button" parent="Canvas/Entry/Counter"]
 offset_left = 231
@@ -228,25 +221,14 @@ offset_right = 299
 offset_bottom = 51
 mouse_default_cursor_shape = 2
 
-[node name="Background" type="ColorRect" parent="Canvas/Entry/Counter/Plus"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.2,0.2,0.2,1)
+[node name="Background" type="TextureRect" parent="Canvas/Entry/Counter/Plus"]
+offset_left = -8.5
+offset_top = 0.6
+offset_right = 76.5
+offset_bottom = 70.6
+texture = ExtResource("add_button")
+expand_mode = 1
 mouse_filter = 2
-
-[node name="Text" type="Label" parent="Canvas/Entry/Counter/Plus"]
-offset_left = 0
-offset_top = 0
-offset_right = 68
-offset_bottom = 51
-theme_override_font_sizes/font_size = 25
-mouse_filter = 2
-text = "+"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Maximum" type="Button" parent="Canvas/Entry/Counter"]
 offset_left = 300
@@ -255,13 +237,13 @@ offset_right = 380
 offset_bottom = 51
 mouse_default_cursor_shape = 2
 
-[node name="Background" type="ColorRect" parent="Canvas/Entry/Counter/Maximum"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.31,0.31,0.31,1)
+[node name="Background" type="TextureRect" parent="Canvas/Entry/Counter/Maximum"]
+offset_left = -9.0
+offset_top = 0.6
+offset_right = 89.0
+offset_bottom = 70.6
+texture = ExtResource("max_back")
+expand_mode = 1
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="Canvas/Entry/Counter/Maximum"]
@@ -275,12 +257,13 @@ metadata/loc_key = "UI.SECRET_SHOP.maximum"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="NumberBackground" type="ColorRect" parent="Canvas/Entry/Counter"]
-offset_left = 150
-offset_top = 0
-offset_right = 230
-offset_bottom = 51
-color = Color(1,1,1,1)
+[node name="NumberBackground" type="TextureRect" parent="Canvas/Entry/Counter"]
+offset_left = 149.353
+offset_top = 0.6
+offset_right = 230.647
+offset_bottom = 50.4
+texture = ExtResource("img_detail_bg")
+expand_mode = 1
 mouse_filter = 2
 
 [node name="Number" type="Label" parent="Canvas/Entry/Counter"]
