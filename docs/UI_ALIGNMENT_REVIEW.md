@@ -1,5 +1,27 @@
 # 黑流尖塔 UI 对齐复核
 
+## 视觉差异复测
+
+以下 13 组更新下文同编号的视觉结论。原版入口用于核实触发和显隐，材质及粒子参数取自相应预制体。项目以 Godot 着色器、CPU 粒子和补间实现，随机分布、混合及缓动仍可能与 Unity 有差别。
+
+| 编号 | 原版依据 | 项目实现与验证位置 | 提交 |
+|---|---|---|---|
+| 21 | focus_scene_effect/panel_red、RL06DungeonFocusEffectPlugin._TriggerColorEffect | HuntDetails 和 HuntLayout 接入循环烟雾、突发烟雾、红尘及主藤蔓。生长和扫光共用遮罩，读取 entry_node_detail_color 两条进度轨道。 | 9def8165 |
+| 24 | 两种 step_zero_dialog、RL06GridZoneStepZeroDialog.OnRender | HuntEntryParticles 复用同图 detail-dust，左右大光晕使用 particle_glow2。未启用原版默认隐藏的 fx_circle2。 | 21b0a067 |
+| 39 | panel_menu/panel_next_level、RoguelikeStatusBarLevelWindow.Render | TopBar 将升级标题、希望和可选手牌上限分行展示，保留尖塔的手牌增益与现有箭头图标。 | 3930de4b |
+| 41 | panel_menu 的 flow_line1、flow_line2 和 RL06MenuScrapObject._RenderPanelBack | PartsBar 双层采样 test_flowline，区分波幅、相位、噪声和淡出。 | e3f90f6a |
+| 44 | scrap_card_item_view/frame_*、RL06ScrapValueShowView.Render | WarehouseCard 保留装载显隐，按四边方向、速度和寿命生成渐变光条。 | c306f0f0 |
+| 47、49 | warehouse_eye、RL06WarehouseEyeView._GenerateChangeAnim | WarehouseEye 分别扰动背景和根系。恢复时绑定 root_dissolve，去掉原先叠加的静态烟图。中断时检查临时层清理。 | a9b43b4f |
+| 58 | reward_scrap_item/scrap_bg、RL06RewardScrapView.Render 调用 LoadUnderTex | HarvestCard 用项目已有的零件内衬替代静态光斑，尺寸 309 × 653。 | ad5e1ab6 |
+| 67 | choice_item/select_panel、RoguelikeChoiceView._ChoiceActived | EventOption 确认区使用 up1、up2 两组预热的上升光点，跟随选项展开。 | 0ec28b91 |
+| 74 | panel_exped_return_dialog、UIRoguelikeExpeditionReturnDialogBase.OnRender | entry_expedition 的 64 条鹿影和 3 条底环轨道与 popup_gain_relic 相同。DeerBackdrop 区分首只鹿、普通鹿及两类心脏遮罩。 | fb3e35e2 |
+| 81 | stash_ticket_dialog、RoguelikeStashTicketDialog.OnRender | StashTicketDialog、RecruitScreen.Stash 与 DialogRing 将底环和中心底纹分离，按 ui_mesh_bg 轨道控制双层极坐标材质与入场扩散。 | 15042320 |
+| 82 | stashed_ticket_use_view/panel_title_deco、RoguelikeStashedTicketUseInfoView.Render | StashedTicketUse 和 StashedTicketUi 将标题夹在 deco2、deco3 之间。中英文实测总宽 241 和 276，容器宽 277.02。 | 5324f9e3 |
+| 88 | 01_result、RoguelikeRewardEntryView.EffectPart | BattleSettlementArt 复用 197 × 137 的 lose_hp_light 精灵。升级时分批发射星点、光环和烟雾，位置按等级圈适配。 | 186b8452 |
+| 92 | panel_relic_confirm_dialog 和 popup_gain_relic，零件页共用背景见 RL06ScrapGainDialog.OnRender | DeerBackdrop 和 DialogRing 使用藏品专用双层底图、鹿背遮罩与六组前景粒子。 | a6ce450c |
+
+验证包括 .NET 构建、315 项自动测试、场景实例化及 10 个场景的 Godot OpenGL 独立渲染。战斗结算仅检查代码、资源和构建，尚未实机触发。未验证完整跑局及联机。
+
 ## 现有玩法的六项 UI 补充复核
 
 本节更新下文同项的结论，包括第 36、87、91 项。核验范围为本机原版方法、预制体、项目构建、自动测试和 Godot 无窗口资源检查，未在尖塔中实机联调。
