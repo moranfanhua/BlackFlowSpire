@@ -185,18 +185,34 @@ internal static class BattleSettlementArt
         var capacity = Rect(stats, new(0.19f, 0.11f, 0, 0.83f), barLeft, 475, barWidth, 68);
         var hopeFill = Rect(stats, new("f0cb01"), barLeft, 475, fill, 68);
         Label(stats, Text("hope"), 727, 443, 340, 32, 18, Hope);
-        var balance = Label(stats, $"{hope.Balance}", Math.Min(barLeft + fill + 8, 1100), 480, 91, 58, 34,
-            fill > barWidth - 85 ? new Color("2b2000") : Hope, font: numbers);
-        FitNumber(balance, 34, 82);
+        var balance = Label(stats, $"{hope.Balance}", barLeft, 480, 91, 58, 34, Hope, font: numbers);
         var maximum = Label(stats, $"{hope.Maximum}", 1190, 480, 111, 58, 34, Muted, font: numbers);
 
         var marker = MapAssets.Texture("res://BlackFlowSpire/Images/Ui/TopBar/hope-marker.png");
-        foreach (var value in new[] { balance, maximum })
+        TextureRect AddMarker(Label value)
         {
             var triangle = AddImage(value, marker, -10, 25, 7.2f, 8.4f);
             triangle.FlipH = triangle.FlipV = true;
-            triangle.Modulate = value == maximum ? Muted : Hope;
+            return triangle;
         }
+
+        AddMarker(maximum).Modulate = Muted;
+        var balanceMarker = AddMarker(balance);
+        var onFill = new Color("2b2000");
+        void UpdateBalance()
+        {
+            var edge = barLeft + hopeFill.Size.X;
+            var x = Math.Min(edge + 8, 1100);
+            balance.Position = new(x, balance.Position.Y);
+            var textWidth = FitNumber(balance, 34, 82);
+            // Once the label stops moving the fill crosses the arrow before the digits.
+            var ink = edge >= x + textWidth / 2 ? onFill : Hope;
+            if (balance.GetThemeColor("font_color") != ink)
+                balance.AddThemeColorOverride("font_color", ink);
+            var markerCenter = x + balanceMarker.Position.X + balanceMarker.Size.X / 2;
+            balanceMarker.Modulate = edge >= markerCenter ? onFill : Hope;
+        }
+        UpdateBalance();
 
         if (!animate) return null;
 
@@ -278,9 +294,8 @@ internal static class BattleSettlementArt
             capacity.Size = new(units * shownMax, capacity.Size.Y);
             hopeFill.Size = new(units * shownHope, hopeFill.Size.Y);
             maximum.Text = $"{Mathf.RoundToInt(shownMax)}";
-            balance.Position = new(Math.Min(barLeft + hopeFill.Size.X + 8, 1100), balance.Position.Y);
             balance.Text = $"{Mathf.RoundToInt(shownHope)}";
-            FitNumber(balance, 34, 82);
+            UpdateBalance();
         }
         timeline.TweenMethod(Callable.From<float>(Sample), 0f, (float)finish, finish);
         Sample(0);
@@ -301,11 +316,12 @@ internal static class BattleSettlementArt
         return (window, art);
     }
 
-    internal static void FitNumber(Label label, int fontSize, float availableWidth)
+    internal static float FitNumber(Label label, int fontSize, float availableWidth)
     {
         var textWidth = label.GetThemeFont("font").GetStringSize(label.Text, fontSize: fontSize).X;
         var size = textWidth > availableWidth ? Math.Max(1, (int)(fontSize * availableWidth / textWidth)) : fontSize;
         if (label.GetThemeFontSize("font_size") != size) label.AddThemeFontSizeOverride("font_size", size);
+        return size == fontSize ? textWidth : label.GetThemeFont("font").GetStringSize(label.Text, fontSize: size).X;
     }
 
     private static void Shade(Control parent, Vector2 position, Vector2 size, Vector2 from, Vector2 to, float[] offsets, Color[] colors)
