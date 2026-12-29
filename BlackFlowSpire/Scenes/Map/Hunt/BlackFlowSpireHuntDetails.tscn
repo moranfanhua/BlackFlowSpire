@@ -37,6 +37,22 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/grad_bg.png" id="grad"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/bg_right.png" id="bg"]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/vine_main.png" id="vine_main"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/t_wipe_main.png" id="t_wipe_main"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Exit/img_uifx_smoke_04__2945745388117071392.png" id="mist"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_smoke_03.png" id="burst"]
+[sub_resource type="Shader" id="grow_shader"]
+code = "shader_type canvas_item;\nuniform sampler2D wipe : repeat_enable;\nuniform float threshold = 1.0;\nuniform float tail = 0.0;\nvoid fragment(){\n float field = texture(wipe, UV).r;\n float edge = smoothstep(threshold - 0.035, threshold + 0.035, field);\n float sweep = edge * (1.0 - smoothstep(threshold, threshold + 0.17, field));\n COLOR.rgb += vec3(0.55, 0.05, 0.03) * sweep * (1.0-tail);\n COLOR.a *= edge;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="grow"]
+resource_local_to_scene = true
+shader = SubResource("grow_shader")
+shader_parameter/wipe = ExtResource("t_wipe_main")
+
+[sub_resource type="Gradient" id="mist_fade"]
+offsets = PackedFloat32Array(0, 0.18, 1)
+colors = PackedColorArray(1,1,1,0, 1,1,1,1, 1,1,1,0)
+
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
 [sub_resource type="Theme" id="theme"]
@@ -111,6 +127,49 @@ stretch_mode = 0
 
 [node name="RedEffect" type="Node2D" parent="Canvas"]
 position = Vector2(930, 360)
+
+[node name="particle_burst_smoke_color" type="CPUParticles2D" parent="Canvas/RedEffect"]
+position = Vector2(315,16)
+amount = 25
+lifetime = 1.7
+lifetime_randomness = 0.588
+one_shot = true
+emitting = false
+explosiveness = 1.0
+texture = ExtResource("burst")
+direction = Vector2(-1,0)
+spread = 31.36
+gravity = Vector2(0,0)
+initial_velocity_min = 500
+initial_velocity_max = 800
+scale_amount_min = 1.171875
+scale_amount_max = 1.953125
+angle_max = 360.0
+angular_velocity_min = -15.0
+angular_velocity_max = 15.0
+color = Color(0.231,0.114,0.114,0.2)
+color_ramp = SubResource("mist_fade")
+
+[node name="particle_loop_smoke_color" type="CPUParticles2D" parent="Canvas/RedEffect"]
+position = Vector2(-87,-149)
+amount = 20
+lifetime = 3
+lifetime_randomness = 0.667
+preprocess = 3.0
+speed_scale = 0.4
+texture = ExtResource("mist")
+direction = Vector2(-1,0)
+spread = 31.36
+gravity = Vector2(0,0)
+initial_velocity_min = 30
+initial_velocity_max = 30
+scale_amount_min = 0.78125
+scale_amount_max = 2.34375
+angle_max = 360.0
+angular_velocity_min = -15.0
+angular_velocity_max = 15.0
+color = Color(0.212,0.102,0.102,0.502)
+color_ramp = SubResource("mist_fade")
 
 [node name="smoke" type="TextureRect" parent="Canvas/RedEffect"]
 offset_left = -315.5
@@ -227,6 +286,18 @@ mouse_filter = 2
 texture = ExtResource("vine_5")
 expand_mode = 1
 
+[node name="main" type="TextureRect" parent="Canvas/RedEffect/group_vine"]
+offset_left = -378.9
+offset_top = -131.4
+offset_right = 372.1
+offset_bottom = 50.6
+pivot_offset = Vector2(375.5,91)
+rotation = -0.262
+texture = ExtResource("vine_main")
+material = SubResource("grow")
+expand_mode = 1
+mouse_filter = 2
+
 [node name="group_color_behind" type="Node2D" parent="Canvas/RedEffect"]
 
 [node name="deco_color_6" type="TextureRect" parent="Canvas/RedEffect/group_color_behind"]
@@ -317,6 +388,7 @@ texture = ExtResource("leaf_2")
 expand_mode = 1
 
 [node name="Dust" type="ColorRect" parent="Canvas"]
+modulate = Color(1,0.23,0.19,1)
 layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0

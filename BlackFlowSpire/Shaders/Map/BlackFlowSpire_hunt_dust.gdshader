@@ -17,5 +17,5 @@ void fragment() {
 		float pulse = 0.35+0.25*sin(time+seed);
 		sum += point*mix(vec3(0.9,0.12,0.08),vec3(0.95,0.78,0.45),hash(vec2(seed,5)))*pulse;
 	}
-	COLOR = vec4(sum, clamp(max(sum.r,max(sum.g,sum.b)),0.0,0.65));
+	COLOR = vec4(sum * COLOR.rgb, COLOR.a * clamp(max(sum.r,max(sum.g,sum.b)),0.0,0.65));
 }

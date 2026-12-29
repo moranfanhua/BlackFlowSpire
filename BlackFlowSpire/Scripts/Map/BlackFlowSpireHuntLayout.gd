@@ -59,10 +59,19 @@ func play_node_details() -> void:
 	var dust := get_node_or_null("Canvas/Dust") as CanvasItem
 	if dust:
 		accents[dust] = _detail_track(background, "particle_front_ctrl", "m_Alpha")
+	var reveal := _detail_track(palette, "group_vine/main", "_floatProperty3.floatValue")
+	var sweep := _detail_track(palette, "group_vine/main _sweep", "_floatProperty4.floatValue")
 	var red := get_node_or_null("Canvas/RedEffect") as Node2D
 	var sample := func(time: float) -> void:
 		if red:
+			var burst := red.get_node("particle_burst_smoke_color") as CPUParticles2D
+			var was_active := burst.visible
 			Curves.apply(red, palette, time)
+			if burst.visible and not was_active:
+				burst.restart()
+			var grow := red.get_node("group_vine/main").material as ShaderMaterial
+			grow.set_shader_parameter("threshold", Curves.sample(reveal, time))
+			grow.set_shader_parameter("tail", Curves.sample(sweep, time))
 		if button:
 			button.modulate.a = float(Curves.sample(button_alpha, time))
 		if bg:
