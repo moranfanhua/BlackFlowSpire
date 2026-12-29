@@ -161,7 +161,12 @@ internal sealed partial class BlackFlowSpireStashedTicketUseView(RunState state,
 
     private void RefreshText()
     {
-        _canvas.GetNode<Label>("Title").Text = StashedTicketUi.Text("use_title");
+        var heading = _canvas.GetNode<Label>("TitleRow/Title");
+        heading.Text = StashedTicketUi.Text("use_title");
+        var font = heading.GetThemeFont("font");
+        var fontSize = 26;
+        while (fontSize > 14 && font.GetStringSize(heading.Text, fontSize: fontSize).X > 218) fontSize--;
+        heading.AddThemeFontSizeOverride("font_size", fontSize);
         _canvas.GetNode<Label>("Description").Text = StashedTicketUi.Text("use_description");
         _canvas.GetNode<Label>("Limit").Text = StashedTicketUi.Text("remaining",
             ("Count", StashedTicketService.RemainingUses(state, player.NetId)));
