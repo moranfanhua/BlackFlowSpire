@@ -90,7 +90,7 @@ func _clear_previous_layers() -> void:
 func _finish_recovery() -> void:
 	if _recovery: _recovery.kill()
 	_clear_previous_layers()
-	for layer in _layers + [$Roots, $Background, $Roots]:
+	for layer in _layers + [$Roots]:
 		layer.self_modulate.a = 1.0
 	$Specks.self_modulate.a = 1.0
 
