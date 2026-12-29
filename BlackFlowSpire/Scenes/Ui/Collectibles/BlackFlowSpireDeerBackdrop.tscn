@@ -1,7 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Material" path="res://BlackFlowSpire/Materials/BlackFlowSpireDialogRing.tres" id="ring"]
-[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Ui/BlackFlowSpire_stash_figure.gdshader" id="figure"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/fx_img_uifx_disturb_01__6175310872434934060.png" id="noise"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-uifx_dissolve_2.png" id="dissolve"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/deer_back.png" id="deer_back"]
@@ -23,10 +22,36 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/deer_body_3.png" id="deer_body_3"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/deer_heart_3.png" id="deer_heart_3"]
 
-[sub_resource type="ShaderMaterial" id="Deer"]
-shader = ExtResource("figure")
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/t_wipe_cell.png" id="cell"]
+[sub_resource type="Shader" id="DeerBody_shader"]
+code = "shader_type canvas_item;\nrender_mode unshaded;\nuniform sampler2D noise_map : repeat_enable;\nuniform sampler2D dissolve : repeat_enable;\nuniform vec2 tiling = vec2(1.5,1.0);\nuniform float softness = 0.804;\nvarying vec4 control;\nvoid vertex(){ control = COLOR; }\nvoid fragment(){\n vec2 delta = texture(noise_map, UV * 0.7 - vec2(TIME*0.52,0.0)).rg - 0.5;\n vec2 uv = UV + vec2(delta.x*control.r*0.2,0.0);\n vec4 art = texture(TEXTURE, uv);\n float mask = texture(dissolve, uv*tiling).r;\n art.a *= smoothstep(0.0,softness,mask + 1.0 - control.g*(1.0+softness));\n COLOR = vec4(art.rgb,art.a*control.a);\n}\n"
+
+[sub_resource type="ShaderMaterial" id="DeerBody"]
+resource_local_to_scene = true
+shader = SubResource("DeerBody_shader")
 shader_parameter/noise_map = ExtResource("noise")
 shader_parameter/dissolve = ExtResource("dissolve")
+
+[sub_resource type="ShaderMaterial" id="Lead"]
+shader = SubResource("DeerBody_shader")
+shader_parameter/noise_map = ExtResource("noise")
+shader_parameter/dissolve = ExtResource("dissolve")
+shader_parameter/softness = 0.863
+shader_parameter/tiling = Vector2(1.5,1)
+
+[sub_resource type="ShaderMaterial" id="Heart"]
+shader = SubResource("DeerBody_shader")
+shader_parameter/noise_map = ExtResource("noise")
+shader_parameter/dissolve = ExtResource("cell")
+shader_parameter/softness = 0.35
+shader_parameter/tiling = Vector2(1,0.461538)
+
+[sub_resource type="ShaderMaterial" id="HeartSmall"]
+shader = SubResource("DeerBody_shader")
+shader_parameter/noise_map = ExtResource("noise")
+shader_parameter/dissolve = ExtResource("cell")
+shader_parameter/softness = 0.35
+shader_parameter/tiling = Vector2(0.7,0.7)
 
 [node name="DeerBackdrop" type="Control"]
 offset_right = 1280
@@ -50,7 +75,7 @@ offset_bottom = 250.000
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_body_4")
-material = SubResource("Deer")
+material = SubResource("DeerBody")
 
 [node name="Heart" type="TextureRect" parent="Body4"]
 offset_left = 6.500
@@ -60,7 +85,7 @@ offset_bottom = 101.000
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_heart_4")
-material = SubResource("Deer")
+material = SubResource("Heart")
 
 [node name="Back5" type="TextureRect" parent="."]
 offset_left = 407.800
@@ -79,7 +104,7 @@ offset_bottom = 152.600
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_body_5")
-material = SubResource("Deer")
+material = SubResource("DeerBody")
 
 [node name="Heart" type="TextureRect" parent="Body5"]
 offset_left = 5.600
@@ -89,7 +114,7 @@ offset_bottom = 84.500
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_heart_5")
-material = SubResource("Deer")
+material = SubResource("HeartSmall")
 
 [node name="Back6" type="TextureRect" parent="."]
 offset_left = 633.600
@@ -108,7 +133,7 @@ offset_bottom = 151.600
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_body_6")
-material = SubResource("Deer")
+material = SubResource("DeerBody")
 
 [node name="Heart" type="TextureRect" parent="Body6"]
 offset_left = 6.400
@@ -118,7 +143,7 @@ offset_bottom = 69.000
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_heart_6")
-material = SubResource("Deer")
+material = SubResource("HeartSmall")
 
 [node name="Back7" type="TextureRect" parent="."]
 offset_left = 787.900
@@ -137,7 +162,7 @@ offset_bottom = 248.200
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_body_7")
-material = SubResource("Deer")
+material = SubResource("DeerBody")
 
 [node name="Heart" type="TextureRect" parent="Body7"]
 offset_left = 12.200
@@ -147,7 +172,7 @@ offset_bottom = 86.100
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_heart_7")
-material = SubResource("Deer")
+material = SubResource("HeartSmall")
 
 [node name="Back8" type="TextureRect" parent="."]
 offset_left = 869.400
@@ -166,7 +191,7 @@ offset_bottom = 428.400
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_body_8")
-material = SubResource("Deer")
+material = SubResource("DeerBody")
 
 [node name="Heart" type="TextureRect" parent="Body8"]
 offset_left = 27.900
@@ -176,7 +201,7 @@ offset_bottom = 130.100
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_heart_8")
-material = SubResource("Deer")
+material = SubResource("Heart")
 
 [node name="Grain" type="TextureRect" parent="."]
 offset_left = 490.000
@@ -226,7 +251,7 @@ offset_bottom = 588.300
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_body_1")
-material = SubResource("Deer")
+material = SubResource("Lead")
 
 [node name="Heart" type="TextureRect" parent="Body1"]
 offset_left = 19.500
@@ -236,7 +261,7 @@ offset_bottom = 101.700
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_heart_1")
-material = SubResource("Deer")
+material = SubResource("Heart")
 
 [node name="Back2" type="TextureRect" parent="."]
 offset_left = 297.250
@@ -255,7 +280,7 @@ offset_bottom = 635.900
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_body_2")
-material = SubResource("Deer")
+material = SubResource("DeerBody")
 
 [node name="Heart" type="TextureRect" parent="Body2"]
 offset_left = 22.200
@@ -265,7 +290,7 @@ offset_bottom = 137.400
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_heart_2")
-material = SubResource("Deer")
+material = SubResource("Heart")
 
 [node name="Back3" type="TextureRect" parent="."]
 offset_left = 133.700
@@ -284,7 +309,7 @@ offset_bottom = 447.000
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_body_3")
-material = SubResource("Deer")
+material = SubResource("DeerBody")
 
 [node name="Heart" type="TextureRect" parent="Body3"]
 offset_left = 27.300
@@ -294,4 +319,4 @@ offset_bottom = 123.700
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("deer_heart_3")
-material = SubResource("Deer")
+material = SubResource("Heart")
