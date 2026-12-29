@@ -6,6 +6,13 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Exit/choice_item_confirm_back.png" id="r10"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Exit/btn_confirm.png" id="r11"]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/particle_glow2.png" id="point_big"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/particle_glow1.png" id="point_small"]
+
+[sub_resource type="Gradient" id="spark_fade"]
+offsets = PackedFloat32Array(0,0.35,1)
+colors = PackedColorArray(1,1,1,0,1,1,1,1,1,1,1,0)
+
 [node name="EventOption" type="Button"]
 offset_right = 453
 offset_bottom = 145
@@ -108,6 +115,46 @@ texture = ExtResource("r10")
 expand_mode = 1
 mouse_filter = 2
 
+[node name="Spark_big" type="CPUParticles2D" parent="Confirm"]
+position = Vector2(100.69,163.7)
+texture = ExtResource("point_big")
+amount = 5
+lifetime = 6
+lifetime_randomness = 0.33333333333333337
+speed_scale = 0.5
+preprocess = 6
+emission_shape = 3
+emission_rect_extents = Vector2(74,0)
+direction = Vector2(0,-1)
+spread = 0
+gravity = Vector2(0,0)
+initial_velocity_min = 15
+initial_velocity_max = 25
+scale_amount_min = 0.3333333333333333
+scale_amount_max = 1.3333333333333333
+color = Color(1,1,1,0.75)
+color_ramp = SubResource("spark_fade")
+
+[node name="Spark_small" type="CPUParticles2D" parent="Confirm"]
+position = Vector2(101.49,162.9)
+texture = ExtResource("point_small")
+amount = 5
+lifetime = 6
+lifetime_randomness = 0.5
+speed_scale = 0.5
+preprocess = 6
+emission_shape = 3
+emission_rect_extents = Vector2(74,0)
+direction = Vector2(0,-1)
+spread = 0
+gravity = Vector2(0,0)
+initial_velocity_min = 5
+initial_velocity_max = 15
+scale_amount_min = 0.3409090909090909
+scale_amount_max = 1.0227272727272727
+color = Color(1,1,1,0.586)
+color_ramp = SubResource("spark_fade")
+
 [node name="Check" type="TextureRect" parent="Confirm"]
 offset_left = 0
 offset_top = 0
@@ -126,42 +173,3 @@ horizontal_alignment = 1
 vertical_alignment = 1
 theme_override_font_sizes/font_size = 18
 mouse_filter = 2
-
-[node name="Spark0" type="CPUParticles2D" parent="Confirm"]
-position = Vector2(108.5, 87.5)
-amount = 5
-lifetime = 0.8
-preprocess = 0.8
-spread = 180.0
-gravity = Vector2(0,0)
-initial_velocity_min = 35
-initial_velocity_max = 60
-scale_amount_min = 1.0
-scale_amount_max = 2.0
-color = Color(0.6,1,0.8,0.6)
-
-[node name="Spark1" type="CPUParticles2D" parent="Confirm"]
-position = Vector2(108.5, 87.5)
-amount = 6
-lifetime = 0.8
-preprocess = 0.8
-spread = 180.0
-gravity = Vector2(0,0)
-initial_velocity_min = 47
-initial_velocity_max = 74
-scale_amount_min = 1.0
-scale_amount_max = 2.0
-color = Color(0.6,1,0.8,0.6)
-
-[node name="Spark2" type="CPUParticles2D" parent="Confirm"]
-position = Vector2(108.5, 87.5)
-amount = 7
-lifetime = 0.8
-preprocess = 0.8
-spread = 180.0
-gravity = Vector2(0,0)
-initial_velocity_min = 59
-initial_velocity_max = 88
-scale_amount_min = 1.0
-scale_amount_max = 2.0
-color = Color(0.6,1,0.8,0.6)
