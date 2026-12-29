@@ -10,7 +10,8 @@ func _layout() -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
 	var factor := minf(viewport_size.x / 1280.0, viewport_size.y / 720.0)
 	$Panel.scale = Vector2.ONE * factor
-	$Panel.position = viewport_size * Vector2(0.5, 0.32) - $Panel.pivot_offset
+	# A purchase can cross capacity and trigger both notices in the same frame.
+	$Panel.position = viewport_size * Vector2(0.5, 0.53 if $Panel/Overload.visible else 0.32) - $Panel.pivot_offset
 
 func present(message: String, overloaded: bool, part: Texture2D) -> void:
 	if _lifetime:
@@ -18,6 +19,7 @@ func present(message: String, overloaded: bool, part: Texture2D) -> void:
 	$Panel/Tint.visible = not overloaded and part == null
 	$Panel/Normal.visible = not overloaded
 	$Panel/Overload.visible = overloaded
+	_layout()
 	$Panel/Part.texture = part
 	$Panel/Part.visible = part != null
 	# Plain validation messages have no item icon.

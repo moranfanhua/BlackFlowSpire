@@ -138,6 +138,7 @@
   "BLACK_FLOW_SPIRE.UI.PARTS.uses": "剩余{Count}次",
   "BLACK_FLOW_SPIRE.UI.PARTS.loaded": "已装载",
   "BLACK_FLOW_SPIRE.UI.PARTS.capacity": "零件箱 {Count}/{Capacity}",
+  "BLACK_FLOW_SPIRE.UI.PARTS.acquired": "获得零件「{Item}」",
   "BLACK_FLOW_SPIRE.UI.PARTS.owned_count": "当前持有 {Count} 件",
   "BLACK_FLOW_SPIRE.UI.PARTS.discard_uses": "丢弃后将失去剩余的 {Count} 次使用机会",
   "BLACK_FLOW_SPIRE.UI.PARTS.discard_loaded": "「{Item}」正在使用中。确定卸下并丢弃吗？",

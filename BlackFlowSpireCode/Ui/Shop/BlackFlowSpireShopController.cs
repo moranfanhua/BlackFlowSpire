@@ -272,6 +272,15 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
     private async Task Buy(GoodsBinding goods)
     {
         if (_busy || !goods.Entry.IsStocked || !TeamSync.CanOperate) return;
+        // Restocking may replace the entry before the purchase task completes.
+        var acquired = goods.Entry is ShopPartEntry itemForSale
+            ? (itemForSale.Title, itemForSale.ArtworkPath) : default;
+        void ShowAcquiredPart()
+        {
+            if (acquired.ArtworkPath == null || _disposed || !GodotObject.IsInstanceValid(this)) return;
+            BlackFlowSpireToast.Show(this, BlackFlowSpireText.Get("UI.PARTS.acquired", ("Item", acquired.Title)),
+                part: ResourceLoader.Load<Texture2D>(acquired.ArtworkPath));
+        }
         _busy = true;
         _confirmLeave = false;
         foreach (var item in _goods) NHoverTipSet.Remove(item.Button);
@@ -288,14 +297,21 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
                         _stock.IsSecret ? _stock.SecretParts.ToList().IndexOf(part) : 0, key: part.Part.Id),
                     _ => false
                 };
-                if (bought) OnPurchaseCompleted(PurchaseStatus.Success, goods.Entry);
+                if (bought)
+                {
+                    OnPurchaseCompleted(PurchaseStatus.Success, goods.Entry);
+                    ShowAcquiredPart();
+                }
                 else OnPurchaseFailed(goods.Entry.EnoughGold ? PurchaseStatus.FailureOutOfStock : PurchaseStatus.FailureGold);
                 RefreshSharedStock();
                 return;
             }
             if (await goods.Entry.OnTryPurchaseUnsynchronized(_inventory)
                 && _inventory.Player.RunState is RunState run)
+            {
+                ShowAcquiredPart();
                 await BlackFlowSpirePartService.SaveAndRefresh(run);
+            }
         }
         catch (Exception error)
         {
