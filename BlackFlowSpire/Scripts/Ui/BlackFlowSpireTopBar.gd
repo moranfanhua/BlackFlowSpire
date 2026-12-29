@@ -8,6 +8,7 @@ const MASK_HEIGHT := 161.0
 func _ready() -> void:
 	if not Engine.is_editor_hint():
 		_apply_scalable_fonts()
+		set_process_input(false)
 		$DismissStatus.pressed.connect(close_status)
 		visibility_changed.connect(close_status)
 	resized.connect(_layout)
@@ -60,7 +61,15 @@ func show_status(level: bool, message: String) -> void:
 	panel.reset_size.call_deferred()
 	panel.show()
 	$DismissStatus.show()
+	set_process_input(true)
+
+func _input(event: InputEvent) -> void:
+	if not $Canvas/Status.is_visible_in_tree(): return
+	if event.is_action_pressed("ui_cancel") or (InputMap.has_action("mega_back") and event.is_action_pressed("mega_back")):
+		get_viewport().set_input_as_handled()
+		close_status()
 
 func close_status() -> void:
+	set_process_input(false)
 	$Canvas/Status.hide()
 	$DismissStatus.hide()
