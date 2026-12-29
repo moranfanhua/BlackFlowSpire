@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/img_empty.png" id="sale_empty"]
 [ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopCostPanel.tscn" id="cost_panel"]
 [ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopSwitch.tscn" id="shop_switch"]
 
@@ -206,14 +207,28 @@ mouse_filter = 2
 [node name="SaleEmpty" type="Label" parent="Canvas"]
 visible = false
 offset_left = 707
-offset_top = 300
+offset_top = 311
 offset_right = 1315
-offset_bottom = 360
+offset_bottom = 371
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_colors/font_color = Color(0.6,0.6,0.6,1)
+theme_override_colors/font_color = Color(0.776,0.776,0.776,1)
 metadata/loc_key = "UI.SHOP.sale_empty"
 mouse_filter = 2
+
+[node name="Image" type="TextureRect" parent="Canvas/SaleEmpty"]
+show_behind_parent = true
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -68.5
+offset_right = 68.5
+offset_top = -87
+offset_bottom = 65
+mouse_filter = 2
+texture = ExtResource("sale_empty")
+expand_mode = 1
 
 [node name="Refresh" type="Button" parent="Canvas"]
 layout_mode = 0
