@@ -1,5 +1,22 @@
 # 黑流尖塔 UI 对齐复核
 
+## 素材补齐后的复测
+
+下表更新 a10b4211 时的核对结果。原始逐项记录保留在下方，便于追溯当时的判断。
+
+| 项 | 提交 | 本次处理 |
+|---|---|---|
+| 21 | 839ac531 | HuntDetails、HuntLayout 对照 focus_scene_effect/panel_red 和 RL06DungeonFocusEffectPlugin.RenderView。补 17 张后景、藤蔓和叶片图并复用 entry_node_detail_color 曲线。烟雾粒子与扫光仍有差异。 |
+| 40 | f866f432 | BattleSettlementArt 的升级分支直接播放 g_ui_tick。Godot 载入约 0.727 秒，未循环。 |
+| 52 | 910659cf | 两店 SaleEmpty 共用 137 × 152 的 img_empty，沿用 ShopController.Sale 的出售模式和空清单判断。 |
+| 58 | 2a720038 | HarvestCard 按 reward_scrap_item/img_title_bg 的 Sprite 引用使用 title_bg.png（272 × 47），与 archive_scrap 的 img_title_bg.png 区分。 |
+| 62 | bae8d3f5 | EmployScreen 对照 rogue_6_employ_shop_controller 的 panel_left_deco、panel_name_deco，补五种装饰、镜像与姓名牌纹饰。 |
+| 63 | 9c44e5e2 | EmploySlot 的 panel_cant_afford 保留 mask_cant_afford，另按 img_mask 补 mask_card，随 EmployUi 的可负担状态一起切换。 |
+| 73 | cef1afc4 | ExpeditionPicker 按 expedition_char_card/upgrade_flag 还原 44 × 70 标记。显隐沿用 STS2 预览和回归时的 IsUpgradable，原版显隐方法尚未核实。 |
+| 第四节 | fff326b0 | CommonToast 接入七处普通提示，PartsBar 在容量从正常转为超载时提示。RoguelikeScrapBreakTrigger._HandleMessage 调用 RL06ResUtil.TriggerRL06CommonToast，明确有单件损坏提示。Runtime 在移动零件耗尽并结束过场后显示。位置与停留时长为项目适配，未推断通用获得零件事件。 |
+
+战斗提示、地图横幅、对决开场及结局素材已在工作区。未证实对应事件入口，未将居民移动当作特殊浮标首次出现，也未将精英战或敌方对决能力当作对决模式。back_shadow 属于 panel_battle_start。
+
 按 ui_alignment_audit.md 第三节的二级条目连续编号。第 20 项提交 e2884826 为本轮基线。表中“成立”指基线问题成立且已处理，“部分成立”包含旧提交已覆盖的子项、原文判断偏差或仍有差异。“已修复”指已有提交覆盖，无重复改动。未证实的运行分支不按静态节点名推断。
 
 原始证据取自本地 artifacts/unpacked/arknights-rogue6/prefabs 和 artifacts/arknights-blackflow 下各域 prefab、动画、native/asm 或 native-code/asm。表中省略项目文件名前缀 BlackFlowSpire。场景在 BlackFlowSpire/Scenes，脚本在 BlackFlowSpire/Scripts，C# 入口主要在 BlackFlowSpireCode/Ui。每行提交可用 `git show --stat <提交>` 定位完整改动。
