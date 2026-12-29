@@ -21,6 +21,55 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/arrow.png" id="collectibles_arrow"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/line.png" id="collectibles_line"]
 
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_sprite_mix.gdshader" id="flow"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/uifx_dissolve_2__-262578944274321553.png" id="noise"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_smoke_03.png" id="smoke"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/particle_glow1.png" id="point"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/test_flowline.png" id="test_flowline"]
+
+[sub_resource type="ShaderMaterial" id="flow_right"]
+shader = ExtResource("flow")
+shader_parameter/has_distortion = true
+shader_parameter/distortion_texture = ExtResource("noise")
+shader_parameter/distortion_speed = Vector2(-0.3, 0)
+shader_parameter/distortion_strength = Vector2(0.12, 0.16)
+
+[sub_resource type="Shader" id="lines"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+uniform sampler2D noise_tex : repeat_enable;
+uniform sampler2D line_tex : filter_linear;
+float layer(vec2 uv, float wave, float pinch, float offset) {
+	float edge = 1.0 - abs(2.0*uv.x - 1.0);
+	float taper = smoothstep(0.0, 0.844, edge - 0.08);
+	float fade = smoothstep(0.0, 0.264, pow(max(edge, 0.0),pinch) - offset);
+	uv.y += wave*taper;
+	return texture(line_tex, uv).a * fade;
+}
+void fragment() {
+	float x = UV.x;
+	float noise = texture(noise_tex, vec2(2.41*x + TIME*0.2, 0.5)).r;
+	float a = 0.03*sin(7.91*x + TIME*1.5) - 0.53*(noise-0.5);
+	float b = 0.05*sin(8.45*x + TIME*1.5 + 2.28);
+	float back = layer(UV, a, 0.65, 0.4)*0.706;
+	float front = layer(UV+vec2(4.1,-3.3)/116.736, b, 0.775, 0.52);
+	COLOR.a *= mix(back, 1.0, front);
+}"
+
+[sub_resource type="ShaderMaterial" id="line_mat"]
+shader = SubResource("lines")
+shader_parameter/line_tex = ExtResource("test_flowline")
+shader_parameter/noise_tex = ExtResource("noise")
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1,1,1,0, 1,1,1,1, 1,1,1,0)
+
+[sub_resource type="Gradient" id="flash"]
+offsets = PackedFloat32Array(0, 0.07, 0.67, 1)
+colors = PackedColorArray(1,1,1,0, 1,1,1,1, 1,1,1,1, 1,1,1,0)
+
 [sub_resource type="StyleBoxEmpty" id="empty"]
 [sub_resource type="StyleBoxFlat" id="focus"]
 bg_color = Color(0, 0, 0, 0)
@@ -49,6 +98,12 @@ fill_to = Vector2(0, 1)
 
 [sub_resource type="StyleBoxFlat" id="card_hover"]
 bg_color = Color(1, 1, 1, 0.08)
+
+[sub_resource type="Gradient" id="preview_grad"]
+colors = PackedColorArray(0,0,0,0,0,0,0,0.88)
+
+[sub_resource type="GradientTexture2D" id="preview_fade"]
+gradient = SubResource("preview_grad")
 
 [node name="BlackFlowSpirePartsBar" type="Control"]
 layout_mode = 3
@@ -172,7 +227,15 @@ offset_left = 9.5
 offset_right = 82.5
 offset_bottom = 50.0
 mouse_filter = 2
-modulate = Color(1, 1, 1, 0.5)
+self_modulate = Color(1, 1, 1, 0.5)
+texture = ExtResource("collectibles_title")
+expand_mode = 1
+
+[node name="YellowShadow" type="TextureRect" parent="Canvas/Collectibles/Toggle/CountDisplay/Art"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+modulate = Color(1, 0.85, 0.27, 0)
 texture = ExtResource("collectibles_title")
 expand_mode = 1
 
@@ -251,6 +314,7 @@ offset_right = 356.0
 offset_bottom = 30.0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.302,0.867,0.596,1)
 text_overrun_behavior = 3
 
 [node name="Effect" type="Label" parent="CollectibleCard"]
@@ -259,13 +323,35 @@ offset_top = 35.0
 offset_right = 356.0
 offset_bottom = 100.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.784, 0.784, 0.784, 1)
+theme_override_font_sizes/font_size = 18
 autowrap_mode = 3
 max_lines_visible = 3
 text_overrun_behavior = 3
 
+[node name="Layer" type="Label" parent="CollectibleCard"]
+offset_left = 48
+offset_top = 72
+offset_right = 108
+offset_bottom = 99
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_constants/outline_size = 5
+mouse_filter = 2
+horizontal_alignment = 1
+
+[node name="Used" type="Label" parent="CollectibleCard"]
+offset_left = 280
+offset_top = 5
+offset_right = 375
+offset_bottom = 28
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.784,0.784,0.784,1)
+mouse_filter = 2
+horizontal_alignment = 2
+
 [node name="Previews" type="Button" parent="Canvas/Collectibles"]
+clip_contents = true
 offset_left = 92.0
 offset_right = 472.0
 offset_bottom = 66.0
@@ -293,6 +379,15 @@ offset_top = 6.0
 offset_bottom = 60.0
 mouse_filter = 2
 theme_override_constants/separation = 8
+
+[node name="Fade" type="TextureRect" parent="Canvas/Collectibles/Previews"]
+visible = false
+offset_left = 335
+offset_right = 380
+offset_bottom = 66
+texture = SubResource("preview_fade")
+expand_mode = 1
+mouse_filter = 2
 
 [node name="PartsBox" type="Button" parent="Canvas"]
 layout_mode = 0
@@ -327,7 +422,16 @@ texture = ExtResource("soft")
 expand_mode = 1
 mouse_filter = 2
 
+[node name="Flowlines" type="ColorRect" parent="Canvas/PartsBox/Connection"]
+offset_left = 7.34
+offset_right = 125.1
+offset_top = -12
+offset_bottom = 105.76
+mouse_filter = 2
+material = SubResource("line_mat")
+
 [node name="Right" type="TextureRect" parent="Canvas/PartsBox/Connection"]
+material = SubResource("flow_right")
 layout_mode = 0
 offset_left = 212.52
 offset_top = 32.04
@@ -337,13 +441,85 @@ texture = ExtResource("right")
 expand_mode = 1
 mouse_filter = 2
 
+[node name="Glow" type="CPUParticles2D" parent="Canvas/PartsBox/Connection"]
+position = Vector2(174.8, 47.5)
+amount = 4
+lifetime = 4
+preprocess = 4
+lifetime_randomness = 0.625
+texture = ExtResource("point")
+emission_shape = 3
+emission_rect_extents = Vector2(48, 0)
+direction = Vector2(0, 0)
+gravity = Vector2(0, 0)
+initial_velocity_min = 0
+initial_velocity_max = 0
+scale_amount_min = 0.34091
+scale_amount_max = 0.90909
+color = Color(1, 1, 1, 0.12549)
+color_ramp = SubResource("fade")
+
+[node name="Up" type="CPUParticles2D" parent="Canvas/PartsBox/Connection"]
+position = Vector2(174.8, 44.6)
+amount = 7
+lifetime = 3
+preprocess = 3
+lifetime_randomness = 0.5
+texture = ExtResource("point")
+emission_shape = 3
+emission_rect_extents = Vector2(42, 0)
+direction = Vector2(0, -1)
+gravity = Vector2(0, 0)
+initial_velocity_min = 1
+initial_velocity_max = 8
+scale_amount_min = 0.06818
+scale_amount_max = 0.15909
+color = Color(1, 1, 1, 1)
+color_ramp = SubResource("flash")
+
+[node name="Down" type="CPUParticles2D" parent="Canvas/PartsBox/Connection"]
+position = Vector2(174.8, 50.4)
+amount = 7
+lifetime = 3
+preprocess = 3
+lifetime_randomness = 0.5
+texture = ExtResource("point")
+emission_shape = 3
+emission_rect_extents = Vector2(42, 0)
+direction = Vector2(0, 1)
+gravity = Vector2(0, 0)
+initial_velocity_min = 1
+initial_velocity_max = 8
+scale_amount_min = 0.06818
+scale_amount_max = 0.15909
+color = Color(1, 1, 1, 1)
+color_ramp = SubResource("flash")
+
+[node name="Smoke" type="CPUParticles2D" parent="Canvas/PartsBox/Connection"]
+position = Vector2(170.6, 47.5)
+amount = 30
+lifetime = 5
+preprocess = 5
+lifetime_randomness = 0
+texture = ExtResource("smoke")
+emission_shape = 3
+emission_rect_extents = Vector2(52, 0)
+direction = Vector2(0, 0)
+gravity = Vector2(0, 0)
+initial_velocity_min = 0
+initial_velocity_max = 0
+scale_amount_min = 0.11719
+scale_amount_max = 0.19531
+color = Color(1, 1, 1, 0.15686)
+color_ramp = SubResource("fade")
+
 [node name="OverloadGlow" type="TextureRect" parent="Canvas/PartsBox"]
 visible = false
 layout_mode = 0
 offset_left = -49.5
-offset_top = -13.4
+offset_top = 11.2
 offset_right = 368.5
-offset_bottom = 72.6
+offset_bottom = 97.2
 texture = ExtResource("overload")
 expand_mode = 1
 mouse_filter = 2
@@ -467,7 +643,7 @@ vertical_alignment = 1
 metadata/loc_key = "UI.PARTS.full"
 mouse_filter = 2
 
-[node name="Overloaded" type="TextureRect" parent="Canvas/PartsBox"]
+[node name="Overloaded" type="NinePatchRect" parent="Canvas/PartsBox"]
 visible = false
 layout_mode = 0
 offset_left = 141.5
@@ -475,7 +651,8 @@ offset_top = 34.7
 offset_right = 208.5
 offset_bottom = 59.7
 texture = ExtResource("overload_tag")
-expand_mode = 1
+patch_margin_left = 16
+patch_margin_right = 16
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="Canvas/PartsBox/Overloaded"]
@@ -483,7 +660,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 17
 theme_override_colors/font_color = Color(0.925, 0.604, 0.604, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -506,19 +683,19 @@ expand_mode = 1
 mouse_filter = 2
 
 [node name="Arrow" type="TextureRect" parent="Canvas/PartsBox/Collapse"]
-offset_left = 154.5
-offset_top = 4.0
-offset_right = 195.5
-offset_bottom = 45.0
+offset_left = 152.6
+offset_top = 16.5
+offset_right = 193.6
+offset_bottom = 57.5
 texture = ExtResource("collapse_arrow")
 expand_mode = 1
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="Canvas/PartsBox/Collapse"]
-offset_top = 40.0
-offset_right = 350.0
-offset_bottom = 77.0
-theme_override_font_sizes/font_size = 19
+offset_top = 49.5
+offset_right = 347.2
+offset_bottom = 70.5
+theme_override_font_sizes/font_size = 15
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/loc_key = "UI.PARTS.collapse"

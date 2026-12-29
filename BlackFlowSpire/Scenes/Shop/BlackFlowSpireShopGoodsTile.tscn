@@ -72,10 +72,10 @@ mouse_filter = 2
 
 [node name="PartType" type="TextureRect" parent="."]
 visible = false
-offset_left = 10
-offset_top = 45
-offset_right = 43
-offset_bottom = 78
+offset_left = -1
+offset_top = 34
+offset_right = 54
+offset_bottom = 89
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
@@ -83,14 +83,15 @@ mouse_filter = 2
 [node name="PartUses" type="Control" parent="."]
 mouse_filter = 2
 
-[node name="PartLoaded" type="TextureRect" parent="."]
+[node name="PartLoaded" type="NinePatchRect" parent="."]
 visible = false
 offset_left = 60
 offset_top = 83
 offset_right = 139
 offset_bottom = 124
 texture = ExtResource("loaded")
-expand_mode = 1
+patch_margin_left = 17
+patch_margin_right = 18
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="PartLoaded"]
@@ -181,22 +182,29 @@ metadata/loc_key = "UI.SHOP.sale"
 mouse_filter = 2
 
 [node name="SoldOutBackground" type="TextureRect" parent="."]
-layout_mode = 0
-offset_left = -8.5
-offset_top = -9
-offset_right = 203.5
-offset_bottom = 206
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -96.5
+offset_top = -15.5
+offset_right = 96.5
+offset_bottom = 15.5
 texture = ExtResource("r3")
 expand_mode = 1
 visible = false
 mouse_filter = 2
 
 [node name="SoldOut" type="Label" parent="."]
-layout_mode = 0
-offset_left = 15
-offset_top = 74
-offset_right = 180
-offset_bottom = 124
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -96.5
+offset_top = -15.5
+offset_right = 96.5
+offset_bottom = 15.5
+theme_override_colors/font_color = Color(0.537255, 0.537255, 0.537255, 1)
 theme_override_font_sizes/font_size = 24
 visible = false
 horizontal_alignment = 1

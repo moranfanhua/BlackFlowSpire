@@ -5,6 +5,7 @@ const EMPTY_STAR := preload("res://BlackFlowSpire/Images/Map/Movement/move_mode_
 
 func bind_movement(icon_id: String, remaining: int, maximum: int) -> void:
 	var loaded := not icon_id.is_empty()
+	$WalkBackground.visible = not loaded
 	$WalkGlow.visible = not loaded
 	$WalkIcon.visible = not loaded
 	$PartGlow.visible = loaded

@@ -1,0 +1,337 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/bg_scrap.png" id="bg_scrap"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/atlas_0a.png" id="atlas_0a"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/atlas_1a.png" id="atlas_1a"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/atlas_1.png" id="atlas_1"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/atlas_0.png" id="atlas_0"]
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Title.tres" id="Title"]
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Numbers.tres" id="Numbers"]
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="Body"]
+
+[sub_resource type="Shader" id="Alpha"]
+code = "shader_type canvas_item;
+uniform sampler2D opacity : filter_linear;
+void fragment() { COLOR.a *= texture(opacity, UV).r; }"
+
+[sub_resource type="ShaderMaterial" id="Page0"]
+shader = SubResource("Alpha")
+shader_parameter/opacity = ExtResource("atlas_0a")
+
+[sub_resource type="ShaderMaterial" id="Page1"]
+shader = SubResource("Alpha")
+shader_parameter/opacity = ExtResource("atlas_1a")
+
+[sub_resource type="AtlasTexture" id="img_top"]
+atlas = ExtResource("atlas_1")
+region = Rect2(0, 256, 381, 142)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="img_leaf_left"]
+atlas = ExtResource("atlas_0")
+region = Rect2(0, 99, 633, 318)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="img_leaf_right"]
+atlas = ExtResource("atlas_1")
+region = Rect2(0, 700, 330, 324)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="img_left_deco"]
+atlas = ExtResource("atlas_0")
+region = Rect2(556, 476, 206, 548)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="img_cell"]
+atlas = ExtResource("atlas_0")
+region = Rect2(0, 419, 554, 605)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="img_line"]
+atlas = ExtResource("atlas_0")
+region = Rect2(0, 85, 436, 12)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="img_item_icon_bg"]
+atlas = ExtResource("atlas_1")
+region = Rect2(565, 270, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="img_item_selected"]
+atlas = ExtResource("atlas_1")
+region = Rect2(529, 554, 146, 144)
+filter_clip = true
+
+[node name="Catalog" type="Control"]
+offset_left = 0.000
+offset_top = 0.000
+offset_right = 1422.222
+offset_bottom = 800.000
+mouse_filter = 2
+
+
+[node name="Background" type="TextureRect" parent="."]
+offset_left = 0.000
+offset_top = 0.000
+offset_right = 1422.222
+offset_bottom = 800.000
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("bg_scrap")
+
+[node name="Shade" type="ColorRect" parent="."]
+offset_left = 0.000
+offset_top = 0.000
+offset_right = 1422.222
+offset_bottom = 800.000
+mouse_filter = 2
+color = Color(0,0,0,0.48)
+
+[node name="LeafTop" type="TextureRect" parent="."]
+offset_left = 207.000
+offset_top = 39.000
+offset_right = 588.000
+offset_bottom = 181.000
+mouse_filter = 2
+expand_mode = 1
+texture = SubResource("img_top")
+material = SubResource("Page1")
+
+[node name="LeafLeft" type="TextureRect" parent="."]
+offset_left = -59.000
+offset_top = 442.000
+offset_right = 574.000
+offset_bottom = 760.000
+mouse_filter = 2
+expand_mode = 1
+texture = SubResource("img_leaf_left")
+material = SubResource("Page0")
+
+[node name="LeafRight" type="TextureRect" parent="."]
+offset_left = 1125.000
+offset_top = 369.000
+offset_right = 1455.000
+offset_bottom = 693.000
+mouse_filter = 2
+expand_mode = 1
+texture = SubResource("img_leaf_right")
+material = SubResource("Page1")
+
+[node name="Deco" type="TextureRect" parent="."]
+offset_left = 10.000
+offset_top = 82.000
+offset_right = 216.000
+offset_bottom = 630.000
+mouse_filter = 2
+expand_mode = 1
+texture = SubResource("img_left_deco")
+material = SubResource("Page0")
+
+[node name="Cell" type="TextureRect" parent="."]
+offset_left = 30.000
+offset_top = 82.000
+offset_right = 584.000
+offset_bottom = 687.000
+mouse_filter = 2
+expand_mode = 1
+texture = SubResource("img_cell")
+material = SubResource("Page0")
+
+[node name="Line" type="TextureRect" parent="."]
+offset_left = 124.000
+offset_top = 540.000
+offset_right = 536.000
+offset_bottom = 550.000
+mouse_filter = 2
+expand_mode = 1
+texture = SubResource("img_line")
+material = SubResource("Page0")
+
+[node name="Art" type="TextureRect" parent="."]
+offset_left = 207.000
+offset_top = 181.000
+offset_right = 407.000
+offset_bottom = 381.000
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="."]
+offset_left = 99.000
+offset_top = 389.000
+offset_right = 521.000
+offset_bottom = 489.000
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Title")
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+horizontal_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="Number" type="Label" parent="."]
+offset_left = 135.000
+offset_top = 503.000
+offset_right = 320.000
+offset_bottom = 538.000
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Numbers")
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+
+[node name="Status" type="Label" parent="."]
+offset_left = 310.000
+offset_top = 503.000
+offset_right = 517.000
+offset_bottom = 538.000
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Body")
+theme_override_font_sizes/font_size = 19
+vertical_alignment = 1
+horizontal_alignment = 2
+modulate = Color(0.3,0.87,0.6,1)
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+offset_left = 137.000
+offset_top = 554.000
+offset_right = 526.000
+offset_bottom = 714.000
+horizontal_scroll_mode = 0
+
+[node name="Copy" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Description" type="Label" parent="Scroll/Copy"]
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Body")
+theme_override_font_sizes/font_size = 19
+vertical_alignment = 1
+layout_mode = 2
+autowrap_mode = 3
+modulate = Color(0.86,0.86,0.86,1)
+
+[node name="Flavor" type="Label" parent="Scroll/Copy"]
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Body")
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+layout_mode = 2
+autowrap_mode = 3
+modulate = Color(0.58,0.58,0.58,1)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 644.000
+offset_top = 25.000
+offset_right = 904.000
+offset_bottom = 75.000
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Title")
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+
+[node name="Search" type="LineEdit" parent="."]
+offset_left = 644.000
+offset_top = 80.000
+offset_right = 984.000
+offset_bottom = 120.000
+clear_button_enabled = true
+theme_override_font_sizes/font_size = 17
+
+[node name="All" type="Button" parent="."]
+offset_left = 1000.000
+offset_top = 80.000
+offset_right = 1100.000
+offset_bottom = 120.000
+mouse_default_cursor_shape = 2
+flat = true
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_pressed_color = Color(0.3,0.87,0.6,1)
+toggle_mode = true
+
+[node name="Owned" type="Button" parent="."]
+offset_left = 1110.000
+offset_top = 80.000
+offset_right = 1314.000
+offset_bottom = 120.000
+mouse_default_cursor_shape = 2
+flat = true
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_pressed_color = Color(0.3,0.87,0.6,1)
+toggle_mode = true
+
+[node name="Close" type="Button" parent="."]
+offset_left = 1250.000
+offset_top = 20.000
+offset_right = 1365.000
+offset_bottom = 60.000
+mouse_default_cursor_shape = 2
+flat = true
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_pressed_color = Color(0.3,0.87,0.6,1)
+
+[node name="Rows" type="ScrollContainer" parent="."]
+offset_left = 636.000
+offset_top = 128.000
+offset_right = 1422.000
+offset_bottom = 800.000
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="List" type="GridContainer" parent="Rows"]
+layout_mode = 2
+columns = 5
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="Item" type="Button" parent="."]
+offset_left = 0.000
+offset_top = 0.000
+offset_right = 146.000
+offset_bottom = 144.000
+mouse_default_cursor_shape = 2
+flat = true
+visible = false
+custom_minimum_size = Vector2(146,144)
+toggle_mode = true
+
+[node name="Frame" type="TextureRect" parent="Item"]
+offset_left = 9.000
+offset_top = 8.000
+offset_right = 137.000
+offset_bottom = 136.000
+mouse_filter = 2
+expand_mode = 1
+texture = SubResource("img_item_icon_bg")
+material = SubResource("Page1")
+
+[node name="Icon" type="TextureRect" parent="Item"]
+offset_left = 9.500
+offset_top = 8.500
+offset_right = 136.500
+offset_bottom = 135.500
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number" type="Label" parent="Item"]
+offset_left = 20.000
+offset_top = 16.000
+offset_right = 136.000
+offset_bottom = 37.000
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Numbers")
+theme_override_font_sizes/font_size = 15
+vertical_alignment = 1
+
+[node name="Selected" type="TextureRect" parent="Item"]
+offset_left = 0.000
+offset_top = 0.000
+offset_right = 146.000
+offset_bottom = 144.000
+mouse_filter = 2
+expand_mode = 1
+texture = SubResource("img_item_selected")
+material = SubResource("Page1")

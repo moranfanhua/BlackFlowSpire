@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Ui/BlackFlowSpireEmergencyToast.gd" id="script"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Toasts/toastbg.png" id="background"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Toasts/toastbgicon.png" id="icon"]
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Title.tres" id="font"]
+
+[node name="BlackFlowSpireEmergencyToast" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Panel" type="Control" parent="."]
+offset_right = 595
+offset_bottom = 225
+pivot_offset = Vector2(297.5, 112.5)
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Panel"]
+offset_left = 10
+offset_right = 605
+offset_bottom = 225
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("background")
+
+[node name="Icon" type="TextureRect" parent="Panel"]
+offset_left = 23.5
+offset_top = -7.5
+offset_right = 263.5
+offset_bottom = 232.5
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("icon")
+
+[node name="Prefix" type="Label" parent="Panel"]
+offset_left = 266.3
+offset_top = 58.8
+offset_right = 696.3
+offset_bottom = 165.8
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+metadata/loc_key = "UI.EMERGENCY.prefix"
+
+[node name="Title" type="Label" parent="Panel"]
+offset_left = 9.4
+offset_top = 58.8
+offset_right = 537.4
+offset_bottom = 165.8
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.424, 0.424, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 2
+vertical_alignment = 1
+metadata/loc_key = "UI.EMERGENCY.title"

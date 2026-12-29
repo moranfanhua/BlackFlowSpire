@@ -5,6 +5,7 @@ using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Topia;
+using BlackFlowSpire.Ui.Collectibles;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Runs;
 
@@ -39,6 +40,7 @@ public static partial class BlackFlowSpireGenerationService
         if (GetFloorTransition(state) is not { } transition
             || map.ActIndex != transition.SourceActIndex + (reentering ? 0 : 1)) return;
         var actionPoints = checked(map.Options.InitialActionPoints + (reentering ? 0 : transition.ActionPointBonus));
+        var firstPartId = GetEngine(state).NextId;
         RunStore.Modify(state, data =>
         {
             if (data.PendingFloorTransition != transition) return;
@@ -48,6 +50,7 @@ public static partial class BlackFlowSpireGenerationService
             data.Engine.Add(transition.Reward);
             data.PendingFloorTransition = null;
         });
+        BlackFlowSpireCollectibleScreen.QueueParts(state, firstPartId);
     }
 
     internal static async Task<bool> SettleTopiaTransit(RunState state, BlackFlowSpireExplorationProgress progress)

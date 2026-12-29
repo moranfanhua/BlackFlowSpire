@@ -1,17 +1,57 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/down_smoke.png" id="down_smoke"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/tree_color.png" id="tree_color"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/vine_glow.png" id="vine_glow"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/matte_right_down.png" id="matte_right_down"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/vine_3.png" id="vine_3"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/vine_6.png" id="vine_6"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/vine_4.png" id="vine_4"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/vine_7.png" id="vine_7"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/vine_8.png" id="vine_8"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/vine_5.png" id="vine_5"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/deco_color6.png" id="deco_color6"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/deco_color6_black.png" id="deco_color6_black"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/deco_color5.png" id="deco_color5"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/Themes/deco_color4_red.png" id="deco_color4_red"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/leaf_5.png" id="leaf_5"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/leaf_4.png" id="leaf_4"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/leaf_3.png" id="leaf_3"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/FocusEffect/leaf_2.png" id="leaf_2"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="bf_font_Body"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Title.tres" id="bf_font_Title"]
 
 [ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Map/BlackFlowSpireHuntLayout.gd" id="layout"]
-[ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Map/Hunt/BlackFlowSpireHuntArtwork.tscn" id="art"]
 [ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Map/Hunt/BlackFlowSpireHuntVfx.tscn" id="vfx"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/icon_step_empty_focus_view_node.png" id="icon"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_btn_enemy.png" id="enemy"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/text_pending_battle.png" id="travel"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_wolf01.png" id="wolf1"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_wolf02.png" id="wolf2"]
 [ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_dust.gdshader" id="dust_shader"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/bg_stage_name.png" id="title_band"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/bg_info_white.png" id="info_band"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/icon_info_deco.png" id="info_text"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/Themes/deco_color3_red.png" id="bloom"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/Themes/deco_color2_red.png" id="vine"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/Themes/deco_color1_red.png" id="spots"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/grad_bg.png" id="grad"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/bg_right.png" id="bg"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/vine_main.png" id="vine_main"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/t_wipe_main.png" id="t_wipe_main"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Exit/img_uifx_smoke_04__2945745388117071392.png" id="mist"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_smoke_03.png" id="burst"]
+[sub_resource type="Shader" id="grow_shader"]
+code = "shader_type canvas_item;\nuniform sampler2D wipe : repeat_enable;\nuniform float threshold = 1.0;\nuniform float tail = 0.0;\nvoid fragment(){\n float field = texture(wipe, UV).r;\n float edge = smoothstep(threshold - 0.035, threshold + 0.035, field);\n float sweep = edge * (1.0 - smoothstep(threshold, threshold + 0.17, field));\n COLOR.rgb += vec3(0.55, 0.05, 0.03) * sweep * (1.0-tail);\n COLOR.a *= edge;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="grow"]
+resource_local_to_scene = true
+shader = SubResource("grow_shader")
+shader_parameter/wipe = ExtResource("t_wipe_main")
+
+[sub_resource type="Gradient" id="mist_fade"]
+offsets = PackedFloat32Array(0, 0.18, 1)
+colors = PackedColorArray(1,1,1,0, 1,1,1,1, 1,1,1,0)
 
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
@@ -62,31 +102,337 @@ offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
 
-[node name="Artwork" parent="Canvas" instance=ExtResource("art")]
-unique_name_in_owner = true
+[node name="Background" type="TextureRect" parent="Canvas"]
 layout_mode = 0
-offset_left = -130.0
-offset_top = 30.0
-offset_right = 1150.0
-offset_bottom = 750.0
-scale = Vector2(0.9, 0.9)
-auto_play = false
-show_confirmation = false
+offset_left = 720.0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("grad")
+self_modulate = Color(0, 0, 0, 1)
+expand_mode = 1
+
+[node name="Paper" type="TextureRect" parent="Canvas/Background"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -473.0
+offset_top = -120.0
+offset_bottom = 120.0
+mouse_filter = 2
+self_modulate = Color(0, 0, 0, 1)
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="RedEffect" type="Node2D" parent="Canvas"]
+position = Vector2(930, 360)
+
+[node name="particle_burst_smoke_color" type="CPUParticles2D" parent="Canvas/RedEffect"]
+position = Vector2(315,16)
+amount = 25
+lifetime = 1.7
+lifetime_randomness = 0.588
+one_shot = true
+emitting = false
+explosiveness = 1.0
+texture = ExtResource("burst")
+direction = Vector2(-1,0)
+spread = 31.36
+gravity = Vector2(0,0)
+initial_velocity_min = 500
+initial_velocity_max = 800
+scale_amount_min = 1.171875
+scale_amount_max = 1.953125
+angle_max = 360.0
+angular_velocity_min = -15.0
+angular_velocity_max = 15.0
+color = Color(0.231,0.114,0.114,0.2)
+color_ramp = SubResource("mist_fade")
+
+[node name="particle_loop_smoke_color" type="CPUParticles2D" parent="Canvas/RedEffect"]
+position = Vector2(-87,-149)
+amount = 20
+lifetime = 3
+lifetime_randomness = 0.667
+preprocess = 3.0
+speed_scale = 0.4
+texture = ExtResource("mist")
+direction = Vector2(-1,0)
+spread = 31.36
+gravity = Vector2(0,0)
+initial_velocity_min = 30
+initial_velocity_max = 30
+scale_amount_min = 0.78125
+scale_amount_max = 2.34375
+angle_max = 360.0
+angular_velocity_min = -15.0
+angular_velocity_max = 15.0
+color = Color(0.212,0.102,0.102,0.502)
+color_ramp = SubResource("mist_fade")
+
+[node name="smoke" type="TextureRect" parent="Canvas/RedEffect"]
+offset_left = -315.5
+offset_top = 12.0
+offset_right = 299.5
+offset_bottom = 478.0
+pivot_offset = Vector2(307.5, 233.0)
+mouse_filter = 2
+texture = ExtResource("down_smoke")
+expand_mode = 1
+
+[node name="vine_glow" type="TextureRect" parent="Canvas/RedEffect"]
+offset_left = 42.0
+offset_top = -32.4
+offset_right = 350.0
+offset_bottom = 310.6
+pivot_offset = Vector2(154.0, 171.5)
+self_modulate = Color(0.051, 0.0588, 0.2157, 0.8824)
+mouse_filter = 2
+texture = ExtResource("tree_color")
+expand_mode = 1
+
+[node name="vine_back" type="TextureRect" parent="Canvas/RedEffect"]
+offset_left = -318.0
+offset_top = 44.0
+offset_right = 386.0
+offset_bottom = 480.0
+pivot_offset = Vector2(704.0, 436.0)
+self_modulate = Color(0.1189, 0.1587, 1.0, 0.2392)
+mouse_filter = 2
+texture = ExtResource("vine_glow")
+expand_mode = 1
+
+[node name="matte_right_down" type="TextureRect" parent="Canvas/RedEffect"]
+offset_left = 66.0
+offset_top = 70.0
+offset_right = 350.0
+offset_bottom = 360.0
+pivot_offset = Vector2(284.0, 290.0)
+mouse_filter = 2
+texture = ExtResource("matte_right_down")
+expand_mode = 1
+
+[node name="group_vine" type="Node2D" parent="Canvas/RedEffect"]
+
+[node name="7" type="TextureRect" parent="Canvas/RedEffect/group_vine"]
+offset_left = 17.05
+offset_top = 228.05
+offset_right = 98.05
+offset_bottom = 260.05
+pivot_offset = Vector2(40.5, 16.0)
+self_modulate = Color(0, 0, 0, 1.0)
+mouse_filter = 2
+texture = ExtResource("vine_3")
+expand_mode = 1
+
+[node name="5" type="TextureRect" parent="Canvas/RedEffect/group_vine"]
+offset_left = 88.9
+offset_top = 122.2
+offset_right = 197.9
+offset_bottom = 180.2
+pivot_offset = Vector2(54.5, 29.0)
+rotation = 0.7854
+self_modulate = Color(0, 0, 0, 1.0)
+mouse_filter = 2
+texture = ExtResource("vine_6")
+expand_mode = 1
+
+[node name="4" type="TextureRect" parent="Canvas/RedEffect/group_vine"]
+offset_left = 129.7
+offset_top = 177.1
+offset_right = 280.7
+offset_bottom = 282.1
+pivot_offset = Vector2(75.5, 52.5)
+rotation = -1.5708
+self_modulate = Color(0, 0, 0, 1.0)
+mouse_filter = 2
+texture = ExtResource("vine_4")
+expand_mode = 1
+
+[node name="3" type="TextureRect" parent="Canvas/RedEffect/group_vine"]
+offset_left = 127.5
+offset_top = 81.9
+offset_right = 241.5
+offset_bottom = 142.9
+pivot_offset = Vector2(57.0, 30.5)
+rotation = 1.0472
+self_modulate = Color(0, 0, 0, 1.0)
+mouse_filter = 2
+texture = ExtResource("vine_7")
+expand_mode = 1
+
+[node name="2" type="TextureRect" parent="Canvas/RedEffect/group_vine"]
+offset_left = 186.9
+offset_top = 77.1
+offset_right = 290.9
+offset_bottom = 120.1
+pivot_offset = Vector2(52.0, 21.5)
+rotation = 0.5236
+self_modulate = Color(0, 0, 0, 1.0)
+mouse_filter = 2
+texture = ExtResource("vine_8")
+expand_mode = 1
+
+[node name="1" type="TextureRect" parent="Canvas/RedEffect/group_vine"]
+offset_left = 249.2
+offset_top = 176.4
+offset_right = 393.2
+offset_bottom = 233.4
+pivot_offset = Vector2(72.0, 28.5)
+rotation = -1.5708
+self_modulate = Color(0, 0, 0, 1.0)
+mouse_filter = 2
+texture = ExtResource("vine_5")
+expand_mode = 1
+
+[node name="main" type="TextureRect" parent="Canvas/RedEffect/group_vine"]
+offset_left = -378.9
+offset_top = -131.4
+offset_right = 372.1
+offset_bottom = 50.6
+pivot_offset = Vector2(375.5,91)
+rotation = -0.262
+texture = ExtResource("vine_main")
+material = SubResource("grow")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="group_color_behind" type="Node2D" parent="Canvas/RedEffect"]
+
+[node name="deco_color_6" type="TextureRect" parent="Canvas/RedEffect/group_color_behind"]
+offset_left = -124.0
+offset_top = -62.6
+offset_right = 138.0
+offset_bottom = 203.4
+pivot_offset = Vector2(131.0, 133.0)
+self_modulate = Color(0.4118, 0.0431, 0.1176, 0.698)
+mouse_filter = 2
+texture = ExtResource("deco_color6")
+expand_mode = 1
+
+[node name="deco_color_6_body" type="TextureRect" parent="Canvas/RedEffect/group_color_behind"]
+offset_left = -70.0
+offset_top = -9.1
+offset_right = 84.0
+offset_bottom = 149.9
+pivot_offset = Vector2(77.0, 79.5)
+mouse_filter = 2
+texture = ExtResource("deco_color6_black")
+expand_mode = 1
+
+[node name="deco_color_5" type="TextureRect" parent="Canvas/RedEffect/group_color_behind"]
+offset_left = -5.2
+offset_top = -77.2
+offset_right = 253.8
+offset_bottom = 209.8
+pivot_offset = Vector2(129.5, 143.5)
+self_modulate = Color(0.4118, 0.0431, 0.1176, 0.7843)
+mouse_filter = 2
+texture = ExtResource("deco_color5")
+expand_mode = 1
+
+[node name="deco_color_4" type="TextureRect" parent="Canvas/RedEffect/group_color_behind"]
+offset_left = -284.16
+offset_top = -349.66
+offset_right = 96.84
+offset_bottom = 30.34
+pivot_offset = Vector2(190.5, 190.0)
+mouse_filter = 2
+texture = ExtResource("deco_color4_red")
+expand_mode = 1
+
+[node name="group_plant" type="Node2D" parent="Canvas/RedEffect"]
+
+[node name="leaf_5" type="TextureRect" parent="Canvas/RedEffect/group_plant"]
+offset_left = 8.6763
+offset_top = -262.7107
+offset_right = 389.6763
+offset_bottom = 321.2893
+pivot_offset = Vector2(178.7468, 55.2214)
+rotation = -1.0472
+mouse_filter = 2
+texture = ExtResource("leaf_5")
+expand_mode = 1
+
+[node name="leaf_4" type="TextureRect" parent="Canvas/RedEffect/group_plant"]
+offset_left = -102.4071
+offset_top = -218.7401
+offset_right = 224.5929
+offset_bottom = 234.2599
+pivot_offset = Vector2(129.4339, 57.5408)
+rotation = -0.7854
+mouse_filter = 2
+texture = ExtResource("leaf_4")
+expand_mode = 1
+
+[node name="leaf_3" type="TextureRect" parent="Canvas/RedEffect/group_plant"]
+offset_left = -111.0
+offset_top = -165.9445
+offset_right = 97.0
+offset_bottom = 114.0555
+pivot_offset = Vector2(104.0, 32.2445)
+mouse_filter = 2
+texture = ExtResource("leaf_3")
+expand_mode = 1
+
+[node name="leaf_2" type="TextureRect" parent="Canvas/RedEffect/group_plant"]
+offset_left = 24.5
+offset_top = -139.4671
+offset_right = 90.5
+offset_bottom = 24.5329
+pivot_offset = Vector2(33.0, 39.6671)
+rotation = -0.5236
+mouse_filter = 2
+texture = ExtResource("leaf_2")
+expand_mode = 1
 
 [node name="Dust" type="ColorRect" parent="Canvas"]
+modulate = Color(1,0.23,0.19,1)
 layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
 material = SubResource("dust")
 
-[node name="TitleBand" type="ColorRect" parent="Canvas"]
-offset_left = 913.0
-offset_top = 75.0
-offset_right = 1280.0
-offset_bottom = 168.0
+[node name="ThemeBloom" type="TextureRect" parent="Canvas"]
+offset_left = 710.7
+offset_top = -81.8
+offset_right = 1232.7
+offset_bottom = 396.2
+texture = ExtResource("bloom")
+expand_mode = 1
 mouse_filter = 2
-color = Color(0,0,0,0.78)
+modulate = Color(1,1,1,0.7)
+
+[node name="ThemeVine" type="TextureRect" parent="Canvas"]
+offset_left = 967.58
+offset_top = 97.95
+offset_right = 1100.58
+offset_bottom = 275.95
+texture = ExtResource("vine")
+expand_mode = 1
+mouse_filter = 2
+modulate = Color(1,1,1,0.22)
+
+[node name="ThemeSpots" type="TextureRect" parent="Canvas"]
+offset_left = 765.4
+offset_top = 61.9
+offset_right = 892.4
+offset_bottom = 183.9
+texture = ExtResource("spots")
+expand_mode = 1
+mouse_filter = 2
+modulate = Color(1,1,1,0.25)
+
+[node name="TitleBand" type="TextureRect" parent="Canvas"]
+offset_left = 842
+offset_top = 80
+offset_right = 1280
+offset_bottom = 158
+mouse_filter = 2
+texture = ExtResource("title_band")
+expand_mode = 1
 
 [node name="HuntIcon" type="TextureRect" parent="Canvas"]
 offset_left = 821.0
@@ -119,12 +465,23 @@ metadata/loc_key = "UI.HUNT.title"
 theme_override_font_sizes/font_size = 31
 mouse_filter = 2
 
-[node name="InfoBand" type="ColorRect" parent="Canvas"]
+[node name="InfoBand" type="TextureRect" parent="Canvas"]
 offset_left = 870.0
 offset_top = 183.0
-offset_right = 927.0
-offset_bottom = 194.0
-color = Color(0.63,0.02,0.02,1)
+offset_right = 933.0
+offset_bottom = 195.0
+texture = ExtResource("info_band")
+expand_mode = 1
+self_modulate = Color(0.596078,0,0,1)
+mouse_filter = 2
+
+[node name="Decoration" type="TextureRect" parent="Canvas/InfoBand"]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 26.0
+offset_bottom = 10.0
+texture = ExtResource("info_text")
+expand_mode = 1
 mouse_filter = 2
 
 [node name="Description" type="Label" parent="Canvas"]
@@ -163,7 +520,7 @@ offset_right = 146.0
 offset_bottom = 49.0
 text = "BLACK_FLOW_SPIRE.UI.ENEMY_INTEL.title"
 metadata/loc_key = "UI.ENEMY_INTEL.title"
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
 mouse_filter = 2
 
@@ -178,28 +535,6 @@ disabled = true
 [node name="Effects" parent="Canvas/StartHuntBattle" instance=ExtResource("vfx")]
 position = Vector2(151,100)
 scale = Vector2(0.75,0.75)
-
-[node name="Wolf1" type="TextureRect" parent="Canvas/StartHuntBattle"]
-offset_left = 24.0
-offset_top = 44.0
-offset_right = 123.0
-offset_bottom = 112.0
-texture = ExtResource("wolf1")
-expand_mode = 1
-stretch_mode = 5
-mouse_filter = 2
-modulate = Color(1,0.95,0.9,0.45)
-
-[node name="Wolf2" type="TextureRect" parent="Canvas/StartHuntBattle"]
-offset_left = 118.0
-offset_top = 100.0
-offset_right = 204.0
-offset_bottom = 161.0
-texture = ExtResource("wolf2")
-expand_mode = 1
-stretch_mode = 5
-mouse_filter = 2
-modulate = Color(1,0.95,0.9,0.45)
 
 [node name="CaptionImage" type="TextureRect" parent="Canvas/StartHuntBattle"]
 offset_left = 102.0

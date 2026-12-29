@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_sprite_add.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/ZoneEntry/uifx_disturb_1__4679403973545151492.png" id="distortion"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/distortion_texture = ExtResource("distortion")
+shader_parameter/has_distortion = true
+shader_parameter/distortion_st = Vector4(1, 1, 0, 0)
+shader_parameter/distortion_speed = Vector2(0.3, 0.2)
+shader_parameter/distortion_strength = Vector2(-0.06, 0.08)
+shader_parameter/distortion_signed = true
+shader_parameter/intensity = 1.0

@@ -4,7 +4,8 @@
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="bf_font_Body"]
 
 [ext_resource type="Texture2D" uid="uid://dy4upn80b7cka" path="res://BlackFlowSpire/Images/Map/Movement/bg_action_point.png" id="1_ap"]
-[ext_resource type="Texture2D" uid="uid://bexutdyef7d0j" path="res://BlackFlowSpire/Images/Map/Movement/bg_action_walk.png" id="2_glow"]
+[ext_resource type="Texture2D" uid="uid://bexutdyef7d0j" path="res://BlackFlowSpire/Images/Map/Movement/bg_action_walk.png" id="walk_bg"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Portal/img_uifx_basicglow_01__-715772181057795273.png" id="2_glow"]
 [ext_resource type="Texture2D" uid="uid://crtasnub73tab" path="res://BlackFlowSpire/Images/Map/Movement/icon_walk.png" id="3_walk"]
 [ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Map/BlackFlowSpireActionPoints.gd" id="4_script"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/img_move_scrap_bkg.png" id="5_ring"]
@@ -19,6 +20,24 @@ Label/colors/font_color = Color(1, 1, 1, 1)
 Label/colors/font_shadow_color = Color(0, 0, 0, 0.9)
 Label/constants/shadow_offset_x = 1
 Label/constants/shadow_offset_y = 2
+
+[sub_resource type="Animation" id="change_loop"]
+resource_name = "rl6_action_change_loop"
+length = 3.5
+loop_mode = 1
+step = 0.03333333
+tracks/0/type = "value"
+tracks/0/path = NodePath("Change/Arrows:rotation")
+tracks/0/keys = {"times": PackedFloat32Array(0.0, 0.033333, 0.066667, 0.1, 0.133333, 0.166667, 0.2, 0.233333, 0.266667, 0.3, 0.333333, 0.366667, 0.4, 0.433333, 0.466667, 0.5, 0.533333, 0.566667, 0.6, 0.633333, 0.666667, 0.7, 0.733333, 0.766667, 0.8, 0.833333, 0.866667, 0.9, 0.933333, 0.966667, 1.0, 1.033333, 1.066667, 1.1, 1.133333, 1.166667, 1.2, 1.233333, 1.266667, 1.3, 1.333333, 1.366667, 1.4, 1.433333, 1.466667, 1.5, 1.533333, 1.566667, 1.6, 1.633333, 1.666667, 1.7, 1.733333, 1.766667, 1.8, 1.833333, 1.866667, 1.9, 1.933333, 1.966667, 2.0, 2.033333, 2.066667, 2.1, 2.133333, 2.166667, 2.2, 2.233333, 2.266667, 2.3, 2.333333, 2.366667, 2.4, 2.433333, 2.466667, 2.5, 2.533333, 2.566667, 2.6, 2.633333, 2.666667, 2.7, 2.733333, 2.766667, 2.8, 2.833333, 2.866667, 2.9, 2.933333, 2.966667, 3.0, 3.033333, 3.066667, 3.1, 3.133333, 3.166667, 3.2, 3.233333, 3.266667, 3.3, 3.333333, 3.366667, 3.4, 3.433333, 3.466667, 3.5), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 0, "values": [-6.283185, -6.272818, -6.254601, -6.227708, -6.191185, -6.143935, -6.084693, -6.012001, -5.92419, -5.819366, -5.695426, -5.550119, -5.381196, -5.186711, -4.965524, -4.718032, -4.446985, -4.157988, -3.859189, -3.559929, -3.268883, -2.99263, -2.735178, -2.498273, -2.282063, -2.085727, -1.90795, -1.748109, -1.604882, -1.476028, -1.359653, -1.254162, -1.158208, -1.070649, -0.990517, -0.916984, -0.849341, -0.786976, -0.729361, -0.676037, -0.6266, -0.580699, -0.538021, -0.498294, -0.461273, -0.426739, -0.3945, -0.36438, -0.336223, -0.309888, -0.285244, -0.262178, -0.240583, -0.220362, -0.201427, -0.183698, -0.1671, -0.151565, -0.137031, -0.123439, -0.110736, -0.098872, -0.087803, -0.077483, -0.067873, -0.058937, -0.050641, -0.04295, -0.035836, -0.02927, -0.023226, -0.017677, -0.012601, -0.007977, -0.003784, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("WalkGlow:self_modulate:a")
+tracks/1/keys = {"times": PackedFloat32Array(0.0, 0.033333, 0.066667, 0.1, 0.133333, 0.166667, 0.2, 0.233333, 0.266667, 0.3, 0.333333, 0.366667, 0.4, 0.433333, 0.466667, 0.5, 0.533333, 0.566667, 0.6, 0.633333, 0.666667, 0.7, 0.733333, 0.766667, 0.8, 0.833333, 0.866667, 0.9, 0.933333, 0.966667, 1.0, 1.033333, 1.066667, 1.1, 1.133333, 1.166667, 1.2, 1.233333, 1.266667, 1.3, 1.333333, 1.366667, 1.4, 1.433333, 1.466667, 1.5, 1.533333, 1.566667, 1.6, 1.633333, 1.666667, 1.7, 1.733333, 1.766667, 1.8, 1.833333, 1.866667, 1.9, 1.933333, 1.966667, 2.0, 2.033333, 2.066667, 2.1, 2.133333, 2.166667, 2.2, 2.233333, 2.266667, 2.3, 2.333333, 2.366667, 2.4, 2.433333, 2.466667, 2.5, 2.533333, 2.566667, 2.6, 2.633333, 2.666667, 2.7, 2.733333, 2.766667, 2.8, 2.833333, 2.866667, 2.9, 2.933333, 2.966667, 3.0, 3.033333, 3.066667, 3.1, 3.133333, 3.166667, 3.2, 3.233333, 3.266667, 3.3, 3.333333, 3.366667, 3.4, 3.433333, 3.466667, 3.5), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 0, "values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.00146, 0.00575, 0.012741, 0.022299, 0.034294, 0.048593, 0.065064, 0.083578, 0.104, 0.1262, 0.150047, 0.175407, 0.202151, 0.230145, 0.259259, 0.289361, 0.320318, 0.352, 0.384274, 0.41701, 0.450074, 0.483336, 0.516664, 0.549926, 0.58299, 0.615726, 0.648, 0.679682, 0.710639, 0.740741, 0.769855, 0.797849, 0.824593, 0.849953, 0.8738, 0.896, 0.916422, 0.934936, 0.951407, 0.965706, 0.977701, 0.987259, 0.99425, 0.99854, 1.0, 0.99854, 0.99425, 0.987259, 0.977701, 0.965706, 0.951407, 0.934936, 0.916422, 0.896, 0.8738, 0.849953, 0.824593, 0.797849, 0.769855, 0.740741, 0.710639, 0.679682, 0.648, 0.615726, 0.58299, 0.549926, 0.516664, 0.483336, 0.450074, 0.41701, 0.384274, 0.352, 0.320318, 0.289361, 0.259259, 0.230145, 0.202151, 0.175407, 0.150047, 0.1262, 0.104, 0.083578, 0.065064, 0.048593, 0.034294, 0.022299, 0.012741, 0.00575, 0.00146, 0.0]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("PartGlow:self_modulate:a")
+tracks/2/keys = {"times": PackedFloat32Array(0.0, 0.033333, 0.066667, 0.1, 0.133333, 0.166667, 0.2, 0.233333, 0.266667, 0.3, 0.333333, 0.366667, 0.4, 0.433333, 0.466667, 0.5, 0.533333, 0.566667, 0.6, 0.633333, 0.666667, 0.7, 0.733333, 0.766667, 0.8, 0.833333, 0.866667, 0.9, 0.933333, 0.966667, 1.0, 1.033333, 1.066667, 1.1, 1.133333, 1.166667, 1.2, 1.233333, 1.266667, 1.3, 1.333333, 1.366667, 1.4, 1.433333, 1.466667, 1.5, 1.533333, 1.566667, 1.6, 1.633333, 1.666667, 1.7, 1.733333, 1.766667, 1.8, 1.833333, 1.866667, 1.9, 1.933333, 1.966667, 2.0, 2.033333, 2.066667, 2.1, 2.133333, 2.166667, 2.2, 2.233333, 2.266667, 2.3, 2.333333, 2.366667, 2.4, 2.433333, 2.466667, 2.5, 2.533333, 2.566667, 2.6, 2.633333, 2.666667, 2.7, 2.733333, 2.766667, 2.8, 2.833333, 2.866667, 2.9, 2.933333, 2.966667, 3.0, 3.033333, 3.066667, 3.1, 3.133333, 3.166667, 3.2, 3.233333, 3.266667, 3.3, 3.333333, 3.366667, 3.4, 3.433333, 3.466667, 3.5), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 0, "values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.00146, 0.00575, 0.012741, 0.022299, 0.034294, 0.048593, 0.065064, 0.083578, 0.104, 0.1262, 0.150047, 0.175407, 0.202151, 0.230145, 0.259259, 0.289361, 0.320318, 0.352, 0.384274, 0.41701, 0.450074, 0.483336, 0.516664, 0.549926, 0.58299, 0.615726, 0.648, 0.679682, 0.710639, 0.740741, 0.769855, 0.797849, 0.824593, 0.849953, 0.8738, 0.896, 0.916422, 0.934936, 0.951407, 0.965706, 0.977701, 0.987259, 0.99425, 0.99854, 1.0, 0.99854, 0.99425, 0.987259, 0.977701, 0.965706, 0.951407, 0.934936, 0.916422, 0.896, 0.8738, 0.849953, 0.824593, 0.797849, 0.769855, 0.740741, 0.710639, 0.679682, 0.648, 0.615726, 0.58299, 0.549926, 0.516664, 0.483336, 0.450074, 0.41701, 0.384274, 0.352, 0.320318, 0.289361, 0.259259, 0.230145, 0.202151, 0.175407, 0.150047, 0.1262, 0.104, 0.083578, 0.065064, 0.048593, 0.034294, 0.022299, 0.012741, 0.00575, 0.00146, 0.0]}
+
+[sub_resource type="AnimationLibrary" id="loops"]
+_data = {&"rl6_action_change_loop": SubResource("change_loop")}
 
 [node name="BlackFlowSpireActionPoints" type="Control"]
 layout_mode = 3
@@ -40,6 +59,16 @@ texture = ExtResource("1_ap")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="WalkBackground" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 53.446
+offset_top = -8.267
+offset_right = 204.446
+offset_bottom = 134.733
+mouse_filter = 2
+texture = ExtResource("walk_bg")
+expand_mode = 1
+
 [node name="WalkGlow" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = 39.531
@@ -49,7 +78,6 @@ offset_bottom = 147.913
 mouse_filter = 2
 texture = ExtResource("2_glow")
 expand_mode = 1
-stretch_mode = 5
 
 [node name="PartGlow" type="TextureRect" parent="."]
 visible = false
@@ -61,7 +89,6 @@ mouse_filter = 2
 texture = ExtResource("2_glow")
 modulate = Color(0.5852616, 0.6400149, 0.9056604, 1)
 expand_mode = 1
-stretch_mode = 5
 
 [node name="ActionPointsCaption" type="Label" parent="."]
 layout_mode = 0
@@ -71,6 +98,8 @@ offset_right = 129.295
 offset_bottom = 41.588
 mouse_filter = 2
 theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 0.765)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 text = "BLACK_FLOW_SPIRE.UI.AP.caption"
 vertical_alignment = 1
 metadata/loc_key = "UI.AP.caption"
@@ -130,6 +159,8 @@ mouse_filter = 2
 mouse_filter = 2
 
 [node name="Star1" type="TextureRect" parent="LoadedPart/Stars"]
+pivot_offset = Vector2(10, 11)
+rotation = -0.0000000
 offset_left = 103.6
 offset_top = 20.6
 offset_right = 123.6
@@ -139,6 +170,8 @@ expand_mode = 1
 mouse_filter = 2
 
 [node name="Star2" type="TextureRect" parent="LoadedPart/Stars"]
+pivot_offset = Vector2(10, 11)
+rotation = 0.4648501
 offset_left = 113.9
 offset_top = 28.4
 offset_right = 133.9
@@ -148,6 +181,8 @@ expand_mode = 1
 mouse_filter = 2
 
 [node name="Star3" type="TextureRect" parent="LoadedPart/Stars"]
+pivot_offset = Vector2(10, 11)
+rotation = 0.8493371
 offset_left = 118.2
 offset_top = 44.1
 offset_right = 138.2
@@ -157,6 +192,8 @@ expand_mode = 1
 mouse_filter = 2
 
 [node name="Star4" type="TextureRect" parent="LoadedPart/Stars"]
+pivot_offset = Vector2(10, 11)
+rotation = 1.5793057
 visible = false
 offset_left = 116.6
 offset_top = 61.2
@@ -167,6 +204,8 @@ expand_mode = 1
 mouse_filter = 2
 
 [node name="Star5" type="TextureRect" parent="LoadedPart/Stars"]
+pivot_offset = Vector2(10, 11)
+rotation = -1.2909835
 visible = false
 offset_left = 114.7
 offset_top = 79.2
@@ -192,6 +231,7 @@ expand_mode = 1
 mouse_filter = 2
 
 [node name="Arrows" type="TextureRect" parent="Change"]
+pivot_offset = Vector2(13.44, 12)
 offset_left = 12.8
 offset_top = 13.5
 offset_right = 40.8
@@ -199,3 +239,7 @@ offset_bottom = 37.5
 texture = ExtResource("9_change")
 expand_mode = 1
 mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("loops")}
+autoplay = "rl6_action_change_loop"

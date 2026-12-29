@@ -37,6 +37,19 @@ offset_top = 318.2
 offset_right = 1372.2222
 offset_bottom = 398.2
 theme_override_font_sizes/font_size = 24
+theme_override_constants/line_spacing = 5
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Tips" type="Label" parent="."]
+offset_left = 259.4
+offset_right = 1163.222
+offset_top = 419.9
+offset_bottom = 479.9
+theme_override_font_sizes/font_size = 18
+theme_override_constants/line_spacing = 4
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

@@ -18,6 +18,17 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/hud/img-gold-back-0756fdb9.png" id="gold_background"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/currency-icon.png" id="gold_icon"]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/TopBar/hope-icon.png" id="level_hope"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="status_panel"]
+bg_color = Color(0.06, 0.06, 0.06, 0.96)
+content_margin_left = 30
+content_margin_right = 30
+content_margin_top = 24
+content_margin_bottom = 24
+
 [node name="BlackFlowSpireTopBar" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -107,24 +118,25 @@ theme_override_colors/font_color = Color(0.57, 0.57, 0.57, 1)
 text = "/10"
 vertical_alignment = 1
 
-[node name="Shield" type="HBoxContainer" parent="Canvas/LifeValue"]
+[node name="Shield" type="TextureRect" parent="Canvas"]
 visible = false
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-theme_override_constants/separation = 3
-
-[node name="Icon" type="TextureRect" parent="Canvas/LifeValue/Shield"]
-layout_mode = 2
-size_flags_vertical = 4
+offset_left = 253.5
+offset_top = 35.5
+offset_right = 266.5
+offset_bottom = 53.5
+expand_mode = 1
 mouse_filter = 2
 texture = ExtResource("shield")
 
-[node name="Count" type="Label" parent="Canvas/LifeValue/Shield"]
-layout_mode = 2
+[node name="Count" type="Label" parent="Canvas/Shield"]
+offset_left = 18.3
+offset_top = -6.475
+offset_right = 53.3
+offset_bottom = 20.475
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("numbers")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.568627, 0.568627, 0.568627, 1)
 text = "0"
 vertical_alignment = 1
 
@@ -234,17 +246,24 @@ mouse_filter = 2
 texture = ExtResource("level_arrow")
 expand_mode = 1
 
-[node name="WeatherIconSlot" type="Control" parent="Canvas"]
-visible = false
+[node name="Region" type="HBoxContainer" parent="Canvas"]
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -134.0
-offset_top = 4.0
-offset_right = -75.0
-offset_bottom = 63.0
+offset_left = -162.5
+offset_right = 162.5
+offset_top = 1.0
+offset_bottom = 67.0
+alignment = 1
+theme_override_constants/separation = 0
 mouse_filter = 2
 
-[node name="WeatherIconItem" parent="Canvas/WeatherIconSlot" instance=ExtResource("weather_icon")]
+[node name="WeatherIconSlot" type="Control" parent="Canvas/Region"]
+visible = false
+custom_minimum_size = Vector2(59, 59)
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="WeatherIconItem" parent="Canvas/Region/WeatherIconSlot" instance=ExtResource("weather_icon")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -255,15 +274,11 @@ offset_left = -40.0
 offset_top = -40.0
 offset_right = 40.0
 offset_bottom = 40.0
+pivot_offset = Vector2(40, 40)
 scale = Vector2(0.6, 0.6)
 
-[node name="FloorTitle" type="TextureRect" parent="Canvas"]
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -72.5
-offset_top = 5.0
-offset_right = 72.5
-offset_bottom = 63.0
+[node name="FloorTitle" type="TextureRect" parent="Canvas/Region"]
+custom_minimum_size = Vector2(160, 66)
 mouse_filter = 2
 texture = ExtResource("zone")
 expand_mode = 1
@@ -273,10 +288,10 @@ stretch_mode = 3
 visible = false
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -140.0
-offset_top = 2.0
-offset_right = 80.0
-offset_bottom = 64.0
+offset_left = -162.5
+offset_top = 4.5
+offset_right = 162.5
+offset_bottom = 63.5
 mouse_default_cursor_shape = 2
 flat = true
 
@@ -323,4 +338,102 @@ theme_override_font_sizes/font_size = 26
 text = "14"
 clip_text = true
 horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="LifeHotspot" type="Button" parent="Canvas"]
+offset_left = 146.5
+offset_top = 9.0
+offset_right = 325.5
+offset_bottom = 59.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="LevelHotspot" type="Button" parent="Canvas"]
+offset_left = 325.5
+offset_top = 9.0
+offset_right = 474.5
+offset_bottom = 59.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="DismissStatus" type="Button" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+flat = true
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+theme_override_styles/pressed = SubResource("empty")
+theme_override_styles/focus = SubResource("empty")
+
+[node name="Status" type="PanelContainer" parent="Canvas"]
+visible = false
+z_index = 1
+offset_top = 72.0
+theme_override_styles/panel = SubResource("status_panel")
+
+[node name="Text" type="Label" parent="Canvas/Status"]
+theme_override_fonts/font = ExtResource("body")
+theme_override_font_sizes/font_size = 19
+theme_override_constants/line_spacing = 7
+autowrap_mode = 3
+
+[node name="LevelRows" type="VBoxContainer" parent="Canvas/Status"]
+visible = false
+theme_override_constants/separation = 5
+
+[node name="Heading" type="Label" parent="Canvas/Status/LevelRows"]
+theme_override_fonts/font = ExtResource("body")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.776,0.776,0.776,1)
+autowrap_mode = 3
+
+[node name="Hope" type="ColorRect" parent="Canvas/Status/LevelRows"]
+custom_minimum_size = Vector2(200,30)
+color = Color(1,1,1,0.2)
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Canvas/Status/LevelRows/Hope"]
+offset_left = 13
+offset_top = 5
+offset_right = 33
+offset_bottom = 25
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("level_hope")
+self_modulate = Color(1,0.847,0,1)
+mouse_filter = 2
+
+[node name="Value" type="Label" parent="Canvas/Status/LevelRows/Hope"]
+offset_left = 42
+offset_right = 232
+offset_bottom = 30
+theme_override_fonts/font = ExtResource("body")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1,0.847,0,1)
+vertical_alignment = 1
+
+[node name="Hand" type="ColorRect" parent="Canvas/Status/LevelRows"]
+custom_minimum_size = Vector2(200,30)
+color = Color(1,1,1,0.2)
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Canvas/Status/LevelRows/Hand"]
+offset_left = 13
+offset_top = 5
+offset_right = 33
+offset_bottom = 25
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("level_arrow")
+self_modulate = Color(0.776,0.776,0.776,1)
+mouse_filter = 2
+
+[node name="Value" type="Label" parent="Canvas/Status/LevelRows/Hand"]
+offset_left = 42
+offset_right = 232
+offset_bottom = 30
+theme_override_fonts/font = ExtResource("body")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.776,0.776,0.776,1)
 vertical_alignment = 1

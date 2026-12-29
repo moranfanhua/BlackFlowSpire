@@ -13,6 +13,7 @@ internal sealed class StashedTicketInventory
     private readonly Button _button;
     private readonly Control _panel;
     private readonly Control _tickets;
+    private Tween? _reveal;
     private RecruitTicket[] _shown = [];
 
     internal bool IsOpen => _panel.Visible;
@@ -27,6 +28,7 @@ internal sealed class StashedTicketInventory
         _tickets = _panel.GetNode<Control>("Tickets");
         _button = StashedTicketUi.Scene<Button>("StashedTicketInventoryButton");
         _button.Position = new(969, 9);
+        _button.Hide();
         canvas.AddChild(_button);
         _button.Pressed += () =>
         {
@@ -47,6 +49,13 @@ internal sealed class StashedTicketInventory
     {
         if (LocalContext.GetMe(_state) is not { } player) return;
         var tickets = StashedTicketService.For(_state, player.NetId);
+        _button.Visible = tickets.Count > 0;
+        if (!_button.Visible)
+        {
+            Close();
+            _reveal?.Kill();
+            _reveal = null;
+        }
         if (_shown.SequenceEqual(tickets)) return;
         var reveal = _shown.Length == 0 && tickets.Count > 0;
         _shown = tickets.ToArray();
@@ -54,9 +63,9 @@ internal sealed class StashedTicketInventory
         if (reveal)
         {
             var clip = PresentationClip.Load("stashed-ticket", "stashed_ticket_object_show");
-            var origin = _button.Position;
+            var origin = new Vector2(969, 9);
             var finalY = clip.Sample("panel_content", "m_AnchoredPosition.y", clip.Length);
-            clip.Play(_button, time =>
+            _reveal = clip.Play(_button, time =>
             {
                 _button.Position = origin + new Vector2(0, finalY - clip.Sample("panel_content", "m_AnchoredPosition.y", time));
                 _button.Modulate = new(1, 1, 1, clip.Sample("panel_content", "m_Alpha", time));
@@ -71,7 +80,8 @@ internal sealed class StashedTicketInventory
         _button.TooltipText = title;
         _button.GetNode<Label>("Count").Text = _shown.Length.ToString();
         _panel.GetNode<Label>("Title").Text = title;
-        _panel.GetNode<Label>("Count").Text = StashedTicketUi.Count(_shown.Length);
+        _panel.GetNode<Label>("Counts/Count").Text = _shown.Length.ToString();
+        _panel.GetNode<Label>("Counts/Maximum").Text = $"/{RecruitTicket.StashCapacity}";
         _panel.GetNode<Label>("Description").Text = StashedTicketUi.Text("inventory_hint");
         var height = 100 + _shown.Length * 94;
         _panel.Position = new(_panel.Position.X, -height);

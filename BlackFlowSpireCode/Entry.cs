@@ -6,6 +6,7 @@ using BlackFlowSpire.Integration.Patches;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Battle;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
@@ -32,6 +33,7 @@ public static class Entry
         BlackFlowSpirePartReward.Register();
         TeamSync.Register();
         BattleWaves.Register();
+        EmergencyBattleToast.Register();
         NaturalCardGain.Register();
         RitsuLibFramework.RegisterHealHookListener(new CollectibleHealing());
         BlackFlowSpireMusicDirector.RegisterAssets();

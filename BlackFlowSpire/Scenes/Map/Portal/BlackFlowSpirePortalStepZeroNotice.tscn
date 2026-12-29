@@ -6,6 +6,8 @@
 
 [sub_resource type="ShaderMaterial" id="backdrop"]
 shader = ExtResource("3")
+shader_parameter/darkness = 0.7
+shader_parameter/vignette_strength = 0.0
 
 [node name="BlackFlowSpirePortalStepZeroNotice" type="Control"]
 layout_mode = 3

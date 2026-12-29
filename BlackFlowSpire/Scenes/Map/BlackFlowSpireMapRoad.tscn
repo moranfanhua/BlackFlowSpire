@@ -213,7 +213,9 @@ anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -15.0
+offset_top = 5.2
 offset_right = 15.0
+offset_bottom = 5.20000
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -221,13 +223,15 @@ texture = ExtResource("route_line")
 expand_mode = 1
 material = SubResource("bad_bg_mat")
 
-[node name="Add" type="TextureRect" parent="BadWeather"]
+[node name="Add" type="TextureRect" parent="BadWeather/Bg"]
 layout_mode = 1
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -11.1
+offset_top = 2.7669
 offset_right = 8.9
+offset_bottom = 5.53378
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -235,7 +239,7 @@ texture = ExtResource("route_line")
 expand_mode = 1
 material = SubResource("bad_add_mat")
 
-[node name="Arrow" type="TextureRect" parent="BadWeather"]
+[node name="Arrow" type="TextureRect" parent="BadWeather/Bg"]
 layout_mode = 1
 anchor_left = 0.5
 anchor_right = 0.5
@@ -249,13 +253,15 @@ texture = ExtResource("route_arrow")
 expand_mode = 1
 material = SubResource("bad_arrow_mat")
 
-[node name="ArrowAdd" type="TextureRect" parent="BadWeather"]
+[node name="ArrowAdd" type="TextureRect" parent="BadWeather/Bg/Arrow"]
 layout_mode = 1
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -12.115
+offset_top = -0.7
 offset_right = 9.315
+offset_bottom = 2.06688
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -287,13 +293,15 @@ texture = ExtResource("route")
 expand_mode = 1
 material = SubResource("good_vert_bg_mat")
 
-[node name="Add" type="TextureRect" parent="GoodWeatherVertical"]
+[node name="Add" type="TextureRect" parent="GoodWeatherVertical/Bg"]
 layout_mode = 1
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -25.0
+offset_top = 21.4
 offset_right = 25.0
+offset_bottom = -14.71000
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -317,7 +325,9 @@ anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -15.0
+offset_top = 0.9
 offset_right = 15.0
+offset_bottom = 0.90000
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -325,13 +335,15 @@ texture = ExtResource("route")
 expand_mode = 1
 material = SubResource("good_hor_main_mat")
 
-[node name="Bg" type="TextureRect" parent="GoodWeatherHorizon"]
+[node name="Bg" type="TextureRect" parent="GoodWeatherHorizon/Main"]
 layout_mode = 1
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -30.0
+offset_top = 11.3
 offset_right = 30.0
+offset_bottom = -6.97000
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -339,12 +351,13 @@ texture = ExtResource("route_line")
 expand_mode = 1
 material = SubResource("good_hor_main_mat")
 
-[node name="Add" type="TextureRect" parent="GoodWeatherHorizon"]
+[node name="Add" type="TextureRect" parent="GoodWeatherHorizon/Main"]
 layout_mode = 1
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -21.0
+offset_top = 3.5
 offset_right = 19.0
 grow_horizontal = 2
 grow_vertical = 2

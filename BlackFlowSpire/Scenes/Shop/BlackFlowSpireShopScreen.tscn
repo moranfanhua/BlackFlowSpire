@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/img_empty.png" id="sale_empty"]
+[ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopCostPanel.tscn" id="cost_panel"]
+[ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Shop/BlackFlowSpireShopSwitch.tscn" id="shop_switch"]
+
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="bf_font_Body"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Numbers.tres" id="bf_font_Numbers"]
 
@@ -13,15 +17,10 @@
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/investment-icon.png" id="r4"]
 
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/buy-sell-switch.png" id="r5"]
 
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/buy-switch-highlight.png" id="r6"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/sell-switch-highlight.png" id="sell_highlight"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/batch-sell.png" id="batch_sell"]
 
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/sell-icon.png" id="r7"]
 
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/buy-icon.png" id="r8"]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/refresh.png" id="r9"]
 
@@ -177,105 +176,14 @@ theme_override_colors/font_color = Color(0.7,0.7,0.7,1)
 text = "—"
 mouse_filter = 2
 
-[node name="BuySell" type="Control" parent="Canvas"]
-layout_mode = 0
-offset_left = 1044.333
-offset_top = 116
-offset_right = 1309.333
-offset_bottom = 156
-mouse_filter = 2
-
-[node name="Background" type="TextureRect" parent="Canvas/BuySell"]
-layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 265
-offset_bottom = 40
-texture = ExtResource("r5")
-expand_mode = 1
-mouse_filter = 2
-
-[node name="SellHighlight" type="TextureRect" parent="Canvas/BuySell"]
-visible = false
-offset_left = -9
-offset_top = -14
-offset_right = 148
-offset_bottom = 54
-texture = ExtResource("sell_highlight")
-expand_mode = 1
-mouse_filter = 2
-
-[node name="BuyHighlight" type="TextureRect" parent="Canvas/BuySell"]
-layout_mode = 0
-offset_left = 117
-offset_top = -14
-offset_right = 274
-offset_bottom = 54
-texture = ExtResource("r6")
-expand_mode = 1
-mouse_filter = 2
-
-[node name="SellIcon" type="TextureRect" parent="Canvas/BuySell"]
-layout_mode = 0
-offset_left = 28
-offset_top = 4
-offset_right = 61
-offset_bottom = 33
-texture = ExtResource("r7")
-expand_mode = 1
-modulate = Color(0.3,0.3,0.3,1)
-mouse_filter = 2
-
-[node name="SellText" type="Label" parent="Canvas/BuySell"]
-layout_mode = 0
-offset_left = 65
-offset_top = 1
-offset_right = 120
-offset_bottom = 39
-theme_override_font_sizes/font_size = 22
-vertical_alignment = 1
-theme_override_colors/font_color = Color(0.25,0.25,0.25,1)
-metadata/loc_key = "UI.SHOP.sell"
-mouse_filter = 2
-
-[node name="BuyIcon" type="TextureRect" parent="Canvas/BuySell"]
-layout_mode = 0
-offset_left = 149
-offset_top = 5
-offset_right = 182
-offset_bottom = 33
-texture = ExtResource("r8")
-expand_mode = 1
-mouse_filter = 2
-
-[node name="BuyText" type="Label" parent="Canvas/BuySell"]
-layout_mode = 0
-offset_left = 189
-offset_top = 1
-offset_right = 249
-offset_bottom = 39
-theme_override_font_sizes/font_size = 22
-vertical_alignment = 1
-metadata/loc_key = "UI.SHOP.buy"
-mouse_filter = 2
-
-[node name="SellButton" type="Button" parent="Canvas/BuySell"]
-offset_right = 132
-offset_bottom = 40
-mouse_default_cursor_shape = 2
-
-[node name="BuyButton" type="Button" parent="Canvas/BuySell"]
-offset_left = 132
-offset_right = 265
-offset_bottom = 40
-mouse_default_cursor_shape = 2
+[node name="BuySell" parent="Canvas" instance=ExtResource("shop_switch")]
 
 [node name="BatchSell" type="Button" parent="Canvas"]
 visible = false
-offset_left = 818
-offset_top = 106
-offset_right = 990
-offset_bottom = 166
+offset_left = 844
+offset_top = 113.46
+offset_right = 1016
+offset_bottom = 173.46
 mouse_default_cursor_shape = 2
 
 [node name="Image" type="TextureRect" parent="Canvas/BatchSell"]
@@ -299,14 +207,28 @@ mouse_filter = 2
 [node name="SaleEmpty" type="Label" parent="Canvas"]
 visible = false
 offset_left = 707
-offset_top = 300
+offset_top = 311
 offset_right = 1315
-offset_bottom = 360
+offset_bottom = 371
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_colors/font_color = Color(0.6,0.6,0.6,1)
+theme_override_colors/font_color = Color(0.776,0.776,0.776,1)
 metadata/loc_key = "UI.SHOP.sale_empty"
 mouse_filter = 2
+
+[node name="Image" type="TextureRect" parent="Canvas/SaleEmpty"]
+show_behind_parent = true
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -68.5
+offset_right = 68.5
+offset_top = -87
+offset_bottom = 65
+mouse_filter = 2
+texture = ExtResource("sale_empty")
+expand_mode = 1
 
 [node name="Refresh" type="Button" parent="Canvas"]
 layout_mode = 0
@@ -340,12 +262,20 @@ theme_override_colors/font_color = Color(0.137,0.816,0.702,1)
 metadata/loc_key = "UI.SHOP.refresh"
 mouse_filter = 2
 
+[node name="CostBackground" type="TextureRect" parent="Canvas/Refresh"]
+offset_left = -8.5
+offset_right = 114.5
+offset_top = -45
+offset_bottom = 17
+expand_mode = 1
+mouse_filter = 2
+
 [node name="Price" type="CenterContainer" parent="Canvas/Refresh"]
 layout_mode = 0
 offset_left = -11
-offset_top = -31
+offset_top = -28
 offset_right = 117
-offset_bottom = -3
+offset_bottom = 0
 mouse_filter = 2
 
 [node name="Content" type="HBoxContainer" parent="Canvas/Refresh/Price"]
@@ -377,14 +307,15 @@ offset_right = 386
 offset_bottom = 562.16
 mouse_filter = 2
 
-[node name="Background" type="TextureRect" parent="Canvas/Dialogue"]
+[node name="Background" type="NinePatchRect" parent="Canvas/Dialogue"]
 layout_mode = 0
 offset_left = -19.8
 offset_top = -18.57
 offset_right = 366.2
 offset_bottom = 93.43
 texture = ExtResource("r11")
-expand_mode = 1
+patch_margin_top = 40
+patch_margin_bottom = 12
 mouse_filter = 2
 
 [node name="Name" type="Label" parent="Canvas/Dialogue"]
@@ -440,6 +371,13 @@ theme_override_colors/font_color = Color(0.68,0.68,0.68,1)
 metadata/loc_key = "UI.SHOP.touch_goods"
 mouse_filter = 2
 
+[node name="LeaveBlock" type="Button" parent="Canvas"]
+visible = false
+flat = true
+focus_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
 [node name="Leave" type="Button" parent="Canvas"]
 layout_mode = 0
 offset_left = 1212.222
@@ -469,3 +407,5 @@ expand_mode = 1
 visible = false
 mouse_filter = 2
 
+
+[node name="RefreshLayer" parent="Canvas" instance=ExtResource("cost_panel")]

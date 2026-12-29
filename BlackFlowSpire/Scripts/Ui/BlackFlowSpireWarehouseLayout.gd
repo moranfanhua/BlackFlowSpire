@@ -9,6 +9,8 @@ func _ready() -> void:
 	resized.connect(_layout)
 	_layout()
 	$Footer.set_expanded(true)
+	set_process_input(false)
+	$TipDismiss.pressed.connect(close_tip)
 	$Canvas/Items.gui_input.connect(_scroll_input)
 	var scrollbar := $Canvas/Items.get_h_scroll_bar() as HScrollBar
 	var grabber := StyleBoxTexture.new()
@@ -37,6 +39,7 @@ func bind_inventory(value: int, count: int, capacity: int, categories: Array, lo
 	$Canvas/Count/Capacity.text = str(capacity)
 	$Canvas/Count/Current.modulate = Color(1, 0.55, 0.55) if count > capacity else Color.WHITE
 	$Canvas/Estimate/Content/Value.text = str(value)
+	$Canvas/Overflow.visible = count > capacity
 	$Footer.bind_box(value, count, capacity)
 	$Canvas/Eye.bind_box(loaded_icon, count > capacity)
 	$Canvas/EyeButton.disabled = loaded_icon.is_empty()
@@ -65,3 +68,23 @@ func bind_sort(by_value: bool, descending: bool) -> void:
 		button.get_node("Text").position.y = 9.0 if active else 14.1
 		button.get_node("Arrow").visible = active
 		button.get_node("Arrow").rotation = PI if descending else 0.0
+
+func show_tip(message: String, guide: bool) -> void:
+	$Canvas/Tip/Text.text = message
+	$Canvas/Tip.position.y = 80.0 if guide else 402.4
+	$TipDismiss.show()
+	$Canvas/Tip.show()
+	set_process_input(true)
+	$Canvas/Tip.modulate.a = 0
+	create_tween().tween_property($Canvas/Tip, "modulate:a", 1.0, 0.16)
+
+func _input(event: InputEvent) -> void:
+	if not $Canvas/Tip.is_visible_in_tree(): return
+	if event.is_action_pressed("ui_cancel") or (InputMap.has_action("mega_back") and event.is_action_pressed("mega_back")):
+		get_viewport().set_input_as_handled()
+		close_tip()
+
+func close_tip() -> void:
+	set_process_input(false)
+	$Canvas/Tip.hide()
+	$TipDismiss.hide()

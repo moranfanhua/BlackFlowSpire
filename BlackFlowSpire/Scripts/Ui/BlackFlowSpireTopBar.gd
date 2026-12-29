@@ -8,6 +8,9 @@ const MASK_HEIGHT := 161.0
 func _ready() -> void:
 	if not Engine.is_editor_hint():
 		_apply_scalable_fonts()
+		set_process_input(false)
+		$DismissStatus.pressed.connect(close_status)
+		visibility_changed.connect(close_status)
 	resized.connect(_layout)
 	_layout()
 
@@ -34,3 +37,39 @@ func _layout() -> void:
 	$Canvas.scale = Vector2.ONE * factor
 	$Canvas.size = Vector2(size.x / factor, ROW_HEIGHT)
 	$TopMask.offset_bottom = MASK_HEIGHT * factor
+
+func show_status(level: bool, message: String) -> void:
+	var panel := $Canvas/Status as PanelContainer
+	panel.position.x = 299.8 if level else 146.0
+	var label := panel.get_node("Text") as Label
+	var width := 295 if level else 350
+	label.size.x = width - 60
+	var rows := $Canvas/Status/LevelRows
+	label.visible = not level
+	rows.visible = level
+	if level:
+		var parts := message.split("\n")
+		rows.get_node("Heading").text = parts[0]
+		rows.get_node("Hope").visible = parts.size() > 1
+		rows.get_node("Hope/Value").text = parts[1] if parts.size() > 1 else ""
+		rows.get_node("Hand").visible = parts.size() > 2
+		rows.get_node("Hand/Value").text = parts[2] if parts.size() > 2 else ""
+	else:
+		label.text = message
+	panel.size = Vector2(width, 0)
+	panel.custom_minimum_size.x = width
+	panel.reset_size.call_deferred()
+	panel.show()
+	$DismissStatus.show()
+	set_process_input(true)
+
+func _input(event: InputEvent) -> void:
+	if not $Canvas/Status.is_visible_in_tree(): return
+	if event.is_action_pressed("ui_cancel") or (InputMap.has_action("mega_back") and event.is_action_pressed("mega_back")):
+		get_viewport().set_input_as_handled()
+		close_status()
+
+func close_status() -> void:
+	set_process_input(false)
+	$Canvas/Status.hide()
+	$DismissStatus.hide()

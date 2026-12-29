@@ -43,7 +43,21 @@ public static class BlackFlowSpireMapUi
 
     public static Control? DefaultFocus { get; private set; }
 
-    private static void PlayNodeEntry(Control parent, Control glyph)
+    // RL06 uses road distance, independent of movement cost and uncleared encounters.
+    private static Dictionary<int, int> EntryDistances(BlackFlowSpireMap map)
+    {
+        var nodes = map.Nodes.ToDictionary(node => node.Id);
+        var distances = new Dictionary<int, int> { [map.PositionNodeId] = 0 };
+        var pending = new Queue<int>();
+        pending.Enqueue(map.PositionNodeId);
+        while (pending.TryDequeue(out var id))
+            foreach (var neighbor in nodes[id].Neighbors)
+                if (distances.TryAdd(neighbor, distances[id] + 1))
+                    pending.Enqueue(neighbor);
+        return distances;
+    }
+
+    private static void PlayNodeEntry(Control parent, Control glyph, int distance)
     {
         var clip = PresentationClip.Load("map", "grid_zone_node_container_enter_anim");
         glyph.PivotOffset = glyph.Size / 2;
@@ -51,7 +65,7 @@ public static class BlackFlowSpireMapUi
         {
             glyph.Scale = Vector2.One * clip.Sample("", "m_ScaleCurves", time);
             glyph.Modulate = new(1, 1, 1, clip.Sample("", "m_Alpha", time));
-        });
+        }, delay: distance * 0.12);
     }
 
     private static void PlayNodeChange(Control parent, Control glyph)
@@ -124,15 +138,20 @@ public static class BlackFlowSpireMapUi
         var field = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapViewport.tscn").Instantiate<Control>();
         root.AddChild(field);
         var spacing = root.Get("grid_spacing").AsVector2();
-        var worldSize = new Vector2((map.Options.Width - 1) * spacing.X + 160, (map.Options.Height - 1) * spacing.Y + 160);
+        var nodeSize = root.Get("grid_node_size").AsVector2();
+        var origin = nodeSize / 2;
+        var worldSize = nodeSize + new Vector2(map.Options.Width - 1, map.Options.Height - 1) * spacing;
         var world = field.GetNode<Control>("RoadsAndRooms");
         world.Size = worldSize;
-        TopiaUi.RenderAreaLayer(world, map, spacing);
+        TopiaUi.RenderAreaLayer(world, map, spacing, origin, fadeIn: !inspection && !sameRegion);
 
-        Vector2 Position(BlackFlowSpireNode node) => new(80 + node.X * spacing.X,
-            80 + (map.Options.Height - 1 - node.Y) * spacing.Y);
+        Vector2 Position(BlackFlowSpireNode node) => new(origin.X + node.X * spacing.X,
+            origin.Y + (map.Options.Height - 1 - node.Y) * spacing.Y);
         var routes = BlackFlowSpireTravelRules.FindRoutes(map, engine);
+        var entryDistances = !inspection && !sameRegion ? EntryDistances(map) : null;
         var roadScene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapRoad.tscn");
+        var paths = new Control { Name = "Paths", Size = worldSize, MouseFilter = Control.MouseFilterEnum.Ignore };
+        world.AddChild(paths);
         var roads = new List<(Control Visual, int From, int To)>();
         foreach (var node in map.Nodes)
         foreach (var id in node.Neighbors.Where(id => id > node.Id))
@@ -146,6 +165,7 @@ public static class BlackFlowSpireMapUi
             road.PivotOffset = road.Size / 2;
             road.Rotation = (Position(other) - start).Angle() - Mathf.Pi / 2;
             world.AddChild(road);
+            road.Call("attach_path", paths);
             var passable = engine.LoadedPart == null && !engine.IsOverloaded
                 && BlackFlowSpireRoadPresentation.IsPassable(map, progress, node, other, routes, BlackFlowSpireRuntime.IsTraveling);
             road.Call("configure", passable, 1 + (node.Id * 17 + id * 31) % 7, (node.Id * 43 + id * 17) % 97 / 29f);
@@ -153,7 +173,9 @@ public static class BlackFlowSpireMapUi
         }
 
         var buttons = new Dictionary<int, Button>();
-        var reachability = new Dictionary<int, (Control Ring, Control? Caption)>();
+        const string effects = "res://BlackFlowSpire/Scenes/Map/NodeEffects/";
+        static Node2D Effect(string name) => ResourceLoader.Load<PackedScene>(effects + name + ".tscn").Instantiate<Node2D>();
+        var reachability = new Dictionary<int, (Node2D Backlight, Control? Caption, Control Icon)>();
         var captionScene = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapNodeCaption.tscn");
         var selectionMarker = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapSelection.tscn").Instantiate<Control>();
         world.AddChild(selectionMarker);
@@ -163,18 +185,21 @@ public static class BlackFlowSpireMapUi
 
         void PreviewRoute(BlackFlowSpireTravelRoute? route)
         {
-            var edges = new Dictionary<(int, int), int>();
+            // Use the grid layout's entryAnimStepDelay for successive segments.
+            const float stepDelay = 0.12f;
+            var edges = new Dictionary<(int, int), (int Kind, bool Forward, float Delay)>();
             if (route != null)
                 for (var index = 1; index < route.NodeIds.Count; index++)
                 {
                     var from = route.NodeIds[index - 1];
                     var to = route.NodeIds[index];
-                    edges[(Math.Min(from, to), Math.Max(from, to))] = (int)BlackFlowSpireTopiaRules.GetNodeTopiaKind(map, to);
+                    edges[(Math.Min(from, to), Math.Max(from, to))] =
+                        ((int)BlackFlowSpireTopiaRules.GetNodeTopiaKind(map, to), from < to, (index - 1) * stepDelay);
                 }
             foreach (var road in roads)
             {
-                var selected = edges.TryGetValue((road.From, road.To), out var topiaKind);
-                road.Visual.Call("set_selected", selected, selected ? topiaKind : 0);
+                var selected = edges.TryGetValue((road.From, road.To), out var edge);
+                road.Visual.Call("set_selected", selected, edge.Kind, edge.Forward, edge.Delay);
             }
         }
 
@@ -207,14 +232,19 @@ public static class BlackFlowSpireMapUi
             && availableRoutes.TryGetValue(node.Id, out var route)
             && progress.ActionPointsRemaining >= route.ActionPointCost && BlackFlowSpireResidentRules.CanEnter(map, node);
 
+        // GetNodeDecorationModel dims only NotReach. A route over budget is still CanReach.
+        Color IconColor(int id, IReadOnlyDictionary<int, BlackFlowSpireTravelRoute> availableRoutes) =>
+            id == map.PositionNodeId || availableRoutes.ContainsKey(id) ? Colors.White : new Color(0.532f, 0.532f, 0.532f);
+
         void PreviewMovement(BlackFlowSpireProcessedPart? part)
         {
             var previewRoutes = BlackFlowSpireTravelRules.FindRoutes(map, part, engine.IsOverloaded,
                 BlackFlowSpireCollectibleRules.MakesLastPartUseFree(engine.Collectibles));
-            foreach (var (id, (ring, caption)) in reachability)
+            foreach (var (id, (backlight, caption, icon)) in reachability)
             {
-                ring.Visible = IsReachable(map.GetNode(id), previewRoutes);
-                caption?.Call("set_reachable", ring.Visible || id == map.PositionNodeId);
+                backlight.Visible = id != map.PositionNodeId && IsReachable(map.GetNode(id), previewRoutes);
+                icon.Modulate = IconColor(id, previewRoutes);
+                caption?.Call("set_reachable", backlight.Visible || id == map.PositionNodeId);
             }
             foreach (var (visual, from, to) in roads)
                 visual.Call("set_passable", part == null && !engine.IsOverloaded && BlackFlowSpireRoadPresentation.IsPassable(
@@ -254,26 +284,24 @@ public static class BlackFlowSpireMapUi
                 MouseFilter = Control.MouseFilterEnum.Ignore
             };
             button.AddChild(visual);
-            var ring = MapAssets.Focus(view.IconKey == BlackFlowSpireNodeVisuals.EMPTY ? 58 : 104,
-                new Color(0.83f, 0.92f, 0.9f, 0.26f));
-            ring.Visible = enabled && !isCurrent;
-            visual.AddChild(ring);
+            var backlight = Effect(view.IconKey == BlackFlowSpireNodeVisuals.EMPTY ? "reach_empty" : "reach_normal");
+            backlight.Visible = enabled && !isCurrent;
+            visual.AddChild(backlight);
             var glyph = Glyph(view.IconKey, 80, screen, state);
             visual.AddChild(glyph);
+            var icon = glyph.GetChild<Control>(0);
+            icon.Modulate = IconColor(node.Id, routes);
+            glyph.AddChild(Effect(BlackFlowSpireNodeVisuals.Get(view.IconKey).MapEffect));
             if (!inspection)
             {
-                if (!sameRegion) PlayNodeEntry(visual, glyph);
+                if (entryDistances != null) PlayNodeEntry(visual, glyph, entryDistances[node.Id]);
                 else if (prior.Icons.TryGetValue(node.Id, out var previousIcon) && previousIcon != view.IconKey)
                     PlayNodeChange(visual, glyph);
                 prior.Icons[node.Id] = view.IconKey;
             }
             TopiaUi.AttachNodeMarker(visual, glyph, map, node.Id);
             if (occupied)
-            {
-                var marker = MapAssets.NodeImage(BlackFlowSpireNodeVisuals.BATTLE_SAVAGE_BUOY, 54, details: true);
-                marker.Position = new Vector2(43, -15);
-                visual.AddChild(marker);
-            }
+                visual.AddChild(ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapBuoy.tscn").Instantiate<Control>());
             var captionText = BlackFlowSpireNodePresentation.CaptionForIcon(view.IconKey);
             Control? caption = null;
             if (!string.IsNullOrWhiteSpace(captionText))
@@ -283,7 +311,7 @@ public static class BlackFlowSpireMapUi
                 caption.GetNode<Label>("Row/Name").AddThemeFontOverride("font", MapAssets.Font);
                 caption.Call("bind_caption", captionText, node.Completed && !occupied, enabled || isCurrent);
             }
-            reachability.Add(node.Id, (ring, caption));
+            reachability.Add(node.Id, (backlight, caption, icon));
             void Focus(bool focused)
             {
                 visual.Scale = Vector2.One * (focused ? 1.05f : 1);
@@ -304,10 +332,11 @@ public static class BlackFlowSpireMapUi
         // The location marker is independent of selection and is rebuilt only
         // from the saved current position, never from the node being inspected.
         // Use sibling order so both markers stay below detail/modal UI layers.
-        world.MoveChild(selectionMarker, world.GetChildCount() - 1);
+        world.MoveChild(paths, world.GetChildCount() - 1);
         var currentMarker = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMapCurrentMarker.tscn").Instantiate<Control>();
         currentMarker.Position = Position(map.GetNode(map.PositionNodeId));
         world.AddChild(currentMarker);
+        world.MoveChild(selectionMarker, world.GetChildCount() - 1);
         if (!inspection)
         {
             if (sameRegion && prior.Node != map.PositionNodeId)
@@ -332,7 +361,7 @@ public static class BlackFlowSpireMapUi
             }
         }
 
-        details = new NodeDetailsPanel(root, (key, size) => Glyph(key, size, screen, state, details: true), MoveToSelection, () =>
+        details = new NodeDetailsPanel(root, progress, engine, (key, size) => Glyph(key, size, screen, state, details: true), MoveToSelection, () =>
         {
             if (!selectedNodeId.HasValue) return;
             var node = map.GetNode(selectedNodeId.Value);

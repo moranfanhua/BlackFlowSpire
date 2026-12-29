@@ -99,8 +99,10 @@ internal partial class BlackFlowSpireExpeditionScreen(RunState state, NMapScreen
             _continue = _returnCanvas.GetNode<Button>("Continue");
             _continue.Pressed += closeNotice;
             var animation = panel.GetNode<AnimationPlayer>("AnimationPlayer");
-            animation.AnimationFinished += _ => _continue.Disabled = false;
+            // The clip unlocks Continue at 1 s while the remaining effects finish.
             animation.Play("entry_expedition");
+            var deer = PresentationClip.Load("relic", "popup_gain_relic");
+            deer.Play(panel, DeerBackdrop.Bind(_returnCanvas.GetNode<Control>("DeerBackdrop"), deer), ignoreTimeScale: true);
         }
         else
         {

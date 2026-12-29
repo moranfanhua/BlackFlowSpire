@@ -50,7 +50,6 @@ internal partial class BlackFlowSpireHuntLayer(RunState state, NMapScreen screen
         {
             var details = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/Hunt/BlackFlowSpireHuntDetails.tscn").Instantiate<Control>();
             AddChild(details);
-            details.GetNode<Control>("%Artwork").GetNode<Control>("btn_certain").Hide();
             var hunt = ResidentEncounterService.CreateHunt(BlackFlowSpireGenerationService.GetOrGenerate(state));
             if (hunt.Stage is { } stage)
             {

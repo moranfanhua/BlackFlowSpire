@@ -1,8 +1,9 @@
+using BlackFlowSpire.Map.Presentation;
 using Godot;
 
 namespace BlackFlowSpire.Ui.Events;
 
-internal readonly record struct EventOption(string Title, string Description, Texture2D Icon, bool Enabled = true);
+internal readonly record struct EventOption(string Title, string Description, Texture2D Icon, bool Enabled = true, string ItemName = "", string ItemHint = "");
 
 internal sealed class EventView
 {
@@ -30,7 +31,8 @@ internal sealed class EventView
         for (var index = 0; index < options.Count; index++)
         {
             var option = options[index];
-            _view.Call("bind_choice", index, option.Title, option.Description, option.Icon, option.Enabled);
+            _view.Call("bind_choice", index, option.Title, option.Description, option.Icon, option.Enabled,
+                BlackFlowSpireText.Get("UI.SACRIFICE.picker.confirm_short"), option.ItemName, option.ItemHint);
         }
     }
 

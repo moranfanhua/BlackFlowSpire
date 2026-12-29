@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Map/BlackFlowSpireMapCurrentMarker.gd" id="script"]
 [ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_cursor_body.gdshader" id="body_shader"]
@@ -19,6 +19,16 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/img_ui_fx_flow_soft_01.png" id="flow_soft_01"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/uifx_wind_01.png" id="wind_01"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/img_uifx_basicmask_09.png" id="basicmask_09"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/spark_small.png" id="spark_small"]
+
+[sub_resource type="Gradient" id="spark_alpha"]
+offsets = PackedFloat32Array(0, 0.258885, 0.69543, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="spark_size"]
+_data = [Vector2(0, 0.52), 0.0, 0.0, 0, 0, Vector2(0.26, 0.96), 0.0, 0.0, 0, 0, Vector2(0.67, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.61), 0.0, 0.0, 0, 0]
+point_count = 4
 
 [sub_resource type="ShaderMaterial" id="body"]
 shader = ExtResource("body_shader")
@@ -78,7 +88,6 @@ mouse_filter = 2
 script = ExtResource("script")
 
 [node name="Artwork" type="Node2D" parent="."]
-scale = Vector2(0.8,0.8)
 
 [node name="panel_cursor" type="Node2D" parent="Artwork"]
 position = Vector2(-6.399998664855957,-0.0)
@@ -160,6 +169,24 @@ stretch_mode = 0
 texture = ExtResource("heart_star")
 self_modulate = Color(1.0,1.0,1.0,1.0)
 
+[node name="ui_fx_spark_small" type="CPUParticles2D" parent="Artwork/panel_cursor/person_ctrl/group_body"]
+position = Vector2(0, -7.3)
+amount = 3
+lifetime = 2.5
+local_coords = true
+texture = ExtResource("spark_small")
+emission_shape = 3
+emission_rect_extents = Vector2(25.625, 50)
+gravity = Vector2(0, 0)
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+scale_amount_min = 0.5625
+scale_amount_max = 0.6875
+scale_amount_curve = SubResource("spark_size")
+color_ramp = SubResource("spark_alpha")
+
 [node name="spark_01" type="TextureRect" parent="Artwork/panel_cursor/person_ctrl"]
 offset_left = 21.42499542236328
 offset_top = 6.604999542236328
@@ -173,6 +200,10 @@ texture = ExtResource("spark_solid")
 self_modulate = Color(0.960784375667572,0.29411765933036804,0.6549019813537598,1.0)
 
 [node name="spark_inlight" type="TextureRect" parent="Artwork/panel_cursor/person_ctrl/spark_01"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 offset_left = -8.770000457763672
 offset_top = -8.770000457763672
 offset_right = 8.770000457763672
@@ -197,6 +228,10 @@ texture = ExtResource("spark_solid")
 self_modulate = Color(0.9372549653053284,0.7058823704719543,0.1411764770746231,1.0)
 
 [node name="spark_inlight" type="TextureRect" parent="Artwork/panel_cursor/person_ctrl/spark_02"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 offset_left = -8.770000457763672
 offset_top = -8.770000457763672
 offset_right = 8.770000457763672

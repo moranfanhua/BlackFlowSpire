@@ -15,6 +15,8 @@ public sealed class BlackFlowSpireExplorationProgress
     public int ActionPointsRemaining { get; set; }
     public int StepsTaken { get; set; }
     public int? PendingNodeId { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? HiddenBattleNodeId { get; set; }
     public Dictionary<ulong, List<int>> UtopiaLockedDeckIndexes { get; set; } = [];
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public int PendingTopiaOriginium { get; set; }
@@ -234,6 +236,7 @@ public static class BlackFlowSpireTravelRules
         }
         else if (!BlackFlowSpireResidentRules.CompleteCombat(map, node)) node.Completed = true;
         progress.PendingNodeId = null;
+        progress.HiddenBattleNodeId = null;
         NotifyNodeCompleted(map, progress, node.Id, completedContent);
         return true;
     }

@@ -1,8 +1,7 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Title.tres" id="bf_font_Title"]
 [ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Map/BlackFlowSpireTopiaTransition.gd" id="script"]
-[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_topia_flow.gdshader" id="flow_shader"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Transition/bg_weather_bad_glow.png" id="bad_glow"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Ui/weather_bg.png" id="weather_bg"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Transition/weather_good_bg.png" id="good_bg"]
@@ -10,21 +9,170 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Transition/treehole_matte.png" id="tree_matte"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Transition/treehole_down.png" id="tree_down"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Transition/treehole_mid.png" id="tree_mid"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Fx/img_uifx_common_flow_01.png" id="flow_01"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Fx/disturb_good.png" id="disturb_good"]
-
-[sub_resource type="ShaderMaterial" id="trans_bad_glow_mat"]
-shader = ExtResource("flow_shader")
-shader_parameter/flow_texture = ExtResource("flow_01")
-shader_parameter/dissolve_mask = ExtResource("disturb_good")
-shader_parameter/flow_speed = Vector2(0.05, -0.09)
-shader_parameter/disturb_strength = 0.03
-shader_parameter/dissolve_amount = 0.1
-shader_parameter/dissolve_softness = 0.5
-shader_parameter/edge_boost = 0.25
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Fx/t_wipe_red_matte.png" id="t_wipe_red_matte"]
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_sprite_mix.gdshader" id="sprite_mix"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Fx/weather_bad_bg.png" id="weather_bad_bg"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Fx/disturb_bad.png" id="disturb_bad"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Fx/tex_treehole_down.png" id="tex_treehole_down"]
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_sprite_add.gdshader" id="sprite_add"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Fx/tex_treehole_mid.png" id="tex_treehole_mid"]
 
 [sub_resource type="CanvasItemMaterial" id="add_mat"]
 blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="weather_bad_bg"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_mix")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(1, 0.439216, 0, 1)
+shader_parameter/tint = Color(0.0470588, 0.454902, 0.368627, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("t_wipe_red_matte")
+shader_parameter/dissolve_smoothness = Vector2(1, 0.3)
+shader_parameter/dissolve_invert = Vector2(1, 0)
+shader_parameter/dissolve_distort = Vector2(0, 0)
+shader_parameter/dissolve_speed = Vector4(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="weather_bad"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_mix")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(1, 0, 0, 1)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/has_base = true
+shader_parameter/base_texture = ExtResource("weather_bad_bg")
+shader_parameter/has_distortion = true
+shader_parameter/distortion_texture = ExtResource("disturb_bad")
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("disturb_bad")
+shader_parameter/distortion_signed = true
+shader_parameter/distortion_speed = Vector2(-0.05, -0.05)
+shader_parameter/distortion_strength = Vector2(0.08, 0.08)
+shader_parameter/dissolve_smoothness = Vector2(0.523, 0.3)
+shader_parameter/dissolve_invert = Vector2(0, 0)
+shader_parameter/dissolve_distort = Vector2(1, 0)
+shader_parameter/dissolve_speed = Vector4(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="weather_good_bg"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_mix")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(1, 0, 0, 1)
+shader_parameter/tint = Color(1, 0.623529, 0, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/has_distortion = true
+shader_parameter/distortion_texture = ExtResource("disturb_good")
+shader_parameter/distortion_st = Vector4(0.6, 1, 0, 0)
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("disturb_good")
+shader_parameter/distortion_signed = true
+shader_parameter/distortion_speed = Vector2(0.05, 0)
+shader_parameter/distortion_strength = Vector2(-0.06, 0)
+shader_parameter/dissolve_smoothness = Vector2(0.4, 0.3)
+shader_parameter/dissolve_invert = Vector2(1, 0)
+shader_parameter/dissolve_distort = Vector2(1, 0)
+shader_parameter/dissolve_speed = Vector4(-0.05, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="weather_good"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_mix")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(1, 0.45, 0, 1)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/has_distortion = true
+shader_parameter/distortion_texture = ExtResource("disturb_good")
+shader_parameter/distortion_st = Vector4(0.6, 1, 0, 0)
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("disturb_good")
+shader_parameter/distortion_signed = true
+shader_parameter/distortion_speed = Vector2(0.05, 0)
+shader_parameter/distortion_strength = Vector2(-0.26, 0)
+shader_parameter/dissolve_smoothness = Vector2(0.4, 0.3)
+shader_parameter/dissolve_invert = Vector2(1, 0)
+shader_parameter/dissolve_distort = Vector2(1, 0)
+shader_parameter/dissolve_speed = Vector4(-0.05, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="matte_red"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_mix")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(0, 0, 0, 1)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("t_wipe_red_matte")
+shader_parameter/dissolve_smoothness = Vector2(0.5, 0.3)
+shader_parameter/dissolve_invert = Vector2(1, 0)
+shader_parameter/dissolve_distort = Vector2(0, 0)
+shader_parameter/dissolve_speed = Vector4(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="grow_bottom"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_mix")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(0, 0, 0, 1)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("tex_treehole_down")
+shader_parameter/dissolve_smoothness = Vector2(0.05, 0.3)
+shader_parameter/dissolve_invert = Vector2(0, 0)
+shader_parameter/dissolve_distort = Vector2(0, 0)
+shader_parameter/dissolve_speed = Vector4(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="grow_bottom_glow"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_add")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(0, 1, 0, 1)
+shader_parameter/tint = Color(0.305882, 0, 0, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("tex_treehole_down")
+shader_parameter/has_dissolve_two = true
+shader_parameter/dissolve_two_texture = ExtResource("tex_treehole_down")
+shader_parameter/has_mask = true
+shader_parameter/mask_texture = ExtResource("tree_down")
+shader_parameter/dissolve_smoothness = Vector2(0.05, 0.05)
+shader_parameter/dissolve_invert = Vector2(0, 1)
+shader_parameter/dissolve_distort = Vector2(0, 0)
+shader_parameter/dissolve_speed = Vector4(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="grow_mid"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_mix")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(0, 0, 0, 1)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("tex_treehole_mid")
+shader_parameter/dissolve_smoothness = Vector2(0.05, 0.3)
+shader_parameter/dissolve_invert = Vector2(0, 0)
+shader_parameter/dissolve_distort = Vector2(0, 0)
+shader_parameter/dissolve_speed = Vector4(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="grow_mid_glow"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_add")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(0, 1, 0, 1)
+shader_parameter/tint = Color(0.30566, 0, 0, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("tex_treehole_mid")
+shader_parameter/has_dissolve_two = true
+shader_parameter/dissolve_two_texture = ExtResource("tex_treehole_mid")
+shader_parameter/has_mask = true
+shader_parameter/mask_texture = ExtResource("tex_treehole_mid")
+shader_parameter/dissolve_smoothness = Vector2(0.05, 0.275)
+shader_parameter/dissolve_invert = Vector2(0, 1)
+shader_parameter/dissolve_distort = Vector2(0, 0)
+shader_parameter/dissolve_speed = Vector4(0, 0, 0, 0)
 
 [node name="BlackFlowSpireTopiaTransition" type="Control"]
 layout_mode = 3
@@ -43,9 +191,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -132.3
-offset_top = -376.0
+offset_top = -360.0
 offset_right = 147.7
-offset_bottom = -96.0
+offset_bottom = -80.0
 mouse_filter = 2
 
 [node name="GroupMain" type="Control" parent="GroupWeatherBad"]
@@ -63,8 +211,7 @@ pivot_offset = Vector2(50, 50)
 mouse_filter = 2
 
 [node name="Glow" type="TextureRect" parent="GroupWeatherBad/GroupMain"]
-material = SubResource("trans_bad_glow_mat")
-modulate = Color(0.12, 0.72, 0.58, 0.88)
+material = SubResource("weather_bad_bg")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -81,7 +228,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Bg" type="TextureRect" parent="GroupWeatherBad/GroupMain"]
-modulate = Color(0.08, 0.05, 0.07, 0.96)
+material = SubResource("weather_bad")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -183,9 +330,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -132.3
-offset_top = -376.0
+offset_top = -360.0
 offset_right = 147.7
-offset_bottom = -96.0
+offset_bottom = -80.0
 mouse_filter = 2
 
 [node name="GroupMain" type="Control" parent="GroupWeatherGood"]
@@ -203,8 +350,8 @@ pivot_offset = Vector2(50, 50)
 mouse_filter = 2
 
 [node name="Glow" type="TextureRect" parent="GroupWeatherGood/GroupMain"]
-material = SubResource("trans_bad_glow_mat")
-modulate = Color(0.7, 0.95, 0.85, 0.74)
+material = SubResource("weather_good_bg")
+modulate = Color(1, 1, 1, 0.737255)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -221,6 +368,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Bg" type="TextureRect" parent="GroupWeatherGood/GroupMain"]
+material = SubResource("weather_good")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -322,9 +470,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -140.0
-offset_top = -376.0
+offset_top = -360.0
 offset_right = 140.0
-offset_bottom = -96.0
+offset_bottom = -80.0
 mouse_filter = 2
 
 [node name="RootBg" type="Control" parent="GroupTreehole"]
@@ -342,17 +490,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -220.0
-offset_top = -212.0
-offset_right = 220.0
-offset_bottom = 228.0
+offset_left = -311.115
+offset_top = -303.115
+offset_right = 311.115
+offset_bottom = 319.115
 mouse_filter = 2
 texture = ExtResource("tree_matte")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="MatteRed" type="TextureRect" parent="GroupTreehole/RootBg"]
-modulate = Color(0.55, 0.25, 0.65, 0.8)
+material = SubResource("matte_red")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -370,7 +518,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Down" type="TextureRect" parent="GroupTreehole/RootBg"]
-modulate = Color(0.35, 0.25, 0.45, 0.9)
+material = SubResource("grow_bottom")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -387,8 +535,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="DownGlow" type="TextureRect" parent="GroupTreehole/RootBg/Down"]
-material = SubResource("add_mat")
-modulate = Color(0.45, 1, 0.33, 0.35)
+material = SubResource("grow_bottom_glow")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -399,7 +546,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Mid" type="TextureRect" parent="GroupTreehole/RootBg"]
-modulate = Color(0.35, 0.25, 0.45, 0.9)
+material = SubResource("grow_mid")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -416,8 +563,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="MidGlow" type="TextureRect" parent="GroupTreehole/RootBg/Mid"]
-material = SubResource("add_mat")
-modulate = Color(0.45, 1, 0.08, 0.35)
+material = SubResource("grow_mid_glow")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

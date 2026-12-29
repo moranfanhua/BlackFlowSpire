@@ -3,49 +3,47 @@
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="bf_font_Body"]
 
 [ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Map/BlackFlowSpireMapNodeCaption.gd" id="script"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/node_completed.svg" id="completed"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/icon_node_mark.png" id="completed"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/node_name_bkg.png" id="background"]
 
 [sub_resource type="Theme" id="theme"]
 default_font = ExtResource("bf_font_Body")
 default_font_size = 20
-Label/colors/font_color = Color(0.73,0.75,0.74,1)
-Label/colors/font_outline_color = Color(0.015,0.025,0.02,0.9)
-Label/constants/outline_size = 3
 
 [node name="NodeCaption" type="Control"]
-offset_left = -38.0
-offset_top = 74.0
-offset_right = 118.0
-offset_bottom = 122.0
+offset_left = -42.525
+offset_top = 50.37
+offset_right = 122.525
+offset_bottom = 110.37
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(82.525, 30)
 mouse_filter = 2
 theme = SubResource("theme")
 script = ExtResource("script")
 
-[node name="Background" type="TextureRect" parent="."]
-layout_mode = 1
+[node name="Background" type="NinePatchRect" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -10.0
-offset_top = -8.0
-offset_right = 10.0
-offset_bottom = 8.0
 mouse_filter = 2
 texture = ExtResource("background")
-expand_mode = 1
-modulate = Color(1,1,1,0.65)
+patch_margin_left = 54
+patch_margin_right = 55
+modulate = Color(0.439216, 0.439216, 0.439216, 1)
 
 [node name="Row" type="HBoxContainer" parent="."]
-layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 26.0
+offset_right = -26.0
+offset_top = -2.0
+offset_bottom = 2.0
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 5
 alignment = 1
 
 [node name="Completed" type="TextureRect" parent="Row"]
 visible = false
-custom_minimum_size = Vector2(24,24)
+custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2

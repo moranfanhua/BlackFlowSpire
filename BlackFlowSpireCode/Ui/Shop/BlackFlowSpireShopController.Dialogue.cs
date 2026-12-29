@@ -35,6 +35,8 @@ internal partial class BlackFlowSpireShopController
     {
         var group = goods.Entry switch
         {
+            ShopPartEntry part when _stock.IsSecret => part.Part.Processed.HasValue ? ShopDialogueGroup.Processed
+                : part.Part.Natural.HasValue ? ShopDialogueGroup.Natural : ShopDialogueGroup.Concept,
             ShopPartEntry => ShopDialogueGroup.Scrap,
             ShopCollectibleEntry => ShopDialogueGroup.Relic,
             ShopOfferEntry { Kind: BlackFlowSpireShopOfferKind.PotionPack } => ShopDialogueGroup.ActiveTool,

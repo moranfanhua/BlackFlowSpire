@@ -1,3 +1,6 @@
+using BlackFlowSpire.Map.Presentation;
+using BlackFlowSpire.Ui.Common;
+using BlackFlowSpire.Ui.Collectibles;
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Incidents;
 using BlackFlowSpire.Integration.Adapters;
@@ -241,20 +244,25 @@ public static partial class BlackFlowSpireRuntime
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
         var screen = NMapScreen.Instance!;
         var engine = BlackFlowSpireGenerationService.GetEngine(state);
+        BlackFlowSpireProcessedPartKind? brokenPart = null;
         try
         {
             IsTraveling = true;
             LastError = null;
             var route = BlackFlowSpireTravelRules.PlanMove(map, progress, targetId, engine);
-            var usedXiaoBajie = route.ProcessedPartId.HasValue
-                && engine.LoadedPart?.Kind == BlackFlowSpireProcessedPartKind.XiaoBajie;
+            var hiddenBattle = BlackFlowSpireNodePresentation.HiddenBattleAtDeparture(map, targetId);
+            var usedPart = route.ProcessedPartId.HasValue ? engine.LoadedPart : null;
+            var usedXiaoBajie = usedPart?.Kind == BlackFlowSpireProcessedPartKind.XiaoBajie;
             if (TeamSync.IsHost) BlackFlowSpireGenerationService.TeamData(state).Turn.EnteredNode = true;
             Entry.Logger.Info($"[BlackFlowSpire] Route {string.Join("->", route.NodeIds)}, steps={route.Steps}, cost={route.ActionPointCost}");
             // Keep the map over the outgoing room until native room entry clears it.
             await manager.FadeOut();
             foreach (var id in route.NodeIds.Skip(1))
             {
+                var firstPartId = engine.NextId;
                 var result = BlackFlowSpireTravelRules.Move(map, progress, id, enterDestination: id == targetId, inventory: engine);
+                BlackFlowSpireCollectibleScreen.QueueParts(state, firstPartId);
+                if (usedPart is { RemainingUses: 0 }) brokenPart = usedPart.Kind;
                 var surpriseTriggered = false;
                 if (id == targetId)
                 {
@@ -270,6 +278,8 @@ public static partial class BlackFlowSpireRuntime
                         BlackFlowSpireGenerationService.PreparePortal(state, map, progress);
                     }
                     EncounterService.PopulateRefreshed(state, map, progress);
+                    progress.HiddenBattleNodeId = result.RequiresRoom && progress.PendingNodeId == targetId
+                        ? hiddenBattle : null;
                 }
                 BlackFlowSpirePartService.PrepareMovementRewards(state, map, progress, result);
                 ((BlackFlowSpireActMap)state.Map).RefreshPointTypes();
@@ -304,6 +314,11 @@ public static partial class BlackFlowSpireRuntime
             IsTraveling = false;
             await RefreshMapAfterTravel(state, map, progress, screen);
             if (CanContinueRun && ReferenceEquals(State, state)) await manager.FadeIn();
+        }
+        if (brokenPart is { } kind && CanContinueRun && ReferenceEquals(State, state))
+        {
+            var icon = ResourceLoader.Load<Texture2D>($"res://BlackFlowSpire/Images/Parts/{BlackFlowSpireShopParts.IconId(kind)}.png");
+            BlackFlowSpireToast.Show(screen, BlackFlowSpireText.Get("UI.PARTS.broken", ("Item", PartsUi.Title(kind))), part: icon);
         }
     }
 
@@ -403,13 +418,13 @@ public static partial class BlackFlowSpireRuntime
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
         if (!BlackFlowSpirePassageRules.IsPending(map, progress)) return;
+        var transition = Task.CompletedTask;
         var manager = RunManager.Instance;
         var screen = NMapScreen.Instance!;
         try
         {
             IsTraveling = true;
             LastError = null;
-            if (usePassage) await manager.FadeOut();
             var result = BlackFlowSpirePassageRules.Resolve(map, progress, usePassage, BlackFlowSpireGenerationService.GetEngine(state));
             if (usePassage)
             {
@@ -420,6 +435,7 @@ public static partial class BlackFlowSpireRuntime
             BlackFlowSpireGenerationService.MarkChanged(state, map, progress);
             if (usePassage)
             {
+                transition = PassageUi.PlayTransition();
                 var node = map.GetNode(result.NodeId);
                 TeamSync.Emit(state, ForestBoundary.EnterNode);
                 Visited(state).Add(new MapCoord(node.X, node.Y));
@@ -442,9 +458,11 @@ public static partial class BlackFlowSpireRuntime
         }
         finally
         {
+            // Keep travel locked until the overlay exits, even if entering the room or saving failed.
+            try { await transition; }
+            catch (Exception error) { Entry.Logger.Error($"[BlackFlowSpire] Passage transition failed: {error}"); }
             IsTraveling = false;
             await RefreshMapAfterTravel(state, map, progress, screen, focusCurrent: usePassage);
-            if (usePassage && CanContinueRun && ReferenceEquals(State, state)) await manager.FadeIn();
         }
     }
 

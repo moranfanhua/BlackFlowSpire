@@ -1,7 +1,7 @@
 extends Control
 
 const Curves = preload("res://BlackFlowSpire/Scripts/Map/BlackFlowSpireMarkerAnimation.gd")
-@export var marker_scale := 0.65
+@export var marker_scale := 1.0
 var _show: Dictionary
 var _hide: Dictionary
 var _time := 0.0
@@ -41,8 +41,6 @@ func _fade_previous() -> void:
 	previous.position=position
 	get_parent().add_child(previous)
 	get_parent().move_child(self,get_parent().get_child_count()-1)
-	var current := get_parent().get_node_or_null("CurrentPositionMarker")
-	if current: get_parent().move_child(current,get_parent().get_child_count()-1)
 	_outgoing.append({"node":previous,"time":0.0,"alpha":$Artwork.modulate.a,"scale":$Artwork/variant_normal.scale})
 
 func _process(delta: float) -> void:

@@ -5,6 +5,7 @@ internal enum ShopDialogueGroup
     Browse, RecruitTicket, Relic, ActiveTool, Scrap,
     BankEntry, BankInvest, BankFaulty, BankWithdrawal, BankRewardUnlock,
     OuterNormal, OuterReward, FightBoss,
+    Processed, Natural, Concept, SeedEntry, SeedConfirm,
     Purchase, SaleMode, SaleSelection, SaleComplete
 }
 
@@ -17,10 +18,19 @@ internal sealed class ShopDialogue
 
     public string Next(ShopDialogueGroup group, bool secret = false)
     {
-        if (secret)
-            return "UI.SECRET_SHOP.dialogue." + (group is ShopDialogueGroup.SaleMode
-                or ShopDialogueGroup.SaleSelection or ShopDialogueGroup.SaleComplete ? "sale" : "garden");
-        var (key, count) = group switch
+        var (key, count) = secret ? group switch
+        {
+            ShopDialogueGroup.Processed => ("BUY_SELECT_SCRAP_MOVE", 5),
+            ShopDialogueGroup.Natural => ("BUY_SELECT_SCRAP_GOODS", 5),
+            ShopDialogueGroup.Concept => ("BUY_SELECT_SCRAP_PASSIVE", 3),
+            ShopDialogueGroup.Purchase => ("BUY_CONFIRM", 3),
+            ShopDialogueGroup.SaleMode => ("RECYCLE_CHANGE", 3),
+            ShopDialogueGroup.SaleSelection => ("RECYCLE_SELECT", 3),
+            ShopDialogueGroup.SaleComplete => ("RECYCLE_CONFIRM", 3),
+            ShopDialogueGroup.SeedEntry => ("SEED_ENTRY", 3),
+            ShopDialogueGroup.SeedConfirm => ("SEED_CONFIRM", 3),
+            _ => ("BUY_SELECT", 8)
+        } : group switch
         {
             ShopDialogueGroup.Browse => ("BUY_SELECT.NONE", 11),
             ShopDialogueGroup.RecruitTicket => ("BUY_SELECT.RECRUIT_TICKET", 11),
@@ -52,6 +62,6 @@ internal sealed class ShopDialogue
         }
         var index = remaining.Dequeue();
         _last[group] = index;
-        return "UI.SHOP.DIALOGUE." + key + "." + index.ToString("D2", System.Globalization.CultureInfo.InvariantCulture);
+        return (secret ? "UI.SECRET_SHOP.DIALOGUE." : "UI.SHOP.DIALOGUE.") + key + "." + index.ToString("D2", System.Globalization.CultureInfo.InvariantCulture);
     }
 }

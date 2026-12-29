@@ -27,12 +27,13 @@ internal sealed class ShopOfferEntry : MerchantEntry
     public BlackFlowSpireShopOfferKind Kind => _stock.Kind;
     public override bool IsStocked => !_stock.Purchased;
     public bool WasClaimed { get; private set; }
-    public string TextKey => Kind switch
+    public string TextKey => KeyFor(Kind);
+    internal static string KeyFor(BlackFlowSpireShopOfferKind kind) => kind switch
     {
         BlackFlowSpireShopOfferKind.RemoveCard => "UI.SHOP.OFFER.REMOVE_CARD",
         BlackFlowSpireShopOfferKind.UpgradeCard => "UI.SHOP.OFFER.UPGRADE_CARD",
         BlackFlowSpireShopOfferKind.PotionPack => "UI.SHOP.OFFER.POTION_PACK",
-        _ => ShopCardPack.TextKey(Kind)
+        _ => ShopCardPack.TextKey(kind)
     };
     public string Title => BlackFlowSpireText.Get(TextKey + ".title");
     public string Description => BlackFlowSpireText.Get(TextKey + ".description");

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Title.tres" id="bf_font_Title"]
 [ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Map/BlackFlowSpireTopiaClearTip.gd" id="script"]
@@ -8,6 +8,15 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Ui/weather_bg.png" id="weather_bg"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Fx/img_uifx_common_flow_01.png" id="flow_01"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Fx/uifx_dissolve_1.png" id="dissolve_1"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Fx/img_uifx_flow_03.png" id="img_uifx_flow_03"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/img_uifx_common_flow_01.png" id="img_uifx_common_flow_01"]
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_sprite_mix.gdshader" id="sprite_mix"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_disturb_01__6175310872434934060.png" id="img_uifx_disturb_01__6175310872434934060"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Topia/Ui/bad_weather_bg_add.png" id="bad_add"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
 
 [sub_resource type="ShaderMaterial" id="clear_line_mat"]
 shader = ExtResource("flow_shader")
@@ -18,6 +27,52 @@ shader_parameter/disturb_strength = 0.015
 shader_parameter/dissolve_amount = 0.16
 shader_parameter/dissolve_softness = 0.4
 shader_parameter/edge_boost = 0.18
+
+[sub_resource type="ShaderMaterial" id="weather_bg_loop_bad"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_mix")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(1, 0.120144, 0, 1)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/has_base = true
+shader_parameter/base_texture = ExtResource("weather_bg")
+shader_parameter/has_distortion = true
+shader_parameter/distortion_texture = ExtResource("img_uifx_flow_03")
+shader_parameter/distortion_st = Vector4(4, 2, 0, 0)
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("img_uifx_common_flow_01")
+shader_parameter/dissolve_one_st = Vector4(1, 1, 0.03, 0)
+shader_parameter/has_dissolve_two = true
+shader_parameter/dissolve_two_texture = ExtResource("img_uifx_common_flow_01")
+shader_parameter/distortion_signed = true
+shader_parameter/distortion_speed = Vector2(-0.35, 0.1)
+shader_parameter/distortion_strength = Vector2(0.15, 0.05)
+shader_parameter/dissolve_smoothness = Vector2(0.334, 0.289)
+shader_parameter/dissolve_invert = Vector2(0, 1)
+shader_parameter/dissolve_distort = Vector2(0, 0)
+shader_parameter/dissolve_speed = Vector4(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="icon_show"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_mix")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(0, 0, 0, 1)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/has_distortion = true
+shader_parameter/distortion_texture = ExtResource("img_uifx_disturb_01__6175310872434934060")
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("img_uifx_common_flow_01")
+shader_parameter/has_dissolve_two = true
+shader_parameter/dissolve_two_texture = ExtResource("img_uifx_common_flow_01")
+shader_parameter/distortion_signed = true
+shader_parameter/distortion_speed = Vector2(0.3, 0.3)
+shader_parameter/distortion_strength = Vector2(0.02, 0.02)
+shader_parameter/dissolve_smoothness = Vector2(0.851, 0.712)
+shader_parameter/dissolve_invert = Vector2(0, 1)
+shader_parameter/dissolve_distort = Vector2(0, 0)
+shader_parameter/dissolve_speed = Vector4(0, 0, 0, 0)
 
 [node name="BlackFlowSpireTopiaClearTip" type="Control"]
 layout_mode = 3
@@ -41,9 +96,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -300.0
-offset_top = 138.0
+offset_top = 107.0
 offset_right = 300.0
-offset_bottom = 238.0
+offset_bottom = 207.0
 grow_horizontal = 2
 mouse_filter = 2
 
@@ -80,24 +135,34 @@ texture = ExtResource("bkg_dissolve")
 expand_mode = 1
 
 [node name="IconBg" type="TextureRect" parent="Canvas/Banner"]
-modulate = Color(0.18, 0.06, 0.07, 0.94)
+material = SubResource("weather_bg_loop_bad")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -250.4
-offset_top = -75.7
-offset_right = -106.4
-offset_bottom = 68.3
+offset_left = -253.4
+offset_top = -78.7
+offset_right = -103.4
+offset_bottom = 71.3
 mouse_filter = 2
 texture = ExtResource("weather_bg")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Add" type="TextureRect" parent="Canvas/Banner/IconBg"]
+material = SubResource("add")
+offset_left = -10.4
+offset_top = 10.4
+offset_right = 133.6
+offset_bottom = 154.4
+mouse_filter = 2
+texture = ExtResource("bad_add")
+expand_mode = 1
+
 [node name="MainIcon" type="TextureRect" parent="Canvas/Banner"]
-modulate = Color(1, 1, 1, 1)
+material = SubResource("icon_show")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -136,12 +201,12 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -114.2
-offset_top = -14.0
+offset_top = -28.5
 offset_right = 166.7
-offset_bottom = 26.0
+offset_bottom = 33.34
 theme_override_colors/default_color = Color(0.05, 0.05, 0.05, 1)
 theme_override_fonts/normal_font = ExtResource("bf_font_Title")
 theme_override_font_sizes/normal_font_size = 19
 bbcode_enabled = true
-fit_content = true
+vertical_alignment = 1
 scroll_active = false

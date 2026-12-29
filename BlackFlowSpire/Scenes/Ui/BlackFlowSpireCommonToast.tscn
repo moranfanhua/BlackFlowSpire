@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Ui/BlackFlowSpireCommonToast.gd" id="toast"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Toasts/common_toast_color_mask.png" id="mask"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Toasts/common_toast_bg.png" id="normal"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Toasts/overweight_toast_bg.png" id="overload"]
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="font"]
+
+[node name="BlackFlowSpireCommonToast" type="CanvasLayer"]
+layer = 100
+script = ExtResource("toast")
+
+[node name="Panel" type="Control" parent="."]
+offset_right = 351
+offset_bottom = 109
+pivot_offset = Vector2(175.5,54.5)
+mouse_filter = 2
+
+[node name="Tint" type="TextureRect" parent="Panel"]
+offset_left = -26.5
+offset_top = -9.99
+offset_right = 381.5
+offset_bottom = 129.01
+expand_mode = 1
+mouse_filter = 2
+texture = ExtResource("mask")
+
+[node name="Normal" type="TextureRect" parent="Panel"]
+offset_left = -12.5
+offset_top = -1
+offset_right = 381.5
+offset_bottom = 110
+expand_mode = 1
+mouse_filter = 2
+texture = ExtResource("normal")
+
+[node name="Overload" type="TextureRect" parent="Panel"]
+visible = false
+offset_left = -12.5
+offset_top = -1
+offset_right = 381.5
+offset_bottom = 110
+expand_mode = 1
+mouse_filter = 2
+texture = ExtResource("overload")
+
+[node name="Part" type="TextureRect" parent="Panel"]
+visible = false
+offset_left = 2.4
+offset_top = 4.5
+offset_right = 102.4
+offset_bottom = 104.5
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Message" type="Label" parent="Panel"]
+offset_left = 116
+offset_top = 8.5
+offset_right = 351
+offset_bottom = 100.5
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_outline_color = Color(0,0,0,0.8)
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

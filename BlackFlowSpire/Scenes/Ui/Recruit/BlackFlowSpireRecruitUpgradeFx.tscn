@@ -57,7 +57,6 @@ texture = ExtResource("icon")
 expand_mode = 1
 
 [node name="glow_1" type="TextureRect" parent="group_ready"]
-visible = false
 self_modulate = Color(1.0, 0.37647, 0.0, 0.20939)
 material = SubResource("additive")
 offset_left = 37.0

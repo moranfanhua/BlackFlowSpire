@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_cursor_polar.gdshader" id="polar"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-tex_bg.png" id="grain"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/fx_img_uifx_disturb_01__6175310872434934060.png" id="noise"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-uifx_dissolve_2.png" id="wipe"]
+
+[resource]
+shader = ExtResource("polar")
+shader_parameter/base_texture = ExtResource("grain")
+shader_parameter/distortion_texture = ExtResource("noise")
+shader_parameter/dissolve_one_texture = ExtResource("wipe")
+shader_parameter/dissolve_two_texture = ExtResource("noise")
+shader_parameter/base_speed = Vector2(0.025,0)
+shader_parameter/distortion_speed = Vector2(0.01,0.03)
+shader_parameter/distortion_strength = Vector2(0.04,0.1)

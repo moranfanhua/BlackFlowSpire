@@ -1,3 +1,6 @@
+using BlackFlowSpire.Map.Presentation;
+using BlackFlowSpire.Audio;
+using MegaCrit.Sts2.Core.Runs;
 using BlackFlowSpire.Collectibles;
 using BlackFlowSpire.Ui.Common;
 using BlackFlowSpire.Ui.Map;
@@ -37,7 +40,10 @@ internal sealed class CollectibleBar
     private bool _cardsDirty = true;
     private bool _short;
     private bool _inventoryInitialized;
-    private bool _showingAcquired;
+    private Tween? _pulse;
+    private Tween? _reveal;
+    private readonly Vector2 _entryOrigin;
+    private readonly Vector2 _previewOrigin;
     private float _progress;
     private Tween? _transition;
 
@@ -50,6 +56,8 @@ internal sealed class CollectibleBar
         var entry = _entry = view.GetNode<Control>("Canvas/Collectibles");
         _toggle = entry.GetNode<Button>("Toggle");
         _previews = entry.GetNode<Button>("Previews");
+        _entryOrigin = entry.Position;
+        _previewOrigin = _previews.Position;
         _icons = _previews.GetNode<HBoxContainer>("Icons");
         _count = _toggle.GetNode<Label>("CountDisplay/Count");
         _dismiss = view.GetNode<Control>("DismissCollectibles");
@@ -64,19 +72,23 @@ internal sealed class CollectibleBar
         _dismiss.GuiInput += OnOutsideInput;
         _window.Resized += UpdateLayout;
         _previews.Hide();
-        entry.Show();
+        entry.Hide();
     }
 
     private int _pioneerStacks;
-    private string DisplayTitle(BlackFlowSpireCollectible item) =>
-        item.Number == 142 ? $"{item.Title} ×{_pioneerStacks}" : item.Title;
+    private bool _reminiscenceUsed;
+    private bool _endOfTimeUsed;
 
-    public void Refresh(BlackFlowSpireCollectibleInventory inventory)
+    public void Refresh(RunState run, BlackFlowSpireCollectibleInventory inventory)
     {
+        BlackFlowSpireCollectibleScreen.ShowAcquired(run, _acquired);
         var ownedIds = inventory.OwnedIds;
         var initial = !_inventoryInitialized;
         _inventoryInitialized = true;
-        if (_ownedIds.SetEquals(ownedIds) && _pioneerStacks == inventory.PioneerStacks) return;
+        if (_ownedIds.SetEquals(ownedIds) && _pioneerStacks == inventory.PioneerStacks
+            && _reminiscenceUsed == inventory.ReminiscenceUsed && _endOfTimeUsed == inventory.EndOfTimeUsed) return;
+        _reminiscenceUsed = inventory.ReminiscenceUsed;
+        _endOfTimeUsed = inventory.EndOfTimeUsed;
         _pioneerStacks = inventory.PioneerStacks;
         var opening = _ownedIds.Count == 0;
         var newItems = ownedIds.Except(_ownedIds).ToHashSet();
@@ -93,98 +105,67 @@ internal sealed class CollectibleBar
         var size = new Vector2(54, 54);
         var spacing = _icons.GetThemeConstant("separation");
         var capacity = (int)((_previews.Size.X - _icons.Position.X + spacing) / (size.X + spacing));
-        foreach (var item in _items.Take(capacity))
+        var overflow = _items.Length > capacity;
+        _previews.GetNode<Control>("Fade").Visible = overflow;
+        foreach (var item in _items.Take(overflow ? capacity - 1 : capacity))
         {
             var icon = MapAssets.Image(slot, size);
             icon.CustomMinimumSize = size;
             _icons.AddChild(icon);
-            icon.AddChild(MapAssets.Image(MapAssets.Texture(item.IconPath), size));
-            if (!initial && newItems.Contains(item.Id))
-            {
-                var highlight = MapAssets.Image(slot, size);
-                highlight.Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
-                icon.AddChild(highlight);
-                var pulse = PresentationClip.Load("relic", "relic_object_new_relic");
-                pulse.Play(icon, time =>
-                {
-                    highlight.Position = new(0, 23 - pulse.Sample("image_icon_shadow_yellow", "m_AnchoredPosition.y", time));
-                    highlight.Modulate = new(1, 0.85f, 0.27f, pulse.Sample("image_icon_shadow_yellow", "m_Color.a", time));
-                }).Finished += highlight.QueueFree;
-            }
+            var art = MapAssets.Image(MapAssets.Texture(item.IconPath), new(63, 63));
+            art.Position = new(-4.5f, -4.5f);
+            icon.AddChild(art);
         }
+        if (overflow)
+        {
+            var half = MapAssets.Image(slot, size);
+            half.CustomMinimumSize = size;
+            half.Modulate = new(1, 1, 1, 0.2f);
+            _icons.AddChild(half);
+        }
+        _entry.Visible = hasItems;
         _previews.Visible = hasItems;
+        if (!hasItems) _reveal?.Kill();
         if (opening && hasItems)
         {
             var clip = PresentationClip.Load("relic", "relic_object_show");
-            var origin = _entry.Position;
-            clip.Play(_entry, time =>
+            var full = clip.Sample("", "m_PreferredWidth", clip.Length);
+            _reveal = clip.Play(_entry, time =>
             {
-                _entry.Position = origin - new Vector2(0, clip.Sample("pnl_content", "m_AnchoredPosition.y", time));
+                var width = clip.Sample("", "m_PreferredWidth", time);
+                _toggle.Size = new(_previewOrigin.X * width / full, _toggle.Size.Y);
+                _previews.Position = _previewOrigin - Vector2.Right * (full - width);
+                _toggle.Visible = clip.Sample("pnl_content", "m_IsActive", time) > 0;
+                _entry.Position = _entryOrigin - new Vector2(0, clip.Sample("pnl_content", "m_AnchoredPosition.y", time));
                 _entry.Modulate = new(1, 1, 1, clip.Sample("pnl_content", "m_Alpha", time));
             });
         }
         if (!initial)
         {
             foreach (var item in _items.Where(item => newItems.Contains(item.Id))) _acquired.Enqueue(item);
-            if (!_showingAcquired) ShowAcquired();
+            if (newItems.Count > 0)
+            {
+                PulseCount();
+                BlackFlowSpireCollectibleScreen.ShowAcquired(run, _acquired);
+            }
         }
         if (!hasItems) Close();
         RefreshText();
     }
 
-    private void ShowAcquired(bool next = false)
+    private void PulseCount()
     {
-        if (!_acquired.TryDequeue(out var item))
+        if (_pulse?.IsValid() == true) _pulse.Kill();
+        var art = _toggle.GetNode<Control>("CountDisplay/Art");
+        var glow = art.GetNode<Control>("YellowShadow");
+        var clip = PresentationClip.Load("relic", "relic_object_new_relic");
+        _pulse = clip.Play(art, time =>
         {
-            _showingAcquired = false;
-            return;
-        }
-        _showingAcquired = true;
-        var notice = new Panel
-        {
-            Size = new(365, 100), Position = new(22, -126),
-            MouseFilter = Control.MouseFilterEnum.Ignore,
-            MouseBehaviorRecursive = Control.MouseBehaviorRecursiveEnum.Disabled
-        };
-        _entry.AddChild(notice);
-        var style = new StyleBoxFlat { BgColor = new Color("192329f2") };
-        style.SetCornerRadiusAll(10);
-        notice.AddThemeStyleboxOverride("panel", style);
-        var icon = MapAssets.Image(MapAssets.Texture(item.IconPath), new Vector2(70, 70));
-        icon.Position = new(12, 15);
-        notice.AddChild(icon);
-        var title = new Label { Text = DisplayTitle(item), Position = new(96, 12), Size = new(256, 32),
-            TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis };
-        title.AddThemeFontOverride("font", UiFonts.Title);
-        title.AddThemeFontSizeOverride("font_size", 22);
-        notice.AddChild(title);
-        var description = new RichTextLabel { Text = item.Description, Position = new(96, 44), Size = new(256, 47),
-            ScrollActive = false };
-        description.AddThemeFontOverride("normal_font", UiFonts.Body);
-        notice.AddChild(description);
-        var origin = notice.Position;
-        var clip = PresentationClip.Load("relic", next ? "popup_gain_relic_next" : "popup_gain_relic");
-        const string content = "panel_content/group_content";
-        clip.Play(notice, time =>
-        {
-            notice.Position = origin + new Vector2(0, 20 - clip.Sample(content, "m_AnchoredPosition.y", time));
-            notice.Modulate = new(1, 1, 1, clip.Sample(content, "m_Alpha", time));
-        }).Finished += () =>
-        {
-            if (next)
-            {
-                var hold = notice.CreateTween();
-                hold.TweenInterval(2.6 - clip.Length);
-                hold.TweenCallback(Callable.From(Finish));
-            }
-            else Finish();
-        };
-
-        void Finish()
-        {
-            notice.QueueFree();
-            ShowAcquired(next: true);
-        }
+            art.SelfModulate = new(Colors.White, clip.Sample("image_icon_shadow", "m_Color.a", time));
+            glow.Position = new(0, 23 - clip.Sample("image_icon_shadow_yellow", "m_AnchoredPosition.y", time));
+            glow.Modulate = new(1, 0.85f, 0.27f, clip.Sample("image_icon_shadow_yellow", "m_Color.a", time));
+        }, ignoreTimeScale: true);
+        UiSound.Play(_view, "g_ui_collection");
     }
 
     public void RefreshText()
@@ -249,7 +230,13 @@ internal sealed class CollectibleBar
         {
             var card = (Button)_cardTemplate.Duplicate(0);
             card.GetNode<TextureRect>("Icon").Texture = MapAssets.Texture(item.IconPath);
-            card.GetNode<Label>("Title").Text = DisplayTitle(item);
+            var used = item.Number == 224 && _reminiscenceUsed || item.Number == 245 && _endOfTimeUsed;
+            var title = card.GetNode<Label>("Title");
+            title.Text = item.Title;
+            if (used) title.Size = new(162, title.Size.Y);
+            card.GetNode<Label>("Used").Text = used ? BlackFlowSpireText.Get("UI.COLLECTIBLES.used") : "";
+            card.GetNode<Label>("Layer").Text = item.Number == 142 && _pioneerStacks > 0 ? $"×{_pioneerStacks}" : "";
+            card.TooltipText = item.Description;
             card.GetNode<Label>("Effect").Text = item.Description;
             card.Pressed += () => { if (IsOpen) _inspect(item); };
             _grid.AddChild(card);

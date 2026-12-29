@@ -1,3 +1,5 @@
+using System.Globalization;
+using BlackFlowSpire.Audio;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
@@ -81,7 +83,10 @@ internal partial class BlackFlowSpireMovementModeScreen(RunState state, NMapScre
             BlackFlowSpireText.Get("UI.MOVEMENT.cancel"));
 
         AddMode(Walk, BlackFlowSpireText.Get("UI.PARTS.walk"), BlackFlowSpireText.Get("UI.MOVEMENT.walk_description"), "", 0, 0);
-        foreach (var part in inventory.Parts.Where(part => part.RemainingUses > 0))
+        // RL06ScrapSideBarViewModel compares both itemId and instId as strings.
+        foreach (var part in inventory.Parts.Where(part => part.RemainingUses > 0)
+                     .OrderBy(part => BlackFlowSpireShopParts.IconId(part.Kind), StringComparer.OrdinalIgnoreCase)
+                     .ThenBy(part => part.Id.ToString(CultureInfo.InvariantCulture), StringComparer.OrdinalIgnoreCase))
         {
             var definition = BlackFlowSpireProcessedParts.Get(part.Kind);
             AddMode(part.Id, PartsUi.Title(part.Kind), PartsUi.Description(part.Kind), BlackFlowSpireShopParts.IconId(part.Kind),
@@ -106,6 +111,7 @@ internal partial class BlackFlowSpireMovementModeScreen(RunState state, NMapScre
     {
         var row = _view.Call("add_mode", title, description, icon, uses, max,
             BlackFlowSpireText.Get("UI.PARTS.uses", ("Count", uses)), BlackFlowSpireText.Get("UI.MOVEMENT.loaded")).As<Button>();
+        row.ButtonDown += () => UiSound.Play(_view, "g_ui_btn_n");
         row.Pressed += () => Select(id);
         _rows.Add(id, row);
     }

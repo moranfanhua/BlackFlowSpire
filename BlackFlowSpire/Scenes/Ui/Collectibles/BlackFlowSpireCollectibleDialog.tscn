@@ -1,0 +1,179 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Ui/Collectibles/BlackFlowSpireDeerBackdrop.tscn" id="deer_scene"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/bg_matte_green.png" id="bg_matte_green"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/bg_dirty_blue.png" id="bg_dirty_blue"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/bg_dirty_red.png" id="bg_dirty_red"]
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Title.tres" id="Title"]
+[ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="Body"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/btn_close.png" id="btn_close"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/btn_next.png" id="btn_next"]
+
+[node name="RelicDialog" type="Control"]
+offset_left = 0.000
+offset_top = 0.000
+offset_right = 1280.000
+offset_bottom = 720.000
+mouse_filter = 2
+
+
+[node name="Scrim" type="ColorRect" parent="."]
+offset_left = 0.000
+offset_top = 0.000
+offset_right = 1280.000
+offset_bottom = 720.000
+mouse_filter = 2
+color = Color(0,0,0,0.62745)
+
+[node name="Backdrop" type="Button" parent="."]
+offset_left = 0.000
+offset_top = 0.000
+offset_right = 1280.000
+offset_bottom = 720.000
+mouse_default_cursor_shape = 2
+flat = true
+focus_mode = 0
+self_modulate = Color(1,1,1,0)
+
+[node name="Deco" type="Control" parent="."]
+offset_left = 0.000
+offset_top = 0.000
+offset_right = 1280.000
+offset_bottom = 720.000
+mouse_filter = 2
+
+
+[node name="matte_left" type="TextureRect" parent="Deco"]
+offset_left = 771.000
+offset_top = 103.000
+offset_right = 1269.000
+offset_bottom = 601.000
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("bg_matte_green")
+
+[node name="dirty_blue" type="TextureRect" parent="Deco"]
+offset_left = 946.200
+offset_top = 272.200
+offset_right = 1018.200
+offset_bottom = 359.200
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("bg_dirty_blue")
+
+[node name="matte_right" type="TextureRect" parent="Deco"]
+offset_left = 74.000
+offset_top = 103.000
+offset_right = 572.000
+offset_bottom = 601.000
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("bg_matte_green")
+
+[node name="dirty_red" type="TextureRect" parent="Deco"]
+offset_left = 270.700
+offset_top = 255.500
+offset_right = 400.700
+offset_bottom = 464.500
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("bg_dirty_red")
+
+[node name="DeerBackdrop" parent="." instance=ExtResource("deer_scene")]
+
+[node name="Content" type="Control" parent="."]
+offset_left = 340.000
+offset_top = 190.000
+offset_right = 940.000
+offset_bottom = 490.000
+mouse_filter = 2
+
+
+[node name="Art" type="TextureRect" parent="Content"]
+offset_left = 35.000
+offset_top = 65.000
+offset_right = 205.000
+offset_bottom = 235.000
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Content"]
+offset_left = 222.000
+offset_top = 20.400
+offset_right = 540.000
+offset_bottom = 94.970
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Title")
+theme_override_font_sizes/font_size = 25
+vertical_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="Line" type="ColorRect" parent="Content"]
+offset_left = 222.000
+offset_top = 104.000
+offset_right = 539.580
+offset_bottom = 106.000
+mouse_filter = 2
+color = Color(1,1,1,0.4)
+
+[node name="Scroll" type="ScrollContainer" parent="Content"]
+offset_left = 222.000
+offset_top = 106.000
+offset_right = 539.000
+offset_bottom = 226.000
+horizontal_scroll_mode = 0
+
+[node name="Copy" type="VBoxContainer" parent="Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Description" type="Label" parent="Content/Scroll/Copy"]
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Body")
+theme_override_font_sizes/font_size = 19
+vertical_alignment = 1
+layout_mode = 2
+autowrap_mode = 3
+modulate = Color(0.86,0.86,0.86,1)
+
+[node name="Flavor" type="Label" parent="Content/Scroll/Copy"]
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Body")
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+layout_mode = 2
+autowrap_mode = 3
+modulate = Color(0.58,0.58,0.58,1)
+
+[node name="Close" type="Button" parent="."]
+offset_left = 354.000
+offset_top = 477.000
+offset_right = 939.000
+offset_bottom = 628.000
+mouse_default_cursor_shape = 2
+flat = true
+
+
+[node name="Certain" type="TextureRect" parent="Close"]
+offset_left = 267.000
+offset_top = 50.000
+offset_right = 318.000
+offset_bottom = 101.000
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("btn_close")
+pivot_offset = Vector2(25.5,25.5)
+
+[node name="Next" type="TextureRect" parent="Close"]
+offset_left = 199.000
+offset_top = 26.000
+offset_right = 386.000
+offset_bottom = 125.000
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("btn_next")
+visible = false

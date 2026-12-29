@@ -6,6 +6,17 @@ public sealed record BlackFlowSpireNodeVisual(string Id, string? Icon, string Th
     bool HasEnemyIntel = false, bool UsesStageTitle = false, bool AlwaysVisible = false,
     string? FocusIcon = null, string? HintImage = null)
 {
+    // RL06GridNodeViewData maps the two hide records to theme 0, regardless
+    // of the concealed node's type. Exit effects differ from walking cores.
+    public string MapEffect => Id switch
+    {
+        BlackFlowSpireNodeVisuals.EMPTY or BlackFlowSpireNodeVisuals.HIDE_BATTLE
+            or BlackFlowSpireNodeVisuals.HIDE_INVISIBLE => "empty",
+        BlackFlowSpireNodeVisuals.FINAL => "portal_green",
+        BlackFlowSpireNodeVisuals.EVACUATE => "portal_yellow",
+        _ => Theme
+    };
+
     // Native walking cores use the visible node decoration. The two hidden
     // decorations explicitly fall back to grey, despite their colored icons.
     public string WalkCoreTexture => Id is BlackFlowSpireNodeVisuals.HIDE_BATTLE or BlackFlowSpireNodeVisuals.HIDE_INVISIBLE ? "grey" : Theme switch
@@ -45,8 +56,8 @@ public static class BlackFlowSpireNodeVisuals
     public static IReadOnlyList<BlackFlowSpireNodeVisual> All { get; } = Array.AsReadOnly<BlackFlowSpireNodeVisual>(
     [
         new(EMPTY, "icon_empty", "grey", AlwaysVisible: true, FocusIcon: "icon_empty_node_focus_view"),
-        new(HIDE_BATTLE, "icon_hide_battle", "purple", HasEnemyIntel: true),
-        new(HIDE_INVISIBLE, "icon_hide_invisible", "cyan"),
+        new(HIDE_BATTLE, "icon_hide_battle", "grey", HasEnemyIntel: true),
+        new(HIDE_INVISIBLE, "icon_hide_invisible", "grey"),
         new(BATTLE_NORMAL, "icon_battle_normal", "purple", HasEnemyIntel: true, UsesStageTitle: true),
         new(BATTLE_ELITE, "icon_battle_elite", "red", HasEnemyIntel: true, UsesStageTitle: true),
         // Boss icons continue to use the native Slay the Spire renderer.

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/NodeEffects/effect_polar_light.tres" id="effect_polar_light"]
+[ext_resource type="ArrayMesh" path="res://BlackFlowSpire/Materials/Map/Movement/portal_wave.tres" id="mesh"]
+[ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/NodeEffects/effect_vert_dist.tres" id="effect_vert_dist"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/node_effect_distortion_sheet.png" id="tex"]
+
+[node name="hide_purple" type="Node2D"]
+position = Vector2(40, 40)
+
+[node name="polar_mesh_light" type="MeshInstance2D" parent="."]
+mesh = ExtResource("mesh")
+position = Vector2(0, 4)
+scale = Vector2(57.7, 57.7)
+material = ExtResource("effect_polar_light")
+modulate = Color(0.679244, 0, 0.792157, 0.447059)
+
+[node name="distortion" type="TextureRect" parent="."]
+texture = ExtResource("tex")
+expand_mode = 1
+mouse_filter = 2
+offset_left = -56.600
+offset_top = -54.800
+offset_right = 56.600
+offset_bottom = 58.400
+material = ExtResource("effect_vert_dist")
+modulate = Color(0.92697, 0.693396, 1, 1)

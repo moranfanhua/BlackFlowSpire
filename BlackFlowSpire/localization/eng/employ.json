@@ -9,6 +9,7 @@
   "BLACK_FLOW_SPIRE.UI.EMPLOY.free": "Free",
   "BLACK_FLOW_SPIRE.UI.EMPLOY.hired": "Hired",
   "BLACK_FLOW_SPIRE.UI.EMPLOY.hired_message": "Hired {card}.",
+  "BLACK_FLOW_SPIRE.UI.EMPLOY.select_first": "Select a candidate first.",
   "BLACK_FLOW_SPIRE.UI.EMPLOY.unaffordable": "Not enough gold",
   "BLACK_FLOW_SPIRE.UI.EMPLOY.refresh": "Refresh",
   "BLACK_FLOW_SPIRE.UI.EMPLOY.confirm_refresh": "Refresh the lineup?",

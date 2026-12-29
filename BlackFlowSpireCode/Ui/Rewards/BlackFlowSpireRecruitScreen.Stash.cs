@@ -1,6 +1,5 @@
 using BlackFlowSpire.Audio;
 using BlackFlowSpire.Map.Presentation;
-using STS2RitsuLib.Ui.Toast;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Ui.Common;
@@ -49,7 +48,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen
     {
         if (StashedCount < RecruitTicket.StashCapacity) return false;
         RefreshStash();
-        RitsuToastService.Show(new(StashedTicketUi.Text("full")));
+        BlackFlowSpireToast.Show(this, StashedTicketUi.Text("full"));
         return true;
     }
 
@@ -77,7 +76,6 @@ internal sealed partial class BlackFlowSpireRecruitScreen
         BindStashDialog();
         UiSound.Play(this, "g_ui_save_rl6");
         PlayStashDialogEntry(dialog);
-        cancel.GrabFocus();
     }
 
     private static void PlayStashDialogEntry(Control dialog)
@@ -98,6 +96,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen
         BindAlpha("panel_content/group_tip", "m_Alpha", "Tip");
         BindAlpha("panel_content/group_button", "m_Alpha", "Cancel", "Confirm", "Count");
         BindAlpha("panel_content/bg_matte", "m_Color.a", "TicketBackdrop");
+        BindAlpha("panel_content/group_deco/tree_bg", "m_Color.a", "TreeBackground");
         BindAlpha("panel_content/gold_deco", "m_Color.a", "GoldDecoration");
         BindAlpha("panel_bg/group_back/bg_tex", "m_Color.a", "CenterGrain");
         foreach (int i in new[] { 1, 2, 3, 6 })
@@ -107,11 +106,23 @@ internal sealed partial class BlackFlowSpireRecruitScreen
             Path: $"panel_bg/group_man_front/root ({i})/body")).ToArray();
         var birds = Enumerable.Range(1, 4).Select(i => (Node: dialog.GetNode<Control>($"Bird{i}"),
             Path: $"panel_content/group_deco/root_bird/bird ({i})")).ToArray();
+        var grain = dialog.GetNode<Control>("CenterGrain");
+        var sampleRing = DialogRing.Bind(dialog, clip);
+        var strip = dialog.GetNode<Control>("Strip");
         var tree = dialog.GetNode<Control>("Tree");
         var glow = dialog.GetNode<Control>("TreeGlow");
+        var cancel = dialog.GetNode<Button>("Cancel");
+        var confirm = dialog.GetNode<Button>("Confirm");
+        var backdrop = dialog.GetNode<Button>("Backdrop");
         clip.Play(dialog, time =>
         {
             float Sample(string path, string key) => clip.Sample(path, key, time);
+            var locked = Sample("", "m_Interactable") == 0;
+            if (cancel.Disabled != locked)
+            {
+                cancel.Disabled = confirm.Disabled = backdrop.Disabled = locked;
+                if (!locked) cancel.GrabFocus();
+            }
             foreach (var (node, path, key) in fades)
                 node.Modulate = new Color(Colors.White, Sample(path, key));
             float shift = 14 - Sample("panel_content/group_content", "m_AnchoredPosition.y");
@@ -120,9 +131,12 @@ internal sealed partial class BlackFlowSpireRecruitScreen
                 node.SelfModulate = new(Sample(path, "m_Color.r"), Sample(path, "m_Color.g"), 0, 1);
             foreach (var (node, path) in birds)
                 node.SelfModulate = new(Sample(path, "m_Color.r"), 0, 0, Sample(path, "m_Color.a"));
+            sampleRing(time);
+            grain.Scale = Vector2.One * Sample("panel_bg/group_back/bg_tex", "m_ScaleCurves");
+            strip.SelfModulate = new(1, Sample("panel_content/group_deco/root_deco/deco", "m_Color.g"), 0, 1);
             tree.SelfModulate = new(1, Sample("panel_content/group_deco/tree", "m_Color.g"), 0, 1);
-            glow.SelfModulate = new(1, Sample("panel_content/group_deco/tree_glow", "m_Color.g"), 0,
-                1 - Sample("panel_content/group_deco/tree_glow", "m_Color.b"));
+            glow.SelfModulate = new(1, Sample("panel_content/group_deco/tree_glow", "m_Color.g"),
+                Sample("panel_content/group_deco/tree_glow", "m_Color.b"), 1);
         });
     }
 
@@ -148,7 +162,7 @@ internal sealed partial class BlackFlowSpireRecruitScreen
 
     private void CloseStashDialog()
     {
-        if (_stashDialog is not { } dialog) return;
+        if (_stashDialog is not { } dialog || dialog.GetNode<Button>("Cancel").Disabled) return;
         _stashDialog = null;
         dialog.Hide();
         dialog.QueueFree();

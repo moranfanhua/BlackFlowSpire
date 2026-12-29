@@ -1,0 +1,32 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_sprite_add.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/node_effect_distortion_sheet.png" id="base"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/img_fx_flow_04.png" id="dissolve_one"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/node_effect_distortion_donut.png" id="dissolve_two"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/img_fx_flow_04.png" id="distortion"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/ZoneEntry/img_uifx_alphamask_01__8928488383957313193.png" id="mask"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/base_texture = ExtResource("base")
+shader_parameter/has_base = true
+shader_parameter/base_st = Vector4(1, 1, 0, 0)
+shader_parameter/dissolve_one_texture = ExtResource("dissolve_one")
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_st = Vector4(3.5, 0, 0, 0)
+shader_parameter/dissolve_two_texture = ExtResource("dissolve_two")
+shader_parameter/has_dissolve_two = true
+shader_parameter/dissolve_two_st = Vector4(1, 1, 0, 0)
+shader_parameter/distortion_texture = ExtResource("distortion")
+shader_parameter/has_distortion = true
+shader_parameter/distortion_st = Vector4(2, 0, 0, 0)
+shader_parameter/mask_texture = ExtResource("mask")
+shader_parameter/has_mask = true
+shader_parameter/mask_st = Vector4(1, 1, 0, 0)
+shader_parameter/base_speed = Vector2(-0.04, 0)
+shader_parameter/distortion_speed = Vector2(0, 0.45)
+shader_parameter/distortion_strength = Vector2(0.18, 0.38)
+shader_parameter/dissolve_threshold = Vector2(0.04, 0.27)
+shader_parameter/dissolve_smoothness = Vector2(0.824, 0.799)
+shader_parameter/intensity = 1.2999999523162842

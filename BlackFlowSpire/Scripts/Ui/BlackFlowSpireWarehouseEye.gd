@@ -9,11 +9,18 @@ var _recovery: Tween
 var _old_layers: Array[TextureRect] = []
 @onready var _layers: Array[TextureRect] = [$Background, $Ball, $Iris, $Frame]
 
+func _ready() -> void:
+	$Background.material = $Roots.material.duplicate()
+	$Background.material.set_shader_parameter("background", true)
+
 func bind_box(icon: String, overloaded: bool) -> void:
 	if _overloaded != overloaded:
 		_finish_recovery()
 		if _overloaded: _play_recovery()
 		_overloaded = overloaded
+		$Ball.position.x = 20.2 if overloaded else 19.7
+		$Ball.size.x = 294 if overloaded else 293
+		$Iris.position = Vector2(4.5, 86.6) if overloaded else Vector2(-1.9, 80.4)
 		for index in _layers.size():
 			_layers[index].texture = load(ART % (LAYERS[index] + ("-overflow" if overloaded else "")))
 	var has_item := not icon.is_empty()
@@ -27,11 +34,15 @@ func bind_box(icon: String, overloaded: bool) -> void:
 func _play_recovery() -> void:
 	var clips: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://BlackFlowSpire/Data/Presentation/warehouse.json"))
 	var clip: Dictionary = clips.warehouse_eye_overtonormal
-	for layer in _layers:
+	for layer in _layers + [$Roots, $Background, $Roots]:
 		var previous := layer.duplicate() as TextureRect
 		add_child(previous)
 		move_child(previous, layer.get_index() + 1)
 		_old_layers.append(previous)
+	_old_layers[6].material = $Roots.material.duplicate()
+	_old_layers[6].material.set_shader_parameter("recovery", true)
+	_old_layers[5].texture = load(ART % "bg")
+	$RecoveryFlash.modulate = Color.WHITE
 	$RecoveryFlash.show()
 	_sample_recovery(0.0, clip)
 	_recovery = create_tween()
@@ -39,23 +50,35 @@ func _play_recovery() -> void:
 	_recovery.tween_callback(_clear_previous_layers)
 
 func _sample_recovery(time: float, clip: Dictionary) -> void:
-	var flash := Color.WHITE
+	var overflow := 1.0
+	var roots := 1.0
 	for track: Dictionary in clip.tracks:
 		var value := float(Curves.sample(track, time))
 		match track.path:
 			"part_overflow/group_eyes":
-				for index in range(1, _old_layers.size()):
+				for index in range(1, _layers.size()):
 					_old_layers[index].self_modulate.a = value
-			"part_overflow/group_bg": _old_layers[0].self_modulate.a = value
+			"part_overflow/group_bg": overflow = value
 			"part_normal/group_eyes":
 				for index in range(1, _layers.size()):
 					_layers[index].self_modulate.a = value
 			"part_normal/group_bg/dot": $Specks.self_modulate.a = value
+			"part_overflow/group_bg/root": roots = value
+			"part_normal/group_bg_change":
+				_old_layers[5].visible = value > 0.5
+				_old_layers[6].visible = value > 0.5
+			"part_normal/group_bg_change/bg": _color_track(_old_layers[5], track.attribute, value)
+			"part_normal/group_bg_change/root": _color_track(_old_layers[6], track.attribute, value)
+			"eye_change/eye_change_02": _color_track($RecoveryFlash/Second, track.attribute, value)
 			"eye_change":
-				var channel := "rgba".find(track.attribute.right(1))
-				if channel >= 0: flash[channel] = value
-				elif track.attribute == "m_IsActive": $RecoveryFlash.visible = value > 0.5
-	$RecoveryFlash.modulate = flash
+				if track.attribute == "m_IsActive": $RecoveryFlash.visible = value > 0.5
+				else: _color_track($RecoveryFlash, track.attribute, value)
+	_old_layers[0].self_modulate.a = overflow
+	_old_layers[4].self_modulate.a = overflow * roots
+
+func _color_track(layer: TextureRect, attribute: String, value: float) -> void:
+	if attribute.ends_with(".a"): layer.self_modulate.a = value
+	else: layer.self_modulate["rgb".find(attribute.right(1))] = value
 
 func _clear_previous_layers() -> void:
 	for layer in _old_layers:
@@ -67,7 +90,7 @@ func _clear_previous_layers() -> void:
 func _finish_recovery() -> void:
 	if _recovery: _recovery.kill()
 	_clear_previous_layers()
-	for layer in _layers:
+	for layer in _layers + [$Roots]:
 		layer.self_modulate.a = 1.0
 	$Specks.self_modulate.a = 1.0
 

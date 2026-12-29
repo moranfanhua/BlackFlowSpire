@@ -13,8 +13,15 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/Themes/deco_color3_purple.png" id="bloom"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/Themes/deco_color2_purple.png" id="vine"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/Themes/deco_color1_purple.png" id="spots"]
-[ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Map/BlackFlowSpireActionPoints.tscn" id="ap"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/grad_bg.png" id="grad"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Details/bg_right.png" id="bg"]
 [ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Map/BlackFlowSpireMoveButton.tscn" id="move"]
+
+[sub_resource type="StyleBoxFlat" id="situation"]
+bg_color = Color(0.47, 0.05, 0.06, 0.85)
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxEmpty" id="empty"]
 [sub_resource type="Theme" id="theme"]
@@ -27,14 +34,6 @@ Button/styles/normal = SubResource("empty")
 Button/styles/pressed = SubResource("empty")
 Label/colors/font_color = Color(0.92, 0.92, 0.92, 1)
 
-[sub_resource type="Gradient" id="shade"]
-offsets = PackedFloat32Array(0, 0.1, 1)
-colors = PackedColorArray(0.015,0.015,0.02,0, 0.015,0.015,0.02,0.9, 0.008,0.008,0.012,0.98)
-[sub_resource type="GradientTexture2D" id="background"]
-gradient = SubResource("shade")
-width = 512
-height = 16
-
 [node name="BlackFlowSpireNodeDetails" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -45,12 +44,25 @@ grow_vertical = 2
 mouse_filter = 2
 theme = SubResource("theme")
 script = ExtResource("layout")
-side_panel_start = 776.0
+side_panel_start = 720.0
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 0
 mouse_filter = 2
-texture = SubResource("background")
+texture = ExtResource("grad")
+self_modulate = Color(0, 0, 0, 1)
+expand_mode = 1
+
+[node name="Paper" type="TextureRect" parent="Background"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -473.0
+offset_top = -120.0
+offset_bottom = 120.0
+mouse_filter = 2
+self_modulate = Color(0, 0, 0, 1)
+texture = ExtResource("bg")
 expand_mode = 1
 stretch_mode = 0
 
@@ -67,40 +79,40 @@ offset_bottom = 720.0
 mouse_filter = 0
 
 [node name="ThemeBloom" type="TextureRect" parent="Canvas"]
-offset_left = 755.0
-offset_top = 40.0
-offset_right = 1277.0
-offset_bottom = 518.0
+offset_left = 710.7
+offset_top = -81.8
+offset_right = 1232.7
+offset_bottom = 396.2
 texture = ExtResource("bloom")
 expand_mode = 1
 mouse_filter = 2
 modulate = Color(1,1,1,0.7)
 
 [node name="ThemeVine" type="TextureRect" parent="Canvas"]
-offset_left = 1132.0
-offset_top = 278.0
-offset_right = 1265.0
-offset_bottom = 456.0
+offset_left = 967.58
+offset_top = 97.95
+offset_right = 1100.58
+offset_bottom = 275.95
 texture = ExtResource("vine")
 expand_mode = 1
 mouse_filter = 2
 modulate = Color(1,1,1,0.22)
 
 [node name="ThemeSpots" type="TextureRect" parent="Canvas"]
-offset_left = 795.0
-offset_top = 145.0
-offset_right = 922.0
-offset_bottom = 267.0
+offset_left = 765.4
+offset_top = 61.9
+offset_right = 892.4
+offset_bottom = 183.9
 texture = ExtResource("spots")
 expand_mode = 1
 mouse_filter = 2
 modulate = Color(1,1,1,0.25)
 
 [node name="TitleBand" type="TextureRect" parent="Canvas"]
-offset_left = 913.0
-offset_top = 75.0
-offset_right = 1280.0
-offset_bottom = 168.0
+offset_left = 842
+offset_top = 80
+offset_right = 1280
+offset_bottom = 158
 mouse_filter = 2
 texture = ExtResource("title_band")
 expand_mode = 1
@@ -136,10 +148,10 @@ mouse_filter = 2
 [node name="NodeTitle" type="Label" parent="Canvas"]
 theme_override_fonts/font = ExtResource("bf_font_Title")
 unique_name_in_owner = true
-offset_left = 953.0
-offset_top = 109.0
-offset_right = 1104.0
-offset_bottom = 158.0
+offset_left = 953
+offset_top = 106
+offset_right = 1240
+offset_bottom = 148
 theme_override_font_sizes/font_size = 31
 mouse_filter = 2
 text_overrun_behavior = 3
@@ -173,36 +185,90 @@ texture = ExtResource("info_text")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="NodeDescription" type="Label" parent="Canvas"]
-unique_name_in_owner = true
-offset_left = 870.0
-offset_top = 208.0
-offset_right = 1248.0
-offset_bottom = 305.0
-autowrap_mode = 3
-theme_override_font_sizes/font_size = 17
+[node name="DetailsScroll" type="ScrollContainer" parent="Canvas"]
+offset_left = 825.0
+offset_top = 201.0
+offset_right = 1275.0
+offset_bottom = 464.0
+horizontal_scroll_mode = 0
+
+[node name="Body" type="VBoxContainer" parent="Canvas/DetailsScroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+mouse_filter = 1
+
+[node name="Hint" type="TextureRect" parent="Canvas/DetailsScroll/Body"]
+visible = false
+custom_minimum_size = Vector2(0, 72)
+expand_mode = 1
 mouse_filter = 2
 
-[node name="NodeRules" type="Label" parent="Canvas"]
+[node name="Text" type="Label" parent="Canvas/DetailsScroll/Body/Hint"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_right = -18.0
+vertical_alignment = 1
+horizontal_alignment = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+mouse_filter = 2
+
+[node name="PanelSituation" type="Label" parent="Canvas/DetailsScroll/Body"]
 unique_name_in_owner = true
 visible = false
-offset_left = 870.0
-offset_top = 248.0
-offset_right = 1248.0
-offset_bottom = 268.0
 autowrap_mode = 3
-theme_override_font_sizes/font_size = 15
-theme_override_colors/font_color = Color(0.72, 0.74, 0.74, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("situation")
 mouse_filter = 2
 
-[node name="EnemyIntelligence" type="Button" parent="Canvas"]
+[node name="ShopPreview" type="Label" parent="Canvas/DetailsScroll/Body"]
 unique_name_in_owner = true
-offset_left = 870.0
-offset_top = 320.0
-offset_right = 1023.0
-offset_bottom = 421.0
+visible = false
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+mouse_filter = 2
 
-[node name="Image" type="TextureRect" parent="Canvas/EnemyIntelligence"]
+[node name="NodeDescription" type="Label" parent="Canvas/DetailsScroll/Body"]
+unique_name_in_owner = true
+visible = false
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.667, 0.667, 0.667, 1)
+mouse_filter = 2
+
+[node name="NodeRules" type="Label" parent="Canvas/DetailsScroll/Body"]
+unique_name_in_owner = true
+visible = false
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+mouse_filter = 2
+
+[node name="PanelPassive" type="Label" parent="Canvas/DetailsScroll/Body"]
+unique_name_in_owner = true
+visible = false
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+mouse_filter = 2
+
+[node name="PanelBuoy" type="Label" parent="Canvas/DetailsScroll/Body"]
+unique_name_in_owner = true
+visible = false
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+mouse_filter = 2
+
+[node name="EnemyIntelligence" type="Button" parent="Canvas/DetailsScroll/Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(153, 101)
+size_flags_horizontal = 0
+
+[node name="Image" type="TextureRect" parent="Canvas/DetailsScroll/Body/EnemyIntelligence"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -211,7 +277,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 
-[node name="Caption" type="Label" parent="Canvas/EnemyIntelligence"]
+[node name="Caption" type="Label" parent="Canvas/DetailsScroll/Body/EnemyIntelligence"]
 offset_left = 9.0
 offset_top = 8.0
 offset_right = 146.0
@@ -221,16 +287,6 @@ metadata/loc_key = "UI.ENEMY_INTEL.title"
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
 mouse_filter = 2
-
-[node name="ActionPointsWidget" parent="." instance=ExtResource("ap")]
-unique_name_in_owner = true
-layout_mode = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -248.0
-offset_top = -6.0
-offset_right = -24.0
-offset_bottom = 142.0
 
 [node name="MoveToSelectedNode" parent="." instance=ExtResource("move")]
 unique_name_in_owner = true

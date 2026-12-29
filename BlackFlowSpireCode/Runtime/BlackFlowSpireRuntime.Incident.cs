@@ -9,6 +9,7 @@ using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Persistence;
 using BlackFlowSpire.Ui.Events;
+using BlackFlowSpire.Ui.Collectibles;
 using BlackFlowSpire.Ui.Map;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
@@ -91,7 +92,12 @@ public static partial class BlackFlowSpireRuntime
                     var setup = Stages.Runtime.EncounterFactory.CreateSetup(state, assignment.Stage, assignment.Seed);
                     travel = IncidentBattle.Prepare(map, progress, incident, choice, setup);
                 }
-                else travel = BlackFlowSpireGenerationService.ApplyIncidentChoice(state, map, progress, incident, choice, destination, random, recruits);
+                else
+                {
+                    var firstPartId = BlackFlowSpireGenerationService.GetEngine(state).NextId;
+                    travel = BlackFlowSpireGenerationService.ApplyIncidentChoice(state, map, progress, incident, choice, destination, random, recruits);
+                    BlackFlowSpireCollectibleScreen.QueueParts(state, firstPartId);
+                }
             }
 
             ((BlackFlowSpireActMap)state.Map).RefreshPointTypes();

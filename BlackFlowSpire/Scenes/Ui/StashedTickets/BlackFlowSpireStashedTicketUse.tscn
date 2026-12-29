@@ -46,6 +46,16 @@
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/use-icon_leave_btn.png" id="res_23"]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/deco2.png" id="deco2"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/deco3.png" id="deco3"]
+
+[sub_resource type="Gradient" id="fade"]
+colors = PackedColorArray(0,0,0,0.55,0,0,0,0)
+
+[sub_resource type="GradientTexture2D" id="shade"]
+gradient = SubResource("fade")
+fill_to = Vector2(0,1)
+
 [node name="BlackFlowSpireStashedTicketUse" type="Control"]
 offset_right = 1280
 offset_bottom = 720
@@ -216,19 +226,110 @@ texture = ExtResource("res_15")
 expand_mode = 1
 stretch_mode = 0
 
-[node name="Title" type="Label" parent="."]
-layout_mode = 0
-offset_left = 52.000
-offset_top = 414.000
-offset_right = 343.000
-offset_bottom = 449.000
+[node name="Shade0" type="TextureRect" parent="."]
+offset_top = 0
+offset_right = 1280
+offset_bottom = 145
+texture = SubResource("shade")
+expand_mode = 1
+flip_v = false
+mouse_filter = 2
+
+[node name="Shade1" type="TextureRect" parent="."]
+offset_top = 575
+offset_right = 1280
+offset_bottom = 720
+texture = SubResource("shade")
+expand_mode = 1
+flip_v = true
+mouse_filter = 2
+
+[node name="Dust0" type="CPUParticles2D" parent="."]
+position = Vector2(105,240)
+amount = 12
+lifetime = 4
+preprocess = 4
+emission_shape = 3
+emission_rect_extents = Vector2(100,95)
+gravity = Vector2(0,-1)
+direction = Vector2(0,-1)
+initial_velocity_min = 6
+initial_velocity_max = 17
+scale_amount_min = 1
+scale_amount_max = 2
+color = Color(0.7,1,0.9,0.5)
+
+[node name="Dust1" type="CPUParticles2D" parent="."]
+position = Vector2(304,360)
+amount = 12
+lifetime = 4
+preprocess = 4
+emission_shape = 3
+emission_rect_extents = Vector2(100,95)
+gravity = Vector2(0,-1)
+direction = Vector2(0,-1)
+initial_velocity_min = 6
+initial_velocity_max = 17
+scale_amount_min = 1
+scale_amount_max = 2
+color = Color(0.7,1,0.9,0.5)
+
+[node name="Dust2" type="CPUParticles2D" parent="."]
+position = Vector2(123,510)
+amount = 12
+lifetime = 4
+preprocess = 4
+emission_shape = 3
+emission_rect_extents = Vector2(100,95)
+gravity = Vector2(0,-1)
+direction = Vector2(0,-1)
+initial_velocity_min = 6
+initial_velocity_max = 17
+scale_amount_min = 1
+scale_amount_max = 2
+color = Color(0.7,1,0.9,0.5)
+
+[node name="Dust3" type="CPUParticles2D" parent="."]
+position = Vector2(286,596)
+amount = 12
+lifetime = 4
+preprocess = 4
+emission_shape = 3
+emission_rect_extents = Vector2(100,95)
+gravity = Vector2(0,-1)
+direction = Vector2(0,-1)
+initial_velocity_min = 6
+initial_velocity_max = 17
+scale_amount_min = 1
+scale_amount_max = 2
+color = Color(0.7,1,0.9,0.5)
+
+[node name="TitleRow" type="HBoxContainer" parent="."]
+offset_left = 58.99
+offset_top = 414
+offset_right = 336.01
+offset_bottom = 449
+alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Left" type="TextureRect" parent="TitleRow"]
+texture = ExtResource("deco2")
+stretch_mode = 3
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="TitleRow"]
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("res_16")
 theme_override_colors/font_color = Color(0.824, 1, 0.969, 1)
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 vertical_alignment = 1
-text_overrun_behavior = 3
+
+[node name="Right" type="TextureRect" parent="TitleRow"]
+texture = ExtResource("deco3")
+stretch_mode = 3
+mouse_filter = 2
 
 [node name="Description" type="Label" parent="."]
 layout_mode = 0
@@ -283,7 +384,7 @@ offset_bottom = 419.000
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("res_16")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 3
@@ -333,59 +434,97 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 3
 
-[node name="Leave" type="Button" parent="."]
-layout_mode = 0
-offset_left = 1086.970
-offset_top = 541.880
-offset_right = 1280.300
-offset_bottom = 626.880
-mouse_filter = 0
+[node name="Limit" type="Label" parent="Confirm"]
+offset_top = 92
+offset_right = 327
+offset_bottom = 118
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("res_16")
+theme_override_colors/font_color = Color(0.19,0.19,0.19,1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="CancelLeave" type="Button" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+focus_mode = 0
 flat = true
 
-[node name="Normal" type="TextureRect" parent="Leave"]
-layout_mode = 0
-offset_left = 8.000
-offset_top = 8.000
-offset_right = 200.000
-offset_bottom = 98.000
+[node name="LeaveSlot" type="Control" parent="."]
+offset_right = 1280.0
+offset_top = 541.88
+offset_bottom = 626.88
+mouse_filter = 2
+
+[node name="Leave" type="Button" parent="LeaveSlot"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -159.56
+offset_bottom = 85.0
+flat = true
+
+[node name="Normal" type="TextureRect" parent="LeaveSlot/Leave"]
+anchor_left = 1
+anchor_right = 1
+offset_left = -182.1
+offset_right = 10
+offset_top = 7.8
+offset_bottom = 97.8
 mouse_filter = 2
 texture = ExtResource("res_21")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="Confirmation" type="TextureRect" parent="Leave"]
-layout_mode = 0
-offset_left = 8.000
-offset_top = 8.000
-offset_right = 200.000
-offset_bottom = 98.000
+[node name="Confirmation" type="TextureRect" parent="LeaveSlot/Leave"]
+anchor_left = 1
+anchor_right = 1
+offset_left = -182
+offset_right = 10
+offset_top = 7.8
+offset_bottom = 97.8
 mouse_filter = 2
 texture = ExtResource("res_22")
 expand_mode = 1
-stretch_mode = 0
-visible = false
+modulate = Color(1, 1, 1, 0)
 
-[node name="Icon" type="TextureRect" parent="Leave"]
-layout_mode = 0
-offset_left = 24.000
-offset_top = 18.000
-offset_right = 73.000
-offset_bottom = 67.000
+[node name="Icon" type="TextureRect" parent="LeaveSlot/Leave"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.9
+offset_right = -13.9
+offset_top = 18
+offset_bottom = 67
 mouse_filter = 2
 texture = ExtResource("res_23")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="Text" type="Label" parent="Leave"]
-layout_mode = 0
-offset_left = 74.000
-offset_top = 28.000
-offset_right = 184.000
-offset_bottom = 58.000
+[node name="Text" type="Label" parent="LeaveSlot/Leave"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -0.565
+offset_right = 76.125
+offset_top = 27.5
+offset_bottom = 57.5
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("res_16")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.55,0.55,0.55,1)
 horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 3
+
+[node name="CheckText" type="Label" parent="LeaveSlot/Leave"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10.5
+offset_right = 102.64
+offset_top = 27.5
+offset_bottom = 57.5
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("res_16")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.75,0.75,0.75,1)
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+modulate = Color(1, 1, 1, 0)

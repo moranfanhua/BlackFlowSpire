@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/title_bg.png" id="title_bg"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/BattleSettlement/scrap-underlay.png" id="scrap_bg"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="bf_font_Body"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Numbers.tres" id="bf_font_Numbers"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Title.tres" id="bf_font_Title"]
@@ -31,6 +33,15 @@ offset_top = -12
 offset_right = 272
 offset_bottom = 576
 texture = ExtResource("r0")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="ScrapUnderlay" type="TextureRect" parent="."]
+offset_left = -18.5
+offset_top = -35
+offset_right = 290.5
+offset_bottom = 618
+texture = ExtResource("scrap_bg")
 expand_mode = 1
 mouse_filter = 2
 
@@ -71,12 +82,23 @@ text = "0"
 horizontal_alignment = 2
 vertical_alignment = 1
 
+[node name="TitleStrip" type="TextureRect" parent="."]
+offset_left = 0
+offset_top = 234.0
+offset_right = 272.0
+offset_bottom = 281.0
+pivot_offset = Vector2(136.0, 23.5)
+self_modulate = Color(0.1961, 0.6706, 1.0, 0.349)
+mouse_filter = 2
+texture = ExtResource("title_bg")
+expand_mode = 1
+
 [node name="Title" type="Label" parent="."]
 theme_override_fonts/font = ExtResource("bf_font_Title")
 offset_left = 10
-offset_top = 246
+offset_top = 241
 offset_right = 262
-offset_bottom = 286
+offset_bottom = 278
 theme_override_font_sizes/font_size = 24
 mouse_filter = 2
 horizontal_alignment = 1

@@ -136,6 +136,11 @@ internal sealed partial class BlackFlowSpireRecruitScreen
         button.Pressed += () =>
         {
             _canvas.GetNode<ScrollContainer>("Scroll").EnsureControlVisible(button);
+            if (_selected != entry && PlayerHope.Balance < entry.Price.HopeCost)
+            {
+                BlackFlowSpireToast.Show(this, T("insufficientHope"));
+                return;
+            }
             _selected = _selected == entry ? null : entry;
             _before = false;
             _skipping = false;

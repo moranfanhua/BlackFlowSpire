@@ -6,7 +6,10 @@ namespace BlackFlowSpire.Parts;
 
 public static class BlackFlowSpireConceptRules
 {
-    public static BlackFlowSpireConceptEffects OnProcessedArrival(BlackFlowSpireEngineInventory inventory, BlackFlowSpireNode node)
+    public static BlackFlowSpireConceptEffects OnProcessedArrival(BlackFlowSpireEngineInventory inventory, BlackFlowSpireNode node) =>
+        Activate(inventory, behavior => MatchesArrival(behavior, node));
+
+    internal static bool MatchesArrival(BlackFlowSpireConceptPartBehavior behavior, BlackFlowSpireNode node)
     {
         // Read the original node, not its fog icon or the roaming-resident overlay.
         var combat = node.Kind is BlackFlowSpireNodeKind.Combat or BlackFlowSpireNodeKind.Boss;
@@ -19,7 +22,7 @@ public static class BlackFlowSpireConceptRules
             BlackFlowSpireNodeContent.Employ => BlackFlowSpireNodeVisuals.EMPLOY,
             _ => null
         };
-        return Activate(inventory, behavior => behavior.MatchesArrival(combat, visualId));
+        return behavior.MatchesArrival(combat, visualId);
     }
 
     public static BlackFlowSpireConceptEffects OnNaturalSold(BlackFlowSpireEngineInventory inventory, int appraisal) =>

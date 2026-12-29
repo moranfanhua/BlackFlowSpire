@@ -1,6 +1,7 @@
 {
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.title": "Collectibles",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.footer": "Collectibles",
+  "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.used": "Used",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.owned": "Owned",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.all": "All",
   "BLACK_FLOW_SPIRE.UI.COLLECTIBLES.search": "Search by name, number, or ID",

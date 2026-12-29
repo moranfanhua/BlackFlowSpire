@@ -9,6 +9,7 @@
   "BLACK_FLOW_SPIRE.UI.EMPLOY.free": "免费",
   "BLACK_FLOW_SPIRE.UI.EMPLOY.hired": "已雇佣",
   "BLACK_FLOW_SPIRE.UI.EMPLOY.hired_message": "已雇佣「{card}」。",
+  "BLACK_FLOW_SPIRE.UI.EMPLOY.select_first": "请先选择要雇佣的对象。",
   "BLACK_FLOW_SPIRE.UI.EMPLOY.unaffordable": "余额不足",
   "BLACK_FLOW_SPIRE.UI.EMPLOY.refresh": "刷新",
   "BLACK_FLOW_SPIRE.UI.EMPLOY.confirm_refresh": "确认刷新候选？",

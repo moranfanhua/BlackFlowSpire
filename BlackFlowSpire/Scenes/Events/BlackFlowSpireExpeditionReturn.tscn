@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://BlackFlowSpire/Scenes/Ui/Collectibles/BlackFlowSpireDeerBackdrop.tscn" id="deer_scene"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="font"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Expedition/return_back.png" id="back"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Expedition/return_chain.png" id="chain"]
@@ -17,6 +18,88 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Expedition/return_red.png" id="red"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Expedition/return_matte.png" id="matte"]
 
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_hunt_sprite_mix.gdshader" id="sprite_fx"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_disturb_01__6175310872434934060.png" id="disturb"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_common_flow_02__-6975987085250794212.png" id="flow"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/img_uifx_basicmask_09__-2834238991544002503.png" id="chain_mask"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Expedition/wipe_man.png" id="wipe"]
+
+[sub_resource type="ShaderMaterial" id="Chain_fx"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_fx")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(0, 1, 0, 1)
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("chain_mask")
+shader_parameter/dissolve_smoothness = Vector2(0.3, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Left_fx"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_fx")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(0, 1, 0, 1)
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("flow")
+shader_parameter/dissolve_smoothness = Vector2(1, 0.5)
+shader_parameter/has_distortion = true
+shader_parameter/distortion_texture = ExtResource("disturb")
+shader_parameter/distortion_signed = true
+shader_parameter/dissolve_distort = Vector2(1, 0)
+shader_parameter/distortion_speed = Vector2(0.1, 0.1)
+shader_parameter/distortion_strength = Vector2(0.05, 0.05)
+shader_parameter/dissolve_speed = Vector4(-0.3, -0.5, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="Right_fx"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_fx")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(0, 1, 0, 1)
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("flow")
+shader_parameter/dissolve_smoothness = Vector2(1, 0.5)
+shader_parameter/has_distortion = true
+shader_parameter/distortion_texture = ExtResource("disturb")
+shader_parameter/distortion_signed = true
+shader_parameter/dissolve_distort = Vector2(1, 0)
+shader_parameter/distortion_speed = Vector2(-0.1, 0.1)
+shader_parameter/distortion_strength = Vector2(0.05, 0.05)
+shader_parameter/dissolve_speed = Vector4(0.3, -0.5, 0, 0)
+shader_parameter/dissolve_one_st = Vector4(1, 1, 0.53, 0.37)
+
+[sub_resource type="ShaderMaterial" id="Figure_fx"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_fx")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(0, 1, 0, 1)
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("wipe")
+shader_parameter/dissolve_smoothness = Vector2(0.5, 0.5)
+shader_parameter/has_distortion = true
+shader_parameter/distortion_texture = ExtResource("disturb")
+shader_parameter/distortion_signed = true
+shader_parameter/dissolve_distort = Vector2(1, 0)
+shader_parameter/distortion_speed = Vector2(0, 0.35)
+shader_parameter/distortion_strength = Vector2(0.05, 0.03)
+shader_parameter/has_dissolve_two = true
+shader_parameter/dissolve_two_texture = ExtResource("wipe")
+shader_parameter/dissolve_invert = Vector2(0, 1)
+shader_parameter/tint = Color(0.365774, 0.675472, 0.631019, 1)
+
+[sub_resource type="ShaderMaterial" id="Body_fx"]
+resource_local_to_scene = true
+shader = ExtResource("sprite_fx")
+shader_parameter/controls_as_parameters = true
+shader_parameter/control_color = Vector4(0, 1, 0, 1)
+shader_parameter/has_dissolve_one = true
+shader_parameter/dissolve_one_texture = ExtResource("wipe")
+shader_parameter/dissolve_smoothness = Vector2(0.5, 0.5)
+shader_parameter/has_distortion = true
+shader_parameter/distortion_texture = ExtResource("disturb")
+shader_parameter/distortion_signed = true
+shader_parameter/dissolve_distort = Vector2(1, 0)
+shader_parameter/distortion_speed = Vector2(0, 0.35)
+shader_parameter/distortion_strength = Vector2(0.05, 0.03)
+
 [sub_resource type="StyleBoxEmpty" id="invisible"]
 
 [sub_resource type="StyleBoxFlat" id="focus"]
@@ -29,7 +112,7 @@ border_color = Color(0.65, 0.93, 0.88, 0.85)
 
 [sub_resource type="Animation" id="entry"]
 resource_name = "entry_expedition"
-length = 1.0
+length = 2.6
 tracks/0/type = "bezier"
 tracks/0/path = NodePath("Canvas/Content:modulate:a")
 tracks/0/keys = {
@@ -61,7 +144,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0.233333, 0.733333)
 }
 tracks/5/type = "bezier"
-tracks/5/path = NodePath("Canvas/Main/Chain:self_modulate:g")
+tracks/5/path = NodePath("Canvas/Main/Chain:material:shader_parameter/control_color:y")
 tracks/5/keys = {
 "points": PackedFloat32Array(1, 0, -0, 0.477778, -0.312414, 0.4, -0.477778, -0, 0, 0),
 "times": PackedFloat32Array(0.133333, 1.566667)
@@ -79,25 +162,25 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0.133333, 0.466667)
 }
 tracks/8/type = "bezier"
-tracks/8/path = NodePath("Canvas/Main/Birds/Right:self_modulate:g")
+tracks/8/path = NodePath("Canvas/Main/Birds/Right:material:shader_parameter/control_color:y")
 tracks/8/keys = {
 "points": PackedFloat32Array(0.8, 0, 0, 0.555556, 0, 0, -0.555556, -0, 0, 0),
 "times": PackedFloat32Array(0.233333, 1.9)
 }
 tracks/9/type = "bezier"
-tracks/9/path = NodePath("Canvas/Main/Birds/Left:self_modulate:g")
+tracks/9/path = NodePath("Canvas/Main/Birds/Left:material:shader_parameter/control_color:y")
 tracks/9/keys = {
 "points": PackedFloat32Array(0.8, 0, 0, 0.388889, 0, 0, -0.388889, -0, 0, 0),
 "times": PackedFloat32Array(0.233333, 1.4)
 }
 tracks/10/type = "bezier"
-tracks/10/path = NodePath("Canvas/Main/Birds/Right:self_modulate:r")
+tracks/10/path = NodePath("Canvas/Main/Birds/Right:material:shader_parameter/control_color:x")
 tracks/10/keys = {
 "points": PackedFloat32Array(1, 0, -0, 0.444444, -0.487386, 0.2, -0.444444, -0, 0, 0),
 "times": PackedFloat32Array(1.233333, 2.566667)
 }
 tracks/11/type = "bezier"
-tracks/11/path = NodePath("Canvas/Main/Birds/Left:self_modulate:r")
+tracks/11/path = NodePath("Canvas/Main/Birds/Left:material:shader_parameter/control_color:x")
 tracks/11/keys = {
 "points": PackedFloat32Array(1, 0, -0, 0.444444, -0.483713, 0.2, -0.444444, -0, 0, 0),
 "times": PackedFloat32Array(0.733333, 2.066667)
@@ -109,19 +192,19 @@ tracks/12/keys = {
 "times": PackedFloat32Array(0.133333, 0.3)
 }
 tracks/13/type = "bezier"
-tracks/13/path = NodePath("Canvas/Main/Figure:self_modulate:r")
+tracks/13/path = NodePath("Canvas/Main/Figure:material:shader_parameter/control_color:x")
 tracks/13/keys = {
 "points": PackedFloat32Array(0, 0, 0, 0.055556, 0, 1, -0.055556, 0.134456, 0.222222, -0.537824, 0.23101, -0.222222, 0.080352, 0.277778, -0.10044, 0.1, -0.277778, -0, 0, 0),
 "times": PackedFloat32Array(0.133333, 0.3, 0.966667, 1.8)
 }
 tracks/14/type = "bezier"
-tracks/14/path = NodePath("Canvas/Main/Figure:self_modulate:g")
+tracks/14/path = NodePath("Canvas/Main/Figure:material:shader_parameter/control_color:y")
 tracks/14/keys = {
 "points": PackedFloat32Array(1, 0, -0, 0.333333, -0.423011, 0.309097, -0.333333, -0, 0, 0),
 "times": PackedFloat32Array(0.133333, 1.133333)
 }
 tracks/15/type = "bezier"
-tracks/15/path = NodePath("Canvas/Main/Figure:self_modulate:b")
+tracks/15/path = NodePath("Canvas/Main/Figure:material:shader_parameter/control_color:z")
 tracks/15/keys = {
 "points": PackedFloat32Array(0.3, 0, 0, 0.422222, 0.552008, 1, -0.422222, -0, 0, 0),
 "times": PackedFloat32Array(0.4, 1.666667)
@@ -167,6 +250,26 @@ tracks/22/path = NodePath("Canvas/Main/Figure:scale:y")
 tracks/22/keys = {
 "points": PackedFloat32Array(0.921636, 0, 0, 0.166667, 0, 0.976311, -0.166667, -0.008518, 0.344444, 0.017603, 1, -0.344444, -0, 0, 0),
 "times": PackedFloat32Array(0.133333, 0.633333, 1.666667)
+}
+tracks/23/type = "bezier"
+tracks/23/path = NodePath("Canvas/Main/Figure/Body:material:shader_parameter/control_color:x")
+tracks/23/keys = {
+"points": PackedFloat32Array(0, 0, 0, 0.05555555, 0, 1, -0.05555555, 0.1344561, 0.2222222, -0.5378244, 0.2310103, -0.2222222, 0.0803519, 0.2777778, -0.1004399, 0.1, -0.2777778, -0, 0, 0),
+"times": PackedFloat32Array(0.2666667, 0.4333333, 1.1, 1.933333)
+}
+tracks/24/type = "bezier"
+tracks/24/path = NodePath("Canvas/Main/Figure/Body:material:shader_parameter/control_color:y")
+tracks/24/keys = {
+"points": PackedFloat32Array(1, 0, -0, 0.3333333, -0.4230112, 0.3090973, -0.3333333, -0, 0, 0),
+"times": PackedFloat32Array(0.2666667, 1.266667)
+}
+tracks/25/type = "value"
+tracks/25/path = NodePath("Canvas/Continue:disabled")
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="animations"]
@@ -229,6 +332,8 @@ mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("red")
 
+[node name="DeerBackdrop" parent="Canvas" instance=ExtResource("deer_scene")]
+
 [node name="Main" type="Control" parent="Canvas"]
 offset_left = 649.000
 offset_top = 280.200
@@ -237,6 +342,7 @@ offset_bottom = 280.200
 mouse_filter = 2
 
 [node name="Back" type="TextureRect" parent="Canvas/Main"]
+pivot_offset = Vector2(105.5, 118.5)
 offset_left = -116.700
 offset_top = -107.900
 offset_right = 94.300
@@ -246,6 +352,7 @@ expand_mode = 1
 texture = ExtResource("back")
 
 [node name="Chain" type="TextureRect" parent="Canvas/Main"]
+material = SubResource("Chain_fx")
 offset_left = -34.300
 offset_top = -124.800
 offset_right = 10.700
@@ -264,10 +371,20 @@ expand_mode = 1
 texture = ExtResource("glow")
 
 [node name="Figure" type="TextureRect" parent="Canvas/Main"]
-offset_left = -106.200
-offset_top = 72.300
-offset_right = 87.800
-offset_bottom = 182.300
+material = SubResource("Figure_fx")
+offset_left = -84.830
+offset_top = -21.810
+offset_right = 109.170
+offset_bottom = 88.190
+pivot_offset = Vector2(75.658, 149.1)
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("figure")
+
+[node name="Body" type="TextureRect" parent="Canvas/Main/Figure"]
+material = SubResource("Body_fx")
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("figure")
@@ -280,6 +397,7 @@ offset_bottom = -58.000
 mouse_filter = 2
 
 [node name="Left" type="TextureRect" parent="Canvas/Main/Birds"]
+material = SubResource("Left_fx")
 offset_left = -191.500
 offset_top = -77.500
 offset_right = 1.500
@@ -289,6 +407,7 @@ expand_mode = 1
 texture = ExtResource("bird_left")
 
 [node name="Right" type="TextureRect" parent="Canvas/Main/Birds"]
+material = SubResource("Right_fx")
 offset_left = -6.100
 offset_top = -80.500
 offset_right = 189.900
@@ -298,6 +417,7 @@ expand_mode = 1
 texture = ExtResource("bird_right")
 
 [node name="GoldLeft" type="TextureRect" parent="Canvas/Main"]
+flip_v = true
 offset_left = -195.000
 offset_top = 17.700
 offset_right = -81.000
@@ -389,10 +509,10 @@ theme_override_constants/outline_size = 5
 autowrap_mode = 3
 
 [node name="Continue" type="Button" parent="Canvas"]
-offset_left = 611.200
-offset_top = 514.200
-offset_right = 682.200
-offset_bottom = 585.200
+offset_left = 363.165
+offset_top = 478.815
+offset_right = 935.455
+offset_bottom = 624.325
 disabled = true
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("invisible")
@@ -402,14 +522,14 @@ theme_override_styles/pressed = SubResource("invisible")
 theme_override_styles/focus = SubResource("focus")
 
 [node name="Mark" type="TextureRect" parent="Canvas/Continue"]
-offset_left = 10.000
-offset_top = 10.000
-offset_right = 61.000
-offset_bottom = 61.000
+pivot_offset = Vector2(25.5, 25.5)
+offset_left = 258.035
+offset_top = 45.385
+offset_right = 309.035
+offset_bottom = 96.385
 mouse_filter = 2
 expand_mode = 1
 texture = ExtResource("confirm")
-pivot_offset = Vector2(25.5, 25.5)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {&"": SubResource("animations")}

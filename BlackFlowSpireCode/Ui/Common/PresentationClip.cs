@@ -64,11 +64,12 @@ internal sealed class PresentationClip
         return keys[^1].Value;
     }
 
-    internal Tween Play(Node owner, Action<float> sample, bool reverse = false, bool ignoreTimeScale = false)
+    internal Tween Play(Node owner, Action<float> sample, bool reverse = false, bool ignoreTimeScale = false, double delay = 0)
     {
         var end = (float)Length;
         sample(reverse ? end : 0);
         var tween = owner.CreateTween().SetIgnoreTimeScale(ignoreTimeScale);
+        if (delay > 0) tween.TweenInterval(delay);
         tween.TweenMethod(Callable.From(sample), reverse ? end : 0, reverse ? 0 : end, Length);
         return tween;
     }

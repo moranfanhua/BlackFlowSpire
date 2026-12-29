@@ -4,7 +4,6 @@
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Numbers.tres" id="bf_font_Numbers"]
 
 [ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Shop/BlackFlowSpireShopLayout.gd" id="layout"]
-[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/shop-background.png" id="background"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/batch-list.png" id="list"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/batch-confirm.png" id="confirm"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/batch-cancel.png" id="cancel"]
@@ -37,11 +36,10 @@ offset_right = 1422.2222
 offset_bottom = 800
 mouse_filter = 2
 
-[node name="Background" type="TextureRect" parent="Canvas"]
+[node name="Background" type="ColorRect" parent="Canvas"]
 offset_right = 1422.2222
 offset_bottom = 800
-texture = ExtResource("background")
-expand_mode = 1
+color = Color(0,0,0,0.83)
 mouse_filter = 2
 
 [node name="Goods" type="ScrollContainer" parent="Canvas"]
@@ -65,20 +63,21 @@ columns = 4
 theme_override_constants/h_separation = 14
 theme_override_constants/v_separation = 16
 
-[node name="Panel" type="TextureRect" parent="Canvas"]
-offset_left = 995.2222
-offset_top = 88
-offset_right = 1422.2222
+[node name="Panel" type="NinePatchRect" parent="Canvas"]
+offset_left = 995.222
+offset_top = 0
+offset_right = 1422.222
 offset_bottom = 800
 texture = ExtResource("list")
-expand_mode = 1
+patch_margin_top = 48
+patch_margin_bottom = 48
 mouse_filter = 2
 
 [node name="Scroll" type="ScrollContainer" parent="Canvas/Panel"]
 offset_left = 1
-offset_top = 12
+offset_top = 60
 offset_right = 426
-offset_bottom = 585
+offset_bottom = 640
 horizontal_scroll_mode = 0
 follow_focus = true
 
@@ -89,9 +88,9 @@ theme_override_constants/separation = 2
 
 [node name="Empty" type="Label" parent="Canvas/Panel"]
 offset_left = 18
-offset_top = 280
+offset_top = 320
 offset_right = 409
-offset_bottom = 340
+offset_bottom = 380
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -100,37 +99,37 @@ metadata/loc_key = "UI.SHOP.batch_empty"
 mouse_filter = 2
 
 [node name="Cancel" type="Button" parent="Canvas/Panel"]
-offset_left = 18
-offset_top = 641
-offset_right = 151
-offset_bottom = 697
+offset_left = 6.695
+offset_top = 640.335
+offset_right = 160.305
+offset_bottom = 710.385
 mouse_default_cursor_shape = 2
 
 [node name="Image" type="TextureRect" parent="Canvas/Panel/Cancel"]
-offset_right = 133
-offset_bottom = 56
+offset_right = 153.61
+offset_bottom = 70.05
 texture = ExtResource("cancel")
 expand_mode = 1
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="Canvas/Panel/Cancel"]
-offset_right = 133
-offset_bottom = 56
+offset_right = 153.61
+offset_bottom = 70.05
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/loc_key = "UI.SHOP.cancel_sale"
 mouse_filter = 2
 
 [node name="Confirm" type="Button" parent="Canvas/Panel"]
-offset_left = 164
-offset_top = 641
-offset_right = 410
-offset_bottom = 697
+offset_left = 154.795
+offset_top = 642.475
+offset_right = 406.105
+offset_bottom = 703.745
 mouse_default_cursor_shape = 2
 
 [node name="Image" type="TextureRect" parent="Canvas/Panel/Confirm"]
-offset_right = 246
-offset_bottom = 56
+offset_right = 251.31
+offset_bottom = 61.27
 texture = ExtResource("confirm")
 expand_mode = 1
 mouse_filter = 2
@@ -138,8 +137,8 @@ mouse_filter = 2
 [node name="Content" type="HBoxContainer" parent="Canvas/Panel/Confirm"]
 offset_left = 12
 offset_top = 4
-offset_right = 234
-offset_bottom = 52
+offset_right = 239.31
+offset_bottom = 57.27
 theme_override_constants/separation = 5
 mouse_filter = 2
 
@@ -167,15 +166,15 @@ metadata/loc_key = "UI.SHOP.confirm_sale"
 mouse_filter = 2
 
 [node name="Reset" type="Button" parent="Canvas"]
-offset_left = 830
-offset_top = 714
-offset_right = 973
-offset_bottom = 783
+offset_left = 850.007
+offset_top = 642.475
+offset_right = 993.837
+offset_bottom = 703.745
 mouse_default_cursor_shape = 2
 
 [node name="Image" type="TextureRect" parent="Canvas/Reset"]
-offset_right = 143
-offset_bottom = 69
+offset_right = 143.83
+offset_bottom = 61.27
 texture = ExtResource("reset")
 expand_mode = 1
 mouse_filter = 2

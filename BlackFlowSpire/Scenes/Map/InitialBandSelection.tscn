@@ -20,6 +20,21 @@ mouse_filter = 2
 [node name="InitialBandSelection" type="Control" parent="."]
 mouse_filter = 2
 
+[node name="Spots" type="CPUParticles2D" parent="InitialBandSelection"]
+position = Vector2(0, 360)
+amount = 45
+lifetime = 5.0
+preprocess = 5.0
+emission_shape = 3
+emission_rect_extents = Vector2(780,360)
+gravity = Vector2(0,-1)
+direction = Vector2(0,-1)
+initial_velocity_min = 5.0
+initial_velocity_max = 18.0
+scale_amount_min = 1.0
+scale_amount_max = 3.0
+color = Color(0.83,1,0.96,0.32)
+
 [node name="StepHint" type="Label" parent="InitialBandSelection"]
 offset_left = -118.0
 offset_top = 15.0
@@ -27,6 +42,7 @@ offset_right = 182.0
 offset_bottom = 53.0
 theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.77647,0.77647,0.77647,1)
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -38,11 +54,48 @@ offset_bottom = 63.5
 mouse_filter = 2
 color = Color(0.235294, 0.235294, 0.235294, 1)
 
-[node name="Current" type="ColorRect" parent="InitialBandSelection/StepProgress"]
+[node name="Completed" type="ColorRect" parent="InitialBandSelection/StepProgress"]
+offset_left = 4.0
+offset_right = 4.0
+offset_bottom = 3.0
+mouse_filter = 2
+
+[node name="Middle" type="ColorRect" parent="InitialBandSelection/StepProgress"]
+offset_left = 122.0
+offset_top = -2.5
+offset_right = 130.0
+offset_bottom = 5.5
+rotation = 0.785398
+pivot_offset = Vector2(4, 4)
+mouse_filter = 2
+color = Color(0.235294, 0.235294, 0.235294, 1)
+
+[node name="End" type="ColorRect" parent="InitialBandSelection/StepProgress"]
 offset_left = 244.0
 offset_top = -2.5
 offset_right = 252.0
 offset_bottom = 5.5
+rotation = 0.785398
+pivot_offset = Vector2(4, 4)
+mouse_filter = 2
+color = Color(0.235294, 0.235294, 0.235294, 1)
+
+[node name="Start" type="ColorRect" parent="InitialBandSelection/StepProgress"]
+offset_left = 0.0
+offset_top = -2.5
+offset_right = 8.0
+offset_bottom = 5.5
+rotation = 0.785398
+pivot_offset = Vector2(4, 4)
+mouse_filter = 2
+
+[node name="Current" type="ColorRect" parent="InitialBandSelection/StepProgress"]
+offset_left = 0.0
+offset_top = -2.5
+offset_right = 8.0
+offset_bottom = 5.5
+rotation = 0.785398
+pivot_offset = Vector2(4, 4)
 mouse_filter = 2
 
 [node name="Content" type="Control" parent="InitialBandSelection"]

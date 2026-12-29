@@ -113,9 +113,9 @@ internal static class BlackFlowSpireZoneEntryLoadPatch
             && state.CurrentActIndex == savedActIndex)
         {
             if (BlackFlowSpireGenerationService.GetActivePortal(state) is { } portal)
-                BlackFlowSpireZoneEntryUi.TryShowPortal(portal.Map);
+                BlackFlowSpireZoneEntryUi.TryShowPortal(portal.Map, resumed: true);
             else
-                BlackFlowSpireZoneEntryUi.TryShow(savedActIndex);
+                BlackFlowSpireZoneEntryUi.TryShow(savedActIndex, resumed: true);
         }
     }
 }

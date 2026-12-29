@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.ControllerInput;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
 using BlackFlowSpire.Parts.Runtime;
@@ -43,6 +44,9 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         Refresh();
         _leave.GrabFocus();
     }
+    private Control RefreshLayer => _view.GetNode<Control>("Canvas/RefreshLayer");
+    private int? _refreshQuote;
+    private bool _restoreRefreshFocus;
     private bool _confirmLeave;
     private bool _shownLeaveConfirmation;
     private Tween? _leavePlayback;
@@ -57,7 +61,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
 
     internal bool IsSecret => _stock.IsSecret;
 
-    public Control DefaultFocus => _selling ? _saleGoods.FirstOrDefault().Button ?? _leave
+    public Control DefaultFocus => _refreshQuote.HasValue ? RefreshLayer.GetNode<Button>("Cancel") : _confirmLeave ? _leave : _selling ? _saleGoods.FirstOrDefault().Button ?? _leave
         : _stock.IsSecret ? _view.GetNode<Button>("Canvas/GoodsViewport/Padding/Grid/Garden")
         : _goods.FirstOrDefault(goods => !goods.Button.Disabled)?.Button ?? _leave;
 
@@ -74,7 +78,16 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         _leave = _view.GetNode<Button>("Canvas/Leave");
         _leave.Pressed += RequestLeave;
         _refresh = _view.GetNode<Button>("Canvas/Refresh");
-        _refresh.Pressed += () => TaskHelper.RunSafely(RefreshGoods(true));
+        _refresh.Pressed += RequestRefresh;
+        RefreshLayer.GetNode<Button>("Cancel").Pressed += CloseRefresh;
+        RefreshLayer.GetNode<Button>("Confirm").Pressed += () =>
+        {
+            var quote = _refreshQuote;
+            CloseRefresh();
+            if (quote == _stock.RefreshGold && TeamSync.CanOperate && _inventory.Player.Gold >= quote)
+                TaskHelper.RunSafely(RefreshGoods(true));
+        };
+        _view.GetNode<Button>("Canvas/LeaveBlock").Pressed += CancelLeave;
         _view.GetNode<Button>("Canvas/BuySell/SellButton").Pressed += () => SetSelling(true);
         _view.GetNode<Button>("Canvas/BuySell/BuyButton").Pressed += () => SetSelling(false);
         _view.GetNode<Button>("Canvas/BatchSell").Pressed += OpenBatchSale;
@@ -159,9 +172,9 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         _leave.TooltipText = waiting && _resume == null ? BlackFlowSpireText.Get("UI.TEAM.shop_claims") : "";
         _refresh.TooltipText = TeamSync.CanOperate ? "" : BlackFlowSpireText.Get("UI.TEAM.shop");
         _view.GetNode<Button>("Canvas/BuySell/SellButton").TooltipText = _refresh.TooltipText;
-        _refresh.Disabled = _busy || !TeamSync.CanOperate || !_stock.CanRefresh || _inventory.Player.Gold < _stock.RefreshGold;
+        _refresh.Disabled = _busy || !TeamSync.CanOperate || !_stock.CanRefresh;
         _refresh.GetNode<Label>("Price/Content/Cost").Text = BlackFlowSpireText.Get("UI.COST.amount", ("Amount", _stock.RefreshGold));
-        _refresh.Modulate = _refresh.Disabled ? new Color(0.65f, 0.65f, 0.65f) : Colors.White;
+        _view.Call("bind_refresh", !_refresh.Disabled && _inventory.Player.Gold >= _stock.RefreshGold, _stock.RefreshGold > 0);
         RefreshSellingControls();
         if (_stock.IsSecret && _inventory.Player.RunState is RunState state)
         {
@@ -205,6 +218,10 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
                     partEntry.Part.Processed is { } maximum ? BlackFlowSpireProcessedParts.Get(maximum).Uses : 0, false);
         }
         UpdateNavigation();
+        if (_refreshQuote.HasValue && (_refresh.Disabled || _stock.RefreshGold != _refreshQuote || _inventory.Player.Gold < _refreshQuote))
+            CloseRefresh();
+        else if (_restoreRefreshFocus)
+            RestoreRefreshFocus();
     }
 
     internal void RefreshSharedStock()
@@ -258,6 +275,15 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
     private async Task Buy(GoodsBinding goods)
     {
         if (_busy || !goods.Entry.IsStocked || !TeamSync.CanOperate) return;
+        // Restocking may replace the entry before the purchase task completes.
+        var acquired = goods.Entry is ShopPartEntry itemForSale
+            ? (itemForSale.Title, itemForSale.ArtworkPath) : default;
+        void ShowAcquiredPart()
+        {
+            if (acquired.ArtworkPath == null || _disposed || !GodotObject.IsInstanceValid(this)) return;
+            BlackFlowSpireToast.Show(this, BlackFlowSpireText.Get("UI.PARTS.acquired", ("Item", acquired.Title)),
+                part: ResourceLoader.Load<Texture2D>(acquired.ArtworkPath));
+        }
         _busy = true;
         _confirmLeave = false;
         foreach (var item in _goods) NHoverTipSet.Remove(item.Button);
@@ -274,14 +300,21 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
                         _stock.IsSecret ? _stock.SecretParts.ToList().IndexOf(part) : 0, key: part.Part.Id),
                     _ => false
                 };
-                if (bought) OnPurchaseCompleted(PurchaseStatus.Success, goods.Entry);
+                if (bought)
+                {
+                    OnPurchaseCompleted(PurchaseStatus.Success, goods.Entry);
+                    ShowAcquiredPart();
+                }
                 else OnPurchaseFailed(goods.Entry.EnoughGold ? PurchaseStatus.FailureOutOfStock : PurchaseStatus.FailureGold);
                 RefreshSharedStock();
                 return;
             }
             if (await goods.Entry.OnTryPurchaseUnsynchronized(_inventory)
                 && _inventory.Player.RunState is RunState run)
+            {
+                ShowAcquiredPart();
                 await BlackFlowSpirePartService.SaveAndRefresh(run);
+            }
         }
         catch (Exception error)
         {
@@ -373,17 +406,79 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         }
     }
 
+    private void RequestRefresh()
+    {
+        if (_busy || _confirmLeave || _refreshQuote.HasValue || !TeamSync.CanOperate || !_stock.CanRefresh) return;
+        if (_inventory.Player.Gold < _stock.RefreshGold)
+        {
+            BlackFlowSpireToast.Show(this, BlackFlowSpireText.Get("UI.SHOP.dialogue.no_gold"));
+            return;
+        }
+        _refreshQuote = _stock.RefreshGold;
+        RefreshLayer.GetNode<Label>("Title").Text = BlackFlowSpireText.Get("UI.SHOP.confirm_refresh");
+        RefreshLayer.GetNode<Label>("Price").Text = BlackFlowSpireText.Get("UI.SHOP.gold", ("Amount", _stock.RefreshGold));
+        RefreshLayer.GetNode<Label>("Confirm/Caption").Text = BlackFlowSpireText.Get("UI.SHOP.refresh");
+        RefreshLayer.GetNode<Button>("Cancel").Text = BlackFlowSpireText.Get("UI.EMPLOY.cancel");
+        RefreshLayer.Show();
+        RefreshLayer.GetNode<Button>("Cancel").GrabFocus();
+    }
+
+    private void CloseRefresh()
+    {
+        _refreshQuote = null;
+        RefreshLayer.Hide();
+        RestoreRefreshFocus();
+    }
+
+    private void RestoreRefreshFocus()
+    {
+        _restoreRefreshFocus = false;
+        if (!IsVisibleInTree() || GetViewport().GuiGetFocusOwner() != null) return;
+        foreach (var target in new[] { _refresh, DefaultFocus, _leave, _view.GetNode<Button>("Canvas/BuySell/SellButton") })
+        {
+            if (target is BaseButton { Disabled: true } || !target.IsVisibleInTree() || target.FocusMode == FocusModeEnum.None)
+                continue;
+            target.GrabFocus();
+            return;
+        }
+        // During a team handoff all actions can be disabled until the next stock refresh.
+        _restoreRefreshFocus = true;
+    }
+
+    private void CancelLeave()
+    {
+        _confirmLeave = false;
+        RefreshLeaveConfirmation();
+        _leave.GrabFocus();
+    }
+
+    public override void _UnhandledInput(InputEvent input)
+    {
+        if (!IsVisibleInTree() || (!input.IsActionPressed(MegaInput.cancel) && !input.IsActionPressed(MegaInput.back))) return;
+        if (_refreshQuote.HasValue) CloseRefresh();
+        else if (_confirmLeave) CancelLeave();
+        else return;
+        GetViewport().SetInputAsHandled();
+    }
+
     private void RefreshLeaveConfirmation()
     {
         if (_shownLeaveConfirmation == _confirmLeave) return;
         _shownLeaveConfirmation = _confirmLeave;
+        _view.GetNode<Control>("Canvas/LeaveBlock").Visible = _confirmLeave;
+        if (_confirmLeave) _leave.GrabFocus();
         _leavePlayback?.Kill();
         var normal = _leave.GetNode<Control>("Image");
         var confirm = _leave.GetNode<Control>("Confirm");
-        if (!confirm.Visible) confirm.Modulate = new(1, 1, 1, 0);
+        if (!confirm.Visible)
+        {
+            confirm.Position = new(1, confirm.Position.Y);
+            confirm.Modulate = new(1, 1, 1, 0);
+        }
         normal.Show();
         confirm.Show();
         _leavePlayback = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+        _leavePlayback.TweenProperty(confirm, "position:x", _confirmLeave ? -70f : 1f, 0.2);
         _leavePlayback.TweenProperty(normal, "modulate:a", _confirmLeave ? 0f : 1f, 0.2);
         _leavePlayback.TweenProperty(confirm, "modulate:a", _confirmLeave ? 1f : 0f, 0.2);
         _leavePlayback.Finished += () =>
@@ -396,7 +491,7 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
 
     private void RequestLeave()
     {
-        if (_busy || _leavePlayback != null) return;
+        if (_busy || _refreshQuote.HasValue || _leavePlayback != null) return;
         if (_resume != null)
         {
             _resume();
@@ -427,15 +522,16 @@ internal partial class BlackFlowSpireShopController(NMerchantRoom room) : Contro
         if (_busy || _disposed || !TeamSync.CanOperate || !_stock.IsSecret || _inventory.Player.RunState is not RunState state
             || MegaCrit.Sts2.Core.Nodes.Screens.Overlays.NOverlayStack.Instance is not { } overlays) return;
         foreach (var goods in _goods) NHoverTipSet.Remove(goods.Button);
-        Speak(ShopDialogueGroup.Browse);
+        Speak(ShopDialogueGroup.SeedEntry);
         _busy = true;
         Refresh();
         SetCultivationVisible(true);
-        overlays.Push(new BlackFlowSpireCultivationScreen(state, () =>
+        overlays.Push(new BlackFlowSpireCultivationScreen(state, harvested =>
         {
             if (_disposed || !GodotObject.IsInstanceValid(this)) return;
             _busy = false;
             SetCultivationVisible(false);
+            if (harvested) Speak(ShopDialogueGroup.SeedConfirm);
             Refresh();
             ActiveScreenContext.Instance.Update();
         }) { Name = "BlackFlowSpireCultivation" });

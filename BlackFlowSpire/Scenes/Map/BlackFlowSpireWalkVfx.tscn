@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://BlackFlowSpire/Materials/Map/Movement/portal_ring.tres" id="1_ring"]
+[ext_resource type="ArrayMesh" path="res://BlackFlowSpire/Materials/Map/Movement/portal_wave.tres" id="2_wave"]
+[ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/Movement/btn_bg_disturb.tres" id="3_base"]
+[ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/Movement/rl06_node_effect_polar_portal_wave.tres" id="6_wave"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Movement/grey.png" id="9_core"]
+
+[node name="BlackFlowSpireWalkVfx" type="Node2D"]
+
+[node name="PolarWave" type="MeshInstance2D" parent="."]
+scale = Vector2(68.295, 68.295)
+modulate = Color(1, 1, 1, 0.4)
+mesh = ExtResource("2_wave")
+material = ExtResource("6_wave")
+
+[node name="DisturbedRing" type="MeshInstance2D" parent="."]
+position = Vector2(-2.6, -0.1)
+modulate = Color(0.94, 0.94, 0.94, 1)
+scale = Vector2(150, 150)
+mesh = ExtResource("1_ring")
+material = ExtResource("3_base")
+
+[node name="Core" type="Sprite2D" parent="."]
+texture = ExtResource("9_core")
+scale = Vector2(0.95, 0.95)

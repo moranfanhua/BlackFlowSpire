@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://BlackFlowSpire/Scripts/Map/HuntEntryParticles.gd" id="particles"]
+
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="bf_font_Body"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Title.tres" id="bf_font_Title"]
 
@@ -240,10 +242,12 @@ stretch_mode = 0
 self_modulate = Color(1, 1, 1, 1)
 
 [node name="bg_right" type="Control" parent="group_bg/root_back"]
-layout_mode = 0
-offset_left = 630.5
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -649.5
 offset_top = 44.000003814697266
-offset_right = 1306.5
+offset_right = 26.5
 offset_bottom = 800.0000038146973
 pivot_offset = Vector2(338, 378)
 scale = Vector2(1, 1)
@@ -332,6 +336,7 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
 
 [node name="smoke2" type="Control" parent="group_bg/particle_ctrl_behind"]
 layout_mode = 0
@@ -343,6 +348,7 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
 
 [node name="smoke_down" type="Control" parent="group_bg/particle_ctrl_behind"]
 layout_mode = 0
@@ -354,6 +360,7 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
 
 [node name="behind1" type="Control" parent="group_bg/particle_ctrl_behind"]
 layout_mode = 0
@@ -365,6 +372,7 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
 
 [node name="behind2" type="Control" parent="group_bg/particle_ctrl_behind"]
 layout_mode = 0
@@ -376,6 +384,27 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
+
+[node name="shiny1" type="Control" parent="group_bg/particle_ctrl_behind"]
+layout_mode = 0
+offset_left = -293.8
+offset_top = 70.4
+offset_right = -293.8
+offset_bottom = 70.4
+scale = Vector2(100, 100)
+mouse_filter = 2
+script = ExtResource("particles")
+
+[node name="shiny2" type="Control" parent="group_bg/particle_ctrl_behind"]
+layout_mode = 0
+offset_left = 379.5
+offset_top = 67.1
+offset_right = 379.5
+offset_bottom = 67.1
+scale = Vector2(100, 100)
+mouse_filter = 2
+script = ExtResource("particles")
 
 [node name="particle_burst" type="Control" parent="group_bg"]
 layout_mode = 0
@@ -388,6 +417,7 @@ scale = Vector2(100, 100)
 mouse_filter = 2
 visible = false
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
 
 [node name="fx_circle2" type="Control" parent="group_bg"]
 layout_mode = 0
@@ -850,6 +880,7 @@ mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
 
 [node name="root_mask4" type="Control" parent="group_wolf"]
+clip_contents = true
 layout_mode = 0
 offset_left = 250.0
 offset_top = 1.0
@@ -885,6 +916,7 @@ stretch_mode = 0
 self_modulate = Color(1, 1, 1, 1)
 
 [node name="root_mask3" type="Control" parent="group_wolf"]
+clip_contents = true
 layout_mode = 0
 offset_left = 174.0
 offset_top = 0.0
@@ -945,6 +977,7 @@ stretch_mode = 0
 material = ExtResource("mat_31")
 
 [node name="root_mask2" type="Control" parent="group_wolf"]
+clip_contents = true
 layout_mode = 0
 offset_left = 0.0
 offset_top = 1.0
@@ -1004,6 +1037,7 @@ stretch_mode = 0
 self_modulate = Color(1, 1, 1, 1)
 
 [node name="root_mask" type="Control" parent="group_wolf"]
+clip_contents = true
 layout_mode = 0
 offset_left = 96.0054988861084
 offset_top = 6.999992370605469
@@ -1103,8 +1137,8 @@ anchor_bottom = 1.0
 mouse_filter = 2
 text = "BLACK_FLOW_SPIRE.UI.HUNT.message"
 metadata/loc_key = "UI.HUNT.message"
-theme_override_font_sizes/font_size = 16
-theme_override_colors/font_color = Color(0.94, 0.94, 0.94, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.6684, 0.6684, 0.6684, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -1129,8 +1163,8 @@ anchor_bottom = 1.0
 mouse_filter = 2
 text = "BLACK_FLOW_SPIRE.UI.HUNT.title"
 metadata/loc_key = "UI.HUNT.title"
-theme_override_font_sizes/font_size = 28
-theme_override_colors/font_color = Color(0.63, 0.17, 0.17, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6274, 0.1686, 0.1686, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -1440,8 +1474,8 @@ anchor_bottom = 1.0
 mouse_filter = 2
 text = "BLACK_FLOW_SPIRE.UI.HUNT.confirm"
 metadata/loc_key = "UI.HUNT.confirm"
-theme_override_font_sizes/font_size = 20
-theme_override_colors/font_color = Color(0.94, 0.94, 0.94, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -1464,7 +1498,6 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_default_cursor_shape = 2
-disabled = true
 theme_override_styles/normal = SubResource("empty")
 theme_override_styles/hover = SubResource("empty")
 theme_override_styles/pressed = SubResource("empty")
@@ -1492,6 +1525,7 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
 
 [node name="small1" type="Control" parent="partcle_front_loop_ctrl"]
 layout_mode = 0
@@ -1503,6 +1537,7 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
 
 [node name="up1" type="Control" parent="partcle_front_loop_ctrl"]
 layout_mode = 0
@@ -1514,6 +1549,7 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
 
 [node name="up2" type="Control" parent="partcle_front_loop_ctrl"]
 layout_mode = 0
@@ -1525,6 +1561,7 @@ pivot_offset = Vector2(0, 0)
 scale = Vector2(100, 100)
 mouse_filter = 2
 modulate = Color(1, 1, 1, 1.0)
+script = ExtResource("particles")
 
 [node name="trans_red" type="Control" parent="."]
 layout_mode = 0

@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/currency-icon.png" id="gold"]
+
+[node name="RefreshLayer" type="Control"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+
+[node name="Veil" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0,0,0,0.65)
+mouse_filter = 2
+
+[node name="Panel" type="ColorRect" parent="."]
+anchor_top = 0.5
+anchor_bottom = 0.5
+anchor_right = 1.0
+offset_top = -164
+offset_bottom = 162
+color = Color(0.08,0.09,0.09,0.98)
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -500
+offset_right = 500
+offset_top = -158.3
+offset_bottom = -78.3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gold" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -50
+offset_right = 50
+offset_top = -91.5
+offset_bottom = 8.5
+mouse_filter = 2
+texture = ExtResource("gold")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -500
+offset_right = 500
+offset_top = 2.8000000000000007
+offset_bottom = 42.8
+mouse_filter = 2
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Remaining" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -500
+offset_right = 500
+offset_top = 36.6
+offset_bottom = 68.6
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cancel" type="Button" parent="."]
+anchor_left = 0
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = 91.5
+offset_bottom = 162.5
+focus_neighbor_left = NodePath("../Confirm")
+focus_neighbor_right = NodePath("../Confirm")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../Confirm")
+focus_previous = NodePath("../Confirm")
+mouse_default_cursor_shape = 2
+
+[node name="Art" type="ColorRect" parent="Cancel"]
+show_behind_parent = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.23,0.24,0.24,1)
+mouse_filter = 2
+
+[node name="Confirm" type="Button" parent="."]
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = 91.5
+offset_bottom = 162.5
+focus_neighbor_left = NodePath("../Cancel")
+focus_neighbor_right = NodePath("../Cancel")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../Cancel")
+focus_previous = NodePath("../Cancel")
+mouse_default_cursor_shape = 2
+
+[node name="Art" type="ColorRect" parent="Confirm"]
+show_behind_parent = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.12,0.49,0.4,1)
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Confirm"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2

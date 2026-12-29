@@ -37,10 +37,11 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
     private EventView _view = null!;
     private BlackFlowSpireStashedTicketUseView? _ticketUse;
     private bool _hasTickets;
+    private bool? _decision;
     private bool _submitted;
     private bool _focused;
     public NetScreenType ScreenType => NetScreenType.Room;
-    public Control? DefaultFocusedControl => _ticketUse?.DefaultFocus ?? (_submitted ? null : _view?.GetChoice(_hasTickets ? 2 : 1));
+    public Control? DefaultFocusedControl => _ticketUse?.DefaultFocus ?? (_submitted ? null : _decision.HasValue ? _view.LeaveButton : _view?.GetChoice(_hasTickets ? 2 : 1));
     private bool ValidContext => BlackFlowSpireRuntime.CanContinueRun && ReferenceEquals(BlackFlowSpireRuntime.State, state)
         && GodotObject.IsInstanceValid(screen) && screen.IsOpen;
 
@@ -49,7 +50,7 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
         SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft);
         FitViewport();
         MouseFilter = MouseFilterEnum.Stop;
-        _view = new EventView(this, OnChoice);
+        _view = new EventView(this, OnChoice, FinishResult);
         if (TeamSync.IsOnline && TeamSync.CanOperate) AddChild(new BlackFlowSpireTeamMapStatus(state));
         ModLocalization.RefreshWithLocale(this, Refresh);
         Refresh();
@@ -77,6 +78,13 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
         var final = node.Content == BlackFlowSpireNodeContent.Final;
         var key = final ? "UI.FLOOR_EXIT.FINAL" : "UI.FLOOR_EXIT.PATH";
         var background = EventView.LoadTexture(BlackFlowSpireFloorExitRules.Background(map, node));
+        if (_decision is bool accepted)
+        {
+            var option = accepted ? ".accept" : ".leave";
+            _view.SetStory(background, BlackFlowSpireText.Get(key + option), BlackFlowSpireText.Get(key + option + "_description"));
+            _view.ShowResult(BlackFlowSpireText.Get(key + option));
+            return;
+        }
         _view.SetStory(background, BlackFlowSpireText.Get(key + ".title"), BlackFlowSpireText.Get(key + ".description"));
         _hasTickets = final && StashedTicketService.HasEventTickets(state);
         List<EventOption> options =
@@ -101,7 +109,7 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
             return;
         }
         FitViewport();
-        if (_ticketUse == null && _hasTickets != HasTickets())
+        if (!_decision.HasValue && _ticketUse == null && _hasTickets != HasTickets())
         {
             _focused = false;
             Refresh();
@@ -117,7 +125,10 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
     {
         if (!_hasTickets || index != 1)
         {
-            Choose(index == 0);
+            if (_decision.HasValue || !ValidContext || !TeamSync.CanTravel(state)) return;
+            _decision = index == 0;
+            _focused = false;
+            Refresh();
             return;
         }
         if (_ticketUse != null || _submitted || !ValidContext) return;
@@ -139,9 +150,16 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
         Refresh();
     }
 
-    private void Choose(bool accept)
+    private void FinishResult()
     {
-        if (_ticketUse != null || _submitted || !ValidContext || !TeamSync.CanTravel(state)) return;
+        if (_decision is not bool accept || _submitted || !ValidContext) return;
+        if (!TeamSync.CanTravel(state))
+        {
+            _decision = null;
+            _focused = false;
+            Refresh();
+            return;
+        }
         _submitted = true;
         _view.SetBusy(true);
         if (ReferenceEquals(NModalContainer.Instance?.OpenModal, this)) NModalContainer.Instance.Clear();
@@ -151,7 +169,11 @@ internal partial class BlackFlowSpireFloorExitScreen(RunState state, NMapScreen 
     public override void _UnhandledInput(InputEvent input)
     {
         if (_ticketUse != null || !input.IsActionPressed(MegaInput.cancel) && !input.IsActionPressed(MegaInput.back)) return;
-        Choose(false);
+        if (!_decision.HasValue && !_submitted)
+        {
+            _view.ResetSelection();
+            DefaultFocusedControl?.GrabFocus();
+        }
         GetViewport().SetInputAsHandled();
     }
 }

@@ -3,7 +3,7 @@ extends Control
 
 const PANEL_SIZE := Vector2(961, 574)
 const Curves = preload("res://BlackFlowSpire/Scripts/Map/BlackFlowSpireMarkerAnimation.gd")
-const INFO_NODES := ["Background", "Roots", "Light", "Plants", "Specks", "Evolve", "Dust", "CategoryDust",
+const INFO_NODES := ["Background", "Roots", "Light", "LeftPlants", "Plants", "Specks", "Evolve", "Dust", "CategoryDust",
 	"Icon", "Category", "CategoryIcon", "CategoryGlow", "Title", "NameBackdrop", "Description",
 	"DescriptionBackdrop", "Price", "Uses", "LeafLeft", "LeafRight"]
 var _entrance: Tween
@@ -15,6 +15,7 @@ var _button_positions: Dictionary
 
 func _ready() -> void:
 	resized.connect(_layout)
+	$Backdrop.gui_input.connect(_backdrop_input)
 	visibility_changed.connect(_reset_when_hidden)
 	_clips = JSON.parse_string(FileAccess.get_file_as_string("res://BlackFlowSpire/Data/Presentation/warehouse.json"))
 	for path in INFO_NODES:
@@ -23,6 +24,12 @@ func _ready() -> void:
 	for item in [$Panel/Actions, $Panel/Previous, $Panel/Next]:
 		_button_positions[item] = item.position
 	_layout()
+
+func _backdrop_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if not $Panel.get_global_rect().has_point(get_global_mouse_position()):
+			$Backdrop.accept_event()
+			$Panel/Back.pressed.emit()
 
 func _layout() -> void:
 	var factor := minf(size.x / 1422.222222, size.y / 800.0)
@@ -37,13 +44,19 @@ func bind_part(title: String, description: String, icon: String, category: Strin
 	$Panel/Category.text = category_title
 	$Panel/Description.text = description if flavor.is_empty() else description + "\n\n[color=#a6a6a6][i]" + flavor + "[/i][/color]"
 	$Panel/Price/Amount.text = str(value)
-	$Panel/Icon.bind_part(icon, category, uses, maximum, loaded)
+	$Panel/Icon.bind_part(icon, category, uses, maximum, loaded, true)
 	$Panel/CategoryIcon.texture = $Panel/Icon/Type.texture
 	$Panel/Icon/Type.hide()
-	$Panel/Icon/Uses.hide()
 	$Panel/Uses.visible = maximum > 0
 	$Panel/Uses/Text.text = uses_text
-	$Panel/CategoryGlow.visible = category == "processed"
+	var color: Color = {
+		"processed": Color(0.32157, 0.15294, 0.73725, 0.85882),
+		"natural": Color(0.15019, 0.70755, 0.65410, 1),
+		"concept": Color(0.10588, 0.40392, 0.6, 1),
+	}[category]
+	$Panel/CategoryDust.color = color
+	$Panel/CategoryGlow.self_modulate = color.lightened(0.35)
+	$Panel/Actions/Equip/Background.self_modulate.a = 0.7 if loaded else 1.0
 	$Panel/Actions/Equip/Background.texture = load("res://BlackFlowSpire/Images/Ui/Warehouse/unequip.png" if loaded else "res://BlackFlowSpire/Images/Ui/Warehouse/equip.png")
 
 func enter() -> void:
@@ -55,7 +68,7 @@ func enter() -> void:
 		bg + "bg": [$Panel/Background], bg + "root": [$Panel/Roots],
 		bg + "bg_show_color": [$Panel/Light], bg + "evolve": [$Panel/Evolve],
 		bg + "ui_particle": [$Panel/Dust, $Panel/CategoryDust, $Panel/Specks],
-		bg + "right_doc": [$Panel/Plants],
+		bg + "left_doc": [$Panel/LeftPlants], bg + "right_doc": [$Panel/Plants],
 		bg + "group_leaf/left": [$Panel/LeafLeft], bg + "group_leaf/right": [$Panel/LeafRight],
 		"panel_info/detail_card_container/module_detail_container":
 			[$Panel/Icon, $Panel/Category, $Panel/CategoryIcon, $Panel/CategoryGlow, $Panel/Title,

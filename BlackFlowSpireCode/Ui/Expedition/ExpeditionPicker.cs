@@ -30,7 +30,7 @@ internal sealed class ExpeditionPicker
         _canvas = _view.GetNode<Control>("Canvas");
         _back = Node<Button>("Back");
         _confirm = Node<Button>("Confirm");
-        var grid = Node<GridContainer>("Scroll/Cards");
+        var grid = Node<GridContainer>("Scroll/Padding/Cards");
         var itemScene = ResourceLoader.Load<PackedScene>(SceneFolder + "BlackFlowSpireExpeditionCard.tscn");
         foreach (var card in owner.Deck.Cards.Where(BlackFlowSpireGenerationService.CanDispatchCard))
         {
@@ -38,6 +38,8 @@ internal sealed class ExpeditionPicker
             grid.AddChild(item);
             item.GetNode<TextureRect>("Portrait").Texture = card.Portrait;
             item.GetNode<Label>("Name").Text = card.Title;
+            // RoguelikeExpeditionCharCardViewBase.RenderCard checks the current upgrade phase.
+            item.GetNode<TextureRect>("UpgradeFlag").Visible = card.IsUpgraded;
             item.Pressed += () => Select(card);
             _items.Add((item, card));
         }

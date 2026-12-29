@@ -132,7 +132,11 @@ internal partial class BlackFlowSpirePotionPackSelectionScreen(IReadOnlyList<Pot
                 button.Scale = Vector2.One;
             }));
             button.Connect(NClickableControl.SignalName.Released, Callable.From<NButton>(_ => TaskHelper.RunSafely(Claim(potion))));
-            CreateTween().TweenProperty(button, "modulate:a", 1f, 0.4).From(0f);
+            var reveal = CreateTween().SetParallel().SetEase(Tween.EaseType.Out);
+            reveal.TweenProperty(button, "position", button.Position, 0.5)
+                .From(new Vector2(-140, -180)).SetTrans(Tween.TransitionType.Expo);
+            reveal.TweenProperty(button, "modulate", Colors.White, 1.0)
+                .From(Colors.Black).SetTrans(Tween.TransitionType.Cubic);
         }
         for (var index = 0; index < _buttons.Count; index++)
         {

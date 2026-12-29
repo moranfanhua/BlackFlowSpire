@@ -1,3 +1,4 @@
+using BlackFlowSpire.Audio;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Map.Presentation;
@@ -7,6 +8,7 @@ using BlackFlowSpire.Runtime;
 using BlackFlowSpire.Ui.Common;
 using Godot;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
@@ -16,6 +18,27 @@ namespace BlackFlowSpire.Ui.Map;
 
 internal static class PassageUi
 {
+    public static async Task PlayTransition()
+    {
+        if (NonInteractiveMode.IsActive || NRun.Instance is not { } run || !run.IsInsideTree()) return;
+        CanvasLayer? dialog = null;
+        try
+        {
+            dialog = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpirePassageDialog.tscn").Instantiate<CanvasLayer>();
+            dialog.GetNode<Label>("Passage/text_tip/Graphic").Text = BlackFlowSpireText.Get("UI.PASSAGE.transition");
+            dialog.GetNode<Label>("Passage/btn_continue/text_continue/Graphic").Text = "SKIP";
+            var closed = dialog.ToSignal(dialog, Node.SignalName.TreeExited);
+            run.AddChild(dialog);
+            UiSound.Play(dialog, "g_ui_teleportation_rl6");
+            await closed;
+        }
+        catch (Exception error)
+        {
+            if (GodotObject.IsInstanceValid(dialog)) dialog.Free();
+            Entry.Logger.Error($"[BlackFlowSpire] Passage animation unavailable: {error}");
+        }
+    }
+
     public static void Show(Control parent, NMapScreen screen, RunState state) =>
         parent.AddChild(new BlackFlowSpirePassageLayer(state, screen) { Name = "BlackFlowSpirePassageLayer" });
 

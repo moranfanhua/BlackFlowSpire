@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/Movement/rl06_node_effect_polar_portal_wave.tres" id="effect_polar_portal_wave"]
+[ext_resource type="ArrayMesh" path="res://BlackFlowSpire/Materials/Map/Movement/portal_wave.tres" id="mesh"]
+[ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/NodeEffects/effect_polar_light.tres" id="effect_polar_light"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Markers/portal_node_lightspot_sheet.png" id="spots"]
+
+[sub_resource type="CanvasItemMaterial" id="SpotMaterial"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = true
+
+[sub_resource type="Gradient" id="Tint"]
+colors = PackedColorArray(0.442983, 0.841509, 0.747881, 0.505882, 0.513058, 0.909434, 0.639445, 1)
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(1,1,1,0, 1,1,1,1, 1,1,1,1, 1,1,1,0)
+
+[node name="portal_green" type="Node2D"]
+position = Vector2(40, 40)
+
+[node name="polar_mesh_wave" type="MeshInstance2D" parent="."]
+mesh = ExtResource("mesh")
+position = Vector2(0, 1.8)
+scale = Vector2(72.69, 72.69)
+material = ExtResource("effect_polar_portal_wave")
+modulate = Color(0.632075, 1, 0.838462, 0.47451)
+
+[node name="polar_mesh_light" type="MeshInstance2D" parent="."]
+mesh = ExtResource("mesh")
+position = Vector2(0, 1.8)
+scale = Vector2(57.7, 57.7)
+material = ExtResource("effect_polar_light")
+modulate = Color(0.363596, 0.864151, 0.714, 0.411765)
+
+[node name="LightSpots" type="CPUParticles2D" parent="."]
+material = SubResource("SpotMaterial")
+texture = ExtResource("spots")
+amount = 6
+lifetime = 3.0
+lifetime_randomness = 0.666667
+preprocess = 3.0
+emission_shape = 2
+emission_sphere_radius = 29.0
+gravity = Vector2(0, 0)
+scale_amount_min = 0.078125
+scale_amount_max = 0.3125
+color_initial_ramp = SubResource("Tint")
+color_ramp = SubResource("Fade")
+anim_offset_max = 1.0

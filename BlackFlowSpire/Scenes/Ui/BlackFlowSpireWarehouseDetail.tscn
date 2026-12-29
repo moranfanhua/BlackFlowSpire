@@ -112,20 +112,22 @@ mouse_filter = 2
 modulate = Color(1, 1, 1, 0.42)
 
 [node name="LeafLeft" type="TextureRect" parent="Panel"]
-offset_left = 135
-offset_top = 19
-offset_right = 485
-offset_bottom = 469
+offset_left = 177.9
+offset_top = 35.6
+offset_right = 527.9
+offset_bottom = 485.6
+pivot_offset = Vector2(207.5, 104.8)
 texture = ExtResource("leaf-left")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 
 [node name="LeafRight" type="TextureRect" parent="Panel"]
-offset_left = 485
-offset_top = 40
-offset_right = 885
-offset_bottom = 490
+offset_left = 527.9
+offset_top = 56.2
+offset_right = 927.9
+offset_bottom = 506.2
+pivot_offset = Vector2(125.53, 125.04)
 texture = ExtResource("leaf-right")
 expand_mode = 1
 stretch_mode = 5
@@ -160,7 +162,7 @@ color_ramp = SubResource("dust_fade")
 
 [node name="CategoryDust" type="CPUParticles2D" parent="Panel"]
 material = SubResource("dust_additive")
-position = Vector2(170, 112)
+position = Vector2(258.3, 126.5)
 amount = 2
 lifetime = 2.0
 preprocess = 2.0
@@ -184,10 +186,13 @@ expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 
+[node name="LeftPlants" type="Control" parent="Panel"]
+mouse_filter = 2
+
 [node name="Plants" type="Control" parent="Panel"]
 mouse_filter = 2
 
-[node name="Plant1" type="TextureRect" parent="Panel/Plants"]
+[node name="Plant1" type="TextureRect" parent="Panel/LeftPlants"]
 offset_left = 123
 offset_top = 148
 offset_right = 209
@@ -197,7 +202,7 @@ expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 
-[node name="Plant2" type="TextureRect" parent="Panel/Plants"]
+[node name="Plant2" type="TextureRect" parent="Panel/LeftPlants"]
 offset_left = 97
 offset_top = 223
 offset_right = 155
@@ -207,7 +212,7 @@ expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 
-[node name="Plant3" type="TextureRect" parent="Panel/Plants"]
+[node name="Plant3" type="TextureRect" parent="Panel/LeftPlants"]
 offset_left = 129
 offset_top = 249
 offset_right = 169
@@ -217,7 +222,7 @@ expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 
-[node name="Plant4" type="TextureRect" parent="Panel/Plants"]
+[node name="Plant4" type="TextureRect" parent="Panel/LeftPlants"]
 offset_left = 101
 offset_top = 283
 offset_right = 174
@@ -268,10 +273,10 @@ stretch_mode = 5
 mouse_filter = 2
 
 [node name="CategoryGlow" type="TextureRect" parent="Panel"]
-offset_left = 64
-offset_top = 50
-offset_right = 316
-offset_bottom = 235
+offset_left = 121.9
+offset_top = 43.9
+offset_right = 373.9
+offset_bottom = 228.9
 texture = ExtResource("detail-category")
 expand_mode = 1
 stretch_mode = 5
@@ -356,10 +361,10 @@ mouse_filter = 2
 horizontal_alignment = 2
 
 [node name="Uses" type="Control" parent="Panel"]
-offset_left = 740
-offset_top = 157
-offset_right = 910
-offset_bottom = 210
+offset_left = 581.9
+offset_top = 160.1
+offset_right = 751.9
+offset_bottom = 213.1
 mouse_filter = 2
 
 [node name="Background" type="NinePatchRect" parent="Panel/Uses"]
@@ -406,10 +411,10 @@ mouse_filter = 2
 modulate = Color(1, 1, 1, 0.48)
 
 [node name="Description" type="RichTextLabel" parent="Panel"]
-offset_left = 339
-offset_top = 235
-offset_right = 833
-offset_bottom = 372
+offset_left = 339.4
+offset_top = 235.5
+offset_right = 759.4
+offset_bottom = 380.5
 bbcode_enabled = true
 mouse_filter = 0
 theme_override_fonts/normal_font = ExtResource("body")

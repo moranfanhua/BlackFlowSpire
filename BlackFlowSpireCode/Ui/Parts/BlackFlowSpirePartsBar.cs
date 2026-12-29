@@ -1,3 +1,4 @@
+using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Collectibles.Runtime;
 using BlackFlowSpire.Parts.Runtime;
 using BlackFlowSpire.Persistence;
@@ -98,7 +99,7 @@ internal partial class BlackFlowSpirePartsBar(NGlobalUi globalUi, RunState state
         if (_collectibles.IsOpen) _collectibles.Close();
         else
         {
-            _collectibles.Refresh(BlackFlowSpireCollectibleService.GetInventory(state));
+            _collectibles.Refresh(state, BlackFlowSpireCollectibleService.GetInventory(state));
             _collectibles.Open();
         }
     }
@@ -128,11 +129,16 @@ internal partial class BlackFlowSpirePartsBar(NGlobalUi globalUi, RunState state
     {
         if (!BlackFlowSpireGenerationService.IsEnabled(state)) return;
         var inventory = BlackFlowSpireGenerationService.GetEngine(state);
-        _collectibles.Refresh(inventory.Collectibles);
+        _collectibles.Refresh(state, inventory.Collectibles);
+        if (globalUi.MapScreen.IsOpen && globalUi.Overlays.ScreenCount == 0
+            && MegaCrit.Sts2.Core.Nodes.NRun.Instance?.HasNode("BlackFlowSpireZoneEntry") == false)
+            BlackFlowSpireCollectibleScreen.ShowPendingParts(state);
         _stashedTickets.Refresh();
         _employCards.Refresh();
         var data = (BlackFlowSpirePartService.TotalAppraisal(inventory), inventory.TotalPartCount, inventory.Capacity);
         if (_shown == data) return;
+        if (_shown is { } previous && previous.Count <= previous.Capacity && inventory.IsOverloaded)
+            BlackFlowSpireToast.Show(this, BlackFlowSpireText.Get("UI.PARTS.overloaded"), overloaded: true);
         _shown = data;
         _view.Call("bind_box", data.Item1, data.TotalPartCount, data.Capacity);
     }

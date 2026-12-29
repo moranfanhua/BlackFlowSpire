@@ -1,6 +1,7 @@
 using BlackFlowSpire.Map.Models;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Topia;
+using BlackFlowSpire.Stages;
 using static BlackFlowSpire.Map.Presentation.BlackFlowSpireNodeVisuals;
 
 namespace BlackFlowSpire.Map.Presentation;
@@ -9,6 +10,20 @@ public sealed record BlackFlowSpireNodeView(string IconKey, string Type, string 
 
 public static class BlackFlowSpireNodePresentation
 {
+    // Snapshot the destination before even the first step can reveal it.
+    internal static int? HiddenBattleAtDeparture(BlackFlowSpireMap map, int targetId)
+    {
+        var target = map.GetNode(targetId);
+        return target.Kind == BlackFlowSpireNodeKind.Combat && !target.Completed
+            && !BlackFlowSpireResidentRules.IsSpecialCombat(map, target)
+            && Get(target, map: map).IconKey == HIDE_BATTLE ? targetId : null;
+    }
+
+    internal static bool ShouldShowEmergency(BlackFlowSpireMap map, BlackFlowSpireExplorationProgress progress,
+        BlackFlowSpireBattleVariant variant) =>
+        variant == BlackFlowSpireBattleVariant.Emergency && progress.HuntPhase == BlackFlowSpireHuntPhase.None
+        && progress.HiddenBattleNodeId == map.PositionNodeId && progress.PendingNodeId == map.PositionNodeId;
+
     public static BlackFlowSpireNodeView Get(BlackFlowSpireNode node, bool revealAll = false, string? bossTitle = null,
         BlackFlowSpireMap? map = null) => Get(node, revealAll, bossTitle, map, showResident: true);
 

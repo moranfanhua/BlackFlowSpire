@@ -1,3 +1,4 @@
+using BlackFlowSpire.Ui.Common;
 using BlackFlowSpire.Map.Exploration;
 using BlackFlowSpire.Map.Presentation;
 using BlackFlowSpire.Multiplayer;
@@ -14,6 +15,7 @@ internal sealed class SacrificePicker
     private const string ImageFolder = "res://BlackFlowSpire/Images/Events/Sacrifice/";
     private static readonly Vector2 Design = new(1422.2222f, 800);
     // Top-left coordinates in the 180-unit sacrifice_item_icon prefab, including the part_star scale.
+    private static readonly float[] StarAngles = [0, 26.634f, 48.663f, 90.488f, -73.968f];
     private static readonly Vector2[] StarPositions = [new(134.35f, 9.33f), new(146.39f, 18.45f),
         new(151.42f, 36.81f), new(149.55f, 56.82f), new(147.33f, 77.87f)];
 
@@ -45,7 +47,11 @@ internal sealed class SacrificePicker
         _back.Pressed += back;
         _confirm.Pressed += () =>
         {
-            if (_selected is not { } selected) return;
+            if (_selected is not { } selected)
+            {
+                BlackFlowSpireToast.Show(_view, Text("picker.prompt"));
+                return;
+            }
             if (selected.Loaded) OpenJudge(() => confirm(selected.Argument));
             else confirm(selected.Argument);
         };
@@ -136,7 +142,7 @@ internal sealed class SacrificePicker
         for (var i = 0; i < _items.Length; i++)
         {
             var offer = _offers[i];
-            _items[i].GetNode<Control>("Selected").Visible = _selected == offer;
+            Fade(_items[i].GetNode<Control>("Selected"), _selected == offer);
             _items[i].GetNode<Label>("LoadedText").Text = Text("picker.loaded");
             _items[i].TooltipText = NameOf(offer);
         }
@@ -146,12 +152,32 @@ internal sealed class SacrificePicker
         SetBusy(false);
     }
 
+    private readonly Dictionary<Control, (bool Visible, Tween? Animation)> _fades = [];
+
+    private void Fade(Control layer, bool visible)
+    {
+        if (!_fades.TryGetValue(layer, out var previous))
+        {
+            layer.Visible = visible;
+            layer.Modulate = new(1, 1, 1, visible ? 1 : 0);
+            _fades[layer] = (visible, null);
+            return;
+        }
+        if (previous.Visible == visible) return;
+        previous.Animation?.Kill();
+        layer.Show();
+        var tween = layer.CreateTween().SetIgnoreTimeScale();
+        _fades[layer] = (visible, tween);
+        tween.TweenProperty(layer, "modulate:a", visible ? 1f : 0f, 0.15);
+        tween.Finished += () => { layer.Visible = visible; _fades[layer] = (visible, null); };
+    }
+
     public void SetBusy(bool busy)
     {
         _back.Disabled = busy || _judge != null;
-        _confirm.Disabled = busy || _judge != null || _selected == null;
-        _confirm.GetNode<Control>("Artwork").Visible = _selected != null;
-        _confirm.GetNode<Control>("DisabledArtwork").Visible = _selected == null;
+        _confirm.Disabled = busy || _judge != null;
+        Fade(_confirm.GetNode<Control>("Artwork"), _selected != null);
+        Fade(_confirm.GetNode<Control>("DisabledArtwork"), _selected == null);
         foreach (var button in _items) button.Disabled = busy || _judge != null;
     }
 
@@ -236,13 +262,14 @@ internal sealed class SacrificePicker
         };
         for (var i = 0; i < Math.Min(maxUses, StarPositions.Length); i++)
             AddTexture(holder, Asset(i < offer.Uses ? "move_mode_icon_times" : "move_mode_icon_times_empty"),
-                StarPositions[i], new(18.72f, 18.72f), scale);
+                StarPositions[i], new(18.72f, 18.72f), scale, StarAngles[i]);
     }
 
-    private static void AddTexture(Control parent, Texture2D texture, Vector2 position, Vector2 size, float scale) =>
+    private static void AddTexture(Control parent, Texture2D texture, Vector2 position, Vector2 size, float scale, float angle = 0) =>
         parent.AddChild(new TextureRect
         {
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+            PivotOffset = size * scale / 2, RotationDegrees = angle,
             Texture = texture, Position = position * scale, Size = size * scale,
             MouseFilter = Control.MouseFilterEnum.Ignore
         });

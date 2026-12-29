@@ -21,9 +21,6 @@ internal static class TopiaUi
     private const string NodeOverlayScenePath = "res://BlackFlowSpire/Scenes/Map/BlackFlowSpireNodeTopiaOverlay.tscn";
     private const string TransitionScenePath = "res://BlackFlowSpire/Scenes/Map/BlackFlowSpireTopiaTransition.tscn";
 
-    private static readonly Color GoodAreaTint = new(0.45f, 0.88f, 0.78f, 0.46f);
-    private static readonly Color BadAreaTint = new(0.52f, 0.09f, 0.13f, 0.56f);
-
     public static Texture2D? LoadIcon(string? iconId)
     {
         if (string.IsNullOrWhiteSpace(iconId)) return null;
@@ -31,11 +28,11 @@ internal static class TopiaUi
         return ResourceLoader.Exists(path) ? ResourceLoader.Load<Texture2D>(path) : null;
     }
 
-    public static void RenderAreaLayer(Control world, BlackFlowSpireMap map, Vector2 spacing)
+    public static void RenderAreaLayer(Control world, BlackFlowSpireMap map, Vector2 spacing, Vector2 origin, bool fadeIn)
     {
         var tiles = BlackFlowSpireTopiaRules.ComputeAreaTiles(map);
         if (tiles.Count == 0 || map.Topia is not { Cleared: false } topia
-            || BlackFlowSpireTopiaCatalog.FindPractopia(topia.PractopiaId) is not { } main)
+            || BlackFlowSpireTopiaCatalog.FindPractopia(topia.PractopiaId) is null)
             return;
 
         var layer = new Control
@@ -45,14 +42,20 @@ internal static class TopiaUi
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
         world.AddChild(layer);
-        var tint = main.IsPositive ? GoodAreaTint : BadAreaTint;
+        if (fadeIn)
+        {
+            layer.Modulate = new Color(1, 1, 1, 0);
+            layer.CreateTween().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In)
+                .TweenProperty(layer, "modulate:a", 1f, 1.5);
+        }
+        var material = ResourceLoader.Load<ShaderMaterial>("res://BlackFlowSpire/Materials/Map/WeatherArea.tres");
         foreach (var tile in tiles)
         {
             var path = $"{AreaTileDirectory}area_tile_{tile.Mask}.png";
             if (!ResourceLoader.Exists(path)) continue;
             var texture = ResourceLoader.Load<Texture2D>(path);
-            var centerX = 80f + (tile.GridX - 0.5f) * spacing.X;
-            var centerY = 80f + (map.Options.Height - 0.5f - tile.GridY) * spacing.Y;
+            var centerX = origin.X + (tile.GridX - 0.5f) * spacing.X;
+            var centerY = origin.Y + (map.Options.Height - 0.5f - tile.GridY) * spacing.Y;
             var rect = new TextureRect
             {
                 Texture = texture,
@@ -60,7 +63,8 @@ internal static class TopiaUi
                 Size = spacing,
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.Scale,
-                Modulate = tint,
+                Material = material,
+                Modulate = new Color(1, 1, 1, 76f / 255f),
                 MouseFilter = Control.MouseFilterEnum.Ignore
             };
             layer.AddChild(rect);
@@ -87,7 +91,7 @@ internal static class TopiaUi
                 child.Material = mat;
         }
 
-        if (!BlackFlowSpireTopiaRules.IsTopiaEye(map, nodeId)) return;
+        if (kind != BlackFlowSpireTopiaPositiveKind.Bad || !BlackFlowSpireTopiaRules.IsTopiaEye(map, nodeId)) return;
         var eye = ResourceLoader.Load<PackedScene>(EyeScenePath).Instantiate<Control>();
         eye.Position = visual.Size / 2f - eye.Size / 2f;
         visual.AddChild(eye);
@@ -106,20 +110,21 @@ internal static class TopiaUi
         var main = map?.Topia is { Cleared: false } w ? BlackFlowSpireTopiaCatalog.FindPractopia(w.PractopiaId) : null;
         var sub = main != null ? BlackFlowSpireTopiaCatalog.FindSubPractopia(map!.Topia?.SubPractopiaId) : null;
         var utopia = map != null && map.Utopias.Count > 0 ? BlackFlowSpireTopiaCatalog.FindUtopia(map.Utopias[0]) : null;
-        var active = main != null || utopia != null;
+        var inPortal = map?.IsPortal == true;
+        var active = inPortal ? utopia != null : main != null;
         topiaIconSlot.Visible = active;
         topiaHotspot.Visible = active;
 
         var data = new Godot.Collections.Dictionary
         {
-            ["has_practopia"] = main != null,
-            ["has_utopia"] = utopia != null,
+            ["has_practopia"] = !inPortal && main != null,
+            ["has_utopia"] = inPortal && utopia != null,
             ["tab_practopia"] = BlackFlowSpireText.Get("TOPIA.UI.tab_practopia"),
             ["tab_utopia"] = BlackFlowSpireText.Get("TOPIA.UI.tab_utopia"),
         };
 
         var topIcon = topiaIconSlot.GetNode<Control>("WeatherIconItem");
-        if (main != null)
+        if (!inPortal && main != null)
         {
             var title = FormatPractopiaTitle(main, sub);
             var effect = FormatPractopiaEffect(main, sub, map!.Topia!.TopiaStep);
@@ -138,17 +143,17 @@ internal static class TopiaUi
             data["hud_title"] = title;
         }
 
-        if (utopia != null)
+        if (inPortal && utopia != null)
         {
             var utopiaTitle = BlackFlowSpireText.Get(utopia.InnerNameKey);
             var utopiaIcon = LoadIcon(utopia.IconId) ?? (Variant)default;
-            if (main == null) topIcon.Call("bind_variation", utopiaIcon);
+            topIcon.Call("bind_variation", utopiaIcon);
             data["variation_icon"] = utopiaIcon;
             data["variation_title"] = utopiaTitle;
             data["variation_const"] = BlackFlowSpireText.Get("TOPIA.UI.menu_const_desc_portal");
             data["variation_effect"] = BlackFlowSpireText.Get(utopia.FunctionDescKey);
             data["variation_desc"] = BlackFlowSpireText.Get(utopia.DescKey);
-            if (main == null) data["hud_title"] = utopiaTitle;
+            data["hud_title"] = utopiaTitle;
         }
 
         hudWindow.Call("bind_state", data);
@@ -166,6 +171,7 @@ internal static class TopiaUi
         var sub = BlackFlowSpireTopiaCatalog.FindSubPractopia(notice.SubPractopiaId);
         var tip = ResourceLoader.Load<PackedScene>(ClearTipScenePath).Instantiate<Control>();
         root.AddChild(tip);
+        UiSound.Play(root, "g_ui_stagetarget_rl6");
         tip.Call("play_notice", LoadIcon(main?.IconId) ?? (Variant)default, LoadIcon(sub?.IconId) ?? (Variant)default,
             BlackFlowSpireText.Get("TOPIA.UI.clear_banner"));
     }

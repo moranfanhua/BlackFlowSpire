@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://BlackFlowSpire/Materials/Map/NodeEffects/effect_empty.tres" id="effect_empty"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Exit/img_uifx_basicglow_01__-2789949594614985929.png" id="tex"]
+
+[node name="empty" type="Node2D"]
+position = Vector2(40, 40)
+
+[node name="Glow" type="TextureRect" parent="."]
+texture = ExtResource("tex")
+expand_mode = 1
+mouse_filter = 2
+offset_left = -41.880
+offset_top = -41.880
+offset_right = 41.880
+offset_bottom = 41.880
+material = ExtResource("effect_empty")
+modulate = Color(1, 1, 1, 0.560784)

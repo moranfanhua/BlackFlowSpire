@@ -32,11 +32,9 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
 {
     private const string ViewName = "BlackFlowSpireBattleSettlement";
     private const float CardStride = 265;
-    private static readonly Vector2 ConfirmPosition = new(40.4f, 387.6f);
+    private static readonly Vector2 ConfirmPosition = new(40.4f, 362.2f);
     private static readonly Color Green = new("32ff84");
     private static readonly Color Teal = new("26f4c6");
-    private static readonly Color PartTint = new("98d9b8");
-    private static readonly Color CollectibleTint = new("ffc879");
     private readonly List<RewardCard> _cards = [];
     private Control _canvas = null!;
     private Control _result = null!;
@@ -46,6 +44,8 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
     private Button _continue = null!;
     private Button _leave = null!;
     private Label _leaveLabel = null!;
+    private Control _completed = null!;
+    private Button _proceed = null!;
     private Control _confirm = null!;
     private Control _divider = null!;
     private Control? _choice;
@@ -73,7 +73,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
     internal static bool LootIsOpen => NOverlayStack.Instance?.Peek() is NRewardsScreen rewards && Find(rewards) is { } view
         && view._loot.Visible && view.Visible;
 
-    internal Control DefaultFocus => !_loot.Visible ? _continue : _confirmOpen ? _keepLoot
+    internal Control DefaultFocus => !_loot.Visible ? _continue : _completed.Visible ? _proceed : _confirmOpen ? _keepLoot
         : _choice is not null ? _choiceButtons.FirstOrDefault(button => !button.Disabled) ?? _choice
         : _cards.FirstOrDefault(card => !card.Claim.Disabled)?.Claim ?? _leave;
 
@@ -189,6 +189,21 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         _row = new Control { MouseFilter = MouseFilterEnum.Pass };
         _scroll.AddChild(_row);
         BuildLeaveCard();
+
+        _completed = new Control { Size = DesignSize, Visible = false, MouseFilter = MouseFilterEnum.Stop };
+        _loot.AddChild(_completed);
+        Rect(_completed, new(0, 0, 0, 0.42f), 0, 0, DesignSize.X, DesignSize.Y);
+        _proceed = ActionButton(_completed, "", (DesignSize.X - 300) / 2, (DesignSize.Y - 470) / 2,
+            300, 470, RequestProceed);
+        AddImage(_proceed, "leave", 33.2f, 111.4f, 261, 192, true);
+        var caption = Label(_proceed, Text("complete"), 40, 283.9f, 220, 30, 24, alignment: HorizontalAlignment.Center);
+        AddImage(_proceed, "leave-confirm", 90.5f, 345.4f, 112, 99, true);
+        ModLocalization.RefreshWithLocale(_completed, () =>
+        {
+            caption.Text = Text("complete");
+            _proceed.AccessibilityName = Text("proceed");
+        });
+        _proceed.AccessibilityName = Text("proceed");
     }
 
     private static void AddBlurredBackdrop(Control parent, float brightness)
@@ -240,6 +255,31 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
     private static IEnumerable<NRewardButton> Candidates(NLinkedRewardSet linked) =>
         linked.GetNode<Control>("%RewardContainer").GetChildren().OfType<NRewardButton>();
 
+    private void AddExtraDropTag(Control frame, Reward reward)
+    {
+        if (!room.ExtraRewards.TryGetValue(reward.Player, out var extras)
+            || !extras.Any(extra => ReferenceEquals(extra, reward))) return;
+
+        AddImage(frame, "card-title", 4, -18, 272, 47);
+        AddImage(frame, "ex_drop_bg", 9, -20, 262, 51);
+        var source = reward switch
+        {
+            BlackFlowSpireCollectibleReward collectible => collectible.Source,
+            BlackFlowSpirePartReward part => part.Source,
+            _ => ExtraDropSource.None
+        };
+        var title = source switch
+        {
+            ExtraDropSource.BlackBirth => BlackFlowSpireText.Get("UI.INCIDENT.normal2.title"),
+            ExtraDropSource.ElusivePrize => Text("extra_drop_enemy"),
+            ExtraDropSource.FertileGround => Text("extra_drop_topia"),
+            _ => Text("extra_drop")
+        };
+        var size = 18;
+        while (size > 10 && MapAssets.Font.GetStringSize(title, fontSize: size).X > 83.25f) size--;
+        Label(frame, title, 102.875f, -8, 83.25f, 25, size, alignment: HorizontalAlignment.Center);
+    }
+
     private void AddCard(Control native, bool linked)
     {
         var group = native as NLinkedRewardSet;
@@ -247,19 +287,20 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         if (button?.Reward is not { } reward) return;
         var frame = new Control { Position = new(15 + CardStride * _cards.Count, 121), Size = new(CardStride, 579), MouseFilter = MouseFilterEnum.Pass };
         _row.AddChild(frame);
-        if (group != null)
+        if (group != null || reward is BlackFlowSpirePartReward)
         {
             var entry = BuildChoiceCard(frame, new(10, 17), button, group);
             entry.Disabled = _takingReward;
-            _cards.Add(new(group, frame, entry));
+            if (group == null) AddExtraDropTag(frame, reward);
+            _cards.Add(new(native, frame, entry));
             return;
         }
         var (underlay, tint) = reward switch
         {
             GoldReward => ("gold-underlay", Green),
             CardReward or BlackFlowSpireBattleCardPackReward => ("draft-underlay", Teal),
-            RelicReward or BlackFlowSpireCollectibleReward => ("relic-underlay", CollectibleTint),
-            BlackFlowSpirePartReward => ("draft-underlay", PartTint),
+            BlackFlowSpireCollectibleReward { IsCursed: true } => ("relic-underlay", new Color("e22b2b")),
+            RelicReward or BlackFlowSpireCollectibleReward => ("relic-underlay", Teal),
             PotionReward => ("potion-underlay", new Color("8adfed")),
             _ => ("draft-underlay", Teal)
         };
@@ -270,7 +311,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         {
             Shader = ResourceLoader.Load<Shader>("res://BlackFlowSpire/Shaders/Ui/BlackFlowSpire_reward_title.gdshader")
         };
-        titleGlow.Modulate = new(tint, 0.33f);
+        titleGlow.Modulate = new(tint, reward is BlackFlowSpireCollectibleReward ? 0.35f : 0.33f);
         Rect(frame, new(1, 1, 1, 0.23f), 37, 300, 210, 2);
         Label(frame, RewardTitle(reward), 23, 248, 238, 48, 23, alignment: HorizontalAlignment.Center);
         if (reward is GoldReward gold)
@@ -309,6 +350,7 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
         claim.MouseExited += () => NHoverTipSet.Remove(claim);
         claim.FocusEntered += ShowTips;
         claim.FocusExited += () => NHoverTipSet.Remove(claim);
+        AddExtraDropTag(frame, reward);
         _cards.Add(new(native, frame, claim));
     }
 
@@ -628,6 +670,20 @@ internal sealed partial class BlackFlowSpireBattleSettlementScreen(NRewardsScree
             foreach (var candidate in _choiceButtons) candidate.Disabled = takingReward;
         }
         _takingReward = takingReward;
+        // STS2 marks terminal rewards complete only after pending rewards have resolved.
+        var completed = screen.IsComplete && _choice == null && !takingReward;
+        _proceed.Disabled = !completed || !_nativeProceed.IsEnabled;
+        if (_completed.Visible != completed)
+        {
+            SetConfirmation(false, animate: false);
+            _scroll.Visible = !completed;
+            _completed.Visible = completed;
+            if (completed)
+            {
+                _completed.CreateTween().TweenProperty(_completed, "modulate:a", 1f, 0.25).From(0f);
+                if (_loot.IsVisibleInTree() && !_proceed.Disabled) _proceed.GrabFocus();
+            }
+        }
         _leave.Disabled = takingReward || !_nativeProceed.IsEnabled;
         _leaveLabel.Modulate = _leave.Disabled ? new Color(1, 1, 1, 0.55f) : Colors.White;
         var label = Text(screen.IsComplete ? "proceed" : "leave");
