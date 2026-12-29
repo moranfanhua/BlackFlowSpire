@@ -110,7 +110,7 @@ internal static class BattleSettlementArt
         Label(copy, kind, 83, 489, 491, 47, 25);
         Label(copy, title, 83, 530, 493, 35, 27);
         var rescued = result is { Rescued: true };
-        Control outcome = chinese && !rescued ? AddImage(canvas, "victory", 28, 595, 288, 72)
+        Control outcome = chinese ? AddImage(canvas, rescued ? "const_fail" : "victory", 28, 595, 288, 72)
             : Label(canvas, Text(rescued ? "rescued" : "victory"), 28, 586, 517, 90, 68, font: UiFonts.Title);
 
         var numbers = ResourceLoader.Load<Font>("res://BlackFlowSpire/Fonts/Numbers.tres");
