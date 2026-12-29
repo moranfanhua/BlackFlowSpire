@@ -6,8 +6,8 @@ const GLOW = preload("res://BlackFlowSpire/Images/Map/Hunt/particle_glow1.png")
 const RAINBOW = preload("res://BlackFlowSpire/Images/Map/Hunt/t_rainbow.png")
 const SHINY = preload("res://BlackFlowSpire/Images/Events/Exit/uifx_particle_point_1__-3530555679136046623.png")
 
-const DUST = preload("res://BlackFlowSpire/Images/Map/Hunt/paeri_dust.png")
-const LARGE_GLOW = preload("res://BlackFlowSpire/Images/Map/Passage/particle_glow_1__04aae6857a72.png")
+const DUST = preload("res://BlackFlowSpire/Images/Ui/Warehouse/detail-dust.png")
+const LARGE_GLOW = preload("res://BlackFlowSpire/Images/Ui/Effects/particle_glow2.png")
 @export var portal := false
 
 # Common and portal step-zero dialogs. Time in seconds, distances in local units.
