@@ -1,5 +1,20 @@
 # 黑流尖塔 UI 对齐复核
 
+## 现有玩法的六项 UI 补充复核
+
+本节更新下文同项的结论，包括第 36、87、91 项。核验范围为本机原版方法、预制体、项目构建、自动测试和 Godot 无窗口资源检查，未在尖塔中实机联调。
+
+| 项目 | 原版依据与项目实现 | 提交 |
+| --- | --- | --- |
+| 零件获得弹窗 | RL06ScrapGain._HandleGotScrapPush、RL06ScrapGainDialog._RenderSingle / OnNextClicked 对应 BlackFlowSpirePartGainDialog.tscn 与 BlackFlowSpireCollectibleScreen.Parts.cs。移动探索、事件和换层记录新实例，地图空闲后依次展示。复用藏品弹窗入场动画，未找到独立的零件入场片段和对应音效 ON_ROGUELIKE_POPUP_RL6。 | 1afd0bad |
+| 消耗确认 | panel_cost_item_dialog 与 RoguelikeDungeonCostDefaultPanel.HandleOnOpenCost / GetConsumableItemCount / OnCancel / EventOnConfirm 对应 BlackFlowSpireCostItemDialog.tscn。BlackFlowSpirePartsSelectionScreen.ConfirmDiscard 在丢弃装载零件时再次核实库存和操作权限。 | 9e3933b0 |
+| 获得提示 | TriggerRL06CommonToast 的直接调用只查到损坏和超载。BlackFlowSpireShopController.Buy 在购买成功后用 BlackFlowSpireCommonToast.gd 显示零件图和名称。商店触发属于尖塔适配，探索获得只弹全屏。 | b834a497 |
+| 结算救援 | 01_result 的 panel_const_fail 与 panel_const_success 同位。RoguelikeRewardEntryView._RenderInitPart 互斥切换两个面板。BattleSettlementArt 用 Rescued 选择中文 const_fail 或 victory，英文沿用本地化标题，共用现有入场轨道。 | 7ccc7703 |
+| 结算额外掉落 | RoguelikeRewardItem._TryToRenderExDropTag 与 RoguelikeRewardItemExDropTagView.Render 对应 23_reward_item_ex_drop_tag。尖塔 RewardsSet 直接追加 CombatRoom.ExtraRewards。BattleSettlementScreen.AddExtraDropTag 按所属玩家和奖励实例匹配单件卡，统一标注额外掉落，未映射原版各来源名称。 | 2cb5f7ea |
+| 结算诅咒样式 | RoguelikeRewardRelicView.Render 按展示类型 3 和 5 切换 17_reward_relic_item 的 img_normal_bg 与 img_curse_bg。BlackFlowSpireCollectibleReward 分开注册两种奖励，AddCard 使用 #26f4c6 与 #e22b2b。当前发奖点均为普通类型，未将负面效果自动判为诅咒。 | fca6025b |
+| 理想域过场 | RL06MainTransitionView.TransitionContent._LoadWeatherContent 将乌托邦变体 ID 写入 WeatherContent 的 +0x20，RL06TransitionWeatherView.Render 将此值传给 RL06ResUtil.LoadTransitionWeatherIconSprite，后者直接调用 _LoadSpriteFromMiscHub。仅 GetVariationTransitionIconId 自身引用 {0}_trans，未见此路径调用。variationData 九项的 id 均等于 iconId，TopiaUi.cs 现有加载正确。 | 无需改动 |
+| 培育数量 | rogue_6_scrap_shop_controller/panel_plant_entry/count_part 的图集引用与 RL06ScrapShopSeedEntryView.AddCount / MinusCount / MinCount / MaxCount / _CheckNumAndRender 对应 BlackFlowSpireCultivation.tscn。接入 add_button、minus_button、max_back、img_detail_bg，保留操作热区。 | 8cadfd15 |
+
 ## 追加核验原版触发点
 
 以下结果更新前两轮记录。核对本机 GameAssembly.dll 与 global-metadata.dat 的 SHA-256，两者均匹配 portal-research/native/source-sha256.json。下列地址为该版本的 RVA。原表取自 roguelike_topic_table.rogue_6.json 的 modules.rogue_6.gridZone。运行时方法按本机二进制复查，未以贴图名称判定触发时机。
