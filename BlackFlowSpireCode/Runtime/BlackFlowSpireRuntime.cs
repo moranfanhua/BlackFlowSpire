@@ -418,6 +418,7 @@ public static partial class BlackFlowSpireRuntime
         var map = BlackFlowSpireGenerationService.GetOrGenerate(state);
         var progress = BlackFlowSpireGenerationService.GetProgress(state);
         if (!BlackFlowSpirePassageRules.IsPending(map, progress)) return;
+        var transition = Task.CompletedTask;
         var manager = RunManager.Instance;
         var screen = NMapScreen.Instance!;
         try
@@ -425,7 +426,6 @@ public static partial class BlackFlowSpireRuntime
             IsTraveling = true;
             LastError = null;
             var result = BlackFlowSpirePassageRules.Resolve(map, progress, usePassage, BlackFlowSpireGenerationService.GetEngine(state));
-            var transition = Task.CompletedTask;
             if (usePassage)
             {
                 EncounterService.PopulateRefreshed(state, map, progress);
@@ -448,7 +448,6 @@ public static partial class BlackFlowSpireRuntime
             }
             await BlackFlowSpirePartService.SettleMovementRewards(state, map, progress);
             await SaveManager.Instance.SaveRun(null);
-            await transition;
             Entry.Logger.Info($"[BlackFlowSpire] Passage resolved: teleport={usePassage}, position={result.NodeId}, AP={result.ActionPointsRemaining}");
         }
         catch (Exception error)
@@ -459,6 +458,9 @@ public static partial class BlackFlowSpireRuntime
         }
         finally
         {
+            // Keep travel locked until the overlay exits, even if entering the room or saving failed.
+            try { await transition; }
+            catch (Exception error) { Entry.Logger.Error($"[BlackFlowSpire] Passage transition failed: {error}"); }
             IsTraveling = false;
             await RefreshMapAfterTravel(state, map, progress, screen, focusCurrent: usePassage);
         }
