@@ -38,6 +38,7 @@ internal sealed class ExpeditionPicker
             grid.AddChild(item);
             item.GetNode<TextureRect>("Portrait").Texture = card.Portrait;
             item.GetNode<Label>("Name").Text = card.Title;
+            item.GetNode<TextureRect>("UpgradeFlag").Visible = card.IsUpgradable;
             item.Pressed += () => Select(card);
             _items.Add((item, card));
         }

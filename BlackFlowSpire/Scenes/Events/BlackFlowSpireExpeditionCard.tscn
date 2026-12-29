@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Expedition/expedition_char_small_card_elite.png" id="elite"]
 [ext_resource type="Font" path="res://BlackFlowSpire/Fonts/Body.tres" id="font"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Expedition/expedition_char_small_card_bg.png" id="bg"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Events/Expedition/expedition_char_small_card_bottom_mask.png" id="mask"]
@@ -26,6 +27,17 @@ offset_bottom = 103.000
 expand_mode = 1
 stretch_mode = 6
 mouse_filter = 2
+
+[node name="UpgradeFlag" type="TextureRect" parent="."]
+offset_left = 66.5
+offset_top = 53.5
+offset_right = 110.5
+offset_bottom = 123.5
+pivot_offset = Vector2(22.0, 35.0)
+visible = false
+mouse_filter = 2
+texture = ExtResource("elite")
+expand_mode = 1
 
 [node name="NameMatte" type="TextureRect" parent="."]
 offset_left = 0.000
