@@ -8,6 +8,7 @@ using BlackFlowSpire.Ui.Common;
 using BlackFlowSpire.Ui.Hud;
 using Godot;
 using MegaCrit.Sts2.Core.Nodes;
+using MegaCrit.Sts2.Core.Runs;
 
 namespace BlackFlowSpire.Ui.Map;
 
@@ -23,6 +24,7 @@ internal partial class BlackFlowSpireZoneEntryUi : CanvasLayer
     private Viewport? _viewport;
     private bool _waitingForClick;
     private bool _closing;
+    private BlackFlowSpireMap? _missionMap;
 
     public static void TryShow(int actIndex, bool playTransitionSound = false, bool resumed = false) =>
         TryShowFloor(MapAssets.RegionNumber(actIndex), actIndex, null, playTransitionSound, resumed);
@@ -50,6 +52,7 @@ internal partial class BlackFlowSpireZoneEntryUi : CanvasLayer
             var map = explicitMap ?? (BlackFlowSpireRuntime.State is { } state && state.CurrentActIndex == actIndex
                 ? BlackFlowSpireGenerationService.GetOrGenerate(state)
                 : null);
+            if (!resumed) overlay._missionMap = map;
             overlay.ShowOver(run, floor, map, resumed);
             if (playTransitionSound) UiSound.Play(overlay, "g_ui_crostage_rl6");
             Entry.Logger.Info($"[BlackFlowSpire] Zone entry: floor={floor}");
@@ -170,7 +173,39 @@ internal partial class BlackFlowSpireZoneEntryUi : CanvasLayer
             var show = clip.Sample("group_bg", "m_IsActive", time) > 0.5f;
             _backdrop.Visible = _frame.Visible = show;
         }), 0f, (float)clip.Length, clip.Length);
-        exit.TweenCallback(Callable.From(QueueFree));
+        exit.TweenCallback(Callable.From(() =>
+        {
+            QueueFree();
+            if (_missionMap is { } map) ShowMission(map);
+        }));
+    }
+
+    // RL06ZoneMissionModule checks normal mode, maxBannerDifficulty and the current zone ID.
+    private static void ShowMission(BlackFlowSpireMap map)
+    {
+        if (NRun.Instance is not { } run || BlackFlowSpireRuntime.State is not
+            { GameMode: GameMode.Standard, AscensionLevel: <= 3 } state
+            || !ReferenceEquals(BlackFlowSpireGenerationService.GetActiveMap(state), map)) return;
+        var region = MapAssets.RegionNumber(map.ActIndex);
+        var zone = map.IsPortal ? map.PortalZoneId : $"zone_{region}";
+        if (zone == null || (map.IsPortal && !zone.StartsWith("zone_portal_normal_", StringComparison.Ordinal))) return;
+        var key = "bfs_mission_" + zone;
+        if (run.HasMeta(key)) return;
+        var (goal, icon) = map.IsPortal
+            ? ("portal", "back")
+            : map.GetNode(map.BossNodeId).Kind == BlackFlowSpireNodeKind.Boss
+                ? ("boss", region == 3 ? "boss_3" : "boss_5")
+                : ("exit", "final");
+        var texture = MapAssets.Texture($"res://BlackFlowSpire/Images/Ui/Toasts/zone_banner_goal_{icon}.png");
+        var tip = ResourceLoader.Load<PackedScene>("res://BlackFlowSpire/Scenes/Map/BlackFlowSpireTopiaClearTip.tscn")
+            .Instantiate<Control>();
+        var layer = new CanvasLayer { Layer = 49 };
+        run.AddChild(layer);
+        layer.AddChild(tip);
+        tip.TreeExited += layer.QueueFree;
+        tip.Call("play_mission", texture, BlackFlowSpireText.Get($"UI.ZONE_MISSION.{goal}"));
+        run.SetMeta(key, true);
+        UiSound.Play(tip, "g_ui_stagetarget_rl6");
     }
 
     public override void _ExitTree()

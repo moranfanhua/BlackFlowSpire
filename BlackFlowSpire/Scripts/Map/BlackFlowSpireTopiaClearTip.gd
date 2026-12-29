@@ -14,6 +14,17 @@ func _layout() -> void:
 	$Canvas.scale = Vector2.ONE * factor
 	$Canvas.size = size / factor
 
+func play_mission(icon: Texture2D, message: String) -> void:
+	# zone_mission_tip shares the reveal clip but has no weather dissolve layers.
+	$Canvas/Banner/IconBg.hide()
+	var image: TextureRect = $Canvas/Banner/MainIcon
+	image.material = null
+	image.self_modulate = Color.BLACK
+	image.size = Vector2(120, 120)
+	image.position = Vector2(53.4, -10)
+	$Canvas/Banner/TextInfo.position.x = 178.66
+	play_notice(icon, null, message)
+
 func play_notice(main_texture: Texture2D, sub_texture: Texture2D, message: String) -> void:
 	var banner: Control = $Canvas/Banner
 	$Canvas/Banner/MainIcon.texture = main_texture
@@ -32,9 +43,10 @@ func play_notice(main_texture: Texture2D, sub_texture: Texture2D, message: Strin
 		"": banner, "img_bkg": $Canvas/Banner/ImgBkg, "img_bkg_off": off,
 		"line": $Canvas/Banner/Line, "img_icon": $Canvas/Banner/MainIcon,
 		"sub_weather_icon": $Canvas/Banner/SubIcon, "text_info": $Canvas/Banner/TextInfo,
-		"img_icon_bg_dissolve_bad": $Canvas/Banner/IconBg,
-		"img_icon_bg_dissolve_bad/add": $Canvas/Banner/IconBg/Add,
 	}
+	if $Canvas/Banner/IconBg.visible:
+		targets["img_icon_bg_dissolve_bad"] = $Canvas/Banner/IconBg
+		targets["img_icon_bg_dissolve_bad/add"] = $Canvas/Banner/IconBg/Add
 	var bindings: Array = []
 	for track: Dictionary in clip.tracks:
 		if not targets.has(track.path): continue

@@ -1,4 +1,7 @@
 {
+  "BLACK_FLOW_SPIRE.UI.ZONE_MISSION.exit": "找到[color=#0f907f]险路尽头[/color]，进入下一区域",
+  "BLACK_FLOW_SPIRE.UI.ZONE_MISSION.boss": "找到并击败[color=#0f907f]险路恶敌[/color]",
+  "BLACK_FLOW_SPIRE.UI.ZONE_MISSION.portal": "自由探索，行动力耗尽后返回原先区域",
   "BLACK_FLOW_SPIRE.UI.ZONE_ENTRY.00.title": "未萌生的摇篮",
   "BLACK_FLOW_SPIRE.UI.ZONE_ENTRY.00.description": "诞生前的炼狱。",
   "BLACK_FLOW_SPIRE.UI.ZONE_ENTRY.01.title": "玻利瓦尔肤层",

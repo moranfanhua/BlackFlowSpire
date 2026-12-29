@@ -1,4 +1,7 @@
 {
+  "BLACK_FLOW_SPIRE.UI.ZONE_MISSION.exit": "Find [color=#0f907f]Journey's End[/color] to enter the next region.",
+  "BLACK_FLOW_SPIRE.UI.ZONE_MISSION.boss": "Find and defeat the [color=#0f907f]Dreadful Foe[/color].",
+  "BLACK_FLOW_SPIRE.UI.ZONE_MISSION.portal": "Explore freely. Return when your AP runs out.",
   "BLACK_FLOW_SPIRE.UI.ZONE_ENTRY.00.title": "The Unborn Cradle",
   "BLACK_FLOW_SPIRE.UI.ZONE_ENTRY.00.description": "Purgatory before birth.",
   "BLACK_FLOW_SPIRE.UI.ZONE_ENTRY.01.title": "The Skin of Bolívar",
