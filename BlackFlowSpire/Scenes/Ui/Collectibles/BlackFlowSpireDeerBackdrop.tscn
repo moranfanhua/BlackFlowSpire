@@ -1,6 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://BlackFlowSpire/Materials/BlackFlowSpireDialogRing.tres" id="ring"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Shop/Secret/fx_img_uifx_disturb_01__6175310872434934060.png" id="noise"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/StashedTickets/dialog-uifx_dissolve_2.png" id="dissolve"]
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/deer_back.png" id="deer_back"]
@@ -23,6 +22,53 @@
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Collectibles/deer_heart_3.png" id="deer_heart_3"]
 
 [ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/t_wipe_cell.png" id="cell"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/bg_circle_polar_team_plot.png" id="polar_face"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/bg_circle_top.png" id="polar_halo"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/ZoneEntry/img_uifx_basicmask_03__6518057020443955414.png" id="polar_mask"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/t_wipe_noise1__-4451000386598405508.png" id="polar_noise"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/t_wipe_noise2.png" id="polar_wipe"]
+[ext_resource type="Shader" path="res://BlackFlowSpire/Shaders/Map/BlackFlowSpire_cursor_polar.gdshader" id="polar_shader"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Effects/particle_glow2.png" id="large"]
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Map/Hunt/particle_glow1.png" id="small"]
+
+[ext_resource type="Texture2D" path="res://BlackFlowSpire/Images/Ui/Recruit/img_uifx_basicmask_07.png" id="back_mask"]
+[sub_resource type="Shader" id="back_fade_shader"]
+code = "shader_type canvas_item;\nuniform sampler2D mask;\nvarying vec4 control;\nvoid vertex(){ control = COLOR; }\nvoid fragment(){\n vec4 art = texture(TEXTURE,UV);\n float v = texture(mask,UV).r;\n art.a *= smoothstep(control.g-0.25,control.g+0.25,v);\n COLOR = vec4(art.rgb,art.a*control.a);\n}\n"
+
+[sub_resource type="ShaderMaterial" id="back_fade"]
+resource_local_to_scene = true
+shader = SubResource("back_fade_shader")
+shader_parameter/mask = ExtResource("back_mask")
+
+[sub_resource type="Gradient" id="dust_fade"]
+offsets = PackedFloat32Array(0,0.3,0.75,1)
+colors = PackedColorArray(1,1,1,0, 1,1,1,0.7, 1,1,1,0.5, 1,1,1,0)
+
+[sub_resource type="ShaderMaterial" id="polar_face_mat"]
+shader = ExtResource("polar_shader")
+shader_parameter/base_texture = ExtResource("polar_face")
+shader_parameter/distortion_texture = ExtResource("polar_noise")
+shader_parameter/dissolve_one_texture = ExtResource("polar_wipe")
+shader_parameter/dissolve_two_texture = ExtResource("polar_mask")
+shader_parameter/distortion_speed = Vector2(0,-0.4)
+shader_parameter/distortion_strength = Vector2(0,-0.15)
+shader_parameter/dissolve_one_smoothness = 0.5
+shader_parameter/dissolve_two_smoothness = 0.056
+shader_parameter/tint = Color(1,1,1,1)
+
+[sub_resource type="ShaderMaterial" id="polar_halo_mat"]
+shader = ExtResource("polar_shader")
+shader_parameter/base_texture = ExtResource("polar_halo")
+shader_parameter/distortion_texture = ExtResource("polar_noise")
+shader_parameter/dissolve_one_texture = ExtResource("polar_wipe")
+shader_parameter/dissolve_two_texture = ExtResource("polar_mask")
+shader_parameter/distortion_speed = Vector2(0,-0.4)
+shader_parameter/distortion_strength = Vector2(0.1,-0.3)
+shader_parameter/dissolve_one_smoothness = 0.5
+shader_parameter/dissolve_two_smoothness = 0.674
+shader_parameter/tint = Color(1,1,1,1)
+
 [sub_resource type="Shader" id="DeerBody_shader"]
 code = "shader_type canvas_item;\nrender_mode unshaded;\nuniform sampler2D noise_map : repeat_enable;\nuniform sampler2D dissolve : repeat_enable;\nuniform vec2 tiling = vec2(1.5,1.0);\nuniform float softness = 0.804;\nvarying vec4 control;\nvoid vertex(){ control = COLOR; }\nvoid fragment(){\n vec2 delta = texture(noise_map, UV * 0.7 - vec2(TIME*0.52,0.0)).rg - 0.5;\n vec2 uv = UV + vec2(delta.x*control.r*0.2,0.0);\n vec4 art = texture(TEXTURE, uv);\n float mask = texture(dissolve, uv*tiling).r;\n art.a *= smoothstep(0.0,softness,mask + 1.0 - control.g*(1.0+softness));\n COLOR = vec4(art.rgb,art.a*control.a);\n}\n"
 
@@ -59,6 +105,7 @@ offset_bottom = 720
 mouse_filter = 2
 
 [node name="Back4" type="TextureRect" parent="."]
+material = SubResource("back_fade")
 offset_left = 223.000
 offset_top = 77.000
 offset_right = 469.000
@@ -88,6 +135,7 @@ texture = ExtResource("deer_heart_4")
 material = SubResource("Heart")
 
 [node name="Back5" type="TextureRect" parent="."]
+material = SubResource("back_fade")
 offset_left = 407.800
 offset_top = 16.200
 offset_right = 653.800
@@ -117,6 +165,7 @@ texture = ExtResource("deer_heart_5")
 material = SubResource("HeartSmall")
 
 [node name="Back6" type="TextureRect" parent="."]
+material = SubResource("back_fade")
 offset_left = 633.600
 offset_top = 21.300
 offset_right = 879.600
@@ -146,6 +195,7 @@ texture = ExtResource("deer_heart_6")
 material = SubResource("HeartSmall")
 
 [node name="Back7" type="TextureRect" parent="."]
+material = SubResource("back_fade")
 offset_left = 787.900
 offset_top = 94.300
 offset_right = 1033.900
@@ -175,6 +225,7 @@ texture = ExtResource("deer_heart_7")
 material = SubResource("HeartSmall")
 
 [node name="Back8" type="TextureRect" parent="."]
+material = SubResource("back_fade")
 offset_left = 869.400
 offset_top = 248.100
 offset_right = 1115.400
@@ -203,6 +254,30 @@ expand_mode = 1
 texture = ExtResource("deer_heart_8")
 material = SubResource("Heart")
 
+[node name="Ring" type="TextureRect" parent="."]
+material = SubResource("polar_face_mat")
+offset_left = 238.5
+offset_top = -39.0
+offset_right = 1068.5
+offset_bottom = 791.0
+pivot_offset = Vector2(415.0,415.0)
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("polar_face")
+self_modulate = Color(1,1,1,0)
+
+[node name="RingBurst" type="TextureRect" parent="."]
+material = SubResource("polar_halo_mat")
+offset_left = 320.0
+offset_top = 40.0
+offset_right = 960.0
+offset_bottom = 680.0
+pivot_offset = Vector2(320.0,320.0)
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("polar_halo")
+self_modulate = Color(1,1,1,0)
+
 [node name="Grain" type="TextureRect" parent="."]
 offset_left = 490.000
 offset_top = 210.000
@@ -213,28 +288,124 @@ expand_mode = 1
 texture = ExtResource("grain")
 self_modulate = Color(1,1,1,0.46)
 
-[node name="Ring" type="TextureRect" parent="Grain"]
-material = ExtResource("ring")
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-expand_mode = 1
-texture = ExtResource("grain")
+[node name="Dust" type="Node2D" parent="."]
 
-[node name="Dust" type="CPUParticles2D" parent="Grain"]
-position = Vector2(150,150)
-amount = 64
-lifetime = 2.0
-preprocess = 1.0
-spread = 180
+[node name="Big1" type="CPUParticles2D" parent="Dust"]
+position = Vector2(1038,385)
+texture = ExtResource("large")
+amount = 3
+lifetime = 22
+lifetime_randomness = 0.22727272727272727
+preprocess = 22
+fixed_fps = 15
+emission_shape = 3
+emission_rect_extents = Vector2(30,30)
+direction = Vector2(0,-1)
+spread = 42
 gravity = Vector2(0,0)
-initial_velocity_min = 60
-initial_velocity_max = 200
-scale_amount_min = 1
-scale_amount_max = 3
-color = Color(1,0.86,0.6,0.5)
+initial_velocity_min = 5
+initial_velocity_max = 15
+scale_amount_min = 1.3333333333333333
+scale_amount_max = 2.0
+color_ramp = SubResource("dust_fade")
+
+[node name="Small1" type="CPUParticles2D" parent="Dust"]
+position = Vector2(1038,385)
+texture = ExtResource("small")
+amount = 15
+lifetime = 22
+lifetime_randomness = 0.22727272727272727
+preprocess = 22
+fixed_fps = 15
+emission_shape = 3
+emission_rect_extents = Vector2(30,30)
+direction = Vector2(0,-1)
+spread = 42
+gravity = Vector2(0,0)
+initial_velocity_min = 5
+initial_velocity_max = 15
+scale_amount_min = 0.6818181818181818
+scale_amount_max = 1.3636363636363635
+color_ramp = SubResource("dust_fade")
+
+[node name="Big2" type="CPUParticles2D" parent="Dust"]
+position = Vector2(237,341)
+texture = ExtResource("large")
+amount = 2
+lifetime = 22
+lifetime_randomness = 0.22727272727272727
+preprocess = 22
+fixed_fps = 15
+emission_shape = 3
+emission_rect_extents = Vector2(30,30)
+direction = Vector2(0,-1)
+spread = 42
+gravity = Vector2(0,0)
+initial_velocity_min = 5
+initial_velocity_max = 15
+scale_amount_min = 0.8333333333333334
+scale_amount_max = 1.3333333333333333
+color_ramp = SubResource("dust_fade")
+
+[node name="Small2" type="CPUParticles2D" parent="Dust"]
+position = Vector2(174,356)
+texture = ExtResource("small")
+amount = 5
+lifetime = 22
+lifetime_randomness = 0.22727272727272727
+preprocess = 22
+fixed_fps = 15
+emission_shape = 3
+emission_rect_extents = Vector2(30,30)
+direction = Vector2(0,-1)
+spread = 42
+gravity = Vector2(0,0)
+initial_velocity_min = 5
+initial_velocity_max = 15
+scale_amount_min = 0.6818181818181818
+scale_amount_max = 1.3636363636363635
+color_ramp = SubResource("dust_fade")
+
+[node name="Up1" type="CPUParticles2D" parent="Dust"]
+position = Vector2(640,422)
+texture = ExtResource("large")
+amount = 5
+lifetime = 6
+lifetime_randomness = 0.3333333333333333
+preprocess = 6
+fixed_fps = 15
+emission_shape = 3
+emission_rect_extents = Vector2(739,0)
+direction = Vector2(0,-1)
+spread = 0
+gravity = Vector2(0,0)
+initial_velocity_min = 15
+initial_velocity_max = 25
+scale_amount_min = 0.3333333333333333
+scale_amount_max = 0.8333333333333334
+color_ramp = SubResource("dust_fade")
+
+[node name="Up2" type="CPUParticles2D" parent="Dust"]
+position = Vector2(640,294)
+texture = ExtResource("small")
+amount = 5
+lifetime = 6
+lifetime_randomness = 0.5
+preprocess = 6
+fixed_fps = 15
+emission_shape = 3
+emission_rect_extents = Vector2(172,0)
+direction = Vector2(0,-1)
+spread = 0
+gravity = Vector2(0,0)
+initial_velocity_min = 5
+initial_velocity_max = 15
+scale_amount_min = 0.5681818181818182
+scale_amount_max = 0.9090909090909091
+color_ramp = SubResource("dust_fade")
 
 [node name="Back1" type="TextureRect" parent="."]
+material = SubResource("back_fade")
 offset_left = 702.500
 offset_top = 432.000
 offset_right = 948.500
@@ -264,6 +435,7 @@ texture = ExtResource("deer_heart_1")
 material = SubResource("Heart")
 
 [node name="Back2" type="TextureRect" parent="."]
+material = SubResource("back_fade")
 offset_left = 297.250
 offset_top = 462.250
 offset_right = 539.150
@@ -293,6 +465,7 @@ texture = ExtResource("deer_heart_2")
 material = SubResource("Heart")
 
 [node name="Back3" type="TextureRect" parent="."]
+material = SubResource("back_fade")
 offset_left = 133.700
 offset_top = 279.400
 offset_right = 379.700
